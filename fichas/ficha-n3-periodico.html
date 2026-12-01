@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ficha Didáctica · Misión El periódico y los textos de todos los días</title>
+<meta name="robots" content="noindex">
+<!-- ⚠️ ESTA FICHA NO SE EDITA A MANO. La arma `node _dev/arma-ficha.js 3ciclo-n3-periodico` desde
+     misiones/3ciclo-n3-periodico/js/ficha.js y el CSS único de _dev/fichas-motor/ficha.css.
+     Una corrección hecha aquí se pierde en el siguiente armado. -->
+<style>
+  :root {
+    --materia: #b45309; --materia-osc: #78350f; --materia-claro: #fefce8;
+    --tinta: #1a2733; --gris: #5b6773; --linea: #ecdcc0;
+    --fondo: #f7f3ea; --par: #fdf9f0; --papel: #fffdf7; --pauta: #faf6ec; --sombra: rgba(180,83,9,.4);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 11pt; color: var(--tinta); background: var(--fondo); line-height: 1.42; }
+  .doc { max-width: 8.5in; margin: 0 auto; }
+
+  /* ─── PÁGINAS: bloques fijos con número, nada se corta ─── */
+  .pagina { background: #fff; padding: 0 0 34px; margin: 0 auto 14px; position: relative; min-height: 253mm; }
+  .pagina .contenido { padding: 26px 40px 0; }
+  .pag-pie {
+    position: absolute; bottom: 10px; left: 40px; right: 40px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 8.5pt; color: var(--gris); border-top: 1px solid var(--linea); padding-top: 5px;
+  }
+  .pag-pie b { color: var(--materia-osc); }
+
+  /* Línea de identificación a TODO lo ancho */
+  .idline { display: flex; align-items: flex-end; gap: 8px; font-size: 11pt; font-weight: 700; margin-bottom: 9px; }
+  .idline .raya { flex: 1; border-bottom: 1.3px solid var(--tinta); min-height: 1.15em; }
+  .idline .raya.corta { flex: 0 0 70px; }
+
+  /* Encabezado con QR */
+  .fh { display: flex; gap: 14px; border-left: 6px solid var(--materia); background: var(--materia-claro); border-radius: 8px; padding: 9px 14px; margin-bottom: 9px; align-items: center; }
+  .fh-txt { flex: 1; }
+  .fh .f-badge { font-size: 14pt; font-weight: 900; color: var(--materia-osc); }
+  .fh .f-meta { font-size: 9.5pt; margin-top: 3px; }
+  .fh .f-meta b { color: var(--materia-osc); }
+  .fh-qr { flex: 0 0 86px; text-align: center; }
+  .fh-qr img { width: 82px; height: 82px; background: #fff; border-radius: 8px; padding: 3px; border: 1px solid var(--linea); }
+  .fh-qr span { display: block; font-size: 6.8pt; color: var(--gris); line-height: 1.25; margin-top: 2px; }
+
+  h2 { font-size: 12pt; color: #fff; background: var(--materia); padding: 6px 12px; border-radius: 7px; margin: 8px 0 6px; }
+  h3 { font-size: 11pt; color: var(--materia-osc); margin: 9px 0 5px; }
+  p { font-size: 11pt; margin-bottom: 5px; text-align: justify; }
+  ul, ol { margin: 4px 0 6px 26px; font-size: 11pt; }
+  li { margin-bottom: 2px; }
+
+  /* Objetivos ENUMERADOS visibles */
+  ol.objetivos { list-style: decimal outside; margin-left: 26px; }
+  ol.objetivos li { margin-bottom: 3px; padding-left: 2px; }
+
+  .caja { border-radius: 8px; padding: 7px 12px; margin: 6px 0; font-size: 10.5pt; break-inside: avoid; }
+  .idea { background: #fff8e6; border: 1px solid #f0dca6; }
+  .idea b { color: #b07d00; }
+  .regla { background: var(--materia-claro); border: 1px solid var(--linea); }
+  .regla b { color: var(--materia-osc); }
+  .hn { background: #eef7ee; border: 1px solid #cfe6cf; }
+  .hn b { color: #1c7c43; }
+  .truco { background: #f3e8ff; border: 1px solid #ddc9f5; }
+  .truco b { color: #7c3aed; }
+
+  table { width: 100%; border-collapse: collapse; margin: 5px 0; font-size: 10pt; break-inside: avoid; }
+  th { background: var(--materia); color: #fff; text-align: left; padding: 3px 8px; font-size: 9.5pt; }
+  td { border: 1px solid var(--linea); padding: 2px 8px; vertical-align: top; }
+  tr:nth-child(even) td { background: var(--par); }
+  td.k { font-weight: 700; color: var(--materia-osc); white-space: nowrap; }
+
+  /* Ilustraciones (widgets de la misión) */
+  .ilus { border: 1.5px dashed var(--linea); border-radius: 9px; padding: 8px; margin: 7px 0; text-align: center; background: var(--papel); break-inside: avoid; }
+  .ilus-t { font-size: 9.5pt; font-weight: 700; color: var(--materia-osc); margin-bottom: 8px; }
+
+
+  /* Los 3 momentos de la estructura narrativa (chunking pedagógico) */
+  .pasos { display: flex; gap: 7px; margin: 9px 0; break-inside: avoid; }
+  .pasos > div { flex: 1; border: 1.5px solid var(--linea); border-radius: 9px; padding: 8px 9px; font-size: 9pt; background: var(--papel); text-align: center; }
+  .pasos .pn { display: inline-block; width: 22px; height: 22px; border-radius: 50%; background: var(--materia); color: #fff; font-weight: 900; line-height: 22px; font-size: 10.5pt; margin-bottom: 4px; }
+  .pasos b { display: block; color: var(--materia-osc); font-size: 9.5pt; margin-bottom: 2px; }
+
+  .tri { display: flex; gap: 7px; margin: 6px 0; break-inside: avoid; }
+  .tri > div { flex: 1; border-radius: 8px; padding: 7px 10px; font-size: 9.5pt; }
+  .tri b { display: block; font-size: 10pt; margin-bottom: 2px; }
+
+  /* Actividades */
+  .acts h3 { border-bottom: 2px solid var(--materia-claro); padding-bottom: 3px; }
+  .acts .val { font-size: 8.5pt; font-weight: 400; color: var(--gris); }
+  .acts ol { margin-left: 24px; }
+  .acts ol li { margin-bottom: 5px; padding-left: 3px; }
+  /* Números de ítem DIFERENCIADOS (paratexto): en negrita y del color de la materia */
+  .acts ol li::marker { font-weight: 800; color: var(--materia); }
+  .linea-resp { display: inline-block; min-width: 95px; border-bottom: 1px solid #9aa7b5; }
+
+  /* ─── Selección múltiple con jerarquía clara ───
+     número en cuadrito de color · pregunta en negrita · letras SIN círculo
+     impreso (el niño debe poder ENCERRARLAS y que su trazo se vea) */
+  .preg { padding: 4px 0; border-bottom: 1px dashed var(--linea); break-inside: avoid; }
+  .preg:last-child { border-bottom: none; }
+  .preg-q { font-weight: 700; color: var(--tinta); margin-bottom: 3px; display: flex; gap: 8px; align-items: baseline; }
+  .preg-n {
+    display: inline-block; flex: 0 0 22px; width: 22px; height: 22px;
+    background: var(--materia); color: #fff; border-radius: 6px;
+    text-align: center; line-height: 22px; font-size: 10.5pt; font-weight: 900;
+  }
+  .preg-ops { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 16px; padding-left: 30px; }
+  .preg-ops .op { font-size: 10pt; font-weight: 400; color: var(--tinta); display: flex; align-items: baseline; gap: 7px; }
+  .preg-ops .op i {
+    font-style: normal; flex: 0 0 auto;
+    font-size: 10.5pt; font-weight: 800; color: var(--materia-osc);
+  }
+  .preg-ops .op i::after { content: ')'; }
+  .preg-ops .op.full { grid-column: 1 / -1; }
+
+  .felic { background: linear-gradient(180deg, var(--materia-claro), #fff); border: 1px solid var(--linea); border-radius: 9px; padding: 9px 14px; margin: 8px 0; break-inside: avoid; font-size: 10.5pt; }
+  .felic b { color: var(--materia-osc); }
+
+  /* Rúbrica compacta */
+  table.rubrica td { padding: 3px 7px; font-size: 9.5pt; }
+  table.rubrica td.lg { white-space: nowrap; }
+
+  .pauta { background: var(--pauta); border: 1px solid var(--linea); border-radius: 9px; padding: 10px 15px; margin-top: 8px; font-size: 10.5pt; break-inside: avoid; }
+  .pauta .pt { font-weight: 800; color: var(--materia-osc); }
+  .pauta > div { margin-bottom: 4px; }
+  .nota-doc { font-size: 10pt; color: var(--gris); border-top: 1.5px solid var(--linea); margin-top: 11px; padding-top: 7px; text-align: justify; }
+
+  .imprimir-btn { position: fixed; right: 18px; bottom: 18px; z-index: 5; border: none; cursor: pointer; padding: 13px 20px; border-radius: 999px; font-size: 0.95rem; font-weight: 800; color: #fff; background: var(--materia); box-shadow: 0 6px 16px var(--sombra); font-family: Arial, sans-serif; }
+  .imprimir-btn:active { transform: scale(.97); }
+
+  @page { size: letter; margin: 11mm 11mm; }
+  @media print {
+    body { background: #fff; }
+    .doc { max-width: none; }
+    .pagina { margin: 0; page-break-after: always; min-height: 253mm; padding-bottom: 22px; }
+    .pagina:last-child { page-break-after: auto; }
+    .pagina .contenido { padding: 0 2px; }
+    .pag-pie { left: 2px; right: 2px; bottom: 0; }
+    .imprimir-btn { display: none; }
+    h2, th, .fh, .caja, .tri > div, .ilus, .felic, .pauta, .pasos > div, .pasos .pn
+      { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
+  /* ─── Lo propio de esta ficha ─── */
+  /* La etiqueta del grado: lleva texto, no solo color. */
+  .gr { display: inline-block; font-size: 8pt; font-weight: 700; padding: 0 6px; border-radius: 9px; border: 1px solid var(--materia); color: var(--materia-osc); background: #fff; margin-left: 4px; vertical-align: middle; white-space: nowrap; }
+  h2 .gr { border-color: #fff; }
+  /* Dos textos, uno al lado del otro */
+  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; text-align: left; }
+  .dos > div { border-radius: 8px; padding: 7px 10px; font-size: 9.5pt; border: 1.5px solid var(--linea); background: #fff; }
+  .dos b { display: block; font-size: 9.5pt; margin-bottom: 2px; color: var(--materia-osc); }
+  /* El recuadro de Media */
+  .media { border: 1.5px solid var(--materia); border-radius: 9px; padding: 7px 12px; margin: 6px 0; font-size: 10pt; background: var(--papel); break-inside: avoid; }
+  .media b { color: var(--materia-osc); }
+  /* La escena de los pareados */
+  .historia { background: var(--papel); border: 1.5px dashed var(--linea); border-radius: 9px; padding: 7px 12px; margin: 6px 0; font-size: 10.5pt; break-inside: avoid; }
+  .historia b { color: var(--materia-osc); }
+  @media print { .dos > div, .media, .historia, .gr { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+</style>
+</head>
+<body>
+<button class="imprimir-btn" onclick="window.print()">🖨️ Imprimir la ficha</button>
+
+<div class="doc">
+
+<!-- ═══════════ PÁGINA 1 ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <div class="idline"><span>Nombre:</span><span class="raya"></span><span>N.º-Lista:</span><span class="raya corta"></span></div>
+
+    <div class="fh">
+      <div class="fh-txt">
+        <div class="f-badge">📄 Ficha Didáctica: Misión El periódico y los textos de todos los días</div>
+        <div class="f-meta"><b>Asignatura:</b> Español &nbsp;·&nbsp; <b>Nivel:</b> III Ciclo y Bachillerato</div>
+        <div class="f-meta"><b>Tema:</b> El periódico y la noticia, el hecho y la opinión, las cartas (personal, de lector y de venta), el acta, el reglamento y el informe interpretativo</div>
+      </div>
+      <div class="fh-qr">
+        <img src="../img/qr-mision-n3-periodico.png" alt="QR de la misión">
+        <span>📷 Juega la misión en tu teléfono</span>
+      </div>
+    </div>
+
+    <h2>🎯 Objetivos de Aprendizaje</h2>
+
+    <ol class="objetivos">
+      <li>Reconocer el <strong>periódico</strong>, sus <strong>secciones</strong> y sus <strong>titulares</strong>, y leer una <strong>noticia</strong> con sus seis preguntas.</li>
+      <li>Distinguir un <strong>hecho</strong> de una <strong>opinión</strong> y reconocer la <strong>postura</strong> y la <strong>línea editorial</strong> de un periódico.</li>
+      <li>Escribir una <strong>carta personal</strong> y una <strong>carta de lector</strong>, y reconocer la <strong>carta de venta</strong>.</li>
+      <li>Redactar un <strong>acta</strong> con sus partes y un <strong>reglamento</strong> por artículos.</li>
+      <li>Reconocer las partes de un <strong>informe interpretativo</strong> y para qué sirve cada una.</li>
+    </ol>
+
+    <h2>📰 1. El periódico <span class="gr">7.º</span><span class="gr">8.º</span><span class="gr">9.º</span></h2>
+
+    <p>Un <strong>periódico</strong> es una publicación que <strong>sale cada cierto tiempo</strong>, cada día o cada semana, con noticias y otros textos. Lo escriben los <strong>periodistas</strong>, que buscan la información y redactan las noticias. También lo pueden hacer los alumnos: el <strong>periódico escolar</strong>, con el aporte de toda la clase, y el <strong>periódico mural</strong>, que se pega en una pared de la escuela. Trae además <strong>entrevistas</strong> (alguien pregunta y una persona invitada responde) y <strong>fotografías</strong>, que también informan; debajo de cada una va su <strong>pie de foto</strong>, un texto breve que explica la imagen.</p>
+
+    <table>
+      <tr><th>Sección <span class="gr">9.º</span></th><th>Qué trae</th></tr>
+      <tr><td class="k">🗞️ Noticias</td><td>Lo que acaba de pasar.</td></tr>
+      <tr><td class="k">💬 Opinión</td><td>El editorial y las cartas de los lectores.</td></tr>
+      <tr><td class="k">⚽ Deportes</td><td>Partidos, torneos y marcadores.</td></tr>
+      <tr><td class="k">🎭 Cultura</td><td>Música, teatro, danza, libros y fiestas.</td></tr>
+      <tr><td class="k">📋 Clasificados</td><td>Anuncios breves de quien vende, compra o busca algo.</td></tr>
+    </table>
+
+    <h2>🗞️ 2. La noticia y sus seis preguntas <span class="gr">8.º</span></h2>
+
+    <div class="caja regla">⚡ <b>La noticia</b> informa de un hecho reciente y responde seis preguntas: <strong>¿qué?</strong> (lo que pasó), <strong>¿quién?</strong>, <strong>¿cuándo?</strong>, <strong>¿dónde?</strong>, <strong>¿cómo?</strong> y <strong>¿por qué?</strong> Se arma con tres piezas, en este orden: <strong>titular</strong> (el título, en letras grandes), <strong>encabezado</strong> (el primer párrafo, con lo más importante) y <strong>cuerpo</strong> (los detalles).</div>
+
+    <div class="caja idea">💡 <b>Dos cuidados:</b> una buena noticia dice de dónde salió la información, es decir, su <strong>fuente</strong> («informó la dirección»). Y su titular dice lo mismo que el texto: no promete lo que la noticia no cuenta.</div>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · El periódico y los textos de todos los días</span><span>Página 1</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 2 ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <h3>🔬 Minidemostración: el rumor y la noticia (viene de la sección 2)</h3>
+
+    <div class="ilus">
+      <div class="ilus-t">En el instituto corre una frase. Al día siguiente, el periódico mural publica otra. Hablan de lo mismo: lo que cambia es lo que cada una deja saber. (La historia es inventada.)</div>
+      <div class="dos">
+        <div><b>🗣️ El rumor</b>«Dicen que el viernes no hay clases». Nadie sabe quién lo dijo primero.</div>
+        <div><b>🗞️ La noticia</b>«El viernes habrá clases normales, informó ayer la dirección». Dice qué, cuándo y quién lo informa.</div>
+      </div>
+    </div>
+
+    <h2>⚖️ 3. Hecho y opinión <span class="gr">7.º</span><span class="gr">8.º</span><span class="gr">9.º</span></h2>
+
+    <table>
+      <tr><th></th><th>Qué es</th><th>Ejemplo</th></tr>
+      <tr><td class="k">📰 Hecho</td><td>Algo que PASÓ y se puede comprobar: contando, midiendo o preguntando.</td><td>«Llovió tres días seguidos».</td></tr>
+      <tr><td class="k">💬 Opinión</td><td>Lo que UNA PERSONA PIENSA sobre algo que pasó.</td><td>«Fue el peor invierno que recuerdo».</td></tr>
+    </table>
+
+    <div class="caja idea">💡 <b>Cada cosa en su lugar:</b> en la noticia van los hechos, contados con <strong>objetividad</strong> (tal como fueron, sin inclinarse por nadie). La opinión va en otros textos, como el editorial y la carta de lector.</div>
+
+    <div class="caja regla">⚡ <b>La línea editorial</b> <span class="gr">9.º</span> Dos periódicos pueden contar el mismo hecho y comentarlo distinto. La posición de un periódico ante un problema es su <strong>postura</strong>, y las ideas que defiende una y otra vez forman su <strong>línea editorial</strong>. Se lee en el <strong>editorial</strong>, un texto de opinión razonada que no lleva firma: habla el periódico.</div>
+
+    <div class="caja truco">🧠 <b>Tipo de lectores</b> <span class="gr">9.º</span> Cada periódico, y cada sección, se escribe pensando en quién lo va a leer: una página de adivinanzas y dibujos para colorear es para niños; los Clasificados, para quien quiere comprar o vender.</div>
+
+    <div class="caja idea">🔢 <b>La tabla de una noticia también se lee.</b> Árboles sembrados (datos inventados): séptimo, 25; octavo, 40; noveno, 35. ¿Quién sembró más? Octavo. ¿Cuántos entre los tres? 25 + 40 + 35 = 100.</div>
+
+    <h2>✉️ 4. Tres cartas distintas</h2>
+
+    <div class="caja regla">⚡ <b>En toda carta</b> hay un <strong>remitente</strong> (quien la escribe y la envía), un <strong>destinatario</strong> (quien la recibe) y un <strong>asunto</strong> (aquello de lo que trata). Sus partes: <strong>lugar y fecha, saludo, cuerpo</strong> (donde va el mensaje), <strong>despedida y firma</strong>.</div>
+
+    <table>
+      <tr><th>Carta</th><th>A quién va y cómo es</th><th>Grado</th></tr>
+      <tr><td class="k" style="white-space:normal;">💌 Personal</td><td>A alguien cercano: un familiar o un amigo. Estilo espontáneo; lenguaje sincero, afectivo y sencillo.</td><td>7.º y 8.º</td></tr>
+      <tr><td class="k" style="white-space:normal;">📮 De lector</td><td>A un periódico, a una revista o a un autor. Das tu valoración (si te pareció bien o mal lo que leíste), tu punto de vista, una crítica o una sugerencia, con razones, con respeto y con un tono más formal.</td><td>8.º</td></tr>
+      <tr><td class="k" style="white-space:normal;">🐄 De venta</td><td>Documento legal que deja constancia de una venta, por ejemplo de ganado. Nombra al vendedor (entrega el animal y recibe el dinero), al comprador (paga y se queda con él) y lo que se vende, y lleva las firmas.</td><td>8.º</td></tr>
+    </table>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · El periódico y los textos de todos los días</span><span>Página 2</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 3 ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <h2 style="margin-top:0;">📝 5. El acta <span class="gr">8.º</span></h2>
+
+    <p>El <strong>acta</strong> es el documento que <strong>registra todo lo sucedido, tratado y acordado en una reunión</strong>. La redacta el <strong>secretario</strong> a medida que la reunión se desarrolla, no después.</p>
+
+    <table>
+      <tr><th>Parte</th><th>Qué dice</th></tr>
+      <tr><td class="k">1. Número</td><td>Cada acta lleva el suyo, para saber cuál fue primero.</td></tr>
+      <tr><td class="k">2. Lugar, hora y fecha</td><td>Dónde y cuándo se reunieron.</td></tr>
+      <tr><td class="k">3. Asistentes y ausentes</td><td>La lista de quienes llegaron y la de quienes no.</td></tr>
+      <tr><td class="k">4. Orden del día</td><td>La lista de los puntos que se van a tratar.</td></tr>
+      <tr><td class="k">5. Relato y acuerdos</td><td>Lo que se trató y lo que el grupo decidió.</td></tr>
+      <tr><td class="k">6. Cierre</td><td>La hora en que terminó y las firmas del secretario y de quien presidió.</td></tr>
+    </table>
+
+    <div class="caja idea">💡 <b>Cómo se escribe:</b> con <strong>fidelidad</strong> (lo que pasó, tal como pasó, le guste o no a quien escribe), <strong>objetividad</strong> y <strong>exactitud</strong> (las horas, los días y los nombres, sin equivocaciones).</div>
+
+    <h2>📜 6. El reglamento <span class="gr">9.º</span></h2>
+
+    <p>Un <strong>reglamento</strong> es un conjunto ordenado de reglas que un grupo se da <strong>para funcionar mejor</strong>. Cada regla es una <strong>norma</strong> que todo el grupo se compromete a cumplir; va numerada y se llama <strong>artículo</strong>. El reglamento de tu grado se apega al reglamento de toda la escuela: no lo puede contradecir.</p>
+
+    <div class="caja hn">🇭🇳 <b>Como las leyes:</b> la Constitución de la República también se cita por artículos («artículo 162»). En tu aula: <strong>Artículo 1.</strong> Llegamos puntuales. <strong>Artículo 2.</strong> Pedimos la palabra antes de hablar.</div>
+
+    <h2>📊 7. El informe interpretativo <span class="gr">7.º</span></h2>
+
+    <p>No solo narra hechos: los <strong>interpreta y analiza</strong> para sacar conclusiones y dar recomendaciones. Antes de escribirlo se hace un <strong>cronograma</strong> (un calendario con las etapas de la investigación) y se busca información sobre el tema.</p>
+
+    <table>
+      <tr><th>Parte</th><th>Para qué sirve</th></tr>
+      <tr><td class="k">1. Carátula</td><td>La primera hoja: título y autores.</td></tr>
+      <tr><td class="k">2. Índice</td><td>Dice en qué página empieza cada apartado.</td></tr>
+      <tr><td class="k">3. Introducción</td><td>Presenta el tema.</td></tr>
+      <tr><td class="k">4. Cuerpo</td><td>Los datos y su análisis.</td></tr>
+      <tr><td class="k">5. Conclusiones y 6. Recomendaciones</td><td>Lo que se saca en claro y lo que el informe aconseja hacer.</td></tr>
+      <tr><td class="k">7. Bibliografía</td><td>Lista de los libros consultados.</td></tr>
+    </table>
+
+    <div class="media">🎓 <b>Para Media (11.º):</b> el programa del Bachillerato Técnico Profesional estudia el <strong>género periodístico</strong> (la prensa en Honduras) y los documentos comerciales: <strong>la carta comercial, el acta, el comunicado, el aviso y la circular</strong>. El del Bachillerato en Ciencias y Humanidades, <strong>la prensa</strong> y la redacción de comunicados, avisos y correspondencia (tu docente te dará el formato de cada uno).</div>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · El periódico y los textos de todos los días</span><span>Página 3</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 4 ═══════════ -->
+<section class="pagina">
+  <div class="contenido acts">
+
+    <h2>✍️ 8. ¡Ponte a Prueba! Actividades</h2>
+
+    <h3>I. Completa los espacios <span class="val">(Valor: 10 puntos c/u)</span></h3>
+
+    <ol>
+      <li>Dania le escribe a su tío y lleva la carta al correo: en esa carta, Dania es la <span class="linea-resp"></span>.</li>
+      <li>«Ese desfile estuvo aburrido» no se puede comprobar: es una <span class="linea-resp"></span>.</li>
+      <li>Al empezar la reunión se pasó lista y se anotaron en el acta los 28 <span class="linea-resp"></span> que estaban en el aula.</li>
+      <li>La asamblea votó y decidió hacer la rifa el viernes: ese y los demás <span class="linea-resp"></span> quedaron en el acta.</li>
+      <li>En el periódico de Kevin, los marcadores van en unas páginas y los anuncios en otras: son dos <span class="linea-resp"></span> distintas.</li>
+      <li>El equipo analizó sus datos y, al final del informe, escribió lo que sacó en claro: sus <span class="linea-resp"></span>.</li>
+      <li>«Reparan el puente de la aldea» encabeza un texto que informa de algo que acaba de pasar: una <span class="linea-resp"></span>.</li>
+      <li>Un periódico dio su opinión sobre la tala: está en contra. Esa posición ante un solo problema es su <span class="linea-resp"></span>.</li>
+      <li>En la carta de Óscar, la parte más larga, donde cuenta todo lo que quiere decir, es el <span class="linea-resp"></span>.</li>
+      <li>Los alumnos de séptimo pegaron sus textos en la pared del pasillo: hicieron un periódico <span class="linea-resp"></span>.</li>
+    </ol>
+
+    <h3>II. Verdadero o Falso <span class="val">(Valor: 10 puntos c/u)</span></h3>
+
+    <ol>
+      <li>____ La noticia cuenta lo que pasó; lo que piensa quien la escribe no va en ella.</li>
+      <li>____ El acta se puede redactar de memoria, varios días después de la reunión.</li>
+      <li>____ Una carta personal se escribe con palabras frías y distantes, como un trámite.</li>
+      <li>____ Todos los periódicos comentan un mismo suceso exactamente igual.</li>
+      <li>____ Una carta de venta no tiene ningún valor ante la ley.</li>
+      <li>____ «El aula tiene treinta pupitres» es un hecho: basta contarlos para comprobarlo.</li>
+      <li>____ En un informe interpretativo, además de contar lo sucedido, se analiza.</li>
+      <li>____ El reglamento de un grado tiene que respetar el reglamento de toda la escuela.</li>
+      <li>____ El periódico ordena sus textos por temas para que el lector encuentre lo que busca.</li>
+      <li>____ La carta de lector solo se le puede mandar a un familiar.</li>
+    </ol>
+
+    <h3>III. Selección múltiple <span class="val">(Valor: 10 puntos c/u)</span>. Rellena el círculo de la letra de la respuesta correcta.</h3>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">1</span>«Lluvias dejan sin paso el camino a la aldea», en letras grandes y encima del texto, es…</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> la despedida</span>
+        <span class="op"><i>b</i> el titular</span>
+        <span class="op"><i>c</i> el asunto</span>
+        <span class="op"><i>d</i> el índice</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">2</span>«La feria de ciencias se hizo el martes en el salón de actos». ¿Qué pregunta responde «en el salón de actos»?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> ¿dónde?</span>
+        <span class="op"><i>b</i> ¿quién?</span>
+        <span class="op"><i>c</i> ¿cuándo?</span>
+        <span class="op"><i>d</i> ¿por qué?</span>
+      </div>
+    </div>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · El periódico y los textos de todos los días</span><span>Página 4</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 5 ═══════════ -->
+<section class="pagina">
+  <div class="contenido acts">
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">3</span>Quieres saber cómo quedó el partido de baloncesto de anoche. En el periódico lo buscas en…</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> Cultura</span>
+        <span class="op"><i>b</i> Opinión</span>
+        <span class="op"><i>c</i> Deportes</span>
+        <span class="op"><i>d</i> Clasificados</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">4</span>La directiva de padres se reunió anoche y quiere que quede constancia de todo lo tratado. Para eso sirve…</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> un reportaje</span>
+        <span class="op"><i>b</i> un clasificado</span>
+        <span class="op"><i>c</i> un titular</span>
+        <span class="op"><i>d</i> un acta</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">5</span>Tu mejor amigo se mudó a otra ciudad y quieres contarle cómo va el huerto de la escuela. Le escribes…</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> un editorial</span>
+        <span class="op"><i>b</i> una receta</span>
+        <span class="op"><i>c</i> una carta personal</span>
+        <span class="op"><i>d</i> un informe</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">6</span>¿Cuál de estas frases es una opinión?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> «La cancha mide 28 metros»</span>
+        <span class="op"><i>b</i> «La cancha es la más fea del barrio»</span>
+        <span class="op"><i>c</i> «La cancha se pintó en marzo»</span>
+        <span class="op"><i>d</i> «La cancha tiene dos aros»</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">7</span>En un periódico hay un texto sin nombre de autor que dice lo que ese periódico piensa sobre la falta de agua. Ese texto es…</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> el horóscopo</span>
+        <span class="op"><i>b</i> la carta de venta</span>
+        <span class="op"><i>c</i> el crucigrama</span>
+        <span class="op"><i>d</i> el editorial</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">8</span>El equipo de fútbol del instituto quiere dejar claro, regla por regla, cómo se entrena y qué pasa si alguien falta. Necesita…</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> un reglamento</span>
+        <span class="op"><i>b</i> un reportaje</span>
+        <span class="op"><i>c</i> un clasificado</span>
+        <span class="op"><i>d</i> un pie de foto</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">9</span>Keyla le manda una carta a su abuelo. El abuelo, que la va a recibir, es…</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> el testigo</span>
+        <span class="op"><i>b</i> el cartero</span>
+        <span class="op"><i>c</i> el destinatario</span>
+        <span class="op"><i>d</i> el vendedor</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">10</span>Abres el informe de un equipo. La hoja de adelante, con el título y los nombres de los autores, es…</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> la bibliografía</span>
+        <span class="op"><i>b</i> las recomendaciones</span>
+        <span class="op"><i>c</i> el índice</span>
+        <span class="op"><i>d</i> la carátula</span>
+      </div>
+    </div>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · El periódico y los textos de todos los días</span><span>Página 5</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 6 ═══════════ -->
+<section class="pagina">
+  <div class="contenido acts">
+
+    <h3>IV. Relaciona (Pareados) <span class="val">(Valor: 10 puntos c/u)</span>. Escribe en la línea la letra de la Columna B que corresponde.</h3>
+
+    <div class="historia"><b>Lee esta escena:</b> Marlon abre el periódico del domingo. Bajo una fotografía lee: «Vecinos de la aldea reparan el camino». Más adelante hay un anuncio, «Vendo guitarra casi nueva», y un aviso: «Esta noche, concierto de marimba en el parque central». Entre las hojas encuentra una carta vieja de su mamá. Arriba dice «Comayagua, 12 de enero de 2027»; empieza con «Querido hijo:» y termina con «Te abraza con todo su amor» y, debajo, «Tu mamá, Rosa». Por la tarde, Marlon va a la asamblea del patronato. Doña Marta lee los tres puntos que se van a tratar y don Beto va anotando todo en el acta. Al final, don Julián le paga a un vecino por un ternero y se lo lleva.</div>
+
+    <table>
+      <tr><th style="width:26%;">Columna A</th><th>Columna B: lo que se lee o se ve en la escena</th></tr>
+      <tr><td>1. ____ Saludo</td><td>A. «Comayagua, 12 de enero de 2027»</td></tr>
+      <tr><td>2. ____ Despedida</td><td>B. «Esta noche, concierto de marimba en el parque central»</td></tr>
+      <tr><td>3. ____ Firma</td><td>C. «Vendo guitarra casi nueva»</td></tr>
+      <tr><td>4. ____ Lugar y fecha</td><td>D. Don Julián, que paga por el ternero</td></tr>
+      <tr><td>5. ____ Clasificados</td><td>E. «Te abraza con todo su amor»</td></tr>
+      <tr><td>6. ____ Cultura</td><td>F. «Vecinos de la aldea reparan el camino»</td></tr>
+      <tr><td>7. ____ Pie de foto</td><td>G. Los tres puntos que lee doña Marta</td></tr>
+      <tr><td>8. ____ Orden del día</td><td>H. «Tu mamá, Rosa»</td></tr>
+      <tr><td>9. ____ Secretario</td><td>I. «Querido hijo:»</td></tr>
+      <tr><td>10. ____ Comprador</td><td>J. Don Beto, que va anotando todo en el acta</td></tr>
+    </table>
+
+    <div class="felic">
+      🏅 <b>¡Felicidades! Has completado la Misión El periódico y los textos de todos los días.</b> Ahora sabes leer un periódico con cabeza propia: buscas en sus secciones, le haces a cada noticia sus seis preguntas y separas el hecho de la opinión. Sabes a quién se le escribe una carta personal y a quién una carta de lector, para qué sirve una carta de venta, cómo se levanta un acta, cómo se escribe un reglamento por artículos y qué partes lleva un informe. Y sabes lo más importante: antes de repetir algo, preguntas quién lo informó.
+    </div>
+
+    <h2>📏 Rúbrica de Evaluación</h2>
+
+    <table class="rubrica">
+      <tr><th>Actividad</th><th>Lugar</th><th>Valor</th><th>Nota obtenida</th><th>Observación</th></tr>
+      <tr><td>Copió los contenidos de este material en su cuaderno de Español.</td><td class="lg">Tarea en el hogar</td><td>100</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>Resolvió la sección «Ponte a Prueba» directamente en esta ficha.</td><td class="lg">Tarea en el aula, un día antes del examen</td><td>100</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>Anotó tres secciones, un titular, un hecho y una opinión de un periódico o del periódico mural.</td><td class="lg">Tarea en el hogar</td><td>100</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>Prueba impresa realizada en el aula.</td><td class="lg">Evaluación en el aula</td><td>100</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td colspan="3" style="text-align:right;font-weight:700;">Promedio nota final →</td><td colspan="2">&nbsp; %</td></tr>
+    </table>
+
+    <p style="font-size:9pt;color:var(--gris);">Recuerde que ya aprendió a sacar el promedio: sume el total del valor obtenido y divídalo entre cuatro. El resultado será su nota final. Perderá puntos si no completa el trabajo, si su letra no es legible o si escribe con faltas de ortografía.</p>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · El periódico y los textos de todos los días</span><span>Página 6</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 7 · HOJA SUELTA DEL DOCENTE ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <h2>✅ Pauta de Respuestas · Hoja del Docente</h2>
+
+    <p style="font-size:10pt;color:var(--gris);">Esta hoja se imprime <strong>suelta</strong>: es solo para el docente o para la autoevaluación guiada.</p>
+
+    <div class="pauta">
+      <div><span class="pt">I. Completar:</span> 1. remitente &nbsp; 2. opinión &nbsp; 3. asistentes &nbsp; 4. acuerdos &nbsp; 5. secciones &nbsp; 6. conclusiones &nbsp; 7. noticia &nbsp; 8. postura &nbsp; 9. cuerpo &nbsp; 10. mural</div>
+      <div><span class="pt">II. Verdadero o Falso:</span> 1V, 2F, 3F, 4F, 5F, 6V, 7V, 8V, 9V, 10F</div>
+      <div><span class="pt">III. Selección múltiple:</span> 1b, 2a, 3c, 4d, 5c, 6b, 7d, 8a, 9c, 10d</div>
+      <div><span class="pt">IV. Pareados:</span> 1I, 2E, 3H, 4A, 5C, 6B, 7F, 8G, 9J, 10D</div>
+    </div>
+
+    <div class="nota-doc">
+      <strong>Nota para el docente:</strong> esta ficha está basada en el contenido interactivo de la plataforma M.E.T.A.S «Misión El periódico y los textos de todos los días» (III Ciclo y Bachillerato; primer parcial, febrero y marzo). Cada tema lleva señalado su grado según la programación mensual de Español de 7.º a 9.º; el recuadro «Para Media» es para 11.º. La sección «Ponte a Prueba» <strong>no es el examen</strong>: ensaya los mismos datos que la prueba de la plataforma (completar, verdadero o falso, selección múltiple y pareados) con otras preguntas, para que el alumno practique sin haber visto la hoja que se le va a evaluar. Las noticias, las cartas, las actas y las cifras de los ejemplos son inventadas: puede cambiarlas por las de su comunidad o por las de un periódico que tenga a mano. Para la evaluación final imprima la prueba desde la plataforma, que genera formas distintas con su pauta.
+    </div>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · El periódico y los textos de todos los días · Hoja del Docente</span><span>Página 7</span></div>
+</section>
+
+</div>
+</body>
+</html>

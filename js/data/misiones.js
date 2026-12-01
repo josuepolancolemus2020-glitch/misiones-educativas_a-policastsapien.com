@@ -70,6 +70,21 @@ const MISSIONS = [
   { id: 18, title: 'La Acentuación',                           subject: 'español',     color: 'esp',  grade: 'II y III Ciclo', cycle: '2y3ciclo', ruta: 'palabra', etapa: 6, xp: 35, icon: '🔤', pais: 'HN', url: 'misiones/2y3ciclo-acentuacion/acentuacion-II-III-ciclo-basica.html' },
   { id: 21, title: 'Los Tipos de Textos',                      subject: 'español',     color: 'esp',  grade: 'II y III Ciclo', cycle: '2y3ciclo', ruta: 'palabra', etapa: 8, xp: 30, icon: '📚', pais: 'HN', url: 'misiones/2y3ciclo-tipos-de-textos/tipos-de-textos.html' },
   { id: 22, title: 'Marcadores Textuales',                     subject: 'español',     color: 'esp',  grade: 'II y III Ciclo', cycle: '2y3ciclo', ruta: 'palabra', etapa: 7, xp: 30, icon: '🔗', pais: 'HN', url: 'misiones/2y3ciclo-marcadores-textuales/marcadores-textuales.html' },
+  /* Español del primer parcial (febrero y marzo) de III Ciclo, con su
+     apartado «Para Media»: seis misiones que se recorren en este orden, de
+     N1 a N6. Una sola entrada por misión con «III Ciclo y Bachillerato»
+     (decidido por Josué el 24 de noviembre): sirven de 7.º a 11.º y lo que
+     cambia de un grado a otro es la hondura, no el tema. Van al final de la
+     Ruta de la Palabra (etapas 10 a 15) para no mover las etapas que ya
+     existen: el diagnóstico de la ruta y el progreso guardado las nombran
+     por número. La página de cada una enlaza la anterior y la siguiente
+     de esta lista. */
+  { id: 86, title: 'Conversar en lengua estándar',                 subject: 'español',     color: 'esp',  grade: 'III Ciclo y Bachillerato', cycle: '3ciclo', ruta: 'palabra', etapa: 10, xp: 35, icon: '🗣️', pais: 'HN', url: 'misiones/3ciclo-n1-conversacion/n1-conversacion.html' },
+  { id: 87, title: 'El cuento',                                    subject: 'español',     color: 'esp',  grade: 'III Ciclo y Bachillerato', cycle: '3ciclo', ruta: 'palabra', etapa: 11, xp: 35, icon: '🌙', pais: 'HN', url: 'misiones/3ciclo-n2-cuento/n2-cuento.html' },
+  { id: 88, title: 'El periódico y los textos de todos los días',  subject: 'español',     color: 'esp',  grade: 'III Ciclo y Bachillerato', cycle: '3ciclo', ruta: 'palabra', etapa: 12, xp: 35, icon: '📰', pais: 'HN', url: 'misiones/3ciclo-n3-periodico/n3-periodico.html' },
+  { id: 89, title: 'Leer para investigar',                         subject: 'español',     color: 'esp',  grade: 'III Ciclo y Bachillerato', cycle: '3ciclo', ruta: 'palabra', etapa: 13, xp: 35, icon: '🔎', pais: 'HN', url: 'misiones/3ciclo-n4-leer-para-investigar/n4-leer-para-investigar.html' },
+  { id: 90, title: 'Escribir por etapas',                          subject: 'español',     color: 'esp',  grade: 'III Ciclo y Bachillerato', cycle: '3ciclo', ruta: 'palabra', etapa: 14, xp: 35, icon: '📝', pais: 'HN', url: 'misiones/3ciclo-n5-escribir/n5-escribir.html' },
+  { id: 91, title: 'Las palabras y sus significados',              subject: 'español',     color: 'esp',  grade: 'III Ciclo y Bachillerato', cycle: '3ciclo', ruta: 'palabra', etapa: 15, xp: 35, icon: '🔤', pais: 'HN', url: 'misiones/3ciclo-n6-palabras/n6-palabras.html' },
   { id: 23, title: 'Las Fracciones',                           subject: 'matemáticas', color: 'mat',  grade: 'II y III Ciclo', cycle: '2y3ciclo', ruta: 'numero',  etapa: 6, xp: 30, icon: '🍕', pais: 'HN', url: 'misiones/2y3ciclo-fracciones/fracciones.html' },
   { id: 62, title: 'Multiplicación y División de Fracciones',        subject: 'matemáticas', color: 'mat',  grade: '6º grado',        cycle: '2ciclo',   ruta: 'numero',  etapa: 7, xp: 30, icon: '🍕', pais: 'HN', url: 'misiones/2ciclo-fracciones-multiplicar-dividir/fracciones-multiplicar-dividir.html' },
   { id: 24, title: 'Valor Posicional hasta el Millón',         subject: 'matemáticas', color: 'mat',  grade: 'II Ciclo',       cycle: '2ciclo',   ruta: 'numero',  etapa: 1, xp: 30, icon: '🔢', pais: 'HN', url: 'misiones/2ciclo-valor-posicional/valor-posicional.html' },

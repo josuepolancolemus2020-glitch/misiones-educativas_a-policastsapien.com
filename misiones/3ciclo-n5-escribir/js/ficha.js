@@ -5,18 +5,10 @@
    `node _dev/arma-ficha.js 3ciclo-n5-escribir`; la ficha no se edita a
    mano. La forma del bloque está en `_privado/PLANTILLA-FICHAS.md`.
 
-   ► TODAVÍA NO ESTÁ ARMADA. La ficha impresa se arma cuando la misión
-     entre al catálogo y tenga su QR (`img/qr-mision-n5-escribir.png`,
-     que hoy no existe: se genera con `_dev/genera-qr-mision.py`).
-     Mientras tanto las sondas la arman en la memoria y le exigen lo
-     mismo que a una armada (`_dev/verifica-ficha-no-copia-examen.js`,
-     `_dev/verifica-examen-sin-pistas.js`). Las hojas se midieron con
-     ese borrador el 26 de noviembre de 2026: las siete caben, y la que
-     más ocupa (la 4, donde empieza la práctica) llega a 246 mm de 248.
-     El 27 se añadió la definición de complemento circunstancial y el
-     recuadro «Para Media» pasó de la hoja 3 a la 2, junto a la revisión. Al
-     armarla de verdad hay que volver a medirlas con
-     `node _dev/verifica-ficha-paginas.js ficha-n5-escribir`.
+   ► ARMADA el 1 de diciembre de 2026, cuando la misión entró al
+     catálogo: `fichas/ficha-n5-escribir.html`, con su QR (`img/qr-mision-n5-escribir.png`), y la
+     misión la enlaza desde Recursos. Si se cambia este bloque, se
+     vuelve a armar y se miden sus hojas otra vez.
 
    ► La página de la misión NO carga este archivo: el alumno no lo
      descarga. Solo lo lee el armador.

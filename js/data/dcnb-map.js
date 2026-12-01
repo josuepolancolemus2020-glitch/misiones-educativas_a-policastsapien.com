@@ -60,6 +60,15 @@ const DCNB_MAP = {
   18: { g: { 4: [], 5: [], 6: [], 7: [], 8: [], 9: [] } },// Acentuación
   22: { g: { 4: [], 5: [], 6: [], 7: [], 8: [], 9: [] } },// Marcadores Textuales
   21: { g: { 4: [], 5: [], 6: [], 7: [], 8: [], 9: [] } },// Tipos de Textos
+  /* Las seis del primer parcial de III Ciclo: febrero (2) y marzo (3) de
+     7.º, 8.º y 9.º, según la programación mensual de Español
+     (_dev/dcnb-pdf/programacion-espanol-7-9.pdf, pp. 7, 15 y 23). */
+  86: { g: { 7: [2, 3], 8: [2, 3], 9: [2, 3] } },         // Conversar en lengua estándar (N1)
+  87: { g: { 7: [2, 3], 8: [2, 3], 9: [2, 3] } },         // El cuento (N2)
+  88: { g: { 7: [2, 3], 8: [2, 3], 9: [2, 3] } },         // El periódico y los textos de todos los días (N3)
+  89: { g: { 7: [2, 3], 8: [2, 3], 9: [2, 3] } },         // Leer para investigar (N4)
+  90: { g: { 7: [2, 3], 8: [2, 3], 9: [2, 3] } },         // Escribir por etapas (N5)
+  91: { g: { 7: [2, 3], 8: [2, 3], 9: [2, 3] } },         // Las palabras y sus significados (N6)
 
   /* ── Ciencias Naturales (meses de la programación) ── */
   33: { g: { 4: [4], 5: [2, 3], 6: [2, 3], 7: [2, 3], 9: [2, 3, 4] } }, // La Célula — 4º abr; 5º/6º/7º feb-mar; 9º feb-abr (VERIFICADO CCNN)

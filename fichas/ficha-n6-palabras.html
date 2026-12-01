@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ficha Didáctica · Misión Las palabras y sus significados</title>
+<meta name="robots" content="noindex">
+<!-- ⚠️ ESTA FICHA NO SE EDITA A MANO. La arma `node _dev/arma-ficha.js 3ciclo-n6-palabras` desde
+     misiones/3ciclo-n6-palabras/js/ficha.js y el CSS único de _dev/fichas-motor/ficha.css.
+     Una corrección hecha aquí se pierde en el siguiente armado. -->
+<style>
+  :root {
+    --materia: #b45309; --materia-osc: #78350f; --materia-claro: #fefce8;
+    --tinta: #1a2733; --gris: #5b6773; --linea: #ecdcc0;
+    --fondo: #f7f3ea; --par: #fdf9f0; --papel: #fffdf7; --pauta: #faf6ec; --sombra: rgba(180,83,9,.4);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 11pt; color: var(--tinta); background: var(--fondo); line-height: 1.42; }
+  .doc { max-width: 8.5in; margin: 0 auto; }
+
+  /* ─── PÁGINAS: bloques fijos con número, nada se corta ─── */
+  .pagina { background: #fff; padding: 0 0 34px; margin: 0 auto 14px; position: relative; min-height: 253mm; }
+  .pagina .contenido { padding: 26px 40px 0; }
+  .pag-pie {
+    position: absolute; bottom: 10px; left: 40px; right: 40px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 8.5pt; color: var(--gris); border-top: 1px solid var(--linea); padding-top: 5px;
+  }
+  .pag-pie b { color: var(--materia-osc); }
+
+  /* Línea de identificación a TODO lo ancho */
+  .idline { display: flex; align-items: flex-end; gap: 8px; font-size: 11pt; font-weight: 700; margin-bottom: 9px; }
+  .idline .raya { flex: 1; border-bottom: 1.3px solid var(--tinta); min-height: 1.15em; }
+  .idline .raya.corta { flex: 0 0 70px; }
+
+  /* Encabezado con QR */
+  .fh { display: flex; gap: 14px; border-left: 6px solid var(--materia); background: var(--materia-claro); border-radius: 8px; padding: 9px 14px; margin-bottom: 9px; align-items: center; }
+  .fh-txt { flex: 1; }
+  .fh .f-badge { font-size: 14pt; font-weight: 900; color: var(--materia-osc); }
+  .fh .f-meta { font-size: 9.5pt; margin-top: 3px; }
+  .fh .f-meta b { color: var(--materia-osc); }
+  .fh-qr { flex: 0 0 86px; text-align: center; }
+  .fh-qr img { width: 82px; height: 82px; background: #fff; border-radius: 8px; padding: 3px; border: 1px solid var(--linea); }
+  .fh-qr span { display: block; font-size: 6.8pt; color: var(--gris); line-height: 1.25; margin-top: 2px; }
+
+  h2 { font-size: 12pt; color: #fff; background: var(--materia); padding: 6px 12px; border-radius: 7px; margin: 8px 0 6px; }
+  h3 { font-size: 11pt; color: var(--materia-osc); margin: 9px 0 5px; }
+  p { font-size: 11pt; margin-bottom: 5px; text-align: justify; }
+  ul, ol { margin: 4px 0 6px 26px; font-size: 11pt; }
+  li { margin-bottom: 2px; }
+
+  /* Objetivos ENUMERADOS visibles */
+  ol.objetivos { list-style: decimal outside; margin-left: 26px; }
+  ol.objetivos li { margin-bottom: 3px; padding-left: 2px; }
+
+  .caja { border-radius: 8px; padding: 7px 12px; margin: 6px 0; font-size: 10.5pt; break-inside: avoid; }
+  .idea { background: #fff8e6; border: 1px solid #f0dca6; }
+  .idea b { color: #b07d00; }
+  .regla { background: var(--materia-claro); border: 1px solid var(--linea); }
+  .regla b { color: var(--materia-osc); }
+  .hn { background: #eef7ee; border: 1px solid #cfe6cf; }
+  .hn b { color: #1c7c43; }
+  .truco { background: #f3e8ff; border: 1px solid #ddc9f5; }
+  .truco b { color: #7c3aed; }
+
+  table { width: 100%; border-collapse: collapse; margin: 5px 0; font-size: 10pt; break-inside: avoid; }
+  th { background: var(--materia); color: #fff; text-align: left; padding: 3px 8px; font-size: 9.5pt; }
+  td { border: 1px solid var(--linea); padding: 2px 8px; vertical-align: top; }
+  tr:nth-child(even) td { background: var(--par); }
+  td.k { font-weight: 700; color: var(--materia-osc); white-space: nowrap; }
+
+  /* Ilustraciones (widgets de la misión) */
+  .ilus { border: 1.5px dashed var(--linea); border-radius: 9px; padding: 8px; margin: 7px 0; text-align: center; background: var(--papel); break-inside: avoid; }
+  .ilus-t { font-size: 9.5pt; font-weight: 700; color: var(--materia-osc); margin-bottom: 8px; }
+
+
+  /* Los 3 momentos de la estructura narrativa (chunking pedagógico) */
+  .pasos { display: flex; gap: 7px; margin: 9px 0; break-inside: avoid; }
+  .pasos > div { flex: 1; border: 1.5px solid var(--linea); border-radius: 9px; padding: 8px 9px; font-size: 9pt; background: var(--papel); text-align: center; }
+  .pasos .pn { display: inline-block; width: 22px; height: 22px; border-radius: 50%; background: var(--materia); color: #fff; font-weight: 900; line-height: 22px; font-size: 10.5pt; margin-bottom: 4px; }
+  .pasos b { display: block; color: var(--materia-osc); font-size: 9.5pt; margin-bottom: 2px; }
+
+  .tri { display: flex; gap: 7px; margin: 6px 0; break-inside: avoid; }
+  .tri > div { flex: 1; border-radius: 8px; padding: 7px 10px; font-size: 9.5pt; }
+  .tri b { display: block; font-size: 10pt; margin-bottom: 2px; }
+
+  /* Actividades */
+  .acts h3 { border-bottom: 2px solid var(--materia-claro); padding-bottom: 3px; }
+  .acts .val { font-size: 8.5pt; font-weight: 400; color: var(--gris); }
+  .acts ol { margin-left: 24px; }
+  .acts ol li { margin-bottom: 5px; padding-left: 3px; }
+  /* Números de ítem DIFERENCIADOS (paratexto): en negrita y del color de la materia */
+  .acts ol li::marker { font-weight: 800; color: var(--materia); }
+  .linea-resp { display: inline-block; min-width: 95px; border-bottom: 1px solid #9aa7b5; }
+
+  /* ─── Selección múltiple con jerarquía clara ───
+     número en cuadrito de color · pregunta en negrita · letras SIN círculo
+     impreso (el niño debe poder ENCERRARLAS y que su trazo se vea) */
+  .preg { padding: 4px 0; border-bottom: 1px dashed var(--linea); break-inside: avoid; }
+  .preg:last-child { border-bottom: none; }
+  .preg-q { font-weight: 700; color: var(--tinta); margin-bottom: 3px; display: flex; gap: 8px; align-items: baseline; }
+  .preg-n {
+    display: inline-block; flex: 0 0 22px; width: 22px; height: 22px;
+    background: var(--materia); color: #fff; border-radius: 6px;
+    text-align: center; line-height: 22px; font-size: 10.5pt; font-weight: 900;
+  }
+  .preg-ops { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 16px; padding-left: 30px; }
+  .preg-ops .op { font-size: 10pt; font-weight: 400; color: var(--tinta); display: flex; align-items: baseline; gap: 7px; }
+  .preg-ops .op i {
+    font-style: normal; flex: 0 0 auto;
+    font-size: 10.5pt; font-weight: 800; color: var(--materia-osc);
+  }
+  .preg-ops .op i::after { content: ')'; }
+  .preg-ops .op.full { grid-column: 1 / -1; }
+
+  .felic { background: linear-gradient(180deg, var(--materia-claro), #fff); border: 1px solid var(--linea); border-radius: 9px; padding: 9px 14px; margin: 8px 0; break-inside: avoid; font-size: 10.5pt; }
+  .felic b { color: var(--materia-osc); }
+
+  /* Rúbrica compacta */
+  table.rubrica td { padding: 3px 7px; font-size: 9.5pt; }
+  table.rubrica td.lg { white-space: nowrap; }
+
+  .pauta { background: var(--pauta); border: 1px solid var(--linea); border-radius: 9px; padding: 10px 15px; margin-top: 8px; font-size: 10.5pt; break-inside: avoid; }
+  .pauta .pt { font-weight: 800; color: var(--materia-osc); }
+  .pauta > div { margin-bottom: 4px; }
+  .nota-doc { font-size: 10pt; color: var(--gris); border-top: 1.5px solid var(--linea); margin-top: 11px; padding-top: 7px; text-align: justify; }
+
+  .imprimir-btn { position: fixed; right: 18px; bottom: 18px; z-index: 5; border: none; cursor: pointer; padding: 13px 20px; border-radius: 999px; font-size: 0.95rem; font-weight: 800; color: #fff; background: var(--materia); box-shadow: 0 6px 16px var(--sombra); font-family: Arial, sans-serif; }
+  .imprimir-btn:active { transform: scale(.97); }
+
+  @page { size: letter; margin: 11mm 11mm; }
+  @media print {
+    body { background: #fff; }
+    .doc { max-width: none; }
+    .pagina { margin: 0; page-break-after: always; min-height: 253mm; padding-bottom: 22px; }
+    .pagina:last-child { page-break-after: auto; }
+    .pagina .contenido { padding: 0 2px; }
+    .pag-pie { left: 2px; right: 2px; bottom: 0; }
+    .imprimir-btn { display: none; }
+    h2, th, .fh, .caja, .tri > div, .ilus, .felic, .pauta, .pasos > div, .pasos .pn
+      { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
+  /* ─── Lo propio de esta ficha ─── */
+  /* Dos textos, uno al lado del otro */
+  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; text-align: left; }
+  .dos > div { border-radius: 8px; padding: 7px 10px; font-size: 9.5pt; border: 1.5px solid var(--linea); background: #fff; }
+  .dos b { display: block; font-size: 9.5pt; margin-bottom: 2px; color: var(--materia-osc); }
+  /* La palabra partida en sus piezas: cada pieza dice debajo qué es */
+  .piezas { display: flex; flex-wrap: wrap; gap: 6px; align-items: stretch; justify-content: center; margin: 4px 0; }
+  .piezas span { display: flex; flex-direction: column; align-items: center; border: 1.5px solid var(--linea); border-radius: 8px; padding: 3px 10px; font-weight: 700; font-size: 11pt; background: #fff; }
+  .piezas span.raiz { border: 2.5px solid var(--materia); }
+  .piezas small { font-weight: 600; font-size: 8pt; color: var(--materia-osc); }
+  .piezas .igual { border: none; background: none; justify-content: center; padding: 3px 2px; }
+  /* El recuadro de Media */
+  .media { border: 1.5px solid var(--materia); border-radius: 9px; padding: 7px 12px; margin: 6px 0; font-size: 10pt; background: var(--papel); break-inside: avoid; }
+  .media b { color: var(--materia-osc); }
+  /* La nota de los pareados */
+  .historia { background: var(--papel); border: 1.5px dashed var(--linea); border-radius: 9px; padding: 7px 12px; margin: 6px 0; font-size: 10.5pt; break-inside: avoid; }
+  .historia b { color: var(--materia-osc); }
+  @media print { .dos > div, .piezas span, .media, .historia { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+</style>
+</head>
+<body>
+<button class="imprimir-btn" onclick="window.print()">🖨️ Imprimir la ficha</button>
+
+<div class="doc">
+
+<!-- ═══════════ PÁGINA 1 ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <div class="idline"><span>Nombre:</span><span class="raya"></span><span>N.º-Lista:</span><span class="raya corta"></span></div>
+
+    <div class="fh">
+      <div class="fh-txt">
+        <div class="f-badge">📄 Ficha Didáctica: Misión Las palabras y sus significados</div>
+        <div class="f-meta"><b>Asignatura:</b> Español &nbsp;·&nbsp; <b>Nivel:</b> III Ciclo y Bachillerato</div>
+        <div class="f-meta"><b>Tema:</b> Sinónimos y antónimos, el contexto, el diccionario, el vocabulario técnico y los regionalismos, la denotación y la connotación, los prefijos y los sufijos, los neologismos, la polisemia, las siglas y los acrónimos</div>
+      </div>
+      <div class="fh-qr">
+        <img src="../img/qr-mision-n6-palabras.png" alt="QR de la misión">
+        <span>📷 Juega la misión en tu teléfono</span>
+      </div>
+    </div>
+
+    <h2>🎯 Objetivos de Aprendizaje</h2>
+
+    <ol class="objetivos">
+      <li>Usar <strong>sinónimos</strong> y <strong>antónimos</strong> según el <strong>contexto</strong>, y saber buscar una palabra en el <strong>diccionario</strong>.</li>
+      <li>Reconocer el <strong>vocabulario técnico</strong> y los <strong>regionalismos</strong>, y respetar las dos formas de hablar.</li>
+      <li>Distinguir la <strong>denotación</strong> de la <strong>connotación</strong>, y el lenguaje <strong>literario</strong> del no literario.</li>
+      <li>Partir una palabra en su <strong>raíz</strong>, su <strong>prefijo</strong> y su <strong>sufijo</strong>, y armar palabras nuevas con esas piezas.</li>
+      <li>Reconocer un <strong>neologismo</strong>, una palabra con varios significados (<strong>polisemia</strong>), una <strong>sigla</strong> y un <strong>acrónimo</strong>.</li>
+    </ol>
+
+    <h2>🔁 1. Sinónimos y antónimos</h2>
+
+    <table>
+      <tr><th></th><th>Qué son</th><th>Ejemplos</th></tr>
+      <tr><td class="k">🔁 Sinónimos</td><td>Palabras distintas que significan LO MISMO o casi lo mismo.</td><td>«contento» y «alegre»; «enorme» y «gigantesco».</td></tr>
+      <tr><td class="k">↔️ Antónimos</td><td>Palabras que significan LO CONTRARIO una de la otra.</td><td>«frío» y «caliente»; «presente» y «ausente».</td></tr>
+    </table>
+
+    <div class="caja regla">⚡ <b>El contexto manda.</b> Los sinónimos ayudan a no repetir la misma palabra, pero no siempre se pueden cambiar uno por otro. Las palabras que rodean a otra y ayudan a entender qué significa forman su <strong>contexto</strong>.</div>
+
+    <div class="dos">
+        <div><b>💧 «El agua está clara»</b>Aquí «clara» es <strong>transparente</strong> o <strong>cristalina</strong>. Su contrario: «turbia».</div>
+        <div><b>💡 «La explicación fue clara»</b>Aquí «clara» es <strong>fácil de entender</strong>. Su contrario: «confusa». Y lo mismo pasa con los contrarios: «seguro» (sin riesgo) tiene por contrario «peligroso».</div>
+      </div>
+
+    <h2>📖 2. El diccionario</h2>
+
+    <p>El <strong>diccionario</strong> explica qué significan las palabras. Para usarlo: <strong>1)</strong> las palabras van en <strong>orden alfabético</strong>; <strong>2)</strong> el verbo se busca en infinitivo («correr», no «corrían»); <strong>3)</strong> una palabra puede traer <strong>varios significados</strong>: se leen todos; <strong>4)</strong> se elige <strong>el que encaja</strong> en la oración.</p>
+
+    <table>
+      <tr><th>Diccionario</th><th>Qué pregunta responde</th></tr>
+      <tr><td class="k">📘 De la lengua</td><td>¿Qué significa esta palabra? ¿Cómo se escribe?</td></tr>
+      <tr><td class="k">🔁 De sinónimos y antónimos</td><td>¿Con qué otra palabra lo digo? ¿Cuál es su contrario?</td></tr>
+      <tr><td class="k">🔬 Especializado</td><td>Explica los términos de una sola materia: Matemáticas, Medicina, Música.</td></tr>
+    </table>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Las palabras y sus significados</span><span>Página 1</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 2 ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <h2 style="margin-top:0;">⚙️ 3. Vocabulario técnico y regionalismos</h2>
+
+    <table>
+      <tr><th></th><th>Qué es</th><th>Ejemplos</th></tr>
+      <tr><td class="k">⚙️ Vocabulario técnico</td><td>Las palabras EXACTAS de una ciencia o de un oficio. A quien no conoce la materia hay que explicárselas.</td><td>Matemáticas: «cociente» (resultado de una división), «residuo» (lo que sobra). Ciencias Naturales: «ecosistema», «abiótico» (sin vida).</td></tr>
+      <tr><td class="k">🗺️ Regionalismo</td><td>Palabra que se usa en UNA REGIÓN y no en todos los lugares donde se habla español. No es un error.</td><td>En Honduras: «pulpería», «pisto» (dinero), «cipote» (niño), «chunche» (cosa).</td></tr>
+    </table>
+
+    <h2>🎭 4. Denotación y connotación</h2>
+
+    <table>
+      <tr><th></th><th>Qué es</th><th>Ejemplo</th></tr>
+      <tr><td class="k">📘 Denotación</td><td>El significado DIRECTO de una palabra, sin sugerir nada más.</td><td>«Anoche brillaba una estrella»: un astro.</td></tr>
+      <tr><td class="k">🎭 Connotación</td><td>Lo que la palabra SUGIERE además.</td><td>«Eres la estrella del equipo»: alguien que destaca.</td></tr>
+    </table>
+
+    <div class="caja idea">💡 <b>La connotación es de todos los días:</b> «dame una mano» (ayúdame), «tiene un corazón de piedra» (no se conmueve), «anda en las nubes» (está distraído).</div>
+
+    <div class="caja regla">⚡ <b>Dos lenguajes.</b> El <strong>literario</strong> (cuentos, poemas) busca la belleza y usa mucho la connotación. El <strong>no literario</strong> (un informe, unas instrucciones, un libro de Ciencias) busca informar con exactitud: en él predomina la denotación.</div>
+
+    <div class="dos">
+        <div><b>📋 No literario</b>«El manglar es un bosque costero de árboles que viven con las raíces en agua salada».</div>
+        <div><b>✨ Con connotación</b>«Los manglares son las guarderías del mar»: muchos peces nacen y crecen protegidos entre sus raíces.</div>
+      </div>
+
+    <div class="caja hn">🇭🇳 <b>En el Himno Nacional:</b> «Tu bandera es un <strong>lampo</strong> de cielo». Un lampo es un resplandor. El verso no describe la tela: sugiere que la bandera brilla como la luz del cielo.</div>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Las palabras y sus significados</span><span>Página 2</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 3 ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <h2 style="margin-top:0;">🧩 5. La palabra por dentro</h2>
+
+    <p>Muchas palabras se pueden desarmar. La parte que <strong>no cambia</strong> es la <strong>raíz</strong>. Delante se le pone un <strong>prefijo</strong> y detrás, un <strong>sufijo</strong>: las dos piezas le cambian el significado. Las palabras que comparten la raíz son una <strong>familia</strong>: «libro», «librero», «librería», «librito».</p>
+
+    <div class="piezas">
+        <span>re-<small>prefijo: volver a</small></span>
+        <span class="raiz">carg-<small>raíz</small></span>
+        <span>-able<small>sufijo: que se puede</small></span>
+        <span class="igual">=</span>
+        <span>recargable<small>que se puede volver a cargar</small></span>
+      </div>
+
+    <table>
+      <tr><th>Prefijo</th><th>Significa</th><th>Ejemplos</th></tr>
+      <tr><td class="k">re-</td><td>volver a</td><td>releer, rehacer</td></tr>
+      <tr><td class="k">des-</td><td>lo contrario</td><td>deshacer, desordenar</td></tr>
+      <tr><td class="k">in- o im-</td><td>no</td><td>incompleto, imposible</td></tr>
+      <tr><td class="k">pre-</td><td>antes</td><td>prehistoria, precalentar</td></tr>
+      <tr><td class="k">sub-</td><td>debajo</td><td>subsuelo, submarino</td></tr>
+      <tr><td class="k">anti-</td><td>contra</td><td>antirrobo</td></tr>
+      <tr><td class="k">bi-, tri-, multi-</td><td>dos, tres, muchos</td><td>bilingüe, tricolor, multicolor</td></tr>
+      <tr><td class="k">bio-, geo-, foto-</td><td>vida, tierra, luz</td><td>biología, geografía, fotosíntesis</td></tr>
+      <tr><td class="k">tele-, micro-</td><td>lejos, muy pequeño</td><td>teléfono, microscopio</td></tr>
+    </table>
+
+    <table>
+      <tr><th>Sufijo</th><th>Significa</th><th>Ejemplos</th></tr>
+      <tr><td class="k">-ero</td><td>oficio</td><td>panadero, lechero</td></tr>
+      <tr><td class="k">-ería</td><td>lugar donde se hace o se vende</td><td>zapatería, librería</td></tr>
+      <tr><td class="k">-dor, -ante</td><td>el que hace la acción</td><td>pescador, cantante</td></tr>
+      <tr><td class="k">-ito · -ón, -ona</td><td>pequeño · grande</td><td>perrito · zapatón, casona</td></tr>
+      <tr><td class="k">-oso · -able</td><td>que tiene mucho · que se puede</td><td>lluvioso · lavable</td></tr>
+      <tr><td class="k">-mente · -al</td><td>de cierta manera · terreno sembrado</td><td>lentamente · maizal, arrozal</td></tr>
+    </table>
+
+    <div class="caja idea">📖 <b>Otro nombre:</b> a bio-, geo-, foto-, tele- y micro- el diccionario de la RAE los llama <strong>elementos compositivos</strong>.</div>
+
+    <div class="caja truco">🧠 <b>Ojo:</b> no toda combinación de piezas da una palabra. Si armas una por tu cuenta, compruébala en el diccionario antes de usarla.</div>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Las palabras y sus significados</span><span>Página 3</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 4 ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <h2 style="margin-top:0;">🆕 6. Neologismos</h2>
+
+    <p>Un <strong>neologismo</strong> es una <strong>palabra nueva</strong> que entra a la lengua para nombrar algo que antes no existía: con la tecnología llegaron «chatear» y «escanear». A veces una <strong>palabra de siempre gana un significado nuevo</strong>: la «nube» ya no es solo la del cielo, es también el lugar de internet donde se guardan archivos; «navegar» ya no es solo ir en barco, es también pasar de una página a otra en internet.</p>
+
+    <h2>🔀 7. Polisemia</h2>
+
+    <div class="caja regla">⚡ <b>Polisemia</b> es que una sola palabra tenga varios significados. El contexto dice cuál vale en cada oración.</div>
+
+    <table>
+      <tr><th>Oración</th><th>¿Qué significa «raíz» ahí?</th></tr>
+      <tr><td class="k" style="white-space:normal;">«El mangle vive con las raíces en agua salada».</td><td>Parte de una planta.</td></tr>
+      <tr><td class="k" style="white-space:normal;">«La raíz cuadrada de 196 es 14».</td><td>Operación de Matemáticas.</td></tr>
+      <tr><td class="k" style="white-space:normal;">«La raíz de "librero" es "libr-"».</td><td>Parte de una palabra.</td></tr>
+    </table>
+
+    <h2>🔠 8. Siglas y acrónimos</h2>
+
+    <p>Una <strong>sigla</strong> es una abreviación que se forma con las <strong>iniciales</strong> de un nombre largo (algunas toman más de una letra de cada palabra); se escribe con mayúsculas. Unas se leen letra por letra. Las que se leen de corrido, como una palabra cualquiera, son <strong>acrónimos</strong>.</p>
+
+    <table>
+      <tr><th>Sigla</th><th>Nombre completo</th><th>¿Cómo se lee?</th></tr>
+      <tr><td class="k">IHSS</td><td>Instituto Hondureño de Seguridad Social</td><td>Letra por letra.</td></tr>
+      <tr><td class="k">IA</td><td>Inteligencia artificial</td><td>Letra por letra.</td></tr>
+      <tr><td class="k">ONU</td><td>Organización de las Naciones Unidas</td><td>De corrido: es un acrónimo.</td></tr>
+      <tr><td class="k">UNAH</td><td>Universidad Nacional Autónoma de Honduras</td><td>De corrido: es un acrónimo.</td></tr>
+      <tr><td class="k">COPECO</td><td>Comisión Permanente de Contingencias</td><td>De corrido: es un acrónimo. Toma dos letras de cada palabra.</td></tr>
+    </table>
+
+    <div class="caja idea">💡 <b>Al escribir:</b> pon el nombre completo la primera vez que uses una sigla que tu lector quizá no conoce. Después ya puedes usar solo la sigla.</div>
+
+    <div class="media">🎓 <b>Para Media:</b> el programa de 10.º estudia los <strong>prefijos y sufijos grecolatinos</strong> y suma los <strong>parónimos</strong> y los <strong>homónimos</strong>. El de 11.º vuelve al <strong>lenguaje denotativo</strong>, a los <strong>neologismos</strong> y a los <strong>regionalismos</strong>. Aquí solo van los nombres.</div>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Las palabras y sus significados</span><span>Página 4</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 5 ═══════════ -->
+<section class="pagina">
+  <div class="contenido acts">
+
+    <h2>✍️ 9. ¡Ponte a Prueba! Actividades</h2>
+
+    <h3>I. Completa los espacios <span class="val">(Valor: 10 puntos c/u)</span></h3>
+
+    <ol>
+      <li>«Lleno» y «vacío» dicen lo opuesto una de la otra: por eso se llaman <span class="linea-resp"></span>.</li>
+      <li>«Planta» nombra un ser vivo, la parte de abajo del pie y un piso de un edificio. A eso de tener varios significados se le dice <span class="linea-resp"></span>.</li>
+      <li>Hace unos años nadie decía «escanear». Como es una palabra recién llegada a la lengua, es un <span class="linea-resp"></span>.</li>
+      <li>Con el prefijo «des-» y el verbo «ordenar» se forma otro verbo, que dice lo opuesto: <span class="linea-resp"></span>.</li>
+      <li>El lugar donde se venden libros se nombra con la raíz «libr-» y el sufijo «-ería»: <span class="linea-resp"></span>.</li>
+      <li>Con las cuatro iniciales de «Universidad Nacional Autónoma de Honduras» se escribe la sigla <span class="linea-resp"></span>.</li>
+      <li>«Panadero», «panadería» y «panecillo» salen de una misma palabra de tres letras: <span class="linea-resp"></span>.</li>
+      <li>«Barco» está antes que «casa» en el diccionario porque sus palabras siguen el orden <span class="linea-resp"></span>.</li>
+      <li>Lo opuesto de «abrir» es <span class="linea-resp"></span>.</li>
+      <li>En «Me duele la muñeca», las palabras «me duele» te dicen que no se habla de un juguete: son el <span class="linea-resp"></span> de «muñeca».</li>
+    </ol>
+
+    <h3>II. Verdadero o Falso <span class="val">(Valor: 10 puntos c/u)</span></h3>
+
+    <ol>
+      <li>____ Antes de cambiar una palabra por un sinónimo hay que leer la oración, porque no todos sirven en todas.</li>
+      <li>____ En el diccionario, cada palabra trae siempre un único significado.</li>
+      <li>____ Los términos técnicos son palabras vagas: cada persona los entiende a su manera.</li>
+      <li>____ «Cipote» y «chunche» son formas de hablar de una región, y no errores.</li>
+      <li>____ Un poema usa casi siempre las palabras con su significado directo, sin sugerir nada.</li>
+      <li>____ En un informe de laboratorio predomina el valor denotativo de las palabras.</li>
+      <li>____ En «incontable» hay un prefijo delante de la raíz y un sufijo detrás.</li>
+      <li>____ «Hipotenusa» es un término técnico, no una palabra del habla popular.</li>
+      <li>____ En la sigla «IHSS», la «H» es la inicial de «Hospital».</li>
+      <li>____ Un diccionario de Medicina es un diccionario especializado.</li>
+    </ol>
+
+    <h3>III. Selección múltiple <span class="val">(Valor: 10 puntos c/u)</span>. Rellena el círculo de la letra de la respuesta correcta.</h3>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">1</span>«La casa de mi tía es amplia». ¿Qué palabra dice lo mismo que «amplia»?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> angosta</span>
+        <span class="op"><i>b</i> grande</span>
+        <span class="op"><i>c</i> antigua</span>
+        <span class="op"><i>d</i> lejana</span>
+      </div>
+    </div>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Las palabras y sus significados</span><span>Página 5</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 6 ═══════════ -->
+<section class="pagina">
+  <div class="contenido acts">
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">2</span>¿Qué palabra significa lo opuesto de «valiente»?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> fuerte</span>
+        <span class="op"><i>b</i> audaz</span>
+        <span class="op"><i>c</i> cobarde</span>
+        <span class="op"><i>d</i> atrevido</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">3</span>«Los buzos hallaron un banco de sardinas». En esa oración, «banco» nombra…</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> un asiento de madera</span>
+        <span class="op"><i>b</i> una oficina de dinero</span>
+        <span class="op"><i>c</i> un montón de tierra</span>
+        <span class="op"><i>d</i> un grupo de peces</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">4</span>No sabes qué es un «pentagrama» y quieres la explicación de un músico. Te conviene buscar en…</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> un diccionario de Música</span>
+        <span class="op"><i>b</i> un diccionario de Medicina</span>
+        <span class="op"><i>c</i> un diccionario de Matemáticas</span>
+        <span class="op"><i>d</i> un diccionario de sinónimos</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">5</span>«Ese niño es un terremoto». Con esa expresión se quiere decir que el niño…</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> vive en una zona de temblores</span>
+        <span class="op"><i>b</i> es muy inquieto y travieso</span>
+        <span class="op"><i>c</i> estudia Ciencias Naturales</span>
+        <span class="op"><i>d</i> se cayó al suelo</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">6</span>En «prever» y «preescolar», la pieza «pre-» quiere decir…</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> debajo</span>
+        <span class="op"><i>b</i> contra</span>
+        <span class="op"><i>c</i> muchos</span>
+        <span class="op"><i>d</i> antes</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">7</span>En «zapatero», «jardinero» y «cocinero», el sufijo «-ero» señala…</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> un oficio</span>
+        <span class="op"><i>b</i> un lugar</span>
+        <span class="op"><i>c</i> un tamaño</span>
+        <span class="op"><i>d</i> un color</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">8</span>¿Cuál de estas oraciones usa vocabulario técnico de las Matemáticas?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> «Nos tocaron unos confites a cada uno»</span>
+        <span class="op"><i>b</i> «Sobraron dos y me los comí yo»</span>
+        <span class="op"><i>c</i> «El cociente es 5 y el residuo es 1»</span>
+        <span class="op"><i>d</i> «Partimos la bolsa entre los cuatro»</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">9</span>¿Cuál de estos textos está escrito en lenguaje no literario?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> Un cuento de espantos de mi abuelo</span>
+        <span class="op"><i>b</i> Una canción de cuna muy antigua</span>
+        <span class="op"><i>c</i> El manual de uso de una licuadora</span>
+        <span class="op"><i>d</i> Un poema dedicado a la madre</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">10</span>¿Qué nombre completo se esconde en «COPECO»?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> Comisión Permanente de Contingencias</span>
+        <span class="op"><i>b</i> Comité Pedagógico del Colegio</span>
+        <span class="op"><i>c</i> Cooperativa de Pesca de la Costa</span>
+        <span class="op"><i>d</i> Consejo Pesquero de Comunidades</span>
+      </div>
+    </div>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Las palabras y sus significados</span><span>Página 6</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 7 ═══════════ -->
+<section class="pagina">
+  <div class="contenido acts">
+
+    <h3>IV. Relaciona (Pareados) <span class="val">(Valor: 10 puntos c/u)</span>. Escribe en la línea la letra de la Columna B que corresponde.</h3>
+
+    <div class="historia"><b>Lee esta nota de Óscar:</b> «El sábado mi abuelo me llevó a su platanal. Tuve que rehacer la mochila, porque había olvidado la crema antimosquitos. Caminamos lentamente por una vereda llena de mariposas multicolores. Empezamos a cortar racimos a las siete y subimos hasta lo más alto de la finca. Mi abuelo me explicó que la lluvia y el sol son factores sin vida, y que al repartir doce racimos entre cuatro mulas el resultado es tres. Al volver me dio diez lempiras: “Tomá, para que tengás dinero”, me dijo».</div>
+
+    <table>
+      <tr><th style="width:24%;">Columna A</th><th>Columna B: lo que dice la nota</th></tr>
+      <tr><td>1. ____ re-</td><td>A. «caminamos lentamente»</td></tr>
+      <tr><td>2. ____ anti-</td><td>B. «el resultado es tres»</td></tr>
+      <tr><td>3. ____ multi-</td><td>C. «empezamos a cortar racimos»</td></tr>
+      <tr><td>4. ____ -al</td><td>D. «rehacer la mochila»</td></tr>
+      <tr><td>5. ____ -mente</td><td>E. «para que tengás dinero»</td></tr>
+      <tr><td>6. ____ Iniciar</td><td>F. «mariposas multicolores»</td></tr>
+      <tr><td>7. ____ Ascender</td><td>G. «factores sin vida»</td></tr>
+      <tr><td>8. ____ Abiótico</td><td>H. «la crema antimosquitos»</td></tr>
+      <tr><td>9. ____ Cociente</td><td>I. «subimos hasta lo más alto»</td></tr>
+      <tr><td>10. ____ Pisto</td><td>J. «me llevó a su platanal»</td></tr>
+    </table>
+
+    <div class="felic">
+      🏅 <b>¡Felicidades! Has completado la Misión Las palabras y sus significados.</b> Ahora sabes que una palabra no significa siempre lo mismo: miras las que la rodean antes de decidir. Sabes cambiarla por otra que diga lo mismo, encontrarle su contrario y buscarla en el diccionario que conviene. Distingues lo que una palabra dice de lo que sugiere. Y sabes desarmarla: con su raíz, su prefijo y su sufijo entiendes palabras que nunca habías visto. Las palabras ya no te engañan.
+    </div>
+
+    <h2>📏 Rúbrica de Evaluación</h2>
+
+    <table class="rubrica">
+      <tr><th>Actividad</th><th>Lugar</th><th>Valor</th><th>Nota obtenida</th><th>Observación</th></tr>
+      <tr><td>Copió los contenidos de este material en su cuaderno de Español.</td><td class="lg">Tarea en el hogar</td><td>100</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>Resolvió la sección «Ponte a Prueba» directamente en esta ficha.</td><td class="lg">Tarea en el aula, un día antes del examen</td><td>100</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>Anotó tres regionalismos de su casa, dos siglas con su nombre completo y una palabra con dos significados.</td><td class="lg">Tarea en el hogar</td><td>100</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>Prueba impresa realizada en el aula.</td><td class="lg">Evaluación en el aula</td><td>100</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td colspan="3" style="text-align:right;font-weight:700;">Promedio nota final →</td><td colspan="2">&nbsp; %</td></tr>
+    </table>
+
+    <p style="font-size:9pt;color:var(--gris);">Recuerde que ya aprendió a sacar el promedio: sume el total del valor obtenido y divídalo entre cuatro. El resultado será su nota final. Perderá puntos si no completa el trabajo, si su letra no es legible o si escribe con faltas de ortografía.</p>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Las palabras y sus significados</span><span>Página 7</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 8 · HOJA SUELTA DEL DOCENTE ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <h2>✅ Pauta de Respuestas · Hoja del Docente</h2>
+
+    <p style="font-size:10pt;color:var(--gris);">Esta hoja se imprime <strong>suelta</strong>: es solo para el docente o para la autoevaluación guiada.</p>
+
+    <div class="pauta">
+      <div><span class="pt">I. Completar:</span> 1. antónimos &nbsp; 2. polisemia &nbsp; 3. neologismo &nbsp; 4. desordenar &nbsp; 5. librería &nbsp; 6. UNAH &nbsp; 7. pan &nbsp; 8. alfabético &nbsp; 9. cerrar &nbsp; 10. contexto</div>
+      <div><span class="pt">II. Verdadero o Falso:</span> 1V, 2F, 3F, 4V, 5F, 6V, 7V, 8V, 9F, 10V</div>
+      <div><span class="pt">III. Selección múltiple:</span> 1b, 2c, 3d, 4a, 5b, 6d, 7a, 8c, 9c, 10a</div>
+      <div><span class="pt">IV. Pareados:</span> 1D, 2H, 3F, 4J, 5A, 6C, 7I, 8G, 9B, 10E</div>
+    </div>
+
+    <div class="nota-doc">
+      <strong>Nota para el docente:</strong> esta ficha está basada en el contenido interactivo de la plataforma M.E.T.A.S «Misión Las palabras y sus significados» (III Ciclo y Bachillerato; primer parcial, febrero y marzo). La misión cubre los tres grados del ciclo, y los prefijos, los sufijos, los neologismos, las siglas y la polisemia son sobre todo de 9.º: en 7.º y 8.º puede darlos como adelanto o dejarlos para después. Los temas no llevan etiqueta de grado, para que la hoja sirva de 7.º a 9.º. Según la programación mensual de Español: sinónimos y antónimos, denotación y connotación y vocabulario técnico van en los tres grados; el uso del diccionario, los regionalismos y el lenguaje literario y no literario, en 7.º (este último también en 8.º); el contexto y los diccionarios especializados, en 8.º y 9.º; los prefijos y sufijos, los neologismos, la polisemia y las siglas y acrónimos, en 9.º. El recuadro «Para Media» es para 10.º y 11.º. Las definiciones son redacción de la plataforma (la programación nombra estos temas sin definirlos) y el significado de cada prefijo y sufijo es el que tiene en las palabras de ejemplo: conviene contrastarlos con el diccionario que use su centro. La sección «Ponte a Prueba» <strong>no es el examen</strong>: ensaya los mismos datos que la prueba de la plataforma (completar, verdadero o falso, selección múltiple y pareados) con otras preguntas, para que el alumno practique sin haber visto la hoja que se le va a evaluar. Los ejemplos son inventados: puede cambiarlos por palabras de su comunidad. Para la evaluación final imprima la prueba desde la plataforma, que genera formas distintas con su pauta.
+    </div>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Las palabras y sus significados · Hoja del Docente</span><span>Página 8</span></div>
+</section>
+
+</div>
+</body>
+</html>

@@ -573,3 +573,13 @@ body.letra-grande .cb-op{font-size:1.25rem;}
 body.letra-grande .cb-frase{font-size:1.25rem;}
 body.letra-grande .cb-veredicto{font-size:1.25rem;}
 body.letra-grande .cb-marca{font-size:100%!important;}
+
+/* La secuencia de las seis misiones de Español del primer parcial (N1 a N6).
+   Va debajo de la barra de secciones y no dentro de una sección, para que se
+   vea desde cualquier pestaña. «Siguiente» lleva el nombre de la misión, que
+   es lo que el alumno busca; «anterior» es corto, porque es la vuelta. */
+.secuencia-misiones{max-width:860px;margin:1rem auto 0;padding:0 1rem;display:flex;flex-wrap:wrap;gap:0.6rem;justify-content:space-between;align-items:stretch;}
+.secuencia-misiones a{display:flex;flex-direction:column;justify-content:center;min-height:44px;padding:0.55rem 1rem;border-radius:14px;border:2px solid var(--border);background:var(--card);color:var(--dark);font-family:'Fredoka',sans-serif;font-size:0.95rem;font-weight:700;text-decoration:none;}
+.secuencia-misiones a:hover,.secuencia-misiones a:focus-visible{border-color:var(--pri);}
+.secuencia-misiones .sm-sig{margin-left:auto;text-align:right;border-color:var(--pri);}
+.secuencia-misiones .sm-titulo{display:block;font-family:'Nunito',sans-serif;font-size:0.82rem;font-weight:600;color:var(--gray);}
