@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ficha Didáctica · Misión Conversar en lengua estándar</title>
+<meta name="robots" content="noindex">
+<!-- ⚠️ ESTA FICHA NO SE EDITA A MANO. La arma `node _dev/arma-ficha.js 3ciclo-n1-conversacion` desde
+     misiones/3ciclo-n1-conversacion/js/ficha.js y el CSS único de _dev/fichas-motor/ficha.css.
+     Una corrección hecha aquí se pierde en el siguiente armado. -->
+<style>
+  :root {
+    --materia: #b45309; --materia-osc: #78350f; --materia-claro: #fefce8;
+    --tinta: #1a2733; --gris: #5b6773; --linea: #ecdcc0;
+    --fondo: #f7f3ea; --par: #fdf9f0; --papel: #fffdf7; --pauta: #faf6ec; --sombra: rgba(180,83,9,.4);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 11pt; color: var(--tinta); background: var(--fondo); line-height: 1.42; }
+  .doc { max-width: 8.5in; margin: 0 auto; }
+
+  /* ─── PÁGINAS: bloques fijos con número, nada se corta ─── */
+  .pagina { background: #fff; padding: 0 0 34px; margin: 0 auto 14px; position: relative; min-height: 253mm; }
+  .pagina .contenido { padding: 26px 40px 0; }
+  .pag-pie {
+    position: absolute; bottom: 10px; left: 40px; right: 40px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 8.5pt; color: var(--gris); border-top: 1px solid var(--linea); padding-top: 5px;
+  }
+  .pag-pie b { color: var(--materia-osc); }
+
+  /* Línea de identificación a TODO lo ancho */
+  .idline { display: flex; align-items: flex-end; gap: 8px; font-size: 11pt; font-weight: 700; margin-bottom: 9px; }
+  .idline .raya { flex: 1; border-bottom: 1.3px solid var(--tinta); min-height: 1.15em; }
+  .idline .raya.corta { flex: 0 0 70px; }
+
+  /* Encabezado con QR */
+  .fh { display: flex; gap: 14px; border-left: 6px solid var(--materia); background: var(--materia-claro); border-radius: 8px; padding: 9px 14px; margin-bottom: 9px; align-items: center; }
+  .fh-txt { flex: 1; }
+  .fh .f-badge { font-size: 14pt; font-weight: 900; color: var(--materia-osc); }
+  .fh .f-meta { font-size: 9.5pt; margin-top: 3px; }
+  .fh .f-meta b { color: var(--materia-osc); }
+  .fh-qr { flex: 0 0 86px; text-align: center; }
+  .fh-qr img { width: 82px; height: 82px; background: #fff; border-radius: 8px; padding: 3px; border: 1px solid var(--linea); }
+  .fh-qr span { display: block; font-size: 6.8pt; color: var(--gris); line-height: 1.25; margin-top: 2px; }
+
+  h2 { font-size: 12pt; color: #fff; background: var(--materia); padding: 6px 12px; border-radius: 7px; margin: 8px 0 6px; }
+  h3 { font-size: 11pt; color: var(--materia-osc); margin: 9px 0 5px; }
+  p { font-size: 11pt; margin-bottom: 5px; text-align: justify; }
+  ul, ol { margin: 4px 0 6px 26px; font-size: 11pt; }
+  li { margin-bottom: 2px; }
+
+  /* Objetivos ENUMERADOS visibles */
+  ol.objetivos { list-style: decimal outside; margin-left: 26px; }
+  ol.objetivos li { margin-bottom: 3px; padding-left: 2px; }
+
+  .caja { border-radius: 8px; padding: 7px 12px; margin: 6px 0; font-size: 10.5pt; break-inside: avoid; }
+  .idea { background: #fff8e6; border: 1px solid #f0dca6; }
+  .idea b { color: #b07d00; }
+  .regla { background: var(--materia-claro); border: 1px solid var(--linea); }
+  .regla b { color: var(--materia-osc); }
+  .hn { background: #eef7ee; border: 1px solid #cfe6cf; }
+  .hn b { color: #1c7c43; }
+  .truco { background: #f3e8ff; border: 1px solid #ddc9f5; }
+  .truco b { color: #7c3aed; }
+
+  table { width: 100%; border-collapse: collapse; margin: 5px 0; font-size: 10pt; break-inside: avoid; }
+  th { background: var(--materia); color: #fff; text-align: left; padding: 3px 8px; font-size: 9.5pt; }
+  td { border: 1px solid var(--linea); padding: 2px 8px; vertical-align: top; }
+  tr:nth-child(even) td { background: var(--par); }
+  td.k { font-weight: 700; color: var(--materia-osc); white-space: nowrap; }
+
+  /* Ilustraciones (widgets de la misión) */
+  .ilus { border: 1.5px dashed var(--linea); border-radius: 9px; padding: 8px; margin: 7px 0; text-align: center; background: var(--papel); break-inside: avoid; }
+  .ilus-t { font-size: 9.5pt; font-weight: 700; color: var(--materia-osc); margin-bottom: 8px; }
+
+
+  /* Los 3 momentos de la estructura narrativa (chunking pedagógico) */
+  .pasos { display: flex; gap: 7px; margin: 9px 0; break-inside: avoid; }
+  .pasos > div { flex: 1; border: 1.5px solid var(--linea); border-radius: 9px; padding: 8px 9px; font-size: 9pt; background: var(--papel); text-align: center; }
+  .pasos .pn { display: inline-block; width: 22px; height: 22px; border-radius: 50%; background: var(--materia); color: #fff; font-weight: 900; line-height: 22px; font-size: 10.5pt; margin-bottom: 4px; }
+  .pasos b { display: block; color: var(--materia-osc); font-size: 9.5pt; margin-bottom: 2px; }
+
+  .tri { display: flex; gap: 7px; margin: 6px 0; break-inside: avoid; }
+  .tri > div { flex: 1; border-radius: 8px; padding: 7px 10px; font-size: 9.5pt; }
+  .tri b { display: block; font-size: 10pt; margin-bottom: 2px; }
+
+  /* Actividades */
+  .acts h3 { border-bottom: 2px solid var(--materia-claro); padding-bottom: 3px; }
+  .acts .val { font-size: 8.5pt; font-weight: 400; color: var(--gris); }
+  .acts ol { margin-left: 24px; }
+  .acts ol li { margin-bottom: 5px; padding-left: 3px; }
+  /* Números de ítem DIFERENCIADOS (paratexto): en negrita y del color de la materia */
+  .acts ol li::marker { font-weight: 800; color: var(--materia); }
+  .linea-resp { display: inline-block; min-width: 95px; border-bottom: 1px solid #9aa7b5; }
+
+  /* ─── Selección múltiple con jerarquía clara ───
+     número en cuadrito de color · pregunta en negrita · letras SIN círculo
+     impreso (el niño debe poder ENCERRARLAS y que su trazo se vea) */
+  .preg { padding: 4px 0; border-bottom: 1px dashed var(--linea); break-inside: avoid; }
+  .preg:last-child { border-bottom: none; }
+  .preg-q { font-weight: 700; color: var(--tinta); margin-bottom: 3px; display: flex; gap: 8px; align-items: baseline; }
+  .preg-n {
+    display: inline-block; flex: 0 0 22px; width: 22px; height: 22px;
+    background: var(--materia); color: #fff; border-radius: 6px;
+    text-align: center; line-height: 22px; font-size: 10.5pt; font-weight: 900;
+  }
+  .preg-ops { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 16px; padding-left: 30px; }
+  .preg-ops .op { font-size: 10pt; font-weight: 400; color: var(--tinta); display: flex; align-items: baseline; gap: 7px; }
+  .preg-ops .op i {
+    font-style: normal; flex: 0 0 auto;
+    font-size: 10.5pt; font-weight: 800; color: var(--materia-osc);
+  }
+  .preg-ops .op i::after { content: ')'; }
+  .preg-ops .op.full { grid-column: 1 / -1; }
+
+  .felic { background: linear-gradient(180deg, var(--materia-claro), #fff); border: 1px solid var(--linea); border-radius: 9px; padding: 9px 14px; margin: 8px 0; break-inside: avoid; font-size: 10.5pt; }
+  .felic b { color: var(--materia-osc); }
+
+  /* Rúbrica compacta */
+  table.rubrica td { padding: 3px 7px; font-size: 9.5pt; }
+  table.rubrica td.lg { white-space: nowrap; }
+
+  .pauta { background: var(--pauta); border: 1px solid var(--linea); border-radius: 9px; padding: 10px 15px; margin-top: 8px; font-size: 10.5pt; break-inside: avoid; }
+  .pauta .pt { font-weight: 800; color: var(--materia-osc); }
+  .pauta > div { margin-bottom: 4px; }
+  .nota-doc { font-size: 10pt; color: var(--gris); border-top: 1.5px solid var(--linea); margin-top: 11px; padding-top: 7px; text-align: justify; }
+
+  .imprimir-btn { position: fixed; right: 18px; bottom: 18px; z-index: 5; border: none; cursor: pointer; padding: 13px 20px; border-radius: 999px; font-size: 0.95rem; font-weight: 800; color: #fff; background: var(--materia); box-shadow: 0 6px 16px var(--sombra); font-family: Arial, sans-serif; }
+  .imprimir-btn:active { transform: scale(.97); }
+
+  @page { size: letter; margin: 11mm 11mm; }
+  @media print {
+    body { background: #fff; }
+    .doc { max-width: none; }
+    .pagina { margin: 0; page-break-after: always; min-height: 253mm; padding-bottom: 22px; }
+    .pagina:last-child { page-break-after: auto; }
+    .pagina .contenido { padding: 0 2px; }
+    .pag-pie { left: 2px; right: 2px; bottom: 0; }
+    .imprimir-btn { display: none; }
+    h2, th, .fh, .caja, .tri > div, .ilus, .felic, .pauta, .pasos > div, .pasos .pn
+      { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
+  /* ─── Lo propio de esta ficha ─── */
+  /* La etiqueta del grado: lleva texto, no solo color. */
+  .gr { display: inline-block; font-size: 8pt; font-weight: 700; padding: 0 6px; border-radius: 9px; border: 1px solid var(--materia); color: var(--materia-osc); background: #fff; margin-left: 4px; vertical-align: middle; white-space: nowrap; }
+  h2 .gr { border-color: #fff; }
+  /* Lo mismo dicho de dos maneras */
+  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; text-align: left; }
+  .dos > div { border-radius: 8px; padding: 7px 10px; font-size: 9.5pt; border: 1.5px solid var(--linea); background: #fff; }
+  .dos b { display: block; font-size: 9.5pt; margin-bottom: 2px; color: var(--materia-osc); }
+  /* El recuadro de Media */
+  .media { border: 1.5px solid var(--materia); border-radius: 9px; padding: 7px 12px; margin: 6px 0; font-size: 10pt; background: var(--papel); break-inside: avoid; }
+  .media b { color: var(--materia-osc); }
+  /* La escena de los pareados */
+  .historia { background: var(--papel); border: 1.5px dashed var(--linea); border-radius: 9px; padding: 7px 12px; margin: 6px 0; font-size: 10.5pt; break-inside: avoid; }
+  .historia b { color: var(--materia-osc); }
+  @media print { .dos > div, .media, .historia, .gr { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+</style>
+</head>
+<body>
+<button class="imprimir-btn" onclick="window.print()">🖨️ Imprimir la ficha</button>
+
+<div class="doc">
+
+<!-- ═══════════ PÁGINA 1 ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <div class="idline"><span>Nombre:</span><span class="raya"></span><span>N.º-Lista:</span><span class="raya corta"></span></div>
+
+    <div class="fh">
+      <div class="fh-txt">
+        <div class="f-badge">📄 Ficha Didáctica: Misión Conversar en lengua estándar</div>
+        <div class="f-meta"><b>Asignatura:</b> Español &nbsp;·&nbsp; <b>Nivel:</b> III Ciclo y Bachillerato</div>
+        <div class="f-meta"><b>Tema:</b> La conversación en lengua estándar, el lenguaje verbal y no verbal, las formas de hablar en grupo y los niveles de uso de la lengua</div>
+      </div>
+      <div class="fh-qr">
+        <img src="../img/qr-mision-n1-conversacion.png" alt="QR de la misión">
+        <span>📷 Juega la misión en tu teléfono</span>
+      </div>
+    </div>
+
+    <h2>🎯 Objetivos de Aprendizaje</h2>
+
+    <ol class="objetivos">
+      <li>Usar la <strong>lengua estándar</strong> y las <strong>fórmulas sociales de intercambio</strong> cuando la situación lo pide.</li>
+      <li>Distinguir el <strong>lenguaje verbal</strong> del <strong>no verbal</strong> y reconocer lo que comunican la <strong>entonación, el énfasis y las pausas</strong>.</li>
+      <li>Reconocer la <strong>charla</strong>, el <strong>diálogo</strong>, el <strong>trabajo de equipo</strong> y la <strong>asamblea escolar</strong>, y participar respetando los turnos.</li>
+      <li>Identificar los <strong>niveles de uso de la lengua</strong> y elegir el que conviene a cada situación.</li>
+      <li>Usar un <strong>lenguaje libre de discriminación</strong> y respetar las formas de hablar de los demás.</li>
+    </ol>
+
+    <h2>🗣️ 1. Conversar en lengua estándar <span class="gr">7.º</span><span class="gr">8.º</span><span class="gr">9.º</span></h2>
+
+    <p>En tu casa hablas de una manera y con tus amigos, de otra. La <strong>lengua estándar</strong> es la forma de hablar que <strong>se entiende en todo el país</strong> y que se usa en la escuela, en un trámite o ante un grupo. No reemplaza tu manera de hablar en casa: <strong>se suma</strong> a ella.</p>
+
+    <div class="caja regla">⚡ <b>Las fórmulas sociales de intercambio</b> <span class="gr">9.º</span> son las frases de trato que todos esperan en una conversación: <strong>saludar, despedirse, dar las gracias y respetar el uso de la palabra</strong>.</div>
+
+    <table>
+      <tr><th>Fórmula social</th><th>Cuándo se usa</th><th>Ejemplo</th></tr>
+      <tr><td class="k">👋 Saludar</td><td>Al llegar a un lugar o al encontrarte con alguien.</td><td>«Buenos días, ¿cómo ha estado?»</td></tr>
+      <tr><td class="k">🚪 Despedirse</td><td>Antes de irte.</td><td>«Hasta luego, que le vaya bien».</td></tr>
+      <tr><td class="k">🙏 Dar las gracias</td><td>Cuando recibes un favor o una atención.</td><td>«Muchas gracias, muy amable».</td></tr>
+      <tr><td class="k">✋ Respetar el uso de la palabra</td><td>Cuando otra persona está hablando.</td><td>Levantas la mano y esperas.</td></tr>
+    </table>
+
+    <div class="caja idea">💡 <b>Las fórmulas de cortesía</b> acompañan a las fórmulas sociales: «por favor», «con permiso», «disculpe». Con ellas, cualquier petición se recibe mejor.</div>
+
+    <h3>🔬 Minidemostración</h3>
+
+    <div class="ilus">
+      <div class="ilus-t">Brayan necesita una constancia de estudios. Quiere lo mismo las dos veces: lo que cambia es cómo lo dice.</div>
+      <div class="dos">
+        <div><b>🙈 Sin mirar al director</b>«Profe, deme el papel ese». El director no supo de qué papel le hablaba.</div>
+        <div><b>🤝 En lengua estándar</b>«Buenos días, director. ¿Sería tan amable de darme una constancia de estudios?». En cinco minutos la tenía.</div>
+      </div>
+    </div>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Conversar en lengua estándar</span><span>Página 1</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 2 ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <h2 style="margin-top:0;">💬 2. Lo verbal y lo no verbal <span class="gr">7.º</span><span class="gr">8.º</span><span class="gr">9.º</span></h2>
+
+    <table>
+      <tr><th>Lenguaje</th><th>Cómo comunica</th><th>Ejemplos</th></tr>
+      <tr><td class="k">💬 Verbal</td><td>CON PALABRAS, habladas o escritas.</td><td>una conversación, una charla, una carta, un mensaje de texto</td></tr>
+      <tr><td class="k">🙌 No verbal</td><td>SIN PALABRAS.</td><td>los gestos, las expresiones del rostro, la mirada, la postura, las señales, los íconos, los símbolos</td></tr>
+    </table>
+
+    <div class="caja idea">💡 <b>Cuando los dos no coinciden:</b> si dices «sí, te escucho» sin dejar de ver el teléfono, tus palabras dicen una cosa y tu cuerpo, otra. Así nacen los <strong>malentendidos</strong>: quien escucha entiende otra cosa que la que quisiste decir.</div>
+
+    <h2>🎵 3. La voz también habla <span class="gr">8.º</span></h2>
+
+    <p>Con las <strong>mismas palabras</strong> puedes decir cosas distintas. Lo deciden tres indicadores de tu <strong>intención</strong>, que es lo que buscas al hablar (pedir, avisar, bromear o regañar):</p>
+
+    <div class="pasos">
+      <div><span class="pn">1</span><b>🎵 Entonación</b>La voz sube o baja: la frase suena a pregunta, a orden o a broma.</div>
+      <div><span class="pn">2</span><b>🔊 Énfasis</b>Se dice con más fuerza la palabra que más importa.</div>
+      <div><span class="pn">3</span><b>⏸️ Pausas</b>Silencios breves que separan una idea de la siguiente.</div>
+    </div>
+
+    <div class="caja truco">🧠 <b>Prueba en voz alta:</b> «MAÑANA es el examen» avisa del día; «mañana es el EXAMEN», de lo que viene; y «¿mañana es el examen?», con la voz subiendo al final, ya es una pregunta.</div>
+
+    <h2>🎤 4. Hablar ante otros</h2>
+
+    <table>
+      <tr><th>Forma</th><th>Cómo es</th><th>Grado</th></tr>
+      <tr><td class="k" style="white-space:normal;">🎤 Charla</td><td>Una persona expone un tema y el público escucha: va casi siempre en una sola dirección, como la conferencia. Se preparan el tema, la fecha, los responsables y los materiales de apoyo (tarjetas con las ideas clave, láminas con dibujos grandes, afiches, carteles).</td><td>7.º, 8.º y 9.º</td></tr>
+      <tr><td class="k" style="white-space:normal;">🧑‍🤝‍🧑 Trabajo de equipo</td><td>Varios compañeros se reparten las tareas para una misma meta. Todos opinan y todos escuchan.</td><td>7.º</td></tr>
+      <tr><td class="k" style="white-space:normal;">💬 Diálogo</td><td>Dos o más personas se alternan para hablar y responderse.</td><td>8.º</td></tr>
+      <tr><td class="k" style="white-space:normal;">🏫 Asamblea escolar</td><td>Reúne a personas con un propósito común para llegar a conclusiones sobre un problema. La preparan el coordinador, los organizadores y el comité de planeamiento.</td><td>9.º</td></tr>
+    </table>
+
+    <div class="caja regla">⚡ <b>El circuito del habla:</b> para que haya comunicación hacen falta un <strong>hablante</strong>, un <strong>oyente</strong>, un <strong>mensaje</strong>, un <strong>código</strong> (el idioma que comparten) y un <strong>contexto</strong> (la situación en que hablan). Cada persona que toma parte en la conversación es un <strong>interlocutor</strong>.</div>
+
+    <div class="caja idea">💡 <b>Cinco cualidades de quien habla bien:</b> <strong>claridad</strong>, <strong>concisión</strong> (las palabras justas), <strong>coherencia</strong> (las ideas en orden lógico), <strong>sencillez</strong> y <strong>naturalidad</strong>.</div>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Conversar en lengua estándar</span><span>Página 2</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 3 ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <h2 style="margin-top:0;">📶 5. Los niveles de uso de la lengua <span class="gr">7.º</span><span class="gr">8.º</span><span class="gr">9.º</span></h2>
+
+    <p>Todos hablamos el mismo idioma, pero no lo usamos igual en todas partes. Ningún nivel es «el bueno»: <strong>cada uno sirve para una situación</strong>.</p>
+
+    <table>
+      <tr><th>Grupo</th><th>Niveles</th><th>Dónde los oyes o los lees</th></tr>
+      <tr><td class="k" style="white-space:normal;">👄 Formas orales</td><td>Popular (el de todos los días), familiar (el de la casa, con confianza), vulgar y regionalismos (palabras propias de una zona). En 9.º, también modismos y jergas.</td><td>En la casa, la calle, el mercado, el bus.</td></tr>
+      <tr><td class="k" style="white-space:normal;">✍️ Formas escritas</td><td>Culto, científico-técnico, literario.</td><td>En una ley, un informe de Ciencias, un poema.</td></tr>
+      <tr><td class="k" style="white-space:normal;">📣 Formas mixtas</td><td>Publicitario, periodístico.</td><td>En un anuncio, en un noticiero.</td></tr>
+    </table>
+
+    <div class="caja truco">🧠 <b>Truco para recordar:</b> antes de hablar, hazte dos preguntas: «¿<b>con quién</b> hablo?» y «¿<b>para qué</b>?». La respuesta te dice qué palabras, qué tono y qué gestos convienen, y cuánta <strong>formalidad</strong>: un acto cívico pide más seriedad que el recreo.</div>
+
+    <h3>🔬 Lo mismo, dicho de dos maneras</h3>
+
+    <table>
+      <tr><th>En lenguaje científico-técnico</th><th>En lenguaje popular o familiar</th></tr>
+      <tr><td>«Un ecosistema es el conjunto de los seres vivos de un lugar, su medio físico y las relaciones entre ellos».</td><td>«En el monte todo va amarrado: las plantas, los animales, el agua y la tierra se necesitan».</td></tr>
+      <tr><td>«Los productores fabrican su alimento por fotosíntesis».</td><td>«Las plantas hacen su propia comida con la luz del sol».</td></tr>
+      <tr><td>«Dividendo», «cociente» y «residuo».</td><td>«Lo que se va a repartir», «lo que le toca a cada uno» y «lo que sobra».</td></tr>
+    </table>
+
+    <h2>🕊️ 6. Un lenguaje libre de discriminación <span class="gr">7.º</span><span class="gr">8.º</span><span class="gr">9.º</span></h2>
+
+    <p>Hablar distinto <strong>no es hablar mal</strong>. Cada quien habla como aprendió en su casa y en su comunidad. Un lenguaje libre de discriminación <strong>no se burla ni rebaja</strong> a nadie por su origen, por ser niña o niño ni por su manera de hablar. Y al opinar: das tus razones, respetas las de los demás y entre todos negocian (cada parte cede un poco) hasta llegar a un acuerdo.</p>
+
+    <div class="caja hn">🇭🇳 <b>En Honduras:</b> además del español, en nuestro país se hablan el <strong>chortí</strong>, el <strong>tol</strong>, el <strong>tawaka</strong>, el <strong>miskito</strong>, el <strong>pech</strong>, el <strong>garífuna</strong> y el <strong>inglés criollo</strong>. Y la Constitución habla en lengua culta: su artículo 162 dice que la docencia «determina para el educador responsabilidades científicas y morales frente a sus discípulos».</div>
+
+    <div class="media">🎓 <b>Para Media (10.º y 11.º):</b> el programa de 10.º estudia la situación de comunicación con seis elementos (<strong>emisor, receptor, canal, mensaje, código y contexto</strong>) y los relaciona con las seis funciones del lenguaje: <strong>referencial, estética, metalingüística, fática, emotiva y apelativa</strong> (tu docente te dará la definición de cada una). En 11.º se estudian los <strong>estereotipos discriminatorios</strong> de tipo étnico, de género o religioso.</div>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Conversar en lengua estándar</span><span>Página 3</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 4 ═══════════ -->
+<section class="pagina">
+  <div class="contenido acts">
+
+    <h2>✍️ 7. ¡Ponte a Prueba! Actividades</h2>
+
+    <h3>I. Completa los espacios <span class="val">(Valor: 10 puntos c/u)</span></h3>
+
+    <ol>
+      <li>Levantar las cejas de sorpresa o apretar los labios de enojo son expresiones del <span class="linea-resp"></span>.</li>
+      <li>Cuando la voz sube al final de «¿Vienes mañana?», lo que cambia es la <span class="linea-resp"></span>.</li>
+      <li>Para preparar la asamblea, en el grado de Kenia nombraron una coordinadora, dos organizadores y un comité de <span class="linea-resp"></span>.</li>
+      <li>En «Llegó el bus. (Silencio). Súbanse todos», el silencio entre las dos ideas es una <span class="linea-resp"></span>.</li>
+      <li>Tu prima creció lejos y dice un término que en tu aldea nadie conoce, porque es propio de su región: es un <span class="linea-resp"></span>.</li>
+      <li>En el circuito del habla, «mañana no hay clases» es el <span class="linea-resp"></span> que te da tu maestra.</li>
+      <li>Decir «buenas noches, que descansen» al salir de una visita es <span class="linea-resp"></span>.</li>
+      <li>La enfermera da una charla sobre el lavado de manos: ella expone y los alumnos la <span class="linea-resp"></span>.</li>
+      <li>Quien da un aviso sin palabras de más habla con <span class="linea-resp"></span>.</li>
+      <li>En el trabajo de equipo hablas cuando te toca: respetas tu <span class="linea-resp"></span>.</li>
+    </ol>
+
+    <h3>II. Verdadero o Falso <span class="val">(Valor: 10 puntos c/u)</span></h3>
+
+    <ol>
+      <li>____ Además de lo que se dice, en una conversación cuenta cómo se dice.</li>
+      <li>____ El tono de la voz no cambia nunca el sentido de una frase.</li>
+      <li>____ En una conferencia, el público habla tanto como el conferencista.</li>
+      <li>____ En una asamblea escolar se oyen las ideas de varios antes de decidir.</li>
+      <li>____ Quien habla distinto a ti, porque creció en otra zona, habla mal.</li>
+      <li>____ El lugar y el momento en que se habla influyen en cómo se entiende lo dicho.</li>
+      <li>____ Hablar con naturalidad es hablar sin fingir otra voz.</li>
+      <li>____ Los noticieros y los periódicos usan un lenguaje que es solo oral.</li>
+      <li>____ En un acto cívico se habla igual de relajado que en el recreo.</li>
+      <li>____ El lenguaje culto se cuenta entre las formas escritas de la lengua.</li>
+    </ol>
+
+    <h3>III. Selección múltiple <span class="val">(Valor: 10 puntos c/u)</span>. Rellena el círculo de la letra de la respuesta correcta.</h3>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">1</span>Entras a la pulpería de don Beto y hay tres vecinos. ¿Qué fórmula social corresponde primero?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> pedir fiado</span>
+        <span class="op"><i>b</i> saludar</span>
+        <span class="op"><i>c</i> despedirte</span>
+        <span class="op"><i>d</i> dar el pésame</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">2</span>¿Cuál de estos comunica sin palabras?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> una carta</span>
+        <span class="op"><i>b</i> un audio de voz</span>
+        <span class="op"><i>c</i> la sirena de una ambulancia</span>
+        <span class="op"><i>d</i> un poema</span>
+      </div>
+    </div>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Conversar en lengua estándar</span><span>Página 4</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 5 ═══════════ -->
+<section class="pagina">
+  <div class="contenido acts">
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">3</span>Necesitas saber la hora y solo hay un señor que no conoces. ¿Cómo se lo pides en lengua estándar?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> «¡Ey! ¿Qué horas son?»</span>
+        <span class="op"><i>b</i> «La hora, pues»</span>
+        <span class="op"><i>c</i> «Oiga, ¿y la hora?»</span>
+        <span class="op"><i>d</i> «Disculpe, ¿me puede decir la hora, por favor?»</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">4</span>Vas a dar una charla sobre el reciclaje. ¿Qué te sirve como material de apoyo?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> un cartel con dibujos</span>
+        <span class="op"><i>b</i> hablar más rápido</span>
+        <span class="op"><i>c</i> un chiste largo</span>
+        <span class="op"><i>d</i> llegar tarde</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">5</span>«El agua pasa de líquido a gas: se evapora». Esa oración usa el lenguaje…</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> literario</span>
+        <span class="op"><i>b</i> científico-técnico</span>
+        <span class="op"><i>c</i> vulgar</span>
+        <span class="op"><i>d</i> publicitario</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">6</span>Tu hermanito pregunta qué es un ecosistema y le dices: «Es como el monte, con sus plantas y sus animales». Eso es explicar con…</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> prisa</span>
+        <span class="op"><i>b</i> enojo</span>
+        <span class="op"><i>c</i> sencillez</span>
+        <span class="op"><i>d</i> desgano</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">7</span>En la casa dices: «Repartimos 20 tortillas entre 5 y a cada quien le tocaron 4». En la clase de Matemáticas, ese 4 se llama…</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> el dividendo</span>
+        <span class="op"><i>b</i> el divisor</span>
+        <span class="op"><i>c</i> el cociente</span>
+        <span class="op"><i>d</i> el residuo</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">8</span>Además del español, ¿cuál de estas es una lengua de Honduras?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> el francés</span>
+        <span class="op"><i>b</i> el chino</span>
+        <span class="op"><i>c</i> el tawaka</span>
+        <span class="op"><i>d</i> el alemán</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">9</span>El coordinador le dio la palabra a Josué y tú también quieres opinar. ¿Qué haces?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> hablar encima de él</span>
+        <span class="op"><i>b</i> levantar la mano y aguardar</span>
+        <span class="op"><i>c</i> salirte del aula</span>
+        <span class="op"><i>d</i> reírte</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">10</span>«Ese río viene bravo, mejor no se meta». Esa manera de hablar es la…</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> técnica</span>
+        <span class="op"><i>b</i> literaria</span>
+        <span class="op"><i>c</i> periodística</span>
+        <span class="op"><i>d</i> popular</span>
+      </div>
+    </div>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Conversar en lengua estándar</span><span>Página 5</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 6 ═══════════ -->
+<section class="pagina">
+  <div class="contenido acts">
+
+    <h3>IV. Relaciona (Pareados) <span class="val">(Valor: 10 puntos c/u)</span>. Escribe en la línea la letra de la Columna B que corresponde.</h3>
+
+    <div class="historia"><b>Lee esta escena:</b> Karla toca la puerta de la dirección: «Perdone la molestia». En la pared hay un afiche, «¡Matricúlate ya! ¡Últimos cupos!», y un cuadro con un verso: «El viento peinaba los pinos dormidos». Karla entra, se queda de pie, derecha, frente al escritorio, ve a los ojos a la licenciada y dice: «Buenos días, licenciada. Vengo por mi constancia». La licenciada le responde y se la entrega. «Se lo agradezco mucho», dice Karla. Y al salir: «Con permiso, que pase buen día».</div>
+
+    <table>
+      <tr><th style="width:30%;">Columna A</th><th>Columna B: lo que se ve o se oye en la escena</th></tr>
+      <tr><td>1. ____ Saludo</td><td>A. El verso del cuadro: «El viento peinaba los pinos dormidos»</td></tr>
+      <tr><td>2. ____ Despedida</td><td>B. El español, que las dos comparten</td></tr>
+      <tr><td>3. ____ Agradecimiento</td><td>C. «Que pase buen día»</td></tr>
+      <tr><td>4. ____ Disculpa</td><td>D. Karla ve a los ojos a quien le habla</td></tr>
+      <tr><td>5. ____ Mirada</td><td>E. Karla habla, la licenciada responde, y así se alternan</td></tr>
+      <tr><td>6. ____ Código</td><td>F. «Perdone la molestia»</td></tr>
+      <tr><td>7. ____ Postura</td><td>G. El afiche: «¡Matricúlate ya! ¡Últimos cupos!»</td></tr>
+      <tr><td>8. ____ Literario</td><td>H. «Buenos días, licenciada»</td></tr>
+      <tr><td>9. ____ Publicitario</td><td>I. «Se lo agradezco mucho»</td></tr>
+      <tr><td>10. ____ Diálogo</td><td>J. Karla se queda de pie, derecha, frente al escritorio</td></tr>
+    </table>
+
+    <div class="felic">
+      🏅 <b>¡Felicidades! Has completado la Misión Conversar en lengua estándar.</b> Ahora sabes que no solo hablan tus palabras: también hablan tu tono, tus pausas, tus gestos y tu mirada. Conoces las fórmulas sociales que abren cualquier conversación, sabes participar en una charla, en un diálogo y en una asamblea, y eliges el nivel de la lengua que pide cada situación. Y sabes lo más importante: hablar distinto no es hablar mal, y toda forma de hablar merece respeto.
+    </div>
+
+    <h2>📏 Rúbrica de Evaluación</h2>
+
+    <table class="rubrica">
+      <tr><th>Actividad</th><th>Lugar</th><th>Valor</th><th>Nota obtenida</th><th>Observación</th></tr>
+      <tr><td>Copió los contenidos de este material en su cuaderno de Español.</td><td class="lg">Tarea en el hogar</td><td>100</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>Resolvió la sección «Ponte a Prueba» directamente en esta ficha.</td><td class="lg">Tarea en el aula, un día antes del examen</td><td>100</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>Recogió en su casa tres expresiones de su comunidad y las dijo en lengua estándar.</td><td class="lg">Tarea en el hogar</td><td>100</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>Prueba impresa realizada en el aula.</td><td class="lg">Evaluación en el aula</td><td>100</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td colspan="3" style="text-align:right;font-weight:700;">Promedio nota final →</td><td colspan="2">&nbsp; %</td></tr>
+    </table>
+
+    <p style="font-size:9pt;color:var(--gris);">Recuerde que ya aprendió a sacar el promedio: sume el total del valor obtenido y divídalo entre cuatro. El resultado será su nota final. Perderá puntos si no completa el trabajo, si su letra no es legible o si escribe con faltas de ortografía.</p>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Conversar en lengua estándar</span><span>Página 6</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 7 · HOJA SUELTA DEL DOCENTE ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <h2>✅ Pauta de Respuestas · Hoja del Docente</h2>
+
+    <p style="font-size:10pt;color:var(--gris);">Esta hoja se imprime <strong>suelta</strong>: es solo para el docente o para la autoevaluación guiada.</p>
+
+    <div class="pauta">
+      <div><span class="pt">I. Completar:</span> 1. rostro &nbsp; 2. entonación &nbsp; 3. planeamiento &nbsp; 4. pausa &nbsp; 5. regionalismo &nbsp; 6. mensaje &nbsp; 7. despedirse &nbsp; 8. escuchan &nbsp; 9. concisión &nbsp; 10. turno</div>
+      <div><span class="pt">II. Verdadero o Falso:</span> 1V, 2F, 3F, 4V, 5F, 6V, 7V, 8F, 9F, 10V</div>
+      <div><span class="pt">III. Selección múltiple:</span> 1b, 2c, 3d, 4a, 5b, 6c, 7c, 8c, 9b, 10d</div>
+      <div><span class="pt">IV. Pareados:</span> 1H, 2C, 3I, 4F, 5D, 6B, 7J, 8A, 9G, 10E</div>
+    </div>
+
+    <div class="nota-doc">
+      <strong>Nota para el docente:</strong> esta ficha está basada en el contenido interactivo de la plataforma M.E.T.A.S «Misión Conversar en lengua estándar» (III Ciclo y Bachillerato; primer parcial, febrero y marzo). Cada tema lleva señalado su grado según la programación mensual de Español de 7.º a 9.º; el recuadro «Para Media» es para 10.º y 11.º. La sección «Ponte a Prueba» <strong>no es el examen</strong>: ensaya los mismos datos que la prueba de la plataforma (completar, verdadero o falso, selección múltiple y pareados) con otras preguntas, para que el alumno practique sin haber visto la hoja que se le va a evaluar. Los ejemplos de habla popular y familiar son ejemplos: puede cambiarlos por los de su comunidad. Para la evaluación final imprima la prueba desde la plataforma, que genera formas distintas con su pauta.
+    </div>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Conversar en lengua estándar · Hoja del Docente</span><span>Página 7</span></div>
+</section>
+
+</div>
+</body>
+</html>

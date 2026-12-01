@@ -6,11 +6,10 @@
    se edita a mano. La forma del bloque está en
    `_privado/PLANTILLA-FICHAS.md`.
 
-   ► TODAVÍA NO ESTÁ ARMADA, y es a propósito: la ficha impresa, su QR
-     (`img/qr-mision-n4-leer-para-investigar.png`) y el enlace desde la
-     misión se hacen cuando la misión entra al catálogo (tanda 4).
-     Mientras tanto las sondas la arman en la memoria y le exigen lo
-     mismo que a una armada.
+   ► ARMADA el 1 de diciembre de 2026, cuando la misión entró al
+     catálogo: `fichas/ficha-n4-leer-para-investigar.html`, con su QR (`img/qr-mision-n4-leer-para-investigar.png`), y la
+     misión la enlaza desde Recursos. Si se cambia este bloque, se
+     vuelve a armar y se miden sus hojas otra vez.
 
    ► La página de la misión NO carga este archivo: el alumno no lo
      descarga. Solo lo lee el armador.

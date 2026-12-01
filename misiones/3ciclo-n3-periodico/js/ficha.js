@@ -5,10 +5,10 @@
    `node _dev/arma-ficha.js 3ciclo-n3-periodico`; la ficha no se
    edita a mano. La forma del bloque está en `_privado/PLANTILLA-FICHAS.md`.
 
-   ► TODAVÍA NO ESTÁ ARMADA, y es a propósito: la ficha impresa, su QR
-     (`img/qr-mision-n3-periodico.png`) y el enlace desde la misión se
-     hacen cuando la misión entra al catálogo. Mientras tanto las sondas
-     la arman en la memoria y le exigen lo mismo que a una armada.
+   ► ARMADA el 1 de diciembre de 2026, cuando la misión entró al
+     catálogo: `fichas/ficha-n3-periodico.html`, con su QR (`img/qr-mision-n3-periodico.png`), y la
+     misión la enlaza desde Recursos. Si se cambia este bloque, se
+     vuelve a armar y se miden sus hojas otra vez.
 
    ► La página de la misión NO carga este archivo: el alumno no lo
      descarga. Solo lo lee el armador.

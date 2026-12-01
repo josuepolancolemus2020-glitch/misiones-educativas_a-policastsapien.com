@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ficha Didáctica · Misión El cuento</title>
+<meta name="robots" content="noindex">
+<!-- ⚠️ ESTA FICHA NO SE EDITA A MANO. La arma `node _dev/arma-ficha.js 3ciclo-n2-cuento` desde
+     misiones/3ciclo-n2-cuento/js/ficha.js y el CSS único de _dev/fichas-motor/ficha.css.
+     Una corrección hecha aquí se pierde en el siguiente armado. -->
+<style>
+  :root {
+    --materia: #b45309; --materia-osc: #78350f; --materia-claro: #fefce8;
+    --tinta: #1a2733; --gris: #5b6773; --linea: #ecdcc0;
+    --fondo: #f7f3ea; --par: #fdf9f0; --papel: #fffdf7; --pauta: #faf6ec; --sombra: rgba(180,83,9,.4);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 11pt; color: var(--tinta); background: var(--fondo); line-height: 1.42; }
+  .doc { max-width: 8.5in; margin: 0 auto; }
+
+  /* ─── PÁGINAS: bloques fijos con número, nada se corta ─── */
+  .pagina { background: #fff; padding: 0 0 34px; margin: 0 auto 14px; position: relative; min-height: 253mm; }
+  .pagina .contenido { padding: 26px 40px 0; }
+  .pag-pie {
+    position: absolute; bottom: 10px; left: 40px; right: 40px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 8.5pt; color: var(--gris); border-top: 1px solid var(--linea); padding-top: 5px;
+  }
+  .pag-pie b { color: var(--materia-osc); }
+
+  /* Línea de identificación a TODO lo ancho */
+  .idline { display: flex; align-items: flex-end; gap: 8px; font-size: 11pt; font-weight: 700; margin-bottom: 9px; }
+  .idline .raya { flex: 1; border-bottom: 1.3px solid var(--tinta); min-height: 1.15em; }
+  .idline .raya.corta { flex: 0 0 70px; }
+
+  /* Encabezado con QR */
+  .fh { display: flex; gap: 14px; border-left: 6px solid var(--materia); background: var(--materia-claro); border-radius: 8px; padding: 9px 14px; margin-bottom: 9px; align-items: center; }
+  .fh-txt { flex: 1; }
+  .fh .f-badge { font-size: 14pt; font-weight: 900; color: var(--materia-osc); }
+  .fh .f-meta { font-size: 9.5pt; margin-top: 3px; }
+  .fh .f-meta b { color: var(--materia-osc); }
+  .fh-qr { flex: 0 0 86px; text-align: center; }
+  .fh-qr img { width: 82px; height: 82px; background: #fff; border-radius: 8px; padding: 3px; border: 1px solid var(--linea); }
+  .fh-qr span { display: block; font-size: 6.8pt; color: var(--gris); line-height: 1.25; margin-top: 2px; }
+
+  h2 { font-size: 12pt; color: #fff; background: var(--materia); padding: 6px 12px; border-radius: 7px; margin: 8px 0 6px; }
+  h3 { font-size: 11pt; color: var(--materia-osc); margin: 9px 0 5px; }
+  p { font-size: 11pt; margin-bottom: 5px; text-align: justify; }
+  ul, ol { margin: 4px 0 6px 26px; font-size: 11pt; }
+  li { margin-bottom: 2px; }
+
+  /* Objetivos ENUMERADOS visibles */
+  ol.objetivos { list-style: decimal outside; margin-left: 26px; }
+  ol.objetivos li { margin-bottom: 3px; padding-left: 2px; }
+
+  .caja { border-radius: 8px; padding: 7px 12px; margin: 6px 0; font-size: 10.5pt; break-inside: avoid; }
+  .idea { background: #fff8e6; border: 1px solid #f0dca6; }
+  .idea b { color: #b07d00; }
+  .regla { background: var(--materia-claro); border: 1px solid var(--linea); }
+  .regla b { color: var(--materia-osc); }
+  .hn { background: #eef7ee; border: 1px solid #cfe6cf; }
+  .hn b { color: #1c7c43; }
+  .truco { background: #f3e8ff; border: 1px solid #ddc9f5; }
+  .truco b { color: #7c3aed; }
+
+  table { width: 100%; border-collapse: collapse; margin: 5px 0; font-size: 10pt; break-inside: avoid; }
+  th { background: var(--materia); color: #fff; text-align: left; padding: 3px 8px; font-size: 9.5pt; }
+  td { border: 1px solid var(--linea); padding: 2px 8px; vertical-align: top; }
+  tr:nth-child(even) td { background: var(--par); }
+  td.k { font-weight: 700; color: var(--materia-osc); white-space: nowrap; }
+
+  /* Ilustraciones (widgets de la misión) */
+  .ilus { border: 1.5px dashed var(--linea); border-radius: 9px; padding: 8px; margin: 7px 0; text-align: center; background: var(--papel); break-inside: avoid; }
+  .ilus-t { font-size: 9.5pt; font-weight: 700; color: var(--materia-osc); margin-bottom: 8px; }
+
+
+  /* Los 3 momentos de la estructura narrativa (chunking pedagógico) */
+  .pasos { display: flex; gap: 7px; margin: 9px 0; break-inside: avoid; }
+  .pasos > div { flex: 1; border: 1.5px solid var(--linea); border-radius: 9px; padding: 8px 9px; font-size: 9pt; background: var(--papel); text-align: center; }
+  .pasos .pn { display: inline-block; width: 22px; height: 22px; border-radius: 50%; background: var(--materia); color: #fff; font-weight: 900; line-height: 22px; font-size: 10.5pt; margin-bottom: 4px; }
+  .pasos b { display: block; color: var(--materia-osc); font-size: 9.5pt; margin-bottom: 2px; }
+
+  .tri { display: flex; gap: 7px; margin: 6px 0; break-inside: avoid; }
+  .tri > div { flex: 1; border-radius: 8px; padding: 7px 10px; font-size: 9.5pt; }
+  .tri b { display: block; font-size: 10pt; margin-bottom: 2px; }
+
+  /* Actividades */
+  .acts h3 { border-bottom: 2px solid var(--materia-claro); padding-bottom: 3px; }
+  .acts .val { font-size: 8.5pt; font-weight: 400; color: var(--gris); }
+  .acts ol { margin-left: 24px; }
+  .acts ol li { margin-bottom: 5px; padding-left: 3px; }
+  /* Números de ítem DIFERENCIADOS (paratexto): en negrita y del color de la materia */
+  .acts ol li::marker { font-weight: 800; color: var(--materia); }
+  .linea-resp { display: inline-block; min-width: 95px; border-bottom: 1px solid #9aa7b5; }
+
+  /* ─── Selección múltiple con jerarquía clara ───
+     número en cuadrito de color · pregunta en negrita · letras SIN círculo
+     impreso (el niño debe poder ENCERRARLAS y que su trazo se vea) */
+  .preg { padding: 4px 0; border-bottom: 1px dashed var(--linea); break-inside: avoid; }
+  .preg:last-child { border-bottom: none; }
+  .preg-q { font-weight: 700; color: var(--tinta); margin-bottom: 3px; display: flex; gap: 8px; align-items: baseline; }
+  .preg-n {
+    display: inline-block; flex: 0 0 22px; width: 22px; height: 22px;
+    background: var(--materia); color: #fff; border-radius: 6px;
+    text-align: center; line-height: 22px; font-size: 10.5pt; font-weight: 900;
+  }
+  .preg-ops { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 16px; padding-left: 30px; }
+  .preg-ops .op { font-size: 10pt; font-weight: 400; color: var(--tinta); display: flex; align-items: baseline; gap: 7px; }
+  .preg-ops .op i {
+    font-style: normal; flex: 0 0 auto;
+    font-size: 10.5pt; font-weight: 800; color: var(--materia-osc);
+  }
+  .preg-ops .op i::after { content: ')'; }
+  .preg-ops .op.full { grid-column: 1 / -1; }
+
+  .felic { background: linear-gradient(180deg, var(--materia-claro), #fff); border: 1px solid var(--linea); border-radius: 9px; padding: 9px 14px; margin: 8px 0; break-inside: avoid; font-size: 10.5pt; }
+  .felic b { color: var(--materia-osc); }
+
+  /* Rúbrica compacta */
+  table.rubrica td { padding: 3px 7px; font-size: 9.5pt; }
+  table.rubrica td.lg { white-space: nowrap; }
+
+  .pauta { background: var(--pauta); border: 1px solid var(--linea); border-radius: 9px; padding: 10px 15px; margin-top: 8px; font-size: 10.5pt; break-inside: avoid; }
+  .pauta .pt { font-weight: 800; color: var(--materia-osc); }
+  .pauta > div { margin-bottom: 4px; }
+  .nota-doc { font-size: 10pt; color: var(--gris); border-top: 1.5px solid var(--linea); margin-top: 11px; padding-top: 7px; text-align: justify; }
+
+  .imprimir-btn { position: fixed; right: 18px; bottom: 18px; z-index: 5; border: none; cursor: pointer; padding: 13px 20px; border-radius: 999px; font-size: 0.95rem; font-weight: 800; color: #fff; background: var(--materia); box-shadow: 0 6px 16px var(--sombra); font-family: Arial, sans-serif; }
+  .imprimir-btn:active { transform: scale(.97); }
+
+  @page { size: letter; margin: 11mm 11mm; }
+  @media print {
+    body { background: #fff; }
+    .doc { max-width: none; }
+    .pagina { margin: 0; page-break-after: always; min-height: 253mm; padding-bottom: 22px; }
+    .pagina:last-child { page-break-after: auto; }
+    .pagina .contenido { padding: 0 2px; }
+    .pag-pie { left: 2px; right: 2px; bottom: 0; }
+    .imprimir-btn { display: none; }
+    h2, th, .fh, .caja, .tri > div, .ilus, .felic, .pauta, .pasos > div, .pasos .pn
+      { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
+  /* ─── Lo propio de esta ficha ─── */
+  /* Dos textos, uno al lado del otro */
+  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; text-align: left; }
+  .dos > div { border-radius: 8px; padding: 7px 10px; font-size: 9.5pt; border: 1.5px solid var(--linea); background: #fff; }
+  .dos b { display: block; font-size: 9.5pt; margin-bottom: 2px; color: var(--materia-osc); }
+  /* El cuento que se lee entero: cada parte lleva su rótulo escrito */
+  .cuento { border: 1.5px solid var(--linea); border-left: 6px solid var(--materia); border-radius: 4px 9px 9px 4px; padding: 6px 12px; margin: 6px 0; font-size: 10pt; background: #fff; break-inside: avoid; }
+  .cuento .ct { font-weight: 700; font-size: 11pt; color: var(--materia-osc); }
+  .cuento .cn { font-size: 8.5pt; font-style: italic; margin-bottom: 3px; }
+  .cuento p { margin: 3px 0; }
+  .cuento .rot { font-weight: 700; font-size: 8.5pt; letter-spacing: .04em; color: var(--materia-osc); border: 1.5px solid var(--materia); border-radius: 5px; padding: 0 5px; margin-right: 4px; }
+  /* El recuadro de Media */
+  .media { border: 1.5px solid var(--materia); border-radius: 9px; padding: 7px 12px; margin: 6px 0; font-size: 10pt; background: var(--papel); break-inside: avoid; }
+  .media b { color: var(--materia-osc); }
+  /* El cuento de los pareados */
+  .historia { background: var(--papel); border: 1.5px dashed var(--linea); border-radius: 9px; padding: 7px 12px; margin: 6px 0; font-size: 10.5pt; break-inside: avoid; }
+  .historia b { color: var(--materia-osc); }
+  @media print { .dos > div, .cuento, .cuento .rot, .media, .historia { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+</style>
+</head>
+<body>
+<button class="imprimir-btn" onclick="window.print()">🖨️ Imprimir la ficha</button>
+
+<div class="doc">
+
+<!-- ═══════════ PÁGINA 1 ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <div class="idline"><span>Nombre:</span><span class="raya"></span><span>N.º-Lista:</span><span class="raya corta"></span></div>
+
+    <div class="fh">
+      <div class="fh-txt">
+        <div class="f-badge">📄 Ficha Didáctica: Misión El cuento</div>
+        <div class="f-meta"><b>Asignatura:</b> Español &nbsp;·&nbsp; <b>Nivel:</b> III Ciclo y Bachillerato</div>
+        <div class="f-meta"><b>Tema:</b> El cuento de tradición oral y el cuento de autor, las tres partes del cuento, los personajes y el ambiente, la lectura como transmisión de cultura, el punto de vista (quién narra), la biografía y cómo escribir un cuento</div>
+      </div>
+      <div class="fh-qr">
+        <img src="../img/qr-mision-n2-cuento.png" alt="QR de la misión">
+        <span>📷 Juega la misión en tu teléfono</span>
+      </div>
+    </div>
+
+    <h2>🎯 Objetivos de Aprendizaje</h2>
+
+    <ol class="objetivos">
+      <li>Reconocer un <strong>cuento de tradición oral</strong> y distinguirlo de un <strong>cuento de autor</strong>.</li>
+      <li>Identificar las tres partes de un cuento: <strong>inicio</strong>, <strong>desarrollo</strong> y <strong>cierre</strong>.</li>
+      <li>Describir a un <strong>personaje</strong> por fuera y por dentro, y reconocer el <strong>ambiente</strong>.</li>
+      <li>Saber <strong>quién narra</strong> un cuento y qué sabe ese narrador.</li>
+      <li>Reconocer una <strong>biografía</strong>, escribir un cuento por pasos y valorar la <strong>lectura</strong> como herencia de un pueblo.</li>
+    </ol>
+
+    <h2>🗣️ 1. La tradición oral y el cuento</h2>
+
+    <p>La <strong>tradición oral</strong> es todo lo que un pueblo se pasa <strong>de boca en boca</strong>, de una generación a otra, sin escribirlo. Un <strong>cuento</strong> es una narración <strong>corta</strong> e <strong>inventada</strong>, con pocos personajes. Quien lo cuenta es el narrador; quien lo recibe escuchando es el <strong>oyente</strong>, y quien lo recibe leyendo, el <strong>lector</strong>.</p>
+
+    <table>
+      <tr><th></th><th>De dónde viene</th><th>Cómo es</th></tr>
+      <tr><td class="k">🗣️ Cuento de tradición oral</td><td>Nadie sabe quién lo inventó: es ANÓNIMO. Se aprende escuchando.</td><td>Cada quien lo cuenta con sus palabras: tiene VARIAS VERSIONES.</td></tr>
+      <tr><td class="k">✍️ Cuento de autor</td><td>Lo escribió y lo firmó una persona: su AUTOR o su autora. Se aprende leyendo.</td><td>Su texto NO CAMBIA, porque está escrito.</td></tr>
+    </table>
+
+    <table>
+      <tr><th>En Honduras se cuenta…</th><th>Lo que dicen de él</th></tr>
+      <tr><td class="k">🐕 El Cadejo</td><td>Un perro que se aparece de noche en los caminos. El blanco acompaña al caminante; el negro lo asusta.</td></tr>
+      <tr><td class="k">👻 La Sucia</td><td>Una mujer de blanco que se aparece de noche junto a los ríos y las quebradas.</td></tr>
+      <tr><td class="k">👣 El Sisimite</td><td>Un ser peludo de la montaña. Dicen que tiene los pies al revés.</td></tr>
+    </table>
+
+    <div class="caja idea">💡 <b>Es literatura, no una noticia.</b> Un cuento de tradición oral no vale por si pasó de verdad. Y si en tu casa lo cuentan distinto, esa versión también vale. En la biblioteca de tu centro hay, además, cuentos escritos por autores de Honduras.</div>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · El cuento</span><span>Página 1</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 2 ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <h2 style="margin-top:0;">🧱 2. Las tres partes del cuento</h2>
+
+    <div class="cuento">
+        <div class="ct">El arriero y los dos perros</div>
+        <div class="cn">Cuento de la tradición oral de Honduras (el del Cadejo). Esta versión se escribió para la misión: en tu casa quizá lo cuentan distinto.</div>
+        <p><span class="rot">INICIO</span>Cuentan que don Chema era arriero. Era un hombre flaco, de bigote blanco, callado y muy trabajador. Una tarde volvía de vender frijoles y la noche lo agarró en el camino viejo, solo con su mula.</p>
+        <p><span class="rot">DESARROLLO</span>De pronto, la mula se paró en seco. Entre los pinos brillaban dos ojos rojos: era un perro negro, enorme, que arrastraba una cadena. Don Chema quiso correr y las piernas no le obedecieron. Entonces salió del monte un perro blanco y se plantó entre él y el animal negro. Los dos perros se gruñeron largo rato.</p>
+        <p><span class="rot">CIERRE</span>Al fin, el negro retrocedió y se perdió en la oscuridad. El perro blanco caminó junto a la mula hasta el pueblo. Cuando don Chema se volvió para darle las gracias, ya no estaba. Desde esa noche, dicen, el arriero dejaba un guacal de agua en la cerca, por si el perro blanco volvía a pasar.</p>
+      </div>
+
+    <table>
+      <tr><th>Parte</th><th>Qué pasa</th><th>También se llama</th><th>Palabras que avisan</th></tr>
+      <tr><td class="k">1. Inicio</td><td>Se presenta a los personajes y se dice dónde y cuándo.</td><td>Planteamiento</td><td>«Había una vez», «Cuentan que»</td></tr>
+      <tr><td class="k">2. Desarrollo</td><td>Aparece un problema y los personajes lo enfrentan.</td><td>Nudo</td><td>«De pronto», «entonces», «después»</td></tr>
+      <tr><td class="k">3. Cierre</td><td>El problema se resuelve y la historia termina.</td><td>Desenlace</td><td>«Desde ese día», «y colorín colorado, este cuento se ha acabado»</td></tr>
+    </table>
+
+    <p>El <strong>tema</strong> de un cuento es el asunto del que trata. El de este: la ayuda que llega cuando menos se espera.</p>
+
+    <h2>👤 3. Los personajes y el ambiente</h2>
+
+    <p>Los <strong>personajes</strong> son los seres que actúan en el cuento: personas, animales o seres imaginarios. El <strong>principal</strong>, o <strong>protagonista</strong>, vive la historia de principio a fin (don Chema); los <strong>secundarios</strong> lo acompañan (la mula, los perros). El <strong>ambiente</strong> es el lugar y el tiempo: «el camino viejo, de noche». Lo que los personajes se dicen es el <strong>diálogo</strong>.</p>
+
+    <table>
+      <tr><th></th><th>Qué hace</th><th>Ejemplo</th></tr>
+      <tr><td class="k">👀 Describir por fuera</td><td>Dice lo que SE VE del personaje.</td><td>«Era un hombre flaco, de bigote blanco».</td></tr>
+      <tr><td class="k">💭 Describir por dentro</td><td>Dice su MANERA DE SER.</td><td>«Era callado y muy trabajador».</td></tr>
+      <tr><td class="k">🏃 Narrar</td><td>Cuenta un HECHO: algo pasa.</td><td>«La mula se paró en seco».</td></tr>
+    </table>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · El cuento</span><span>Página 2</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 3 ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <h2 style="margin-top:0;">🌎 4. Leer también es heredar</h2>
+
+    <p>Cuando un pueblo cuenta sus historias, les pasa a los más jóvenes <strong>lo que sabe, lo que cree, sus costumbres y su manera de hablar</strong>: su <strong>cultura</strong>. Mientras el cuento solo se cuenta, llega hasta donde llega la voz. Cuando alguien lo <strong>escribe</strong>, lo puede leer quien vive lejos y quien nacerá muchos años después.</p>
+
+    <div class="caja regla">⚡ <b>Por eso se dice</b> que la lectura es un medio de comunicación y de <strong>transmisión de la cultura de los pueblos</strong>. Si lees un cuento de tu tierra, recibes una herencia; si lees uno de otro país, conoces a un pueblo en el que nunca has estado.</div>
+
+    <h2>🎥 5. ¿Quién narra? El punto de vista</h2>
+
+    <p>El <strong>narrador</strong> es la <strong>voz que cuenta</strong> el cuento. No es lo mismo que el autor: el autor escribe; el narrador es la voz que el autor eligió. Según quién narra, el lector se entera de unas cosas y de otras no.</p>
+
+    <table>
+      <tr><th>Narrador</th><th>Persona</th><th>Qué sabe</th><th>Ejemplo</th></tr>
+      <tr><td class="k">🙋 El protagonista</td><td>Primera («yo»)</td><td>Lo que él mismo vio, pensó y sintió.</td><td>«Yo quise correr y las piernas no me obedecieron».</td></tr>
+      <tr><td class="k">👀 Un testigo</td><td>Primera («yo vi»)</td><td>Lo que vio y oyó que le pasaba a otro.</td><td>«Desde la pulpería vi pasar al arriero, pálido».</td></tr>
+      <tr><td class="k">📷 Narrador objetivo</td><td>Tercera («él», «ella»)</td><td>Solo lo que se ve y se oye, como una cámara.</td><td>«El hombre se detuvo. No se movió».</td></tr>
+      <tr><td class="k">🌟 Narrador omnisciente</td><td>Tercera («él», «ella»)</td><td>Todo: hasta lo que cada uno piensa y siente.</td><td>«Don Chema quiso correr, pero pensó en su mula».</td></tr>
+    </table>
+
+    <div class="caja truco">🧠 <b>Ojo:</b> no cambies de narrador a medio cuento. Si empezaste con «yo», sigue con «yo» hasta el final.</div>
+
+    <div class="caja hn">🇭🇳 <b>En el Himno Nacional:</b> «India virgen y hermosa <strong>dormías</strong>». La voz no habla <em>de</em> Honduras: le habla <em>a</em> ella, de «tú». Eso es la segunda persona.</div>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · El cuento</span><span>Página 3</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 4 ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <h2 style="margin-top:0;">📜 6. La biografía</h2>
+
+    <p>Una <strong>biografía</strong> cuenta <strong>la vida de una persona real</strong>. Los hechos <strong>se averiguan</strong>, no se inventan. La escribe <strong>otra persona</strong>, por eso va en tercera persona; sigue <strong>el orden de una vida</strong>, con fechas y lugares, y describe cómo era la persona. Puede ser de alguien que ya murió o de alguien que vive. Si una persona escribe su propia vida, el texto es una <strong>autobiografía</strong>.</p>
+
+    <div class="cuento">
+        <div class="ct">Francisco Morazán</div>
+        <div class="cn">Biografía corta, escrita para la misión con datos comprobados.</div>
+        <p>Francisco Morazán nació en Tegucigalpa el 3 de octubre de 1792. Llegó a ser presidente de la República Federal de Centro América, que unía a Guatemala, El Salvador, Honduras, Nicaragua y Costa Rica. Impulsó la educación pública y peleó hasta el final por mantener unidas a las cinco naciones. Murió el 15 de septiembre de 1842.</p>
+      </div>
+
+    <div class="caja idea">➗ <b>La línea de tiempo</b> es una raya con fechas que ordena los hechos de una vida. Con ella se sacan cuentas. Para saber cuántos años hay entre dos fechas, se resta: si una maestra nació en 1950 y empezó a dar clases en 1972, entre un año y otro hay 22 años (el ejemplo es inventado).</div>
+
+    <h2>✍️ 7. Escribe y cuenta tu cuento</h2>
+
+    <table>
+      <tr><th>Paso</th><th>Qué haces</th></tr>
+      <tr><td class="k">1. Planear</td><td>Decides los personajes, el lugar y el problema. Y decides quién narra.</td></tr>
+      <tr><td class="k">2. Borrador</td><td>Escribes un texto de prueba, con inicio, desarrollo y cierre, sin miedo a tachar.</td></tr>
+      <tr><td class="k">3. Revisión</td><td>Lo lees para corregirlo: ¿se entiende?, ¿el problema se resuelve?, ¿cambiaste de narrador?</td></tr>
+      <tr><td class="k">4. Versión final</td><td>Lo pasas en limpio y le pones un título, que se escribe arriba del texto.</td></tr>
+    </table>
+
+    <div class="caja regla">⚡ <b>Si lo cuentas en voz alta:</b> sé breve, mantén el <strong>hilo</strong> de la historia sin saltar de un asunto a otro, y haz <strong>pausas</strong> en los momentos de suspenso. Y cuando narre otro, escucha sin interrumpir.</div>
+
+    <div class="media">🎓 <b>Para Media:</b> el programa de 10.º estudia cómo se organizan los textos <strong>narrativos, descriptivos, argumentativos y expositivos</strong>, y el de 11.º, los <strong>géneros narrativos</strong>. Aquí solo van los nombres.</div>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · El cuento</span><span>Página 4</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 5 ═══════════ -->
+<section class="pagina">
+  <div class="contenido acts">
+
+    <h2>✍️ 8. ¡Ponte a Prueba! Actividades</h2>
+
+    <h3>I. Completa los espacios <span class="val">(Valor: 10 puntos c/u)</span></h3>
+
+    <ol>
+      <li>Abuelos, padres e hijos no nacieron en la misma época: cada grupo es una <span class="linea-resp"></span> distinta de la familia.</li>
+      <li>El nudo de un cuento se desata en su última parte. Por eso el cierre tiene otro nombre, que viene de «desenlazar»: el <span class="linea-resp"></span>.</li>
+      <li>En el cuento del arriero y los dos perros, el personaje principal es don Chema. Dicho con otra palabra, don Chema es el <span class="linea-resp"></span> del cuento.</li>
+      <li>«Nosotros subimos a la escuela con lo puesto». Como el narrador dice «nosotros», narra en <span class="linea-resp"></span> persona.</li>
+      <li>Francisco Morazán nació en 1792 y José Trinidad Cabañas, en 1805. Entre un nacimiento y otro pasaron <span class="linea-resp"></span> años.</li>
+      <li>La palabra que significa «sin nombre de autor» es <span class="linea-resp"></span>: así es el cuento de la Sucia.</li>
+      <li>Cambia de narrador. «Yo abrí la ventana» se convierte en «Él <span class="linea-resp"></span> la ventana».</li>
+      <li>Wilmer escribió su cuento a lápiz, con tachones, para corregirlo después. Todavía no es la versión final: es el <span class="linea-resp"></span>.</li>
+      <li>En el cuento del arriero, la mula y los dos perros acompañan a don Chema, pero la historia no es de ellos: son personajes <span class="linea-resp"></span>.</li>
+      <li>«Desde la pulpería vi pasar al arriero, pálido». Quien narra no es el arriero: solo lo vio. Es un narrador <span class="linea-resp"></span>.</li>
+    </ol>
+
+    <h3>II. Verdadero o Falso <span class="val">(Valor: 10 puntos c/u)</span></h3>
+
+    <ol>
+      <li>____ Quien lee cuentos de otros pueblos se queda sin saber cómo se vive allá.</li>
+      <li>____ Hay cuentos de tradición oral que nadie ha escrito todavía.</li>
+      <li>____ Dos personas pueden contar el mismo cuento de tradición oral con detalles distintos, y ninguna miente.</li>
+      <li>____ El problema de un cuento aparece en el cierre, cuando ya todo terminó.</li>
+      <li>____ Si un cuento lo narra un niño de siete años, es que lo escribió un niño de siete años.</li>
+      <li>____ Con decir que un personaje es «alto y moreno» ya sabemos cómo es por dentro.</li>
+      <li>____ Un personaje que narra con «yo» sabe lo que él mismo piensa, pero lo que piensan los demás solo puede suponerlo.</li>
+      <li>____ Un cuento no deja de ser un buen cuento porque lo que narra nunca haya pasado.</li>
+      <li>____ Si Keyla cuenta por escrito la vida de su madrina, ese texto es una biografía.</li>
+      <li>____ En Honduras no hay más cuentos que los de tradición oral: ningún escritor del país ha escrito uno.</li>
+    </ol>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · El cuento</span><span>Página 5</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 6 ═══════════ -->
+<section class="pagina">
+  <div class="contenido acts">
+
+    <h3>III. Selección múltiple <span class="val">(Valor: 10 puntos c/u)</span>. Rellena el círculo de la letra de la respuesta correcta.</h3>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">1</span>En el cuento del arriero aparecen las mulas, el guacal y los caminos de antes. ¿Qué recibe quien lo lee hoy?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> El nombre de quien inventó el cuento</span>
+        <span class="op"><i>b</i> Algo de las costumbres de su gente</span>
+        <span class="op"><i>c</i> Una prueba de que el perro existe</span>
+        <span class="op"><i>d</i> La noticia de lo que pasó ayer en el pueblo</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">2</span>¿Cuál de estas personas está contando un cuento de tradición oral?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> Un señor que lee el periódico en voz alta</span>
+        <span class="op"><i>b</i> Un tío que repite lo que le contaba su papá</span>
+        <span class="op"><i>c</i> Una alumna que copia un poema del libro</span>
+        <span class="op"><i>d</i> Un locutor que lee los anuncios de la radio</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">3</span>En un cuento, ¿qué parte va entre el inicio y el cierre?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> El título</span>
+        <span class="op"><i>b</i> El planteamiento</span>
+        <span class="op"><i>c</i> El desarrollo</span>
+        <span class="op"><i>d</i> El punto de vista</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">4</span>«Yo me escondí debajo de la cama y cerré los ojos». ¿Quién cuenta lo que pasó?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> Alguien que lo supo después</span>
+        <span class="op"><i>b</i> Una vecina que lo vio por la ventana</span>
+        <span class="op"><i>c</i> El dueño de la casa de al lado</span>
+        <span class="op"><i>d</i> El personaje que se escondió</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">5</span>¿Cuál de estas palabras habla de la manera de ser de un personaje?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> paciente</span>
+        <span class="op"><i>b</i> bigotudo</span>
+        <span class="op"><i>c</i> moreno</span>
+        <span class="op"><i>d</i> delgado</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">6</span>¿Con cuál de estas oraciones empezarías un cuento?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> «Y así terminó el largo viaje de los tres hermanos»</span>
+        <span class="op"><i>b</i> «Entonces el puente empezó a crujir»</span>
+        <span class="op"><i>c</i> «Hace muchos años vivía en Olancho un herrero»</span>
+        <span class="op"><i>d</i> «Por eso nadie volvió a entrar en la cueva»</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">7</span>Una alumna quiere que la biografía que prepara sea de fiar. ¿Qué le sirve más?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> Preguntar fechas y lugares a su gente</span>
+        <span class="op"><i>b</i> Agregarle una hazaña para que emocione</span>
+        <span class="op"><i>c</i> Contarla como un cuento de espantos</span>
+        <span class="op"><i>d</i> Escribirla sin decir de quién es</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">8</span>¿Cuál de estas oraciones describe, en vez de contar un hecho?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> «La abuela encendió una vela»</span>
+        <span class="op"><i>b</i> «El río se llevó el puente»</span>
+        <span class="op"><i>c</i> «Toño corrió hasta su casa»</span>
+        <span class="op"><i>d</i> «La casa era de adobe y teja»</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">9</span>Al escribir un cuento, ¿con qué paso se empieza?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> Pasarlo en limpio</span>
+        <span class="op"><i>b</i> Planear lo que va a pasar</span>
+        <span class="op"><i>c</i> Corregir las faltas de ortografía</span>
+        <span class="op"><i>d</i> Ponerle el título</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">10</span>«Marta callaba, pero se moría de ganas de contarlo; su mamá, mientras tanto, ya lo sospechaba». ¿En qué palabras se nota que este narrador lo sabe todo?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> «Marta callaba» y «su mamá, mientras tanto»</span>
+        <span class="op"><i>b</i> «callaba» y «contarlo»</span>
+        <span class="op"><i>c</i> «se moría de ganas» y «lo sospechaba»</span>
+        <span class="op"><i>d</i> «Marta» y «su mamá»</span>
+      </div>
+    </div>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · El cuento</span><span>Página 6</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 7 ═══════════ -->
+<section class="pagina">
+  <div class="contenido acts">
+
+    <h3>IV. Relaciona (Pareados) <span class="val">(Valor: 10 puntos c/u)</span>. Escribe en la línea la letra de la Columna B que corresponde.</h3>
+
+    <div class="historia"><b>Lee este cuento corto</b> (el cuento y su autora son inventados): «<em>La máquina de coser</em>, por Rosa Mejía. Había una costurera llamada doña Lola. Era bajita y de trenzas largas. Vivía en el barrio El Centro, y todo pasó una noche de mayo. De pronto, su máquina empezó a coser sola. Doña Lola corrió a destrabar la ventana y el ruido paró. Desde esa noche, cose con la ventana de par en par». <b>Al pie del cuento dice:</b> «Rosa Mejía nació en La Esperanza y escribe desde los nueve años».</div>
+
+    <table>
+      <tr><th style="width:24%;">Columna A</th><th>Columna B: lo que dice el cuento</th></tr>
+      <tr><td>1. ____ El inicio</td><td>A. Se dice «cose» y no «coso»</td></tr>
+      <tr><td>2. ____ El cierre</td><td>B. Cómo es ella: «bajita y de trenzas largas»</td></tr>
+      <tr><td>3. ____ El personaje</td><td>C. «nació en La Esperanza y escribe desde los nueve años»</td></tr>
+      <tr><td>4. ____ El narrador</td><td>D. La oración con que empieza: «Había una costurera…»</td></tr>
+      <tr><td>5. ____ La biografía</td><td>E. «el barrio El Centro», «una noche de mayo»</td></tr>
+      <tr><td>6. ____ La descripción</td><td>F. La oración con que termina: «Desde esa noche…»</td></tr>
+      <tr><td>7. ____ La narración</td><td>G. Doña Lola, a quien le pasa la historia</td></tr>
+      <tr><td>8. ____ El ambiente</td><td>H. «por Rosa Mejía»</td></tr>
+      <tr><td>9. ____ La tercera persona</td><td>I. Un hecho: «su máquina empezó a coser sola»</td></tr>
+      <tr><td>10. ____ El autor</td><td>J. No es Rosa Mejía ni doña Lola: es quien lo cuenta</td></tr>
+    </table>
+
+    <div class="felic">
+      🏅 <b>¡Felicidades! Has completado la Misión El cuento.</b> Ahora sabes de dónde vienen los cuentos que se cuentan en tu casa y por qué cada quien los cuenta a su manera. Sabes partir un cuento en su inicio, su desarrollo y su cierre, describir a un personaje por fuera y por dentro, y reconocer quién narra y qué sabe. Sabes que una biografía no se inventa, y que quien lee recibe la herencia de un pueblo. Ya puedes escribir tu propio cuento, y contarlo.
+    </div>
+
+    <h2>📏 Rúbrica de Evaluación</h2>
+
+    <table class="rubrica">
+      <tr><th>Actividad</th><th>Lugar</th><th>Valor</th><th>Nota obtenida</th><th>Observación</th></tr>
+      <tr><td>Copió los contenidos de este material en su cuaderno de Español.</td><td class="lg">Tarea en el hogar</td><td>100</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>Resolvió la sección «Ponte a Prueba» directamente en esta ficha.</td><td class="lg">Tarea en el aula, un día antes del examen</td><td>100</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>Escribió el cuento que le contaron en su casa, con sus tres partes, y anotó quién se lo contó.</td><td class="lg">Tarea en el hogar</td><td>100</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>Prueba impresa realizada en el aula.</td><td class="lg">Evaluación en el aula</td><td>100</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td colspan="3" style="text-align:right;font-weight:700;">Promedio nota final →</td><td colspan="2">&nbsp; %</td></tr>
+    </table>
+
+    <p style="font-size:9pt;color:var(--gris);">Recuerde que ya aprendió a sacar el promedio: sume el total del valor obtenido y divídalo entre cuatro. El resultado será su nota final. Perderá puntos si no completa el trabajo, si su letra no es legible o si escribe con faltas de ortografía.</p>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · El cuento</span><span>Página 7</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 8 · HOJA SUELTA DEL DOCENTE ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <h2>✅ Pauta de Respuestas · Hoja del Docente</h2>
+
+    <p style="font-size:10pt;color:var(--gris);">Esta hoja se imprime <strong>suelta</strong>: es solo para el docente o para la autoevaluación guiada.</p>
+
+    <div class="pauta">
+      <div><span class="pt">I. Completar:</span> 1. generación &nbsp; 2. desenlace &nbsp; 3. protagonista &nbsp; 4. primera &nbsp; 5. 13 &nbsp; 6. anónimo &nbsp; 7. abrió &nbsp; 8. borrador &nbsp; 9. secundarios &nbsp; 10. testigo</div>
+      <div><span class="pt">II. Verdadero o Falso:</span> 1F, 2V, 3V, 4F, 5F, 6F, 7V, 8V, 9V, 10F</div>
+      <div><span class="pt">III. Selección múltiple:</span> 1b, 2b, 3c, 4d, 5a, 6c, 7a, 8d, 9b, 10c</div>
+      <div><span class="pt">IV. Pareados:</span> 1D, 2F, 3G, 4J, 5C, 6B, 7I, 8E, 9A, 10H</div>
+    </div>
+
+    <div class="nota-doc">
+      <strong>Nota para el docente:</strong> esta ficha está basada en el contenido interactivo de la plataforma M.E.T.A.S «Misión El cuento» (III Ciclo y Bachillerato; primer parcial, febrero y marzo). La misión cubre los tres grados del ciclo y los temas no llevan etiqueta de grado, para que la hoja sirva de 7.º a 9.º. Según la programación mensual de Español: el cuento de tradición oral va en 7.º y en 9.º; la descripción de personajes y la escritura de un cuento (borrador, revisión y versión final), en 7.º; el esquema de inicio, desarrollo y cierre, el cuento en Honduras y de autores nacionales, la biografía y la lectura como transmisión de cultura, en 8.º; el punto de vista (quién narra), en 9.º. El recuadro «Para Media» es para 10.º y 11.º. <strong>Sobre los textos:</strong> «El arriero y los dos perros» es una versión propia del cuento del Cadejo, escrita para la misión, y lo que se dice de la Sucia y del Sisimite es lo que se cuenta comúnmente; no son cita de ningún libro, y si en su comunidad se cuentan de otra manera conviene usar esa versión. La ficha no trae ningún cuento de autor: para el «cuento de autores nacionales» lleve al aula uno de la biblioteca de su centro. La leyenda como género y los nombres «prosopografía» y «etopeya» no se tratan aquí, porque la programación los pone en abril. Las definiciones son redacción de la plataforma (la programación nombra estos temas sin definirlos). La sección «Ponte a Prueba» <strong>no es el examen</strong>: ensaya los mismos datos que la prueba de la plataforma (completar, verdadero o falso, selección múltiple y pareados) con otras preguntas, para que el alumno practique sin haber visto la hoja que se le va a evaluar. Para la evaluación final imprima la prueba desde la plataforma, que genera formas distintas con su pauta.
+    </div>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · El cuento · Hoja del Docente</span><span>Página 8</span></div>
+</section>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ficha Didáctica · Misión Leer para investigar</title>
+<meta name="robots" content="noindex">
+<!-- ⚠️ ESTA FICHA NO SE EDITA A MANO. La arma `node _dev/arma-ficha.js 3ciclo-n4-leer-para-investigar` desde
+     misiones/3ciclo-n4-leer-para-investigar/js/ficha.js y el CSS único de _dev/fichas-motor/ficha.css.
+     Una corrección hecha aquí se pierde en el siguiente armado. -->
+<style>
+  :root {
+    --materia: #b45309; --materia-osc: #78350f; --materia-claro: #fefce8;
+    --tinta: #1a2733; --gris: #5b6773; --linea: #ecdcc0;
+    --fondo: #f7f3ea; --par: #fdf9f0; --papel: #fffdf7; --pauta: #faf6ec; --sombra: rgba(180,83,9,.4);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 11pt; color: var(--tinta); background: var(--fondo); line-height: 1.42; }
+  .doc { max-width: 8.5in; margin: 0 auto; }
+
+  /* ─── PÁGINAS: bloques fijos con número, nada se corta ─── */
+  .pagina { background: #fff; padding: 0 0 34px; margin: 0 auto 14px; position: relative; min-height: 253mm; }
+  .pagina .contenido { padding: 26px 40px 0; }
+  .pag-pie {
+    position: absolute; bottom: 10px; left: 40px; right: 40px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 8.5pt; color: var(--gris); border-top: 1px solid var(--linea); padding-top: 5px;
+  }
+  .pag-pie b { color: var(--materia-osc); }
+
+  /* Línea de identificación a TODO lo ancho */
+  .idline { display: flex; align-items: flex-end; gap: 8px; font-size: 11pt; font-weight: 700; margin-bottom: 9px; }
+  .idline .raya { flex: 1; border-bottom: 1.3px solid var(--tinta); min-height: 1.15em; }
+  .idline .raya.corta { flex: 0 0 70px; }
+
+  /* Encabezado con QR */
+  .fh { display: flex; gap: 14px; border-left: 6px solid var(--materia); background: var(--materia-claro); border-radius: 8px; padding: 9px 14px; margin-bottom: 9px; align-items: center; }
+  .fh-txt { flex: 1; }
+  .fh .f-badge { font-size: 14pt; font-weight: 900; color: var(--materia-osc); }
+  .fh .f-meta { font-size: 9.5pt; margin-top: 3px; }
+  .fh .f-meta b { color: var(--materia-osc); }
+  .fh-qr { flex: 0 0 86px; text-align: center; }
+  .fh-qr img { width: 82px; height: 82px; background: #fff; border-radius: 8px; padding: 3px; border: 1px solid var(--linea); }
+  .fh-qr span { display: block; font-size: 6.8pt; color: var(--gris); line-height: 1.25; margin-top: 2px; }
+
+  h2 { font-size: 12pt; color: #fff; background: var(--materia); padding: 6px 12px; border-radius: 7px; margin: 8px 0 6px; }
+  h3 { font-size: 11pt; color: var(--materia-osc); margin: 9px 0 5px; }
+  p { font-size: 11pt; margin-bottom: 5px; text-align: justify; }
+  ul, ol { margin: 4px 0 6px 26px; font-size: 11pt; }
+  li { margin-bottom: 2px; }
+
+  /* Objetivos ENUMERADOS visibles */
+  ol.objetivos { list-style: decimal outside; margin-left: 26px; }
+  ol.objetivos li { margin-bottom: 3px; padding-left: 2px; }
+
+  .caja { border-radius: 8px; padding: 7px 12px; margin: 6px 0; font-size: 10.5pt; break-inside: avoid; }
+  .idea { background: #fff8e6; border: 1px solid #f0dca6; }
+  .idea b { color: #b07d00; }
+  .regla { background: var(--materia-claro); border: 1px solid var(--linea); }
+  .regla b { color: var(--materia-osc); }
+  .hn { background: #eef7ee; border: 1px solid #cfe6cf; }
+  .hn b { color: #1c7c43; }
+  .truco { background: #f3e8ff; border: 1px solid #ddc9f5; }
+  .truco b { color: #7c3aed; }
+
+  table { width: 100%; border-collapse: collapse; margin: 5px 0; font-size: 10pt; break-inside: avoid; }
+  th { background: var(--materia); color: #fff; text-align: left; padding: 3px 8px; font-size: 9.5pt; }
+  td { border: 1px solid var(--linea); padding: 2px 8px; vertical-align: top; }
+  tr:nth-child(even) td { background: var(--par); }
+  td.k { font-weight: 700; color: var(--materia-osc); white-space: nowrap; }
+
+  /* Ilustraciones (widgets de la misión) */
+  .ilus { border: 1.5px dashed var(--linea); border-radius: 9px; padding: 8px; margin: 7px 0; text-align: center; background: var(--papel); break-inside: avoid; }
+  .ilus-t { font-size: 9.5pt; font-weight: 700; color: var(--materia-osc); margin-bottom: 8px; }
+
+
+  /* Los 3 momentos de la estructura narrativa (chunking pedagógico) */
+  .pasos { display: flex; gap: 7px; margin: 9px 0; break-inside: avoid; }
+  .pasos > div { flex: 1; border: 1.5px solid var(--linea); border-radius: 9px; padding: 8px 9px; font-size: 9pt; background: var(--papel); text-align: center; }
+  .pasos .pn { display: inline-block; width: 22px; height: 22px; border-radius: 50%; background: var(--materia); color: #fff; font-weight: 900; line-height: 22px; font-size: 10.5pt; margin-bottom: 4px; }
+  .pasos b { display: block; color: var(--materia-osc); font-size: 9.5pt; margin-bottom: 2px; }
+
+  .tri { display: flex; gap: 7px; margin: 6px 0; break-inside: avoid; }
+  .tri > div { flex: 1; border-radius: 8px; padding: 7px 10px; font-size: 9.5pt; }
+  .tri b { display: block; font-size: 10pt; margin-bottom: 2px; }
+
+  /* Actividades */
+  .acts h3 { border-bottom: 2px solid var(--materia-claro); padding-bottom: 3px; }
+  .acts .val { font-size: 8.5pt; font-weight: 400; color: var(--gris); }
+  .acts ol { margin-left: 24px; }
+  .acts ol li { margin-bottom: 5px; padding-left: 3px; }
+  /* Números de ítem DIFERENCIADOS (paratexto): en negrita y del color de la materia */
+  .acts ol li::marker { font-weight: 800; color: var(--materia); }
+  .linea-resp { display: inline-block; min-width: 95px; border-bottom: 1px solid #9aa7b5; }
+
+  /* ─── Selección múltiple con jerarquía clara ───
+     número en cuadrito de color · pregunta en negrita · letras SIN círculo
+     impreso (el niño debe poder ENCERRARLAS y que su trazo se vea) */
+  .preg { padding: 4px 0; border-bottom: 1px dashed var(--linea); break-inside: avoid; }
+  .preg:last-child { border-bottom: none; }
+  .preg-q { font-weight: 700; color: var(--tinta); margin-bottom: 3px; display: flex; gap: 8px; align-items: baseline; }
+  .preg-n {
+    display: inline-block; flex: 0 0 22px; width: 22px; height: 22px;
+    background: var(--materia); color: #fff; border-radius: 6px;
+    text-align: center; line-height: 22px; font-size: 10.5pt; font-weight: 900;
+  }
+  .preg-ops { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 16px; padding-left: 30px; }
+  .preg-ops .op { font-size: 10pt; font-weight: 400; color: var(--tinta); display: flex; align-items: baseline; gap: 7px; }
+  .preg-ops .op i {
+    font-style: normal; flex: 0 0 auto;
+    font-size: 10.5pt; font-weight: 800; color: var(--materia-osc);
+  }
+  .preg-ops .op i::after { content: ')'; }
+  .preg-ops .op.full { grid-column: 1 / -1; }
+
+  .felic { background: linear-gradient(180deg, var(--materia-claro), #fff); border: 1px solid var(--linea); border-radius: 9px; padding: 9px 14px; margin: 8px 0; break-inside: avoid; font-size: 10.5pt; }
+  .felic b { color: var(--materia-osc); }
+
+  /* Rúbrica compacta */
+  table.rubrica td { padding: 3px 7px; font-size: 9.5pt; }
+  table.rubrica td.lg { white-space: nowrap; }
+
+  .pauta { background: var(--pauta); border: 1px solid var(--linea); border-radius: 9px; padding: 10px 15px; margin-top: 8px; font-size: 10.5pt; break-inside: avoid; }
+  .pauta .pt { font-weight: 800; color: var(--materia-osc); }
+  .pauta > div { margin-bottom: 4px; }
+  .nota-doc { font-size: 10pt; color: var(--gris); border-top: 1.5px solid var(--linea); margin-top: 11px; padding-top: 7px; text-align: justify; }
+
+  .imprimir-btn { position: fixed; right: 18px; bottom: 18px; z-index: 5; border: none; cursor: pointer; padding: 13px 20px; border-radius: 999px; font-size: 0.95rem; font-weight: 800; color: #fff; background: var(--materia); box-shadow: 0 6px 16px var(--sombra); font-family: Arial, sans-serif; }
+  .imprimir-btn:active { transform: scale(.97); }
+
+  @page { size: letter; margin: 11mm 11mm; }
+  @media print {
+    body { background: #fff; }
+    .doc { max-width: none; }
+    .pagina { margin: 0; page-break-after: always; min-height: 253mm; padding-bottom: 22px; }
+    .pagina:last-child { page-break-after: auto; }
+    .pagina .contenido { padding: 0 2px; }
+    .pag-pie { left: 2px; right: 2px; bottom: 0; }
+    .imprimir-btn { display: none; }
+    h2, th, .fh, .caja, .tri > div, .ilus, .felic, .pauta, .pasos > div, .pasos .pn
+      { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
+  /* ─── Lo propio de esta ficha ─── */
+  /* La etiqueta del grado: lleva texto, no solo color. */
+  .gr { display: inline-block; font-size: 8pt; font-weight: 700; padding: 0 6px; border-radius: 9px; border: 1px solid var(--materia); color: var(--materia-osc); background: #fff; margin-left: 4px; vertical-align: middle; white-space: nowrap; }
+  h2 .gr { border-color: #fff; }
+  /* Dos textos uno al lado del otro */
+  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; text-align: left; }
+  .dos > div { border-radius: 8px; padding: 7px 10px; font-size: 9.5pt; border: 1.5px solid var(--linea); background: #fff; }
+  .dos b { display: block; font-size: 9.5pt; margin-bottom: 2px; color: var(--materia-osc); }
+  /* La ficha modelo: una tarjeta con sus cinco datos */
+  .tarjeta { border: 1.5px solid var(--materia); border-radius: 6px; padding: 6px 12px; margin: 6px 0; font-size: 10pt; background: #fff; break-inside: avoid; }
+  .tarjeta b { color: var(--materia-osc); }
+  /* La sinopsis: el título, la llave y lo que abarca */
+  .llave { display: flex; align-items: center; gap: 6px; font-size: 9.5pt; text-align: left; }
+  .llave .ll-t { font-weight: 800; color: var(--materia-osc); flex: 0 0 auto; }
+  .llave .ll-s { font-size: 46pt; line-height: 1; font-weight: 300; color: var(--materia); flex: 0 0 auto; }
+  /* El recuadro de Media */
+  .media { border: 1.5px solid var(--materia); border-radius: 9px; padding: 7px 12px; margin: 6px 0; font-size: 10pt; background: var(--papel); break-inside: avoid; }
+  .media b { color: var(--materia-osc); }
+  /* La escena de los pareados */
+  .historia { background: var(--papel); border: 1.5px dashed var(--linea); border-radius: 9px; padding: 7px 12px; margin: 6px 0; font-size: 10.5pt; break-inside: avoid; }
+  .historia b { color: var(--materia-osc); }
+  @media print { .dos > div, .tarjeta, .media, .historia, .gr { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+</style>
+</head>
+<body>
+<button class="imprimir-btn" onclick="window.print()">🖨️ Imprimir la ficha</button>
+
+<div class="doc">
+
+<!-- ═══════════ PÁGINA 1 ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <div class="idline"><span>Nombre:</span><span class="raya"></span><span>N.º-Lista:</span><span class="raya corta"></span></div>
+
+    <div class="fh">
+      <div class="fh-txt">
+        <div class="f-badge">📄 Ficha Didáctica: Misión Leer para investigar</div>
+        <div class="f-meta"><b>Asignatura:</b> Español &nbsp;·&nbsp; <b>Nivel:</b> III Ciclo y Bachillerato</div>
+        <div class="f-meta"><b>Tema:</b> Las etapas de la lectura, las partes del libro, las fichas bibliográficas y hemerográficas, las técnicas de síntesis, el comentario crítico y los textos de consulta</div>
+      </div>
+      <div class="fh-qr">
+        <img src="../img/qr-mision-n4-leer-para-investigar.png" alt="QR de la misión">
+        <span>📷 Juega la misión en tu teléfono</span>
+      </div>
+    </div>
+
+    <h2>🎯 Objetivos de Aprendizaje</h2>
+
+    <ol class="objetivos">
+      <li>Aplicar las <strong>tres etapas de la lectura</strong>: estructural o analítica, interpretativa y crítica o evaluativa.</li>
+      <li>Reconocer las <strong>partes del libro</strong> y usar cada una para lo que sirve.</li>
+      <li>Registrar las fuentes en <strong>fichas bibliográficas y hemerográficas</strong>, y decir de dónde salió cada dato.</li>
+      <li>Sintetizar un texto con un <strong>resumen</strong>, una <strong>sinopsis</strong>, una tabla o un mapa conceptual, sin copiarlo.</li>
+      <li>Escribir un <strong>comentario crítico</strong> (una opinión con razones) y usar los <strong>textos de consulta</strong>.</li>
+    </ol>
+
+    <h2>🔎 1. Las tres etapas de la lectura <span class="gr">7.º</span><span class="gr">8.º</span><span class="gr">9.º</span></h2>
+
+    <div class="pasos">
+      <div><span class="pn">1</span><b>🧱 Estructural o analítica</b>Conoces el libro por sus partes: portada, índice, títulos y subtítulos. Supones de qué tratará (prelectura): esa es tu predicción.</div>
+      <div><span class="pn">2</span><b>💡 Interpretativa</b>Entiendes el contenido: lees, relees, desentrañas las ideas, seleccionas las que sirven y reflexionas.</div>
+      <div><span class="pn">3</span><b>⚖️ Crítica o evaluativa</b>Haces la síntesis, evalúas lo leído y das tu juicio: una opinión razonada.</div>
+    </div>
+
+    <div class="caja idea">💡 <b>Para leer mejor:</b> ten claro tu <strong>propósito</strong> (para qué lees). Usa la <strong>concentración</strong> (atención sin distraerte), la <strong>observación</strong> (leer con cuidado) y la <strong>memoria</strong> (retener las ideas). <strong>Relee</strong> por párrafos, subraya y <strong>toma notas</strong>. Si no conoces una palabra, búscala en el diccionario o fíjate en la frase donde aparece.</div>
+
+    <h2>📕 2. Las partes del libro <span class="gr">7.º</span><span class="gr">8.º</span><span class="gr">9.º</span></h2>
+
+    <table>
+      <tr><th>Parte</th><th>Para qué sirve</th></tr>
+      <tr><td class="k">📕 Portada</td><td>Dice el título, el autor y la editorial (la empresa que publica el libro). La contraportada es la cara de atrás.</td></tr>
+      <tr><td class="k">🧭 Índice</td><td>Dice en qué página empieza cada parte. Es lo primero que se revisa.</td></tr>
+      <tr><td class="k">🚪 Prólogo e introducción</td><td>Van antes del contenido. El prólogo presenta la obra (a veces lo escribe otra persona); la introducción anuncia de qué tratará.</td></tr>
+      <tr><td class="k">📖 Cuerpo</td><td>La parte más extensa: ahí se desarrolla el contenido, en capítulos numerados (8.º).</td></tr>
+      <tr><td class="k">🔤 Glosario</td><td>Lista de palabras difíciles con su significado, casi siempre al final (8.º).</td></tr>
+      <tr><td class="k">📚 Bibliografía</td><td>Lista de los libros y demás obras que se consultaron (8.º).</td></tr>
+      <tr><td class="k">📎 Anexo o apéndice</td><td>Guarda los cuadros, mapas o documentos que amplían lo que el libro dice.</td></tr>
+      <tr><td class="k">🏁 Epílogo</td><td>Texto que cierra la obra, después de su última parte (9.º).</td></tr>
+    </table>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Leer para investigar</span><span>Página 1</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 2 ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <h2 style="margin-top:0;">🎯 3. Idea principal e ideas secundarias <span class="gr">7.º</span><span class="gr">8.º</span><span class="gr">9.º</span></h2>
+
+    <p>Cada párrafo tiene una <strong>idea principal</strong>: la que dice lo más importante. Si la quitas, el párrafo deja de entenderse. Las <strong>ideas secundarias</strong> la explican o la amplían. Aquello de lo que trata todo el texto es su <strong>tema</strong>.</p>
+
+    <div class="ilus">
+      <div class="ilus-t">Un párrafo, con su idea principal y sus ideas secundarias</div>
+      <div class="dos">
+        <div><b>🎯 Idea principal</b>«La feria del libro duró tres días».</div>
+        <div><b>➕ Ideas secundarias</b>«El viernes llegaron las editoriales, el sábado hubo cuentacuentos y el domingo se premió al mejor lector».</div>
+      </div>
+    </div>
+
+    <h2>🗃️ 4. Las fichas: de dónde salió cada dato <span class="gr">7.º</span><span class="gr">8.º</span><span class="gr">9.º</span></h2>
+
+    <p>Quien investiga anota cada fuente <strong>en el momento en que la consulta</strong>. Así puede decir después de dónde tomó la información y, al final, armar la <strong>bibliografía</strong> de su trabajo. Las fichas se guardan en orden en un <strong>fichero</strong> (una caja o un mueble).</p>
+
+    <table>
+      <tr><th>Ficha</th><th>Qué registra</th><th>Qué datos lleva</th></tr>
+      <tr><td class="k" style="white-space:normal;">📚 Bibliográfica (7.º)</td><td>Un libro.</td><td>Autor, título, editorial, lugar y año de publicación.</td></tr>
+      <tr><td class="k" style="white-space:normal;">📰 Hemerográfica (8.º y 9.º)</td><td>Un artículo de periódico o de revista.</td><td>Nombre del periódico o de la revista, fecha, título del artículo, autor y página.</td></tr>
+    </table>
+
+    <div class="tarjeta">🗃️ <b>La ficha de un libro inventado</b> (este libro no existe: es un ejemplo). <b>Autora:</b> Zelaya, Marta Lidia. <b>Título:</b> Un mundo que no se ve. <b>Editorial:</b> Ediciones Pupitre. <b>Lugar:</b> Tegucigalpa. <b>Año:</b> 2024. El orden de los datos y los signos entre uno y otro te los indicará tu docente.</div>
+
+    <h3>🗂️ Fichas de trabajo: lo que sacas de la lectura</h3>
+
+    <table>
+      <tr><th>Ficha de…</th><th>Qué anotas</th><th>Ejemplo</th></tr>
+      <tr><td class="k" style="white-space:normal;">❝ Cita textual</td><td>Las palabras exactas del autor, entre comillas y diciendo de quién son.</td><td>«Así se descubrió la célula» (Zelaya, página 9).</td></tr>
+      <tr><td class="k" style="white-space:normal;">🖍️ Resumen textual</td><td>Las ideas fundamentales, subrayadas después de entenderlas.</td><td>Hooke observó un trozo de corcho. Los llamó celdas.</td></tr>
+      <tr><td class="k" style="white-space:normal;">🗣️ Resumen parafraseado</td><td>Lo subrayado, ordenado y dicho con tus propias palabras.</td><td>Hooke miró corcho con un microscopio y a los huequitos que halló les puso celdas.</td></tr>
+      <tr><td class="k" style="white-space:normal;">💬 Comentario personal</td><td>Lo que tú piensas sobre lo leído.</td><td>Me parece claro, porque compara el corcho con un panal.</td></tr>
+    </table>
+
+    <div class="caja regla">⚡ <b>Citar es decir de quién es.</b> La cita bibliográfica puede ir <strong>al pie de la página o dentro del texto</strong>. Copiar un párrafo sin decir de quién es no es investigar: es presentar como tuyo el trabajo de otra persona. Las fichas de trabajo sirven para <strong>jerarquizar</strong> la información: ordenar las ideas de la más importante a la menos importante.</div>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Leer para investigar</span><span>Página 2</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 3 ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <h2 style="margin-top:0;">✂️ 5. Técnicas de síntesis <span class="gr">7.º</span><span class="gr">8.º</span><span class="gr">9.º</span></h2>
+
+    <p>Sintetizar es quedarte con <strong>lo fundamental</strong> de un texto. Además del resumen están la <strong>sinopsis</strong>, que ordena las ideas con llaves; el <strong>mapa conceptual</strong>, que une conceptos con líneas y palabras de enlace; la <strong>tabla</strong>, y la <strong>gráfica</strong>, que con barras o líneas deja comparar cantidades.</p>
+
+    <div class="ilus">
+      <div class="ilus-t">Los mismos datos, en una tabla y en una sinopsis (la tabla de los viajes)</div>
+      <div class="dos">
+        <div><b>🔢 Tabla</b>1.º · 1492 · unas islas del Caribe<br>2.º · 1493 · las islas del Caribe<br>3.º · 1498 · la costa de Sudamérica<br>4.º · 1502 · las Islas de la Bahía y la costa norte de Honduras</div>
+        <div><b>🗝️ Sinopsis</b><span class="llave"><span class="ll-t">Viajes<br>de Colón</span><span class="ll-s">{</span><span>1492<br>1493<br>1498<br>1502</span></span></div>
+      </div>
+    </div>
+
+    <div class="caja truco">🧠 <b>Truco para resumir:</b> un resumen queda <strong>más corto</strong> que el texto y <strong>no cambia</strong> lo que dijo el autor. Si al releerlo dice otra cosa que el original, no es un resumen. <b>Esquemas y planes:</b> antes de escribir tu trabajo, ordena en un <strong>esquema</strong> los temas y subtemas.</div>
+
+    <h2>💬 6. El comentario crítico <span class="gr">8.º</span></h2>
+
+    <p>Un <strong>comentario crítico</strong> da tu opinión sobre lo leído y la sostiene con razones: cada razón es un <strong>argumento</strong>. Puedes estar de acuerdo o <strong>en desacuerdo</strong> con el autor, pero dices por qué. Separa el <strong>hecho</strong> (lo que pasó y se puede comprobar) de la opinión (lo que alguien piensa sobre eso), y fíjate en la actitud del autor: es <strong>objetiva</strong> si solo presenta datos, y subjetiva si da su parecer.</p>
+
+    <div class="caja idea">💡 <b>Resumen:</b> «El texto cuenta cómo Hooke descubrió la célula». <b>Comentario:</b> «Me parece claro, porque compara el corcho con un panal; pero le falta un dibujo».</div>
+
+    <h2>📗 7. Textos de consulta e investigación fuera del libro <span class="gr">9.º</span></h2>
+
+    <table>
+      <tr><th>Texto de consulta</th><th>Qué te da</th></tr>
+      <tr><td class="k" style="white-space:normal;">🔤 Diccionario</td><td>El significado de las palabras, en orden alfabético. El de sinónimos y antónimos da palabras que dicen lo mismo o lo contrario. El especializado (8.º), solo el vocabulario de un campo.</td></tr>
+      <tr><td class="k" style="white-space:normal;">📚 Enciclopedia</td><td>Artículos sobre muchos asuntos distintos.</td></tr>
+      <tr><td class="k" style="white-space:normal;">🗺️ Atlas</td><td>Mapas: te dice dónde queda cada lugar.</td></tr>
+    </table>
+
+    <div class="caja hn">🌐 <b>Fuera del libro</b> también se investiga: en <strong>periódicos</strong>, <strong>revistas</strong>, <strong>folletos</strong> (pocas hojas sobre un solo asunto), en internet y con una <strong>entrevista</strong>. Oriéntate con cinco preguntas: ¿qué?, ¿dónde?, ¿cuándo?, ¿cómo? y ¿por qué? Si un dato no dice quién lo afirma, búscalo donde sí se diga.</div>
+
+    <div class="media">🎓 <b>Para Media (10.º y 11.º):</b> en 10.º se estudian la lectura y sus técnicas y se cita con las <strong>Normas APA</strong> (7.ª edición). En 11.º se escriben <strong>reportes de lectura</strong>, comentarios y síntesis. El formato de esas normas te lo dará tu docente.</div>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Leer para investigar</span><span>Página 3</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 4 ═══════════ -->
+<section class="pagina">
+  <div class="contenido acts">
+
+    <h2>✍️ 8. ¡Ponte a Prueba! Actividades</h2>
+
+    <h3>I. Completa los espacios <span class="val">(Valor: 10 puntos c/u)</span></h3>
+
+    <ol>
+      <li>En las últimas páginas de su libro, Dania halló una lista que explica «tejido» y «órgano»: es el <span class="linea-resp"></span>.</li>
+      <li>Kevin leyó una noticia el domingo y la registró en una ficha <span class="linea-resp"></span>.</li>
+      <li>Hojear un libro para ver cómo está armado es la etapa estructural o <span class="linea-resp"></span>.</li>
+      <li>En «El río creció. Llovió toda la noche y el agua tapó el puente», las dos últimas oraciones dan detalles: son ideas <span class="linea-resp"></span>.</li>
+      <li>Antes del primer capítulo, una maestra presenta la obra en dos páginas: eso es el <span class="linea-resp"></span>.</li>
+      <li>Leíste un capítulo y lo contaste en cinco renglones, a tu manera: hiciste un resumen <span class="linea-resp"></span>.</li>
+      <li>En el aula hay un libro grande que trae, uno por página, los mapas de los dieciocho departamentos: es un <span class="linea-resp"></span>.</li>
+      <li>Si escribes: Según Zelaya, «toda célula proviene de otra célula», hiciste una cita <span class="linea-resp"></span>.</li>
+      <li>Al terminar su informe, Keyla puso la lista de los libros que consultó: es la <span class="linea-resp"></span>.</li>
+      <li>Marlon escribió «Viajes de Colón», abrió una llave y dentro puso los cuatro años: hizo una <span class="linea-resp"></span>.</li>
+    </ol>
+
+    <h3>II. Verdadero o Falso <span class="val">(Valor: 10 puntos c/u)</span></h3>
+
+    <ol>
+      <li>____ Para saber en qué página empieza el capítulo 3 hay que leer el libro entero.</li>
+      <li>____ Un periódico o una revista también pueden servir de fuente para una investigación.</li>
+      <li>____ En el resumen textual se subraya todo el texto, renglón por renglón.</li>
+      <li>____ Si a un párrafo le quitas su idea principal, deja de entenderse de qué trata.</li>
+      <li>____ «No me gustó», y nada más, ya es un buen comentario crítico.</li>
+      <li>____ En un diccionario, «casa» va antes que «cielo»: el orden es alfabético.</li>
+      <li>____ Quién escribió un libro es algo que suele verse en su portada.</li>
+      <li>____ Cuando usas las palabras de un autor, lo honrado es decir de quién son.</li>
+      <li>____ En la etapa interpretativa basta con mirar los dibujos, sin entender el texto.</li>
+      <li>____ Una tabla solo sirve en Matemáticas: nunca ayuda a resumir un texto.</li>
+    </ol>
+
+    <h3>III. Selección múltiple <span class="val">(Valor: 10 puntos c/u)</span>. Rellena el círculo de la letra de la respuesta correcta.</h3>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">1</span>Al final de un libro de Historia hay copias de cartas antiguas y dos planos que amplían lo explicado. ¿Cómo se llama esa parte?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> la dedicatoria del autor</span>
+        <span class="op"><i>b</i> el lomo</span>
+        <span class="op"><i>c</i> el anexo o apéndice</span>
+        <span class="op"><i>d</i> el forro de plástico</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">2</span>En la ficha de un libro lees «Tegucigalpa, 2024». ¿Qué datos son esos?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> el lugar y el año de publicación</span>
+        <span class="op"><i>b</i> el precio de venta y el peso del libro</span>
+        <span class="op"><i>c</i> el número de páginas</span>
+        <span class="op"><i>d</i> el color de la pasta</span>
+      </div>
+    </div>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Leer para investigar</span><span>Página 4</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 5 ═══════════ -->
+<section class="pagina">
+  <div class="contenido acts">
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">3</span>Josué quiere leer un artículo corto sobre los mayas y otro sobre los planetas, los dos en la misma obra. ¿Dónde los busca?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> en un directorio telefónico</span>
+        <span class="op"><i>b</i> en una enciclopedia</span>
+        <span class="op"><i>c</i> en un calendario de pared</span>
+        <span class="op"><i>d</i> en un recibo</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">4</span>Dania terminó el libro y escribió: «No estoy de acuerdo con el final, porque…». ¿En qué etapa de la lectura está?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> en la de hojear</span>
+        <span class="op"><i>b</i> en la de buscar el libro en el estante</span>
+        <span class="op"><i>c</i> en ninguna</span>
+        <span class="op"><i>d</i> en la crítica o evaluativa</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">5</span>En tu resumen repetiste «importante» seis veces. ¿Qué te da otras palabras que digan lo mismo?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> el horario de clases de todo el instituto</span>
+        <span class="op"><i>b</i> el directorio</span>
+        <span class="op"><i>c</i> el diccionario de sinónimos y antónimos</span>
+        <span class="op"><i>d</i> la agenda</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">6</span>Un video dice que «los científicos» descubrieron algo, pero no dice cuáles ni dónde se publicó. ¿Qué haces antes de usar ese dato?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> lo copio tal cual</span>
+        <span class="op"><i>b</i> lo pongo en mi trabajo sin decir a nadie de dónde salió</span>
+        <span class="op"><i>c</i> le cambio dos palabras</span>
+        <span class="op"><i>d</i> lo busco en otra fuente que diga quién lo afirma</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">7</span>Lee: «El huerto del grado dio su primera cosecha. Salieron rábanos, cilantro y unos tomates pequeños». ¿Cuál es la idea principal?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> salieron rábanos</span>
+        <span class="op"><i>b</i> el huerto del grado dio su primera cosecha</span>
+        <span class="op"><i>c</i> los tomates eran pequeños</span>
+        <span class="op"><i>d</i> también salió cilantro</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">8</span>En un libro ves un numerito junto a una frase y, abajo de la hoja, el autor y la obra de donde se tomó. ¿Qué es eso?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> una cita bibliográfica al pie de página</span>
+        <span class="op"><i>b</i> un adorno que la imprenta puso para llenar el espacio</span>
+        <span class="op"><i>c</i> una errata</span>
+        <span class="op"><i>d</i> el precio</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">9</span>Tu equipo va a investigar sobre el mercado de tu comunidad. ¿Con qué conviene empezar?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> con el dibujo de la carátula</span>
+        <span class="op"><i>b</i> con pasar todo el trabajo en limpio y ponerle su carátula</span>
+        <span class="op"><i>c</i> con hacerse preguntas como ¿qué?, ¿dónde? y ¿por qué?</span>
+        <span class="op"><i>d</i> con el título en colores</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">10</span>El índice de una novela dice: «1. La llegada · 2. El viaje · 3. El regreso». ¿Qué son esas tres divisiones?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> tres ilustradores</span>
+        <span class="op"><i>b</i> tres capítulos</span>
+        <span class="op"><i>c</i> tres dedicatorias</span>
+        <span class="op"><i>d</i> tres forros</span>
+      </div>
+    </div>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Leer para investigar</span><span>Página 5</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 6 ═══════════ -->
+<section class="pagina">
+  <div class="contenido acts">
+
+    <h3>IV. Relaciona (Pareados) <span class="val">(Valor: 10 puntos c/u)</span>. Escribe en la línea la letra de la Columna B que corresponde.</h3>
+
+    <div class="historia"><b>Lee esta escena:</b> Sara entra a la sala donde su centro guarda y presta los libros, y toma uno. Antes de abrirlo dice: «Seguro trata de volcanes». Le da vuelta y lee lo que trae por detrás. En la primera hoja ve «Ediciones Pupitre». Empieza por las páginas donde la autora anuncia de qué hablará. En el capítulo 2 hay un dibujo de barras que compara la altura de cuatro volcanes. Sara pasa su lápiz por debajo de lo que más importa. Antes de escribir su trabajo anota: «1. Qué es un volcán. 2. Sus partes. 3. Volcanes de Centroamérica». Lee el texto con que la autora cierra la obra. Y al terminar escribe: «El libro es claro, porque trae ejemplos, pero le faltan fotos».</div>
+
+    <table>
+      <tr><th style="width:30%;">Columna A</th><th>Columna B: lo que se ve o se hace en la escena</th></tr>
+      <tr><td>1. ____ Biblioteca</td><td>A. «El libro es claro, porque trae ejemplos, pero le faltan fotos»</td></tr>
+      <tr><td>2. ____ Predicción</td><td>B. El texto con que la autora cierra la obra</td></tr>
+      <tr><td>3. ____ Contraportada</td><td>C. La sala donde Sara toma el libro</td></tr>
+      <tr><td>4. ____ Editorial</td><td>D. «1. Qué es un volcán. 2. Sus partes. 3. Volcanes de Centroamérica»</td></tr>
+      <tr><td>5. ____ Introducción</td><td>E. El dibujo de barras del capítulo 2</td></tr>
+      <tr><td>6. ____ Gráfica</td><td>F. Lo que deja el lápiz de Sara bajo lo que más importa</td></tr>
+      <tr><td>7. ____ Subrayado</td><td>G. Las páginas donde la autora anuncia de qué hablará</td></tr>
+      <tr><td>8. ____ Esquema</td><td>H. «Ediciones Pupitre»</td></tr>
+      <tr><td>9. ____ Epílogo</td><td>I. Lo que Sara lee al darle vuelta al libro</td></tr>
+      <tr><td>10. ____ Juicio</td><td>J. «Seguro trata de volcanes»</td></tr>
+    </table>
+
+    <div class="felic">
+      🏅 <b>¡Felicidades! Has completado la Misión Leer para investigar.</b> Ahora sabes que un libro se conoce por sus partes antes de leerlo, que cada dato se busca en su lugar y que una fuente se anota en su ficha en cuanto se consulta. Sabes resumir con tus propias palabras, ordenar las ideas en una sinopsis o en una tabla y dar tu opinión con razones. Y sabes lo más importante: investigar no es copiar, es entender, decirlo a tu manera y decir siempre de dónde salió.
+    </div>
+
+    <h2>📏 Rúbrica de Evaluación</h2>
+
+    <table class="rubrica">
+      <tr><th>Actividad</th><th>Lugar</th><th>Valor</th><th>Nota obtenida</th><th>Observación</th></tr>
+      <tr><td>Copió los contenidos de este material en su cuaderno de Español.</td><td class="lg">Tarea en el hogar</td><td>100</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>Resolvió la sección «Ponte a Prueba» directamente en esta ficha.</td><td class="lg">Tarea en el aula, un día antes del examen</td><td>100</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>Hizo la ficha de un libro de su casa, con un resumen de cinco renglones y su comentario.</td><td class="lg">Tarea en el hogar</td><td>100</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>Prueba impresa realizada en el aula.</td><td class="lg">Evaluación en el aula</td><td>100</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td colspan="3" style="text-align:right;font-weight:700;">Promedio nota final →</td><td colspan="2">&nbsp; %</td></tr>
+    </table>
+
+    <p style="font-size:9pt;color:var(--gris);">Recuerde que ya aprendió a sacar el promedio: sume el total del valor obtenido y divídalo entre cuatro. El resultado será su nota final. Perderá puntos si no completa el trabajo, si su letra no es legible o si escribe con faltas de ortografía.</p>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Leer para investigar</span><span>Página 6</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 7 · HOJA SUELTA DEL DOCENTE ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <h2>✅ Pauta de Respuestas · Hoja del Docente</h2>
+
+    <p style="font-size:10pt;color:var(--gris);">Esta hoja se imprime <strong>suelta</strong>: es solo para el docente o para la autoevaluación guiada.</p>
+
+    <div class="pauta">
+      <div><span class="pt">I. Completar:</span> 1. glosario &nbsp; 2. hemerográfica &nbsp; 3. analítica &nbsp; 4. secundarias &nbsp; 5. prólogo &nbsp; 6. parafraseado &nbsp; 7. atlas &nbsp; 8. textual &nbsp; 9. bibliografía &nbsp; 10. sinopsis</div>
+      <div><span class="pt">II. Verdadero o Falso:</span> 1F, 2V, 3F, 4V, 5F, 6V, 7V, 8V, 9F, 10F</div>
+      <div><span class="pt">III. Selección múltiple:</span> 1c, 2a, 3b, 4d, 5c, 6d, 7b, 8a, 9c, 10b</div>
+      <div><span class="pt">IV. Pareados:</span> 1C, 2J, 3I, 4H, 5G, 6E, 7F, 8D, 9B, 10A</div>
+    </div>
+
+    <div class="nota-doc">
+      <strong>Nota para el docente:</strong> esta ficha está basada en el contenido interactivo de la plataforma M.E.T.A.S «Misión Leer para investigar» (III Ciclo y Bachillerato; primer parcial, febrero y marzo). Cada tema lleva señalado su grado según la programación mensual de Español de 7.º a 9.º; el recuadro «Para Media» es para 10.º y 11.º. La sección «Ponte a Prueba» <strong>no es el examen</strong>: ensaya los mismos datos que la prueba de la plataforma (completar, verdadero o falso, selección múltiple y pareados) con otras preguntas, para que el alumno practique sin haber visto la hoja que se le va a evaluar. El libro de la ficha modelo no existe: se inventó como ejemplo. La ficha enseña qué datos lleva cada ficha, no un orden obligatorio: use el formato que usted pide en su clase. Para la evaluación final imprima la prueba desde la plataforma, que genera formas distintas con su pauta.
+    </div>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Leer para investigar · Hoja del Docente</span><span>Página 7</span></div>
+</section>
+
+</div>
+</body>
+</html>
