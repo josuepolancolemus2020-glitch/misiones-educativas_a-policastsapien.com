@@ -12,6 +12,9 @@
 <meta property="og:url" content="https://metas.policastsapien.com/misiones/3ciclo-n1-conversacion/n1-conversacion.html">
 <link rel="stylesheet" href="../../css/vendor/fuentes/fuentes.css">
 <link rel="stylesheet" href="css/n1-conversacion.css">
+<!-- La animación que explica el tema. Va DESPUÉS del CSS de la misión: de
+     ahí saca sus colores. -->
+<link rel="stylesheet" href="../../css/animacion-mision.css">
 <!-- La barra de secciones, arriba y siempre a la vista. Va DESPUÉS del CSS
      de la misión a propósito: de ahí saca su color, y así sobrescribe su
      position:static sin un solo !important. -->
@@ -71,6 +74,15 @@
     <div class="tip"><span class="ti">❓</span><div>Brayan era el mismo y quería lo mismo. ¿Qué cambió?
     Cambiaron sus <strong>palabras</strong>, su <strong>voz</strong> y hasta <strong>hacia dónde miraba</strong>.
     De eso trata esta misión: de elegir cómo hablar según con quién hablas y para qué.</div></div>
+  </div>
+  <!-- La animación que explica el tema, justo después de la historia. El
+       aparato es compartido (js/animacion-mision.js) y la escena es de esta
+       misión (js/animacion-peticion.js). La frase de dentro es de reserva:
+       si el aparato no llega, el alumno lee eso y no un hueco. No da XP ni
+       marca la sección. -->
+  <div class="card ac-teal" data-animacion>
+    <h2>🗣️ La misma petición, de la confianza a la dirección</h2>
+    <div id="amPeticion"><p>Brayan pidió su constancia con palabras de confianza y el director no le entendió. Cuando llegó dando los buenos días, pidió con amabilidad y dijo el nombre exacto de lo que necesitaba, se la dieron.</p></div>
   </div>
 
   <div class="card ac-teal">
@@ -731,6 +743,9 @@
   <!-- Registro local de evidencia de aprendizaje (panel: registro.html) -->
   <script src="../../js/metas-presentacion.js"></script>
   <script src="../../js/metas-registro.js?v=571"></script>
+  <!-- La animación: el aparato compartido y, después, la escena de esta misión. -->
+  <script src="../../js/animacion-mision.js"></script>
+  <script src="js/animacion-peticion.js"></script>
 <script src="../../js/barra-secciones.js"></script>
 <script src="../../js/teclado-actividades.js"></script>
 </body>
