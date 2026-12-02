@@ -602,7 +602,7 @@ const libroDesarmado={
     {id:'indice',emoji:'🧭',nombre:'Índice',sirve:'Dice en qué página empieza cada parte del libro.',
      pagina:'<ul class="ld-indice"><li><span>Prólogo</span><span>5</span></li><li><span>Capítulo 1. El día que se vio la primera celda</span><span>9</span></li><li><span>Capítulo 2. Las partes de la célula</span><span>21</span></li><li><span>Capítulo 3. Células de plantas y de animales</span><span>35</span></li><li><span>Glosario</span><span>47</span></li><li><span>Bibliografía</span><span>51</span></li></ul>'},
     {id:'prologo',emoji:'🚪',nombre:'Prólogo',sirve:'Presenta la obra antes de que empiece: quién la escribió y por qué.',
-     pagina:'<p><strong>Prólogo</strong></p><p>Marta Lidia Zelaya escribió este libro para sus alumnos de séptimo grado. Un día le preguntaron de qué estamos hechos, y como la respuesta no cabía en una clase, la convirtió en estas páginas. Lo recomiendo a quien quiera empezar a mirar lo que no se ve.</p><p class="ld-firma">Una colega de la autora</p>'},
+     pagina:'<p><strong>Prólogo</strong></p><p>Marta Lidia Zelaya escribió este libro para sus alumnos. Un día le preguntaron de qué estamos hechos, y como la respuesta no cabía en una clase, la convirtió en estas páginas. Lo recomiendo a quien quiera empezar a mirar lo que no se ve.</p><p class="ld-firma">Una colega de la autora</p>'},
     {id:'capitulo',emoji:'📖',nombre:'Capítulo 1',sirve:'Es parte del cuerpo del libro: aquí se desarrolla el contenido.',
      pagina:'<p><strong>Capítulo 1. El día que se vio la primera celda</strong></p><p>En 1665, Robert Hooke observó un trozo de corcho con un microscopio. Vio que estaba formado por muchos cuartitos, como los de un panal, y los llamó celdas. Así se descubrió la célula. Lo que Hooke tenía delante eran las cubiertas de células que ya habían muerto. Después, varios científicos construyeron la teoría celular, que afirma que todos los seres vivos están formados por células.</p>'},
     {id:'glosario',emoji:'🔤',nombre:'Glosario',sirve:'Explica las palabras difíciles que usa el libro.',
@@ -622,7 +622,7 @@ const libroDesarmado={
     {id:'autor',dato:'Autor o autora',ok:'Zelaya, Marta Lidia',opciones:['Ediciones Pupitre','Zelaya, Marta Lidia','Un mundo que no se ve'],por:'Es quien escribió el libro. En muchas fichas se pone primero el apellido.'},
     {id:'titulo',dato:'Título',ok:'Un mundo que no se ve',opciones:['Un mundo que no se ve','Tegucigalpa','Capítulo 1'],por:'Es el nombre de la obra entera, no el de un capítulo.'},
     {id:'editorial',dato:'Editorial',ok:'Ediciones Pupitre',opciones:['Marta Lidia Zelaya','2024','Ediciones Pupitre'],por:'Es la empresa que publicó el libro.'},
-    {id:'lugar',dato:'Lugar',ok:'Tegucigalpa',opciones:['Tegucigalpa','Séptimo grado','Página 9'],por:'Es la ciudad donde se publicó.'},
+    {id:'lugar',dato:'Lugar',ok:'Tegucigalpa',opciones:['Tegucigalpa','Marta Lidia Zelaya','Página 9'],por:'Es la ciudad donde se publicó.'},
     {id:'anio',dato:'Año',ok:'2024',opciones:['1665','2024','51'],por:'Es el año en que se publicó el libro. 1665 es el año del que habla el capítulo, no el del libro.'}
   ],
   resumen:{

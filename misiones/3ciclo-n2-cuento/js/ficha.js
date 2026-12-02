@@ -60,7 +60,7 @@ const FICHA = {
   archivo: 'ficha-n2-cuento',
   mision: 'El cuento',
   asignatura: 'Español',
-  nivel: 'III Ciclo y Bachillerato',
+  nivel: 'III Ciclo',
   tema: 'El cuento de tradición oral y el cuento de autor, las tres partes del cuento, los personajes y el ambiente, la lectura como transmisión de cultura, el punto de vista (quién narra), la biografía y cómo escribir un cuento',
   qr: 'qr-mision-n2-cuento.png',
 
@@ -75,13 +75,10 @@ const FICHA = {
   .cuento .cn { font-size: 8.5pt; font-style: italic; margin-bottom: 3px; }
   .cuento p { margin: 3px 0; }
   .cuento .rot { font-weight: 700; font-size: 8.5pt; letter-spacing: .04em; color: var(--materia-osc); border: 1.5px solid var(--materia); border-radius: 5px; padding: 0 5px; margin-right: 4px; }
-  /* El recuadro de Media */
-  .media { border: 1.5px solid var(--materia); border-radius: 9px; padding: 7px 12px; margin: 6px 0; font-size: 10pt; background: var(--papel); break-inside: avoid; }
-  .media b { color: var(--materia-osc); }
   /* El cuento de los pareados */
   .historia { background: var(--papel); border: 1.5px dashed var(--linea); border-radius: 9px; padding: 7px 12px; margin: 6px 0; font-size: 10.5pt; break-inside: avoid; }
   .historia b { color: var(--materia-osc); }
-  @media print { .dos > div, .cuento, .cuento .rot, .media, .historia { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }`,
+  @media print { .dos > div, .cuento, .cuento .rot, .historia { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }`,
 
   objetivos: [
     'Reconocer un <strong>cuento de tradición oral</strong> y distinguirlo de un <strong>cuento de autor</strong>.',
@@ -169,7 +166,6 @@ const FICHA = {
         ['4. Versión final', 'Lo pasas en limpio y le pones un título, que se escribe arriba del texto.']
       ] } },
       { caja: 'regla', html: '⚡ <b>Si lo cuentas en voz alta:</b> sé breve, mantén el <strong>hilo</strong> de la historia sin saltar de un asunto a otro, y haz <strong>pausas</strong> en los momentos de suspenso. Y cuando narre otro, escucha sin interrumpir.' },
-      { html: '<div class="media">🎓 <b>Para Media:</b> el programa de 10.º estudia cómo se organizan los textos <strong>narrativos, descriptivos, argumentativos y expositivos</strong>, y el de 11.º, los <strong>géneros narrativos</strong>. Aquí solo van los nombres.</div>' }
     ],
 
     /* ───────── Hoja 5: la práctica ───────── */
@@ -263,5 +259,5 @@ const FICHA = {
     nota: 'Recuerde que ya aprendió a sacar el promedio: sume el total del valor obtenido y divídalo entre cuatro. El resultado será su nota final. Perderá puntos si no completa el trabajo, si su letra no es legible o si escribe con faltas de ortografía.'
   },
 
-  notaDocente: 'esta ficha está basada en el contenido interactivo de la plataforma M.E.T.A.S «Misión El cuento» (III Ciclo y Bachillerato; primer parcial, febrero y marzo). La misión cubre los tres grados del ciclo y los temas no llevan etiqueta de grado, para que la hoja sirva de 7.º a 9.º. Según la programación mensual de Español: el cuento de tradición oral va en 7.º y en 9.º; la descripción de personajes y la escritura de un cuento (borrador, revisión y versión final), en 7.º; el esquema de inicio, desarrollo y cierre, el cuento en Honduras y de autores nacionales, la biografía y la lectura como transmisión de cultura, en 8.º; el punto de vista (quién narra), en 9.º. El recuadro «Para Media» es para 10.º y 11.º. <strong>Sobre los textos:</strong> «El arriero y los dos perros» es una versión propia del cuento del Cadejo, escrita para la misión, y lo que se dice de la Sucia y del Sisimite es lo que se cuenta comúnmente; no son cita de ningún libro, y si en su comunidad se cuentan de otra manera conviene usar esa versión. La ficha no trae ningún cuento de autor: para el «cuento de autores nacionales» lleve al aula uno de la biblioteca de su centro. La leyenda como género y los nombres «prosopografía» y «etopeya» no se tratan aquí, porque la programación los pone en abril. Las definiciones son redacción de la plataforma (la programación nombra estos temas sin definirlos). La sección «Ponte a Prueba» <strong>no es el examen</strong>: ensaya los mismos datos que la prueba de la plataforma (completar, verdadero o falso, selección múltiple y pareados) con otras preguntas, para que el alumno practique sin haber visto la hoja que se le va a evaluar. Para la evaluación final imprima la prueba desde la plataforma, que genera formas distintas con su pauta.'
+  notaDocente: 'esta ficha está basada en el contenido interactivo de la plataforma M.E.T.A.S «Misión El cuento» (III Ciclo; primer parcial, febrero y marzo). La misión sirve a todo el III Ciclo y la hoja no dice grados, para que una misma fotocopia sirva en cualquier grado: el reparto de los temas por grado y la referencia curricular están en la misión, en Recursos (tarjetas «Para el docente» y «Referencia curricular y bibliografía»). <strong>Sobre los textos:</strong> «El arriero y los dos perros» es una versión propia del cuento del Cadejo, escrita para la misión, y lo que se dice de la Sucia y del Sisimite es lo que se cuenta comúnmente; no son cita de ningún libro, y si en su comunidad se cuentan de otra manera conviene usar esa versión. La ficha no trae ningún cuento de autor: para el «cuento de autores nacionales» lleve al aula uno de la biblioteca de su centro. La leyenda como género y los nombres «prosopografía» y «etopeya» no se tratan aquí, porque la programación los pone en abril. Las definiciones son redacción de la plataforma (la programación nombra estos temas sin definirlos). La sección «Ponte a Prueba» <strong>no es el examen</strong>: ensaya los mismos datos que la prueba de la plataforma (completar, verdadero o falso, selección múltiple y pareados) con otras preguntas, para que el alumno practique sin haber visto la hoja que se le va a evaluar. Para la evaluación final imprima la prueba desde la plataforma, que genera formas distintas con su pauta.'
 };

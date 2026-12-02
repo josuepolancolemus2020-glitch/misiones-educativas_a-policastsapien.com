@@ -7,7 +7,7 @@
 
    · su laboratorio, «la redacción del periódico escolar».
 
-   Con los mismos hechos (inventados: la asamblea de octavo grado y la
+   Con los mismos hechos (inventados: la asamblea del club de ecología y la
    siembra de los 40 árboles) el alumno escribe una noticia, una carta
    de lector o un acta. Lo arma eligiendo, con botones, cómo empieza,
    qué pone en el cuerpo, cómo lo cuenta y cómo termina. El laboratorio

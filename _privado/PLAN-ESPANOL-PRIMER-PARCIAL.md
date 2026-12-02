@@ -1148,6 +1148,29 @@ recopilación escrita.
     nadie (el motor no pinta `curriculo`). Se quita la próxima vez que se
     abra ese banco.
 
+**Marcas de grado fuera de N1 a N6 (2 de diciembre, regla de Josué).** En
+las misiones y en las fichas impresas ya no se ve ninguna marca de grado:
+ni «7.º» a «11.º», ni «Para Media», «BCH», «BTP» o «Bachillerato». Lo que
+dice la sección 3.2 («cada contenido marcado por grado») queda sin efecto.
+
+- Las etiquetas de grado de las fichas de N1, N3, N4 y N5, la columna
+  «Grado» de dos tablas y el reparto por grado de la nota del docente
+  salieron. El `nivel` de las seis fichas es «III Ciclo». El catálogo
+  sigue diciendo «III Ciclo y Bachillerato» y no se tocaron carpetas ni
+  direcciones (los QR impresos siguen valiendo).
+- Los recuadros «Para Media»: en N1, N4 y N5 lo útil quedó en la misión
+  sin grado («La situación de comunicación», «Citar con normas», «Otra
+  manera de nombrarlo»); en N2, N3 y N6 solo nombraban temas de más
+  adelante y salieron.
+- Los ejemplos que usaban un grado como personaje (N3 sobre todo; uno en
+  N4, N5 y N6) hablan ahora de clubes de la escuela y de las jornadas
+  matutina y vespertina.
+- En Recursos de cada misión hay una tarjeta «Referencia curricular y
+  bibliografía» (id `docente-referencia`) con las fuentes y sus páginas,
+  lo de 10.º y 11.º (BCH y BTP) y lo pendiente de fuente.
+- Lo vigila `_dev/verifica-sin-marcas-de-grado-espanol-iii.js`, que solo
+  deja pasar grados dentro de las tarjetas de Recursos con id «docente-».
+
 ### Las fichas como motor (empieza el miércoles 25)
 
 En el repositorio no hay todavía un documento de ese trabajo, así que esto

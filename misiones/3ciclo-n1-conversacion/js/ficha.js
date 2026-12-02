@@ -33,31 +33,30 @@
      «lengua estándar» lleva una descripción de trabajo, y de las
      funciones del lenguaje solo van los nombres.
 
-   ► Cada tema dice para qué grado es, igual que en la misión.
+   ► Ningún tema dice para qué grado es (regla de Josué del 2 de
+     diciembre de 2026): el reparto por grado está en Recursos de la
+     misión. Lo vigila `_dev/verifica-sin-marcas-de-grado-espanol-iii.js`.
    ============================================================ */
 const FICHA = {
   archivo: 'ficha-n1-conversacion',
   mision: 'Conversar en lengua estándar',
   asignatura: 'Español',
-  nivel: 'III Ciclo y Bachillerato',
+  nivel: 'III Ciclo',
   tema: 'La conversación en lengua estándar, el lenguaje verbal y no verbal, las formas de hablar en grupo y los niveles de uso de la lengua',
   qr: 'qr-mision-n1-conversacion.png',
 
   estilos: `
-  /* La etiqueta del grado: lleva texto, no solo color. */
-  .gr { display: inline-block; font-size: 8pt; font-weight: 700; padding: 0 6px; border-radius: 9px; border: 1px solid var(--materia); color: var(--materia-osc); background: #fff; margin-left: 4px; vertical-align: middle; white-space: nowrap; }
-  h2 .gr { border-color: #fff; }
   /* Lo mismo dicho de dos maneras */
   .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; text-align: left; }
   .dos > div { border-radius: 8px; padding: 7px 10px; font-size: 9.5pt; border: 1.5px solid var(--linea); background: #fff; }
   .dos b { display: block; font-size: 9.5pt; margin-bottom: 2px; color: var(--materia-osc); }
-  /* El recuadro de Media */
-  .media { border: 1.5px solid var(--materia); border-radius: 9px; padding: 7px 12px; margin: 6px 0; font-size: 10pt; background: var(--papel); break-inside: avoid; }
-  .media b { color: var(--materia-osc); }
+  /* El recuadro que abre un tema un poco más */
+  .amplia { border: 1.5px solid var(--materia); border-radius: 9px; padding: 7px 12px; margin: 6px 0; font-size: 10pt; background: var(--papel); break-inside: avoid; }
+  .amplia b { color: var(--materia-osc); }
   /* La escena de los pareados */
   .historia { background: var(--papel); border: 1.5px dashed var(--linea); border-radius: 9px; padding: 7px 12px; margin: 6px 0; font-size: 10.5pt; break-inside: avoid; }
   .historia b { color: var(--materia-osc); }
-  @media print { .dos > div, .media, .historia, .gr { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }`,
+  @media print { .dos > div, .amplia, .historia { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }`,
 
   objetivos: [
     'Usar la <strong>lengua estándar</strong> y las <strong>fórmulas sociales de intercambio</strong> cuando la situación lo pide.',
@@ -71,9 +70,9 @@ const FICHA = {
     /* ───────── Hoja 1 ───────── */
     [
       { objetivos: true },
-      { h2: '🗣️ 1. Conversar en lengua estándar <span class="gr">7.º</span><span class="gr">8.º</span><span class="gr">9.º</span>' },
+      { h2: '🗣️ 1. Conversar en lengua estándar' },
       { p: 'En tu casa hablas de una manera y con tus amigos, de otra. La <strong>lengua estándar</strong> es la forma de hablar que <strong>se entiende en todo el país</strong> y que se usa en la escuela, en un trámite o ante un grupo. No reemplaza tu manera de hablar en casa: <strong>se suma</strong> a ella.' },
-      { caja: 'regla', html: '⚡ <b>Las fórmulas sociales de intercambio</b> <span class="gr">9.º</span> son las frases de trato que todos esperan en una conversación: <strong>saludar, despedirse, dar las gracias y respetar el uso de la palabra</strong>.' },
+      { caja: 'regla', html: '⚡ <b>Las fórmulas sociales de intercambio</b> son las frases de trato que todos esperan en una conversación: <strong>saludar, despedirse, dar las gracias y respetar el uso de la palabra</strong>.' },
       { tabla: { cab: ['Fórmula social', 'Cuándo se usa', 'Ejemplo'], filas: [
         ['👋 Saludar', 'Al llegar a un lugar o al encontrarte con alguien.', '«Buenos días, ¿cómo ha estado?»'],
         ['🚪 Despedirse', 'Antes de irte.', '«Hasta luego, que le vaya bien».'],
@@ -93,13 +92,13 @@ const FICHA = {
 
     /* ───────── Hoja 2 ───────── */
     [
-      { h2: '💬 2. Lo verbal y lo no verbal <span class="gr">7.º</span><span class="gr">8.º</span><span class="gr">9.º</span>', pegado: true },
+      { h2: '💬 2. Lo verbal y lo no verbal', pegado: true },
       { tabla: { cab: ['Lenguaje', 'Cómo comunica', 'Ejemplos'], filas: [
         ['💬 Verbal', 'CON PALABRAS, habladas o escritas.', 'una conversación, una charla, una carta, un mensaje de texto'],
         ['🙌 No verbal', 'SIN PALABRAS.', 'los gestos, las expresiones del rostro, la mirada, la postura, las señales, los íconos, los símbolos']
       ] } },
       { caja: 'idea', html: '💡 <b>Cuando los dos no coinciden:</b> si dices «sí, te escucho» sin dejar de ver el teléfono, tus palabras dicen una cosa y tu cuerpo, otra. Así nacen los <strong>malentendidos</strong>: quien escucha entiende otra cosa que la que quisiste decir.' },
-      { h2: '🎵 3. La voz también habla <span class="gr">8.º</span>' },
+      { h2: '🎵 3. La voz también habla' },
       { p: 'Con las <strong>mismas palabras</strong> puedes decir cosas distintas. Lo deciden tres indicadores de tu <strong>intención</strong>, que es lo que buscas al hablar (pedir, avisar, bromear o regañar):' },
       { html: `<div class="pasos">
       <div><span class="pn">1</span><b>🎵 Entonación</b>La voz sube o baja: la frase suena a pregunta, a orden o a broma.</div>
@@ -108,11 +107,11 @@ const FICHA = {
     </div>` },
       { caja: 'truco', html: '🧠 <b>Prueba en voz alta:</b> «MAÑANA es el examen» avisa del día; «mañana es el EXAMEN», de lo que viene; y «¿mañana es el examen?», con la voz subiendo al final, ya es una pregunta.' },
       { h2: '🎤 4. Hablar ante otros' },
-      { tabla: { k: 'normal', cab: ['Forma', 'Cómo es', 'Grado'], filas: [
-        ['🎤 Charla', 'Una persona expone un tema y el público escucha: va casi siempre en una sola dirección, como la conferencia. Se preparan el tema, la fecha, los responsables y los materiales de apoyo (tarjetas con las ideas clave, láminas con dibujos grandes, afiches, carteles).', '7.º, 8.º y 9.º'],
-        ['🧑‍🤝‍🧑 Trabajo de equipo', 'Varios compañeros se reparten las tareas para una misma meta. Todos opinan y todos escuchan.', '7.º'],
-        ['💬 Diálogo', 'Dos o más personas se alternan para hablar y responderse.', '8.º'],
-        ['🏫 Asamblea escolar', 'Reúne a personas con un propósito común para llegar a conclusiones sobre un problema. La preparan el coordinador, los organizadores y el comité de planeamiento.', '9.º']
+      { tabla: { k: 'normal', cab: ['Forma', 'Cómo es'], filas: [
+        ['🎤 Charla', 'Una persona expone un tema y el público escucha: va casi siempre en una sola dirección, como la conferencia. Se preparan el tema, la fecha, los responsables y los materiales de apoyo (tarjetas con las ideas clave, láminas con dibujos grandes, afiches, carteles).'],
+        ['🧑‍🤝‍🧑 Trabajo de equipo', 'Varios compañeros se reparten las tareas para una misma meta. Todos opinan y todos escuchan.'],
+        ['💬 Diálogo', 'Dos o más personas se alternan para hablar y responderse.'],
+        ['🏫 Asamblea escolar', 'Reúne a personas con un propósito común para llegar a conclusiones sobre un problema. La preparan el coordinador, los organizadores y el comité de planeamiento.']
       ] } },
       { caja: 'regla', html: '⚡ <b>El circuito del habla:</b> para que haya comunicación hacen falta un <strong>hablante</strong>, un <strong>oyente</strong>, un <strong>mensaje</strong>, un <strong>código</strong> (el idioma que comparten) y un <strong>contexto</strong> (la situación en que hablan). Cada persona que toma parte en la conversación es un <strong>interlocutor</strong>.' },
       { caja: 'idea', html: '💡 <b>Cinco cualidades de quien habla bien:</b> <strong>claridad</strong>, <strong>concisión</strong> (las palabras justas), <strong>coherencia</strong> (las ideas en orden lógico), <strong>sencillez</strong> y <strong>naturalidad</strong>.' }
@@ -120,10 +119,10 @@ const FICHA = {
 
     /* ───────── Hoja 3 ───────── */
     [
-      { h2: '📶 5. Los niveles de uso de la lengua <span class="gr">7.º</span><span class="gr">8.º</span><span class="gr">9.º</span>', pegado: true },
+      { h2: '📶 5. Los niveles de uso de la lengua', pegado: true },
       { p: 'Todos hablamos el mismo idioma, pero no lo usamos igual en todas partes. Ningún nivel es «el bueno»: <strong>cada uno sirve para una situación</strong>.' },
       { tabla: { k: 'normal', cab: ['Grupo', 'Niveles', 'Dónde los oyes o los lees'], filas: [
-        ['👄 Formas orales', 'Popular (el de todos los días), familiar (el de la casa, con confianza), vulgar y regionalismos (palabras propias de una zona). En 9.º, también modismos y jergas.', 'En la casa, la calle, el mercado, el bus.'],
+        ['👄 Formas orales', 'Popular (el de todos los días), familiar (el de la casa, con confianza), vulgar y regionalismos (palabras propias de una zona), y también los modismos y las jergas.', 'En la casa, la calle, el mercado, el bus.'],
         ['✍️ Formas escritas', 'Culto, científico-técnico, literario.', 'En una ley, un informe de Ciencias, un poema.'],
         ['📣 Formas mixtas', 'Publicitario, periodístico.', 'En un anuncio, en un noticiero.']
       ] } },
@@ -134,10 +133,10 @@ const FICHA = {
         ['«Los productores fabrican su alimento por fotosíntesis».', '«Las plantas hacen su propia comida con la luz del sol».'],
         ['«Dividendo», «cociente» y «residuo».', '«Lo que se va a repartir», «lo que le toca a cada uno» y «lo que sobra».']
       ] } },
-      { h2: '🕊️ 6. Un lenguaje libre de discriminación <span class="gr">7.º</span><span class="gr">8.º</span><span class="gr">9.º</span>' },
+      { h2: '🕊️ 6. Un lenguaje libre de discriminación' },
       { p: 'Hablar distinto <strong>no es hablar mal</strong>. Cada quien habla como aprendió en su casa y en su comunidad. Un lenguaje libre de discriminación <strong>no se burla ni rebaja</strong> a nadie por su origen, por ser niña o niño ni por su manera de hablar. Y al opinar: das tus razones, respetas las de los demás y entre todos negocian (cada parte cede un poco) hasta llegar a un acuerdo.' },
       { caja: 'hn', html: '🇭🇳 <b>En Honduras:</b> además del español, en nuestro país se hablan el <strong>chortí</strong>, el <strong>tol</strong>, el <strong>tawaka</strong>, el <strong>miskito</strong>, el <strong>pech</strong>, el <strong>garífuna</strong> y el <strong>inglés criollo</strong>. Y la Constitución habla en lengua culta: su artículo 162 dice que la docencia «determina para el educador responsabilidades científicas y morales frente a sus discípulos».' },
-      { html: '<div class="media">🎓 <b>Para Media (10.º y 11.º):</b> el programa de 10.º estudia la situación de comunicación con seis elementos (<strong>emisor, receptor, canal, mensaje, código y contexto</strong>) y los relaciona con las seis funciones del lenguaje: <strong>referencial, estética, metalingüística, fática, emotiva y apelativa</strong> (tu docente te dará la definición de cada una). En 11.º se estudian los <strong>estereotipos discriminatorios</strong> de tipo étnico, de género o religioso.</div>' }
+      { html: '<div class="amplia">🔭 <b>La situación de comunicación:</b> el circuito del habla también se estudia con seis elementos (<strong>emisor, receptor, canal, mensaje, código y contexto</strong>), que se relacionan con las seis funciones del lenguaje: <strong>referencial, estética, metalingüística, fática, emotiva y apelativa</strong> (tu docente te dará la definición de cada una). Y para hablar sin discriminar, cuidado con los <strong>estereotipos discriminatorios</strong> de tipo étnico, de género o religioso: ideas hechas sobre un grupo que se cuelan en la manera de hablar.</div>' }
     ],
 
     /* ───────── Hoja 4: la práctica ───────── */
@@ -232,5 +231,5 @@ const FICHA = {
     nota: 'Recuerde que ya aprendió a sacar el promedio: sume el total del valor obtenido y divídalo entre cuatro. El resultado será su nota final. Perderá puntos si no completa el trabajo, si su letra no es legible o si escribe con faltas de ortografía.'
   },
 
-  notaDocente: 'esta ficha está basada en el contenido interactivo de la plataforma M.E.T.A.S «Misión Conversar en lengua estándar» (III Ciclo y Bachillerato; primer parcial, febrero y marzo). Cada tema lleva señalado su grado según la programación mensual de Español de 7.º a 9.º; el recuadro «Para Media» es para 10.º y 11.º. La sección «Ponte a Prueba» <strong>no es el examen</strong>: ensaya los mismos datos que la prueba de la plataforma (completar, verdadero o falso, selección múltiple y pareados) con otras preguntas, para que el alumno practique sin haber visto la hoja que se le va a evaluar. Los ejemplos de habla popular y familiar son ejemplos: puede cambiarlos por los de su comunidad. Para la evaluación final imprima la prueba desde la plataforma, que genera formas distintas con su pauta.'
+  notaDocente: 'esta ficha está basada en el contenido interactivo de la plataforma M.E.T.A.S «Misión Conversar en lengua estándar» (III Ciclo; primer parcial, febrero y marzo). La misión sirve a todo el III Ciclo y la hoja no dice grados, para que una misma fotocopia sirva en cualquier grado: el reparto de los temas por grado y la referencia curricular están en la misión, en Recursos (tarjetas «Para el docente» y «Referencia curricular y bibliografía»). La sección «Ponte a Prueba» <strong>no es el examen</strong>: ensaya los mismos datos que la prueba de la plataforma (completar, verdadero o falso, selección múltiple y pareados) con otras preguntas, para que el alumno practique sin haber visto la hoja que se le va a evaluar. Los ejemplos de habla popular y familiar son ejemplos: puede cambiarlos por los de su comunidad. Para la evaluación final imprima la prueba desde la plataforma, que genera formas distintas con su pauta.'
 };

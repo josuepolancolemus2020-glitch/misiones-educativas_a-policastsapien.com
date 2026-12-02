@@ -57,7 +57,7 @@ const FICHA = {
   archivo: 'ficha-n6-palabras',
   mision: 'Las palabras y sus significados',
   asignatura: 'Español',
-  nivel: 'III Ciclo y Bachillerato',
+  nivel: 'III Ciclo',
   tema: 'Sinónimos y antónimos, el contexto, el diccionario, el vocabulario técnico y los regionalismos, la denotación y la connotación, los prefijos y los sufijos, los neologismos, la polisemia, las siglas y los acrónimos',
   qr: 'qr-mision-n6-palabras.png',
 
@@ -72,13 +72,10 @@ const FICHA = {
   .piezas span.raiz { border: 2.5px solid var(--materia); }
   .piezas small { font-weight: 600; font-size: 8pt; color: var(--materia-osc); }
   .piezas .igual { border: none; background: none; justify-content: center; padding: 3px 2px; }
-  /* El recuadro de Media */
-  .media { border: 1.5px solid var(--materia); border-radius: 9px; padding: 7px 12px; margin: 6px 0; font-size: 10pt; background: var(--papel); break-inside: avoid; }
-  .media b { color: var(--materia-osc); }
   /* La nota de los pareados */
   .historia { background: var(--papel); border: 1.5px dashed var(--linea); border-radius: 9px; padding: 7px 12px; margin: 6px 0; font-size: 10.5pt; break-inside: avoid; }
   .historia b { color: var(--materia-osc); }
-  @media print { .dos > div, .piezas span, .media, .historia { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }`,
+  @media print { .dos > div, .piezas span, .historia { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }`,
 
   objetivos: [
     'Usar <strong>sinónimos</strong> y <strong>antónimos</strong> según el <strong>contexto</strong>, y saber buscar una palabra en el <strong>diccionario</strong>.',
@@ -187,7 +184,6 @@ const FICHA = {
         ['COPECO', 'Comisión Permanente de Contingencias', 'De corrido: es un acrónimo. Toma dos letras de cada palabra.']
       ] } },
       { caja: 'idea', html: '💡 <b>Al escribir:</b> pon el nombre completo la primera vez que uses una sigla que tu lector quizá no conoce. Después ya puedes usar solo la sigla.' },
-      { html: '<div class="media">🎓 <b>Para Media:</b> el programa de 10.º estudia los <strong>prefijos y sufijos grecolatinos</strong> y suma los <strong>parónimos</strong> y los <strong>homónimos</strong>. El de 11.º vuelve al <strong>lenguaje denotativo</strong>, a los <strong>neologismos</strong> y a los <strong>regionalismos</strong>. Aquí solo van los nombres.</div>' }
     ],
 
     /* ───────── Hoja 5: la práctica ───────── */
@@ -282,5 +278,5 @@ const FICHA = {
     nota: 'Recuerde que ya aprendió a sacar el promedio: sume el total del valor obtenido y divídalo entre cuatro. El resultado será su nota final. Perderá puntos si no completa el trabajo, si su letra no es legible o si escribe con faltas de ortografía.'
   },
 
-  notaDocente: 'esta ficha está basada en el contenido interactivo de la plataforma M.E.T.A.S «Misión Las palabras y sus significados» (III Ciclo y Bachillerato; primer parcial, febrero y marzo). La misión cubre los tres grados del ciclo, y los prefijos, los sufijos, los neologismos, las siglas y la polisemia son sobre todo de 9.º: en 7.º y 8.º puede darlos como adelanto o dejarlos para después. Los temas no llevan etiqueta de grado, para que la hoja sirva de 7.º a 9.º. Según la programación mensual de Español: sinónimos y antónimos, denotación y connotación y vocabulario técnico van en los tres grados; el uso del diccionario, los regionalismos y el lenguaje literario y no literario, en 7.º (este último también en 8.º); el contexto y los diccionarios especializados, en 8.º y 9.º; los prefijos y sufijos, los neologismos, la polisemia y las siglas y acrónimos, en 9.º. El recuadro «Para Media» es para 10.º y 11.º. Las definiciones son redacción de la plataforma (la programación nombra estos temas sin definirlos) y el significado de cada prefijo y sufijo es el que tiene en las palabras de ejemplo: conviene contrastarlos con el diccionario que use su centro. La sección «Ponte a Prueba» <strong>no es el examen</strong>: ensaya los mismos datos que la prueba de la plataforma (completar, verdadero o falso, selección múltiple y pareados) con otras preguntas, para que el alumno practique sin haber visto la hoja que se le va a evaluar. Los ejemplos son inventados: puede cambiarlos por palabras de su comunidad. Para la evaluación final imprima la prueba desde la plataforma, que genera formas distintas con su pauta.'
+  notaDocente: 'esta ficha está basada en el contenido interactivo de la plataforma M.E.T.A.S «Misión Las palabras y sus significados» (III Ciclo; primer parcial, febrero y marzo). La misión sirve a todo el III Ciclo y la hoja no dice grados, para que una misma fotocopia sirva en cualquier grado: el reparto de los temas por grado y la referencia curricular están en la misión, en Recursos (tarjetas «Para el docente» y «Referencia curricular y bibliografía»). Algunos temas (los prefijos, los sufijos, los neologismos, las siglas y la polisemia) la programación los pone más adelante en el ciclo: en Recursos dice dónde, por si prefiere darlos como adelanto o dejarlos para después. Las definiciones son redacción de la plataforma (la programación nombra estos temas sin definirlos) y el significado de cada prefijo y sufijo es el que tiene en las palabras de ejemplo: conviene contrastarlos con el diccionario que use su centro. La sección «Ponte a Prueba» <strong>no es el examen</strong>: ensaya los mismos datos que la prueba de la plataforma (completar, verdadero o falso, selección múltiple y pareados) con otras preguntas, para que el alumno practique sin haber visto la hoja que se le va a evaluar. Los ejemplos son inventados: puede cambiarlos por palabras de su comunidad. Para la evaluación final imprima la prueba desde la plataforma, que genera formas distintas con su pauta.'
 };

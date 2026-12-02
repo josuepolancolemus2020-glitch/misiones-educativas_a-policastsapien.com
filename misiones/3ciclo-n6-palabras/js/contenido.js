@@ -626,7 +626,7 @@ const critErrorBank=[
    g2:'no toda combinación forma una palabra: la que uno arma se comprueba en el diccionario antes de usarla.'},
 ];
 const critDecisionBank=[
-  'Escribes para el periódico mural una nota sobre la temporada de lluvias y pones: «COPECO declaró alerta amarilla». Un compañero de séptimo grado la lee y te dice que no sabe qué es COPECO.',
+  'Escribes para el periódico mural una nota sobre la temporada de lluvias y pones: «COPECO declaró alerta amarilla». Un compañero la lee y te dice que no sabe qué es COPECO.',
   'Tu equipo va a exponer sobre el manglar ante los padres de familia. El borrador dice: «Los factores abióticos del ecosistema condicionan a los productores». Tu abuela, que irá a la exposición, lo leyó y no entendió la oración.',
 ];
 const critDecisionGuide='Las siglas y las palabras técnicas son exactas, pero solo sirven si quien lee las entiende. Se recomienda no quitarlas, sino explicarlas la primera vez que aparecen: escribir el nombre completo junto a la sigla (Comisión Permanente de Contingencias) y poner al lado de cada término técnico una explicación con palabras de todos los días o un ejemplo. Así el texto sigue siendo exacto y lo entiende también quien no conoce el tema.';

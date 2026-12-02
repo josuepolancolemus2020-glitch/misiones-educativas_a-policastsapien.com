@@ -142,13 +142,11 @@
   }
 
   /* ─── Lo propio de esta ficha ─── */
-  /* La etiqueta del grado: con borde y texto, no solo color. */
-  .grado { display: inline-block; font-size: 8pt; font-weight: 800; padding: 0 6px; border: 1.2px solid var(--materia); border-radius: 999px; color: var(--materia-osc); background: #fff; white-space: nowrap; vertical-align: 1px; }
   /* La oración partida en sus piezas */
   .partes { display: flex; gap: 6px; margin: 5px 0; break-inside: avoid; }
   .partes > div { border: 1.5px solid var(--linea); border-radius: 8px; padding: 4px 9px; background: #fff; font-weight: 700; text-align: center; }
   .partes small { display: block; font-weight: 600; font-size: 8.5pt; color: var(--gris); }
-  @media print { .grado, .partes > div { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+  @media print { .partes > div { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
 </style>
 </head>
 <body>
@@ -165,7 +163,7 @@
     <div class="fh">
       <div class="fh-txt">
         <div class="f-badge">📄 Ficha Didáctica: Misión Escribir por etapas</div>
-        <div class="f-meta"><b>Asignatura:</b> Español &nbsp;·&nbsp; <b>Nivel:</b> III Ciclo y Bachillerato (7.º a 11.º)</div>
+        <div class="f-meta"><b>Asignatura:</b> Español &nbsp;·&nbsp; <b>Nivel:</b> III Ciclo</div>
         <div class="f-meta"><b>Tema:</b> Las etapas de la escritura (planear, borrador, revisión y versión final), el párrafo y sus tipos, la oración (sujeto, verbo y complemento), la coordinación y el ensayo corto</div>
       </div>
       <div class="fh-qr">
@@ -187,7 +185,7 @@
 
     <h2>✏️ 1. Escribir tiene etapas</h2>
 
-    <p><span class="grado">7.º</span> <span class="grado">8.º</span> <span class="grado">9.º</span> Un texto no sale bien a la primera, y no es porque escribas mal: <strong>escribir se hace por etapas</strong>. Quien las sigue se equivoca menos delante del lector.</p>
+    <p>Un texto no sale bien a la primera, y no es porque escribas mal: <strong>escribir se hace por etapas</strong>. Quien las sigue se equivoca menos delante del lector.</p>
 
     <div class="pasos">
       <div><span class="pn">1</span><b>🧭 Planear</b>Decides de qué, para qué y para quién escribes, y ordenas tus ideas.</div>
@@ -221,7 +219,7 @@
 
     <h2>🔍 3. Después del borrador: revisar</h2>
 
-    <p><span class="grado">7.º</span> <span class="grado">8.º</span> Revisar no es buscar tildes y ya. Es leer tu texto como si fuera de otro y hacerle estas preguntas:</p>
+    <p>Revisar no es buscar tildes y ya. Es leer tu texto como si fuera de otro y hacerle estas preguntas:</p>
 
     <table>
       <tr><th>Se revisa…</th><th>La pregunta</th><th>Así no → así sí</th></tr>
@@ -234,18 +232,18 @@
 
     <div class="caja idea">💡 <b>Tres ayudas para revisar:</b> compara el texto con <strong>tu plan</strong> (¿dijiste lo que querías?, ¿hay algo repetido?); pide que <strong>otra persona</strong> lo lea y te diga qué no entiende; y ten el <strong>diccionario</strong> a la mano. Si una frase se burla de alguien por cómo habla o de dónde es, se cambia por una que respete.</div>
 
-    <div class="caja hn">🎓 <b>Para Media:</b> el programa de 10.º llama a todo esto <strong>la escritura como proceso</strong> y nombra tres pasos: <strong>planificación, ejecución y revisión</strong>. Son las mismas etapas: la ejecución es escribir el borrador.</div>
+    <div class="caja hn">🔭 <b>Otra manera de nombrarlo:</b> también se le llama <strong>la escritura como proceso</strong>, con tres pasos: <strong>planificación, ejecución y revisión</strong>. Son las mismas etapas: la ejecución es escribir el borrador.</div>
 
     <h2>📦 4. El párrafo</h2>
 
-    <p><span class="grado">8.º</span> Un <strong>párrafo</strong> es un grupo de oraciones que tratan una misma idea. Se cierra con <strong>punto y aparte</strong>. Tiene una <strong>idea principal</strong>, la que dice lo más importante, y varias <strong>ideas secundarias</strong> que la apoyan o la explican.</p>
+    <p>Un <strong>párrafo</strong> es un grupo de oraciones que tratan una misma idea. Se cierra con <strong>punto y aparte</strong>. Tiene una <strong>idea principal</strong>, la que dice lo más importante, y varias <strong>ideas secundarias</strong> que la apoyan o la explican.</p>
 
     <table>
       <tr><th>Tipo de párrafo</th><th>Qué hace</th><th>Ejemplo</th></tr>
-      <tr><td class="k">🖼️ Descriptivo <span class="grado">7.º</span></td><td>Dice cómo es algo. Lleva muchos adjetivos.</td><td>«El volcán es alto, de laderas verdes y cumbre nublada».</td></tr>
-      <tr><td class="k">📖 Narrativo <span class="grado">7.º</span></td><td>Cuenta hechos, uno después de otro.</td><td>«Subimos al volcán, nos llovió y bajamos de noche».</td></tr>
-      <tr><td class="k">📊 Expositivo <span class="grado">7.º</span></td><td>Explica un tema con datos, sin opinar.</td><td>«Al hervir, el agua pasa de líquido a gas».</td></tr>
-      <tr><td class="k">📣 Persuasivo <span class="grado">8.º</span></td><td>Busca convencer: pide algo y da razones.</td><td>«Cuidemos la quebrada, porque de ella bebe la aldea».</td></tr>
+      <tr><td class="k">🖼️ Descriptivo</td><td>Dice cómo es algo. Lleva muchos adjetivos.</td><td>«El volcán es alto, de laderas verdes y cumbre nublada».</td></tr>
+      <tr><td class="k">📖 Narrativo</td><td>Cuenta hechos, uno después de otro.</td><td>«Subimos al volcán, nos llovió y bajamos de noche».</td></tr>
+      <tr><td class="k">📊 Expositivo</td><td>Explica un tema con datos, sin opinar.</td><td>«Al hervir, el agua pasa de líquido a gas».</td></tr>
+      <tr><td class="k">📣 Persuasivo</td><td>Busca convencer: pide algo y da razones.</td><td>«Cuidemos la quebrada, porque de ella bebe la aldea».</td></tr>
     </table>
 
   </div>
@@ -258,7 +256,7 @@
 
     <h2 style="margin-top:0;">🔤 5. La oración: sujeto, verbo y complemento</h2>
 
-    <p><span class="grado">8.º</span> Toda oración contesta dos preguntas: <strong>¿de quién o de qué se habla?</strong> (el <strong>sujeto</strong>) y <strong>¿qué se dice?</strong> (el <strong>predicado</strong>). El centro del predicado es el <strong>verbo</strong>; lo que lo acompaña son sus <strong>complementos</strong>.</p>
+    <p>Toda oración contesta dos preguntas: <strong>¿de quién o de qué se habla?</strong> (el <strong>sujeto</strong>) y <strong>¿qué se dice?</strong> (el <strong>predicado</strong>). El centro del predicado es el <strong>verbo</strong>; lo que lo acompaña son sus <strong>complementos</strong>.</p>
 
     <div class="partes">
       <div>La mitocondria<small>sujeto</small></div>
@@ -272,7 +270,7 @@
 
     <h2>🔗 6. Dos oraciones en una: la coordinación</h2>
 
-    <p><span class="grado">9.º</span> Una <strong>oración simple</strong> es un sujeto con su predicado. Una <strong>compuesta</strong> junta dos o más. Si las une una conjunción y las dos valen lo mismo, están <strong>coordinadas</strong>:</p>
+    <p>Una <strong>oración simple</strong> es un sujeto con su predicado. Una <strong>compuesta</strong> junta dos o más. Si las une una conjunción y las dos valen lo mismo, están <strong>coordinadas</strong>:</p>
 
     <table>
       <tr><th>Clase</th><th>Conjunciones</th><th>Qué hace</th><th>Ejemplo</th></tr>
@@ -286,7 +284,7 @@
 
     <h2>💭 7. El ensayo corto</h2>
 
-    <p><span class="grado">9.º</span> En el <strong>ensayo</strong> el autor da <strong>su opinión</strong> sobre un tema que él mismo elige, con libertad pero con razones. Se prepara por etapas: se elige y se delimita el tema, se hace el esquema (<strong>presentación, desarrollo y conclusión</strong>), se redacta, se revisa y se elabora la versión final.</p>
+    <p>En el <strong>ensayo</strong> el autor da <strong>su opinión</strong> sobre un tema que él mismo elige, con libertad pero con razones. Se prepara por etapas: se elige y se delimita el tema, se hace el esquema (<strong>presentación, desarrollo y conclusión</strong>), se redacta, se revisa y se elabora la versión final.</p>
 
     <h2>⚠️ 8. Errores comunes: ¡no caigas en ellos!</h2>
 
@@ -508,7 +506,7 @@
     </div>
 
     <div class="nota-doc">
-      <strong>Nota para el docente:</strong> esta ficha está basada en el contenido interactivo de la plataforma M.E.T.A.S «Misión Escribir por etapas» (Español, primer parcial de 7.º a 9.º, con un apartado para Media). Cada contenido lleva la etiqueta de su grado según la programación de febrero y marzo: use los que correspondan al suyo. La sección «Ponte a Prueba» ensaya los mismos datos que la prueba de la plataforma, pero <strong>con otras preguntas</strong>: resolverla la víspera prepara al alumno sin enseñarle la hoja del examen. En la tarea de escritura, los tachones del borrador no bajan puntos: son la evidencia de que el alumno revisó.
+      <strong>Nota para el docente:</strong> esta ficha está basada en el contenido interactivo de la plataforma M.E.T.A.S «Misión Escribir por etapas» (III Ciclo; primer parcial, febrero y marzo). La misión sirve a todo el III Ciclo y la hoja no dice grados, para que una misma fotocopia sirva en cualquier grado: el reparto de los temas por grado y la referencia curricular están en la misión, en Recursos (tarjetas «Para el docente» y «Referencia curricular y bibliografía»). La sección «Ponte a Prueba» ensaya los mismos datos que la prueba de la plataforma, pero <strong>con otras preguntas</strong>: resolverla la víspera prepara al alumno sin enseñarle la hoja del examen. En la tarea de escritura, los tachones del borrador no bajan puntos: son la evidencia de que el alumno revisó.
     </div>
 
   </div>
