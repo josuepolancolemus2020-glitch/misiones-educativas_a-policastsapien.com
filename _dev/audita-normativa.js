@@ -110,7 +110,10 @@ const ENGANCHE = [
    número acaba en la Constancia que el alumno le enseña a su
    familia.
    ============================================================ */
-const TIENE_RETO = /reto(Ok|Score|Aciertos|Total)|s-reto/;
+/* «s-reto» va con sus bordes de palabra. Sin ellos casaba con el nombre de
+   una carpeta, «figuras-retoricas», y acusaba a esa misión de un Reto que
+   su guion ni toca (el Reto lo lleva el motor, con su umbral). */
+const TIENE_RETO = /reto(Ok|Score|Aciertos|Total)|\bs-reto\b/;
 const UMBRAL = /(pct|porcentaje|retoOk|aciertos|correctas)\s*(>=|>|<=|<)\s*\d/;
 
 /* ============================================================
