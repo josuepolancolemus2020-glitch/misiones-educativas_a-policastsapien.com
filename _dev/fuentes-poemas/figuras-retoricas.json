@@ -1,0 +1,428 @@
+{
+  "nota": "Versos ajenos que cita la misión «Figuras retóricas en la poesía» (misiones/media-figuras-retoricas) y su ficha. Cada verso trae dos textos: «fuente», copiado tal cual de la transcripción de es.wikisource.org que está guardada en wikisource/, y «aqui», como lo escribe la misión (ortografía de hoy y sin la mayúscula con que las ediciones viejas abren cada verso). Donde los dos difieren en algo más que tildes, mayúsculas y puntuación, «difiere» dice por qué. Lo comprueba _dev/verifica-figuras-retoricas.js: ningún verso con autor se cita si no está aquí. Los versos del Himno Nacional no están en este archivo: su fuente es js/data/himno.js.",
+  "criterio": "Solo autores muertos hace más de 75 años: el año de muerte de cada uno está en «autores», con la frase de su página de autor guardada en wikisource/. El plazo del derecho de autor en Honduras queda pendiente de confirmar en la ley: no se pudo consultar al escribir la misión.",
+  "pendientes": [
+    "Cotejar con las ediciones impresas: el cotejo se hizo con las transcripciones de es.wikisource.org.",
+    "Confirmar en la ley hondureña el plazo del derecho de autor.",
+    "Froylán Turcios: no se encontró en es.wikisource.org un texto suyo que se pudiera cotejar; no se cita.",
+    "Gabriela Mistral murió en 1957: no se cita."
+  ],
+  "autores": [
+    {
+      "nombre": "Rubén Darío",
+      "nace": 1867,
+      "muere": 1916,
+      "url": "https://es.wikisource.org/wiki/Autor:Rubén_Darío",
+      "consulta": "2026-12-02",
+      "archivo": "wikisource/autor-dario.txt",
+      "cita": "(18 de enero de 1867 - 6 de febrero de 1916)"
+    },
+    {
+      "nombre": "Gustavo Adolfo Bécquer",
+      "nace": 1836,
+      "muere": 1870,
+      "url": "https://es.wikisource.org/wiki/Autor:Gustavo_Adolfo_Bécquer",
+      "consulta": "2026-12-02",
+      "archivo": "wikisource/autor-becquer.txt",
+      "cita": "(17 de febrero de 1836-22 de diciembre de 1870)"
+    },
+    {
+      "nombre": "Garcilaso de la Vega",
+      "nace": null,
+      "muere": 1536,
+      "url": "https://es.wikisource.org/wiki/Autor:Garcilaso_de_la_Vega",
+      "consulta": "2026-12-02",
+      "archivo": "wikisource/autor-garcilaso.txt",
+      "cita": "(Toledo, entre 1498 y 1503-Niza, Ducado de Saboya, 14 de octubre de 1536)"
+    },
+    {
+      "nombre": "Francisco de Quevedo",
+      "nace": 1580,
+      "muere": 1645,
+      "url": "https://es.wikisource.org/wiki/Autor:Francisco_de_Quevedo",
+      "consulta": "2026-12-02",
+      "archivo": "wikisource/autor-quevedo.txt",
+      "cita": "(17 de septiembre de 1580 - 8 de septiembre de 1645)"
+    },
+    {
+      "nombre": "José Asunción Silva",
+      "nace": 1865,
+      "muere": 1896,
+      "url": "https://es.wikisource.org/wiki/Autor:José_Asunción_Silva",
+      "consulta": "2026-12-02",
+      "archivo": "wikisource/autor-silva.txt",
+      "cita": "(27 de noviembre de 1865 - 23 de mayo de 1896)"
+    },
+    {
+      "nombre": "Juan Ramón Molina",
+      "nace": 1875,
+      "muere": 1908,
+      "url": "https://es.wikisource.org/wiki/Autor:Juan_Ramón_Molina",
+      "consulta": "2026-12-02",
+      "archivo": "wikisource/autor-molina.txt",
+      "cita": "(Comayagüela, 1875 - San Salvador, 1908)"
+    },
+    {
+      "nombre": "Augusto C. Coello",
+      "nace": 1883,
+      "muere": 1941,
+      "archivo": "js/data/himno.js",
+      "cita": "(1883-1941)",
+      "nota": "Autor de la letra del Himno Nacional. Sus años y los versos salen del archivo de datos del Himno, que ya usa la misión del Himno."
+    }
+  ],
+  "citas": [
+    {
+      "id": "dario-sonatina",
+      "autor": "Rubén Darío",
+      "obra": "«Sonatina»",
+      "libro": "Prosas profanas y otros poemas",
+      "url": "https://es.wikisource.org/wiki/Sonatina",
+      "consulta": "2026-12-02",
+      "archivo": "wikisource/dario-sonatina.txt",
+      "lineas": [
+        {
+          "fuente": "La princesa está triste... ¿qué tendrá la princesa?",
+          "aqui": "La princesa está triste... ¿qué tendrá la princesa?"
+        },
+        {
+          "fuente": "Los suspiros se escapan de su boca de fresa,",
+          "aqui": "Los suspiros se escapan de su boca de fresa,"
+        },
+        {
+          "fuente": "Que ha perdido la risa, que ha perdido el color.",
+          "aqui": "que ha perdido la risa, que ha perdido el color."
+        },
+        {
+          "fuente": "La princesa está pálida en su silla de oro,",
+          "aqui": "La princesa está pálida en su silla de oro,"
+        },
+        {
+          "fuente": "Está mudo el teclado de su clave sonoro;",
+          "aqui": "está mudo el teclado de su clave sonoro;"
+        },
+        {
+          "fuente": "Y en un vaso olvidada se desmaya una flor.",
+          "aqui": "y en un vaso olvidada se desmaya una flor."
+        },
+        {
+          "fuente": "Y están tristes las flores por la flor de la corte;",
+          "aqui": "Y están tristes las flores por la flor de la corte;"
+        },
+        {
+          "fuente": "Más brillante que el alba, más hermoso que Abril!",
+          "aqui": "más brillante que el alba, más hermoso que Abril!"
+        }
+      ],
+      "nota": "La edición abre cada verso con mayúscula y no pone el signo de apertura en «¡Más brillante...»; aquí se escribe como hoy."
+    },
+    {
+      "id": "dario-sinfonia-en-gris-mayor",
+      "autor": "Rubén Darío",
+      "obra": "«Sinfonía en gris mayor»",
+      "libro": "Prosas profanas y otros poemas",
+      "url": "https://es.wikisource.org/wiki/Sinfon%C3%ADa_en_gris_mayor",
+      "consulta": "2026-12-02",
+      "archivo": "wikisource/dario-sinfonia-en-gris-mayor.txt",
+      "lineas": [
+        {
+          "fuente": "EL mar como un vasto cristal azogado",
+          "aqui": "El mar como un vasto cristal azogado"
+        }
+      ]
+    },
+    {
+      "id": "dario-era-un-aire-suave",
+      "autor": "Rubén Darío",
+      "obra": "«Era un aire suave»",
+      "libro": "Prosas profanas y otros poemas",
+      "url": "https://es.wikisource.org/wiki/Era_un_aire_suave",
+      "consulta": "2026-12-02",
+      "archivo": "wikisource/dario-era-un-aire-suave.txt",
+      "lineas": [
+        {
+          "fuente": "Bajo el ala aleve del leve abanico!",
+          "aqui": "bajo el ala aleve del leve abanico!"
+        }
+      ]
+    },
+    {
+      "id": "dario-cancion-de-otono-en-primavera",
+      "autor": "Rubén Darío",
+      "obra": "«Canción de otoño en primavera»",
+      "libro": "Cantos de vida y esperanza",
+      "url": "https://es.wikisource.org/wiki/Canci%C3%B3n_de_oto%C3%B1o_en_primavera",
+      "consulta": "2026-12-02",
+      "archivo": "wikisource/dario-cancion-de-otono-en-primavera.txt",
+      "lineas": [
+        {
+          "fuente": "Juventud, divino tesoro,",
+          "aqui": "Juventud, divino tesoro,"
+        },
+        {
+          "fuente": "ya te vas para no volver...",
+          "aqui": "¡ya te vas para no volver!"
+        },
+        {
+          "fuente": "Cuando quiero llorar, no lloro,",
+          "aqui": "Cuando quiero llorar, no lloro..."
+        },
+        {
+          "fuente": "y a veces lloro sin querer...",
+          "aqui": "y a veces lloro sin querer..."
+        }
+      ]
+    },
+    {
+      "id": "dario-marcha-triunfal",
+      "autor": "Rubén Darío",
+      "obra": "«Marcha triunfal»",
+      "libro": "Cantos de vida y esperanza",
+      "url": "https://es.wikisource.org/wiki/Marcha_triunfal",
+      "consulta": "2026-12-02",
+      "archivo": "wikisource/dario-marcha-triunfal.txt",
+      "lineas": [
+        {
+          "fuente": "Ya viene el cortejo!",
+          "aqui": "¡Ya viene el cortejo!"
+        },
+        {
+          "fuente": "Ya viene el cortejo! Ya se oyen los claros clarines.",
+          "aqui": "¡Ya viene el cortejo! Ya se oyen los claros clarines."
+        }
+      ]
+    },
+    {
+      "id": "becquer-rima-liii",
+      "autor": "Gustavo Adolfo Bécquer",
+      "obra": "Rima LIII",
+      "libro": "Obras de Gustavo A. Bécquer, edición de 1885",
+      "url": "https://es.wikisource.org/wiki/Rimas_%28B%C3%A9cquer%2C_1885%29/Rima_LIII",
+      "consulta": "2026-12-02",
+      "archivo": "wikisource/becquer-rima-liii.txt",
+      "lineas": [
+        {
+          "fuente": "Volverán las oscuras golondrinas",
+          "aqui": "Volverán las oscuras golondrinas"
+        },
+        {
+          "fuente": "En tu balcón sus nidos á colgar,",
+          "aqui": "en tu balcón sus nidos a colgar,"
+        },
+        {
+          "fuente": "Y, otra vez, con el ala á sus cristales",
+          "aqui": "y, otra vez, con el ala a sus cristales"
+        },
+        {
+          "fuente": "Jugando llamarán.",
+          "aqui": "jugando llamarán."
+        },
+        {
+          "fuente": "Pero aquéllas, cuajadas de rocío,",
+          "aqui": "pero aquellas, cuajadas de rocío,"
+        },
+        {
+          "fuente": "Cuyas gotas mirábamos temblar",
+          "aqui": "cuyas gotas mirábamos temblar"
+        },
+        {
+          "fuente": "Y caer, como lágrimas del día...",
+          "aqui": "y caer, como lágrimas del día..."
+        },
+        {
+          "fuente": "Esas... ¡no volverán!",
+          "aqui": "esas... ¡no volverán!"
+        }
+      ],
+      "nota": "La edición de 1885 escribe «á colgar», «á sus cristales» y «aquéllas»; aquí va la ortografía de hoy."
+    },
+    {
+      "id": "becquer-rima-vii",
+      "autor": "Gustavo Adolfo Bécquer",
+      "obra": "Rima VII",
+      "libro": "Obras de Gustavo A. Bécquer, edición de 1885",
+      "url": "https://es.wikisource.org/wiki/Rimas_%28B%C3%A9cquer%2C_1885%29/Rima_VII",
+      "consulta": "2026-12-02",
+      "archivo": "wikisource/becquer-rima-vii.txt",
+      "lineas": [
+        {
+          "fuente": "Del salón en el ángulo oscuro,",
+          "aqui": "Del salón en el ángulo oscuro,"
+        },
+        {
+          "fuente": "De su dueño tal vez olvidada,",
+          "aqui": "de su dueño tal vez olvidada,"
+        },
+        {
+          "fuente": "Silenciosa y cubierta de polvo",
+          "aqui": "silenciosa y cubierta de polvo"
+        },
+        {
+          "fuente": "Veíase el arpa.",
+          "aqui": "veíase el arpa."
+        }
+      ]
+    },
+    {
+      "id": "becquer-rima-xxi",
+      "autor": "Gustavo Adolfo Bécquer",
+      "obra": "Rima XXI",
+      "libro": "Obras de Gustavo A. Bécquer, edición de 1885",
+      "url": "https://es.wikisource.org/wiki/Rimas_%28B%C3%A9cquer%2C_1885%29/Rima_XXI",
+      "consulta": "2026-12-02",
+      "archivo": "wikisource/becquer-rima-xxi.txt",
+      "lineas": [
+        {
+          "fuente": "¿Qué es poesía? ¿Y tú me lo proguntas?",
+          "aqui": "¿Qué es poesía? ¿Y tú me lo preguntas?",
+          "difiere": "La transcripción dice «proguntas», que es una errata: aquí se escribe «preguntas»."
+        },
+        {
+          "fuente": "Poesía... eres tú.",
+          "aqui": "Poesía... eres tú."
+        }
+      ]
+    },
+    {
+      "id": "becquer-rima-xxiii",
+      "autor": "Gustavo Adolfo Bécquer",
+      "obra": "Rima XXIII",
+      "libro": "Obras de Gustavo A. Bécquer, edición de 1885",
+      "url": "https://es.wikisource.org/wiki/Rimas_%28B%C3%A9cquer%2C_1885%29/Rima_XXIII",
+      "consulta": "2026-12-02",
+      "archivo": "wikisource/becquer-rima-xxiii.txt",
+      "lineas": [
+        {
+          "fuente": "Por una mirada, un mundo;",
+          "aqui": "Por una mirada, un mundo;"
+        },
+        {
+          "fuente": "Por una sonrisa, un cielo;",
+          "aqui": "por una sonrisa, un cielo;"
+        },
+        {
+          "fuente": "Por un beso... ¡yo no sé",
+          "aqui": "por un beso... ¡yo no sé"
+        },
+        {
+          "fuente": "Qué te diera por un beso!",
+          "aqui": "qué te diera por un beso!"
+        }
+      ]
+    },
+    {
+      "id": "garcilaso-egloga-i",
+      "autor": "Garcilaso de la Vega",
+      "obra": "Égloga I",
+      "libro": "Poesías (edición de 1919)",
+      "url": "https://es.wikisource.org/wiki/%C3%89gloga_I_%28Garcilaso_de_la_Vega%29",
+      "consulta": "2026-12-02",
+      "archivo": "wikisource/garcilaso-egloga-i.txt",
+      "lineas": [
+        {
+          "fuente": "Por ti el silencio de la selva umbrosa,",
+          "aqui": "Por ti el silencio de la selva umbrosa,"
+        },
+        {
+          "fuente": "por ti la esquividad y apartamiento",
+          "aqui": "por ti la esquividad y apartamiento"
+        },
+        {
+          "fuente": "del solitario monte me agradaba;",
+          "aqui": "del solitario monte me agradaba;"
+        },
+        {
+          "fuente": "por ti la verde hierba, el fresco viento,",
+          "aqui": "por ti la verde hierba, el fresco viento,"
+        },
+        {
+          "fuente": "el blanco lirio y colorada rosa",
+          "aqui": "el blanco lirio y colorada rosa"
+        }
+      ],
+      "nota": "En es.wikisource.org la página de esta edición figura como «no corregida»."
+    },
+    {
+      "id": "garcilaso-egloga-iii",
+      "autor": "Garcilaso de la Vega",
+      "obra": "Égloga III",
+      "libro": "Poesías",
+      "url": "https://es.wikisource.org/wiki/%C3%89gloga_III_%28Garcilaso_de_la_Vega%29",
+      "consulta": "2026-12-02",
+      "archivo": "wikisource/garcilaso-egloga-iii.txt",
+      "lineas": [
+        {
+          "fuente": "En el silencio sólo se escuchaba",
+          "aqui": "En el silencio sólo se escuchaba"
+        },
+        {
+          "fuente": "un susurro de abejas que sonaba.",
+          "aqui": "un susurro de abejas que sonaba."
+        }
+      ]
+    },
+    {
+      "id": "quevedo-a-una-nariz",
+      "autor": "Francisco de Quevedo",
+      "obra": "«A una nariz»",
+      "url": "https://es.wikisource.org/wiki/A_una_nariz",
+      "consulta": "2026-12-02",
+      "archivo": "wikisource/quevedo-a-una-nariz.txt",
+      "lineas": [
+        {
+          "fuente": "Érase un hombre a una nariz pegado,",
+          "aqui": "Érase un hombre a una nariz pegado,"
+        }
+      ]
+    },
+    {
+      "id": "silva-los-maderos-de-san-juan",
+      "autor": "José Asunción Silva",
+      "obra": "«Los maderos de San Juan»",
+      "url": "https://es.wikisource.org/wiki/Los_maderos_de_San_Juan",
+      "consulta": "2026-12-02",
+      "archivo": "wikisource/silva-los-maderos-de-san-juan.txt",
+      "lineas": [
+        {
+          "fuente": "¡Aserrín!",
+          "aqui": "¡Aserrín!"
+        },
+        {
+          "fuente": "¡Aserrán!",
+          "aqui": "¡Aserrán!"
+        },
+        {
+          "fuente": "Los maderos de San Juan",
+          "aqui": "Los maderos de San Juan,"
+        }
+      ]
+    },
+    {
+      "id": "molina-pesca-de-sirenas",
+      "autor": "Juan Ramón Molina",
+      "obra": "«Pesca de sirenas»",
+      "url": "https://es.wikisource.org/wiki/Pesca_de_Sirenas",
+      "consulta": "2026-12-02",
+      "archivo": "wikisource/molina-pesca-de-sirenas.txt",
+      "lineas": [
+        {
+          "fuente": "Péscame una sirena, pescador sin fortuna",
+          "aqui": "Péscame una sirena, pescador sin fortuna,"
+        },
+        {
+          "fuente": "Que yaces pensativo del mar junto a la orilla",
+          "aqui": "que yaces pensativo del mar junto a la orilla."
+        },
+        {
+          "fuente": "Propicio es el momento porque la vieja luna",
+          "aqui": "Propicio es el momento, porque la vieja luna"
+        },
+        {
+          "fuente": "Como un mágico espejo entre las olas brilla",
+          "aqui": "como un mágico espejo entre las olas brilla."
+        }
+      ],
+      "nota": "La transcripción no trae puntuación al final de los versos y titula «Pesca de Sirenas»; aquí se puntúa y se escribe el título con minúscula. Solo se cita el primer cuarteto."
+    }
+  ]
+}
