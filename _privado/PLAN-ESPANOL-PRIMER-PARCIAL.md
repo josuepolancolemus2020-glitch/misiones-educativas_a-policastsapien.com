@@ -206,7 +206,7 @@ lenguaje libre de discriminación sociocultural, étnica y de género» (N1).
 | febrero | CE2.1 (diagnóstico) | Categorías gramaticales | Sustantivos, Adjetivos, Pronombres, Verbos, Adverbios, El Adjetivo Avanzado |
 | febrero | CE2.5 | La escritura como proceso: planificación, ejecución y revisión | N5 |
 | marzo | CE1.5 | Situaciones comunicativas; el contexto y las personas del discurso | N1 |
-| marzo | CE1.6 | Registros y procedimientos retóricos | N1 (registros); figuras retóricas, después |
+| marzo | CE1.6 | Registros y procedimientos retóricos | N1 (registros); Figuras retóricas en la poesía (`misiones/media-figuras-retoricas/`, desde el 2 de diciembre; ver 3.6) |
 | marzo | CE2.6, CE3.5 | Modos de organizar el discurso; relaciones semánticas | Los Tipos de Textos, N2, N6 |
 
 ### 11.º grado BCH · propuesta, pendiente de confirmar con una programación mensual de Media (sobre la Unidad I del CNB BCH p. 110)
@@ -650,8 +650,8 @@ Nombre de carpeta provisional; se fija al escribirla.
 - **Abril y mayo**: la homonimia; la leyenda; topografía y prosopografía
   [pp. 8, 16, 24]; lengua, habla y norma en 8.º [p. 17].
 - **Después del 6 de diciembre**: ampliar Los Verbos con las perífrasis, si
-  la línea de la programación no es errata; figuras retóricas para 10.º;
-  técnicas grupales y publicidad para 11.º.
+  la línea de la programación no es errata; técnicas grupales y publicidad
+  para 11.º. Las figuras retóricas para 10.º ya tienen misión (ver 3.6).
 
 ### 3.5 Cobertura del bloque oficial el 6 de diciembre
 
@@ -660,8 +660,39 @@ Nombre de carpeta provisional; se fija al escribirla.
 | 7.º | 18 | 18 |
 | 8.º | 20 | 20 (la línea de perífrasis, solo como sinónimos y antónimos) |
 | 9.º | 20 | 20 (igual) |
-| 10.º | propuesta | casi completa; figuras retóricas, después |
+| 10.º | propuesta | completa en lo propuesto: las figuras retóricas tienen misión desde el 2 de diciembre (3.6), que espera el visto bueno de Josué |
 | 11.º BCH y BTP | propuesta | falta la oratoria y la publicidad |
+
+### 3.6 Figuras retóricas en la poesía (2 de diciembre)
+
+La primera misión de Español hecha para Educación Media. Sale del CE1.6 de
+10.º [CNB BCH p. 11; BTP de Administración p. 12] y del actitudinal
+«Valoración del significado de las figuras retóricas en diversos textos»
+[p. 15], y apoya en 11.º a «Elementos de fondo y forma sobre poesía» [BCH
+p. 111] y a «Sensibilidad en la interpretación de poemas» [BTP p. 98].
+
+- **Dónde está**: `misiones/media-figuras-retoricas/` (página, contenido,
+  laboratorio y bloque de ficha), `fichas/ficha-figuras-retoricas.html`,
+  `img/qr-mision-figuras-retoricas.png`. En el catálogo es la etapa 16 de
+  la Ruta de la Palabra, con nivel «Bachillerato», sin número de grado.
+- **Qué enseña**: símil, metáfora, personificación, hipérbole, antítesis,
+  anáfora, hipérbaton, epíteto, aliteración y onomatopeya, más la ironía y
+  la pregunta retórica (por lo de «conversaciones cotidianas» del CE1.6).
+- **Regla del 2 de diciembre**: ni la página ni la ficha dicen grado, nivel
+  ni modalidad. Lo curricular va solo en las tarjetas `docente-grados` y
+  `docente-referencia` de Recursos. El bloque de la ficha no lleva `nivel`
+  (el armador lo acepta desde ese día).
+- **Los versos**: de autores muertos hace más de 75 años, cotejados con
+  es.wikisource.org y anotados en `_dev/fuentes-poemas/figuras-retoricas.json`
+  con su transcripción guardada. Los del Himno salen de `js/data/himno.js`.
+- **Pendiente de fuente**: el DLE (no se pudo consultar), un manual de
+  retórica o libro de texto oficial, el plazo del derecho de autor en
+  Honduras, las ediciones impresas y una programación mensual de Media.
+- **No entra en la secuencia N1 a N6**: esa sigue siendo de seis y N6 sigue
+  cerrándola. Si se quiere encadenar, es una línea en cada página.
+- **Sondas**: `verifica-figuras-retoricas.js` y su par de navegador, más las
+  compartidas (`verifica-sin-marcas-de-grado-espanol-iii.js` y
+  `verifica-fichas-espanol-iii.js` ya la cuentan).
 
 ---
 
