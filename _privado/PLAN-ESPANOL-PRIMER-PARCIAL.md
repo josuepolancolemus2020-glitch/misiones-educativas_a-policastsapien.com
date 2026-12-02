@@ -1113,6 +1113,41 @@ pregunta en `js/data/diagnosticos.js`. Y, cuando haya fuentes: un cuento de
 autor hondureño con su cita, y contrastar los tres relatos con una
 recopilación escrita.
 
+**Hecho en la tanda 4 (1 y 2 de diciembre).** Fue en dos partes.
+
+- **4A (1 de diciembre, PR 64, sello v590).** Las seis entraron al catálogo
+  (ids 86 a 91, etapas 10 a 15 de la Ruta de la Palabra), con su ficha
+  armada por `_dev/arma-ficha.js`, su QR, el enlace a la ficha desde
+  Recursos, la barra que las recorre de N1 a N6 y «III Ciclo» en lugar de
+  las etiquetas de grado.
+- **4B (2 de diciembre, sello v591).**
+  - **Las fichas, comprobadas con su QR.** Las seis publicadas son, letra
+    por letra, las que salen de su bloque. Medidas en PDF ya con su QR:
+    7 hojas N1, N3, N4 y N5; 8 hojas N2 y N6. Los seis QR se leyeron y cada
+    uno lleva a la dirección pública de su misión. Lo vigila
+    `_dev/verifica-fichas-espanol-iii.js`, que lee el dibujo del QR (las
+    sondas de antes solo miraban que el PNG existiera).
+  - **`mc-narrar-bien` (N2).** El distractor «Cambiar de narrador para que
+    suene más variado» decía la respuesta de `mc-cambio-narrador` («Cambió
+    de narrador»); las dos están en el banco nuevo de la selección. Ahora es
+    «Hablar de prisa para que no se aburran». Con el reparto de hoy las dos
+    preguntas no coincidían en ninguna de las 50 formas (una sale en la 33,
+    38 y 39; la otra en la 34, 37, 40, 42, 44, 45 y 49): ninguna hoja
+    impresa llevó la pista. Lo vigila
+    `_dev/verifica-cuento-distractor-narrador.js`, que compara por la raíz
+    de las palabras; `verifica-examen-sin-pistas.js` compara letra por letra
+    y no veía «cambiar» junto a «cambió». De paso, la correcta de esa
+    pregunta dejó de ser la única opción más corta (quedan 3 de 20).
+  - **El Sisimite y la RAE: cerrado como definición propia** (decisión de
+    Josué). La misión nunca citó el diccionario: lo que dice del Sisimite es
+    tradición oral con palabras nuestras, y así se queda. El 2 de diciembre
+    `dle.rae.es` sigue rechazando las consultas automáticas, así que no hay
+    con qué acreditar una cita y no se escribió ninguna. En el `curriculo`
+    de `pr-sisimite` sigue la nota «PENDIENTE… citar la definición de la
+    RAE»: no se borró porque la tanda no podía tocar los bancos, y no la ve
+    nadie (el motor no pinta `curriculo`). Se quita la próxima vez que se
+    abra ese banco.
+
 ### Las fichas como motor (empieza el miércoles 25)
 
 En el repositorio no hay todavía un documento de ese trabajo, así que esto
