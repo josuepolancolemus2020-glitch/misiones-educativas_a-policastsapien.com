@@ -482,31 +482,39 @@ body.letra-grande .sopa-cell{font-size:125%!important;line-height:1.6;}
   .xp-bar .xp-track { flex: 1 1 60px; min-width: 60px; }
 }
 
-/* ── La animación que explica el tema: «El brazo de don Tulio»
-   (js/animacion-herida.js, con el aparato de css/animacion-mision.css).
-   El brazo, la piel de cerca y sus células son como son: se quedan iguales
-   en la pantalla clara y en la oscura, y las flechas que van encima de las
-   células llevan tinta oscura fija. Lo que se lee sobre la tarjeta va con
-   .am-rotulo, que lleva su halo del color de la tarjeta. Nada se dice solo
-   con color: las células se cuentan, y cada nueva lleva su flecha desde la
-   que la hizo. */
-/* ⚠️ El botón que avanza: con el verde y el teal de la misión, la letra
-   blanca se quedaba en 3,3:1 y 3,7:1. Un tono más hondo de los dos la deja
-   por encima de 5:1. */
-:root { --am-boton: linear-gradient(135deg, #15803d, #0f766e); }
-.am-raiz .ce-brazo      { fill: #c68642; stroke: #7c4f2c; stroke-width: 1; }
-.am-raiz .ce-mano       { fill: #c68642; stroke: #7c4f2c; stroke-width: 1; }
-.am-raiz .ce-dedos      { fill: none; stroke: #7c4f2c; stroke-width: 0.9; stroke-linecap: round; }
-.am-raiz .ce-manga      { fill: #3b6fb6; stroke: #1e3a5f; stroke-width: 1; }
-.am-raiz .ce-puno       { fill: none; stroke: #1e3a5f; stroke-width: 1; }
-.am-raiz .ce-corte      { fill: none; stroke: #b91c1c; stroke-width: 2.6; stroke-linecap: round; }
-.am-raiz .ce-lupa       { fill: none; stroke: var(--dark, #2d3436); stroke-width: 1.3; stroke-dasharray: 3 2; }
-.am-raiz .ce-lupa-raya  { stroke: var(--gray, #636e72); stroke-width: 1; stroke-dasharray: 3 3; }
-.am-raiz .ce-piel       { fill: #fff4ee; stroke: #fdba74; stroke-width: 1.2; }
-.am-raiz .ce-celula     { fill: #fcd9c4; stroke: #c2410c; stroke-width: 1.2; }
-.am-raiz .ce-centro     { fill: #7c2d12; }
-.am-raiz .ce-flecha     { stroke: #1f2937; stroke-width: 1.8; stroke-linecap: round; }
-.am-raiz .ce-flecha-punta { fill: #1f2937; }
+/* ── La animación que explica el tema: «La misma petición, de la confianza
+   a la dirección» (js/animacion-peticion.js, con el aparato de
+   css/animacion-mision.css).
+   El cuaderno, los recortes y Brayan son COSAS: se quedan como son en las
+   dos pantallas, así que lo que va escrito sobre papel lleva tinta oscura
+   fija. Lo que va sobre la tarjeta de la misión (la banda de la confianza,
+   su rótulo y la voz de Brayan) lleva la tinta de la pantalla. Nada se dice
+   solo con color: lo que se recorta va con su línea de recorte (raya
+   cortada), lo que el alumno cambia va con raya de puntos y su rótulo, y la
+   marca del margen es una ✗ de dos rayas o un ✓ de una. */
+/* ⚠️ El botón que avanza: con el ámbar de la misión (--sec), la letra blanca
+   se quedaba en 3,2:1. El verde azulado de la misión y un ámbar más hondo la
+   dejan por encima de 5:1 en todo el degradado. */
+:root { --am-boton: linear-gradient(135deg, #0f766e, #b45309); }
+#amPeticion .cv-banda   { fill: var(--am-pri); fill-opacity: 0.08; stroke: var(--am-pri); stroke-opacity: 0.55; stroke-width: 1.2; }
+#amPeticion .cv-papel   { fill: #ffffff; stroke: #94a3b8; stroke-width: 1; }
+#amPeticion .cv-renglon { fill: none; stroke: #bfdbfe; stroke-width: 0.9; }
+#amPeticion .cv-margen  { fill: none; stroke: #fca5a5; stroke-width: 1; }
+#amPeticion .cv-letra   { fill: #1e293b; font-family: 'Fredoka', sans-serif; font-weight: 600; }
+#amPeticion .cv-nota    { fill: #475569; font-family: 'Fredoka', sans-serif; font-weight: 600; }
+#amPeticion .cv-recorte { fill: #ffffff; }
+#amPeticion .cv-corte   { fill: none; stroke: #0f766e; stroke-width: 1.3; stroke-dasharray: 3 2; }
+#amPeticion .cv-hueco   { fill: none; stroke: #b45309; stroke-width: 1.5; stroke-dasharray: 1 2.4; stroke-linecap: round; }
+#amPeticion .cv-mal     { fill: none; stroke: #dc2626; stroke-width: 2.2; stroke-linecap: round; }
+#amPeticion .cv-bien    { fill: none; stroke: #15803d; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+#amPeticion .cv-camisa  { fill: #f8fafc; stroke: #64748b; stroke-width: 1; }
+#amPeticion .cv-cuello  { fill: none; stroke: #64748b; stroke-width: 1; stroke-linejoin: round; }
+#amPeticion .cv-piel    { fill: #b07a4f; stroke: #7c4f2c; stroke-width: 0.8; }
+#amPeticion .cv-pelo    { fill: #2b1a10; }
+#amPeticion .cv-ojo     { fill: #1e293b; }
+#amPeticion .cv-boca    { fill: #7f1d1d; }
+#amPeticion .cv-brazo   { fill: none; stroke: #b07a4f; stroke-width: 3; stroke-linecap: round; }
+#amPeticion .cv-voz     { fill: none; stroke: var(--dark, #16211f); stroke-width: 1.2; stroke-linecap: round; }
 
 
 /* ===== Blancos de toque de 44 px =====
