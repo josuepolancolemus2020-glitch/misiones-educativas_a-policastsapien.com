@@ -44,25 +44,19 @@ const FICHA = {
   archivo: 'ficha-n3-periodico',
   mision: 'El periódico y los textos de todos los días',
   asignatura: 'Español',
-  nivel: 'III Ciclo y Bachillerato',
+  nivel: 'III Ciclo',
   tema: 'El periódico y la noticia, el hecho y la opinión, las cartas (personal, de lector y de venta), el acta, el reglamento y el informe interpretativo',
   qr: 'qr-mision-n3-periodico.png',
 
   estilos: `
-  /* La etiqueta del grado: lleva texto, no solo color. */
-  .gr { display: inline-block; font-size: 8pt; font-weight: 700; padding: 0 6px; border-radius: 9px; border: 1px solid var(--materia); color: var(--materia-osc); background: #fff; margin-left: 4px; vertical-align: middle; white-space: nowrap; }
-  h2 .gr { border-color: #fff; }
   /* Dos textos, uno al lado del otro */
   .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; text-align: left; }
   .dos > div { border-radius: 8px; padding: 7px 10px; font-size: 9.5pt; border: 1.5px solid var(--linea); background: #fff; }
   .dos b { display: block; font-size: 9.5pt; margin-bottom: 2px; color: var(--materia-osc); }
-  /* El recuadro de Media */
-  .media { border: 1.5px solid var(--materia); border-radius: 9px; padding: 7px 12px; margin: 6px 0; font-size: 10pt; background: var(--papel); break-inside: avoid; }
-  .media b { color: var(--materia-osc); }
   /* La escena de los pareados */
   .historia { background: var(--papel); border: 1.5px dashed var(--linea); border-radius: 9px; padding: 7px 12px; margin: 6px 0; font-size: 10.5pt; break-inside: avoid; }
   .historia b { color: var(--materia-osc); }
-  @media print { .dos > div, .media, .historia, .gr { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }`,
+  @media print { .dos > div, .historia { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }`,
 
   objetivos: [
     'Reconocer el <strong>periódico</strong>, sus <strong>secciones</strong> y sus <strong>titulares</strong>, y leer una <strong>noticia</strong> con sus seis preguntas.',
@@ -76,16 +70,16 @@ const FICHA = {
     /* ───────── Hoja 1 ───────── */
     [
       { objetivos: true },
-      { h2: '📰 1. El periódico <span class="gr">7.º</span><span class="gr">8.º</span><span class="gr">9.º</span>' },
+      { h2: '📰 1. El periódico' },
       { p: 'Un <strong>periódico</strong> es una publicación que <strong>sale cada cierto tiempo</strong>, cada día o cada semana, con noticias y otros textos. Lo escriben los <strong>periodistas</strong>, que buscan la información y redactan las noticias. También lo pueden hacer los alumnos: el <strong>periódico escolar</strong>, con el aporte de toda la clase, y el <strong>periódico mural</strong>, que se pega en una pared de la escuela. Trae además <strong>entrevistas</strong> (alguien pregunta y una persona invitada responde) y <strong>fotografías</strong>, que también informan; debajo de cada una va su <strong>pie de foto</strong>, un texto breve que explica la imagen.' },
-      { tabla: { cab: ['Sección <span class="gr">9.º</span>', 'Qué trae'], filas: [
+      { tabla: { cab: ['Sección', 'Qué trae'], filas: [
         ['🗞️ Noticias', 'Lo que acaba de pasar.'],
         ['💬 Opinión', 'El editorial y las cartas de los lectores.'],
         ['⚽ Deportes', 'Partidos, torneos y marcadores.'],
         ['🎭 Cultura', 'Música, teatro, danza, libros y fiestas.'],
         ['📋 Clasificados', 'Anuncios breves de quien vende, compra o busca algo.']
       ] } },
-      { h2: '🗞️ 2. La noticia y sus seis preguntas <span class="gr">8.º</span>' },
+      { h2: '🗞️ 2. La noticia y sus seis preguntas' },
       { caja: 'regla', html: '⚡ <b>La noticia</b> informa de un hecho reciente y responde seis preguntas: <strong>¿qué?</strong> (lo que pasó), <strong>¿quién?</strong>, <strong>¿cuándo?</strong>, <strong>¿dónde?</strong>, <strong>¿cómo?</strong> y <strong>¿por qué?</strong> Se arma con tres piezas, en este orden: <strong>titular</strong> (el título, en letras grandes), <strong>encabezado</strong> (el primer párrafo, con lo más importante) y <strong>cuerpo</strong> (los detalles).' },
       { caja: 'idea', html: '💡 <b>Dos cuidados:</b> una buena noticia dice de dónde salió la información, es decir, su <strong>fuente</strong> («informó la dirección»). Y su titular dice lo mismo que el texto: no promete lo que la noticia no cuenta.' }
     ],
@@ -102,27 +96,27 @@ const FICHA = {
         <div><b>🗞️ La noticia</b>«El viernes habrá clases normales, informó ayer la dirección». Dice qué, cuándo y quién lo informa.</div>
       </div>
     </div>` },
-      { h2: '⚖️ 3. Hecho y opinión <span class="gr">7.º</span><span class="gr">8.º</span><span class="gr">9.º</span>' },
+      { h2: '⚖️ 3. Hecho y opinión' },
       { tabla: { cab: ['', 'Qué es', 'Ejemplo'], filas: [
         ['📰 Hecho', 'Algo que PASÓ y se puede comprobar: contando, midiendo o preguntando.', '«Llovió tres días seguidos».'],
         ['💬 Opinión', 'Lo que UNA PERSONA PIENSA sobre algo que pasó.', '«Fue el peor invierno que recuerdo».']
       ] } },
       { caja: 'idea', html: '💡 <b>Cada cosa en su lugar:</b> en la noticia van los hechos, contados con <strong>objetividad</strong> (tal como fueron, sin inclinarse por nadie). La opinión va en otros textos, como el editorial y la carta de lector.' },
-      { caja: 'regla', html: '⚡ <b>La línea editorial</b> <span class="gr">9.º</span> Dos periódicos pueden contar el mismo hecho y comentarlo distinto. La posición de un periódico ante un problema es su <strong>postura</strong>, y las ideas que defiende una y otra vez forman su <strong>línea editorial</strong>. Se lee en el <strong>editorial</strong>, un texto de opinión razonada que no lleva firma: habla el periódico.' },
-      { caja: 'truco', html: '🧠 <b>Tipo de lectores</b> <span class="gr">9.º</span> Cada periódico, y cada sección, se escribe pensando en quién lo va a leer: una página de adivinanzas y dibujos para colorear es para niños; los Clasificados, para quien quiere comprar o vender.' },
-      { caja: 'idea', html: '🔢 <b>La tabla de una noticia también se lee.</b> Árboles sembrados (datos inventados): séptimo, 25; octavo, 40; noveno, 35. ¿Quién sembró más? Octavo. ¿Cuántos entre los tres? 25 + 40 + 35 = 100.' },
+      { caja: 'regla', html: '⚡ <b>La línea editorial</b> Dos periódicos pueden contar el mismo hecho y comentarlo distinto. La posición de un periódico ante un problema es su <strong>postura</strong>, y las ideas que defiende una y otra vez forman su <strong>línea editorial</strong>. Se lee en el <strong>editorial</strong>, un texto de opinión razonada que no lleva firma: habla el periódico.' },
+      { caja: 'truco', html: '🧠 <b>Tipo de lectores</b> Cada periódico, y cada sección, se escribe pensando en quién lo va a leer: una página de adivinanzas y dibujos para colorear es para niños; los Clasificados, para quien quiere comprar o vender.' },
+      { caja: 'idea', html: '🔢 <b>La tabla de una noticia también se lee.</b> Árboles sembrados (datos inventados): club de lectura, 25; club de ecología, 40; club de ciencias, 35. ¿Quién sembró más? El club de ecología. ¿Cuántos entre los tres? 25 + 40 + 35 = 100.' },
       { h2: '✉️ 4. Tres cartas distintas' },
       { caja: 'regla', html: '⚡ <b>En toda carta</b> hay un <strong>remitente</strong> (quien la escribe y la envía), un <strong>destinatario</strong> (quien la recibe) y un <strong>asunto</strong> (aquello de lo que trata). Sus partes: <strong>lugar y fecha, saludo, cuerpo</strong> (donde va el mensaje), <strong>despedida y firma</strong>.' },
-      { tabla: { k: 'normal', cab: ['Carta', 'A quién va y cómo es', 'Grado'], filas: [
-        ['💌 Personal', 'A alguien cercano: un familiar o un amigo. Estilo espontáneo; lenguaje sincero, afectivo y sencillo.', '7.º y 8.º'],
-        ['📮 De lector', 'A un periódico, a una revista o a un autor. Das tu valoración (si te pareció bien o mal lo que leíste), tu punto de vista, una crítica o una sugerencia, con razones, con respeto y con un tono más formal.', '8.º'],
-        ['🐄 De venta', 'Documento legal que deja constancia de una venta, por ejemplo de ganado. Nombra al vendedor (entrega el animal y recibe el dinero), al comprador (paga y se queda con él) y lo que se vende, y lleva las firmas.', '8.º']
+      { tabla: { k: 'normal', cab: ['Carta', 'A quién va y cómo es'], filas: [
+        ['💌 Personal', 'A alguien cercano: un familiar o un amigo. Estilo espontáneo; lenguaje sincero, afectivo y sencillo.'],
+        ['📮 De lector', 'A un periódico, a una revista o a un autor. Das tu valoración (si te pareció bien o mal lo que leíste), tu punto de vista, una crítica o una sugerencia, con razones, con respeto y con un tono más formal.'],
+        ['🐄 De venta', 'Documento legal que deja constancia de una venta, por ejemplo de ganado. Nombra al vendedor (entrega el animal y recibe el dinero), al comprador (paga y se queda con él) y lo que se vende, y lleva las firmas.']
       ] } }
     ],
 
     /* ───────── Hoja 3 ───────── */
     [
-      { h2: '📝 5. El acta <span class="gr">8.º</span>', pegado: true },
+      { h2: '📝 5. El acta', pegado: true },
       { p: 'El <strong>acta</strong> es el documento que <strong>registra todo lo sucedido, tratado y acordado en una reunión</strong>. La redacta el <strong>secretario</strong> a medida que la reunión se desarrolla, no después.' },
       { tabla: { cab: ['Parte', 'Qué dice'], filas: [
         ['1. Número', 'Cada acta lleva el suyo, para saber cuál fue primero.'],
@@ -133,10 +127,10 @@ const FICHA = {
         ['6. Cierre', 'La hora en que terminó y las firmas del secretario y de quien presidió.']
       ] } },
       { caja: 'idea', html: '💡 <b>Cómo se escribe:</b> con <strong>fidelidad</strong> (lo que pasó, tal como pasó, le guste o no a quien escribe), <strong>objetividad</strong> y <strong>exactitud</strong> (las horas, los días y los nombres, sin equivocaciones).' },
-      { h2: '📜 6. El reglamento <span class="gr">9.º</span>' },
+      { h2: '📜 6. El reglamento' },
       { p: 'Un <strong>reglamento</strong> es un conjunto ordenado de reglas que un grupo se da <strong>para funcionar mejor</strong>. Cada regla es una <strong>norma</strong> que todo el grupo se compromete a cumplir; va numerada y se llama <strong>artículo</strong>. El reglamento de tu grado se apega al reglamento de toda la escuela: no lo puede contradecir.' },
       { caja: 'hn', html: '🇭🇳 <b>Como las leyes:</b> la Constitución de la República también se cita por artículos («artículo 162»). En tu aula: <strong>Artículo 1.</strong> Llegamos puntuales. <strong>Artículo 2.</strong> Pedimos la palabra antes de hablar.' },
-      { h2: '📊 7. El informe interpretativo <span class="gr">7.º</span>' },
+      { h2: '📊 7. El informe interpretativo' },
       { p: 'No solo narra hechos: los <strong>interpreta y analiza</strong> para sacar conclusiones y dar recomendaciones. Antes de escribirlo se hace un <strong>cronograma</strong> (un calendario con las etapas de la investigación) y se busca información sobre el tema.' },
       { tabla: { cab: ['Parte', 'Para qué sirve'], filas: [
         ['1. Carátula', 'La primera hoja: título y autores.'],
@@ -146,7 +140,6 @@ const FICHA = {
         ['5. Conclusiones y 6. Recomendaciones', 'Lo que se saca en claro y lo que el informe aconseja hacer.'],
         ['7. Bibliografía', 'Lista de los libros consultados.']
       ] } },
-      { html: '<div class="media">🎓 <b>Para Media (11.º):</b> el programa del Bachillerato Técnico Profesional estudia el <strong>género periodístico</strong> (la prensa en Honduras) y los documentos comerciales: <strong>la carta comercial, el acta, el comunicado, el aviso y la circular</strong>. El del Bachillerato en Ciencias y Humanidades, <strong>la prensa</strong> y la redacción de comunicados, avisos y correspondencia (tu docente te dará el formato de cada uno).</div>' }
     ],
 
     /* ───────── Hoja 4: la práctica ───────── */
@@ -181,7 +174,7 @@ const FICHA = {
       { q: '«Reparan el puente de la aldea» encabeza un texto que informa de algo que acaba de pasar: una ___.', a: 'noticia', ensaya: 'cp-noticia' },
       { q: 'Un periódico dio su opinión sobre la tala: está en contra. Esa posición ante un solo problema es su ___.', a: 'postura', ensaya: 'cp-postura' },
       { q: 'En la carta de Óscar, la parte más larga, donde cuenta todo lo que quiere decir, es el ___.', a: 'cuerpo', ensaya: 'cp-cuerpo' },
-      { q: 'Los alumnos de séptimo pegaron sus textos en la pared del pasillo: hicieron un periódico ___.', a: 'mural', ensaya: 'cp-mural' }
+      { q: 'Los alumnos del club de lectura pegaron sus textos en la pared del pasillo: hicieron un periódico ___.', a: 'mural', ensaya: 'cp-mural' }
     ],
     vf: [
       { q: 'La noticia cuenta lo que pasó; lo que piensa quien la escribe no va en ella.', a: true, ensaya: 'tf-noticia-opina' },
@@ -241,5 +234,5 @@ const FICHA = {
     nota: 'Recuerde que ya aprendió a sacar el promedio: sume el total del valor obtenido y divídalo entre cuatro. El resultado será su nota final. Perderá puntos si no completa el trabajo, si su letra no es legible o si escribe con faltas de ortografía.'
   },
 
-  notaDocente: 'esta ficha está basada en el contenido interactivo de la plataforma M.E.T.A.S «Misión El periódico y los textos de todos los días» (III Ciclo y Bachillerato; primer parcial, febrero y marzo). Cada tema lleva señalado su grado según la programación mensual de Español de 7.º a 9.º; el recuadro «Para Media» es para 11.º. La sección «Ponte a Prueba» <strong>no es el examen</strong>: ensaya los mismos datos que la prueba de la plataforma (completar, verdadero o falso, selección múltiple y pareados) con otras preguntas, para que el alumno practique sin haber visto la hoja que se le va a evaluar. Las noticias, las cartas, las actas y las cifras de los ejemplos son inventadas: puede cambiarlas por las de su comunidad o por las de un periódico que tenga a mano. Para la evaluación final imprima la prueba desde la plataforma, que genera formas distintas con su pauta.'
+  notaDocente: 'esta ficha está basada en el contenido interactivo de la plataforma M.E.T.A.S «Misión El periódico y los textos de todos los días» (III Ciclo; primer parcial, febrero y marzo). La misión sirve a todo el III Ciclo y la hoja no dice grados, para que una misma fotocopia sirva en cualquier grado: el reparto de los temas por grado y la referencia curricular están en la misión, en Recursos (tarjetas «Para el docente» y «Referencia curricular y bibliografía»). La sección «Ponte a Prueba» <strong>no es el examen</strong>: ensaya los mismos datos que la prueba de la plataforma (completar, verdadero o falso, selección múltiple y pareados) con otras preguntas, para que el alumno practique sin haber visto la hoja que se le va a evaluar. Las noticias, las cartas, las actas y las cifras de los ejemplos son inventadas: puede cambiarlas por las de su comunidad o por las de un periódico que tenga a mano. Para la evaluación final imprima la prueba desde la plataforma, que genera formas distintas con su pauta.'
 };

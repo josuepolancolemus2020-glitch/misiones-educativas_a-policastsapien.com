@@ -142,20 +142,17 @@
   }
 
   /* ─── Lo propio de esta ficha ─── */
-  /* La etiqueta del grado: lleva texto, no solo color. */
-  .gr { display: inline-block; font-size: 8pt; font-weight: 700; padding: 0 6px; border-radius: 9px; border: 1px solid var(--materia); color: var(--materia-osc); background: #fff; margin-left: 4px; vertical-align: middle; white-space: nowrap; }
-  h2 .gr { border-color: #fff; }
   /* Lo mismo dicho de dos maneras */
   .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; text-align: left; }
   .dos > div { border-radius: 8px; padding: 7px 10px; font-size: 9.5pt; border: 1.5px solid var(--linea); background: #fff; }
   .dos b { display: block; font-size: 9.5pt; margin-bottom: 2px; color: var(--materia-osc); }
-  /* El recuadro de Media */
-  .media { border: 1.5px solid var(--materia); border-radius: 9px; padding: 7px 12px; margin: 6px 0; font-size: 10pt; background: var(--papel); break-inside: avoid; }
-  .media b { color: var(--materia-osc); }
+  /* El recuadro que abre un tema un poco más */
+  .amplia { border: 1.5px solid var(--materia); border-radius: 9px; padding: 7px 12px; margin: 6px 0; font-size: 10pt; background: var(--papel); break-inside: avoid; }
+  .amplia b { color: var(--materia-osc); }
   /* La escena de los pareados */
   .historia { background: var(--papel); border: 1.5px dashed var(--linea); border-radius: 9px; padding: 7px 12px; margin: 6px 0; font-size: 10.5pt; break-inside: avoid; }
   .historia b { color: var(--materia-osc); }
-  @media print { .dos > div, .media, .historia, .gr { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+  @media print { .dos > div, .amplia, .historia { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
 </style>
 </head>
 <body>
@@ -172,7 +169,7 @@
     <div class="fh">
       <div class="fh-txt">
         <div class="f-badge">📄 Ficha Didáctica: Misión Conversar en lengua estándar</div>
-        <div class="f-meta"><b>Asignatura:</b> Español &nbsp;·&nbsp; <b>Nivel:</b> III Ciclo y Bachillerato</div>
+        <div class="f-meta"><b>Asignatura:</b> Español &nbsp;·&nbsp; <b>Nivel:</b> III Ciclo</div>
         <div class="f-meta"><b>Tema:</b> La conversación en lengua estándar, el lenguaje verbal y no verbal, las formas de hablar en grupo y los niveles de uso de la lengua</div>
       </div>
       <div class="fh-qr">
@@ -191,11 +188,11 @@
       <li>Usar un <strong>lenguaje libre de discriminación</strong> y respetar las formas de hablar de los demás.</li>
     </ol>
 
-    <h2>🗣️ 1. Conversar en lengua estándar <span class="gr">7.º</span><span class="gr">8.º</span><span class="gr">9.º</span></h2>
+    <h2>🗣️ 1. Conversar en lengua estándar</h2>
 
     <p>En tu casa hablas de una manera y con tus amigos, de otra. La <strong>lengua estándar</strong> es la forma de hablar que <strong>se entiende en todo el país</strong> y que se usa en la escuela, en un trámite o ante un grupo. No reemplaza tu manera de hablar en casa: <strong>se suma</strong> a ella.</p>
 
-    <div class="caja regla">⚡ <b>Las fórmulas sociales de intercambio</b> <span class="gr">9.º</span> son las frases de trato que todos esperan en una conversación: <strong>saludar, despedirse, dar las gracias y respetar el uso de la palabra</strong>.</div>
+    <div class="caja regla">⚡ <b>Las fórmulas sociales de intercambio</b> son las frases de trato que todos esperan en una conversación: <strong>saludar, despedirse, dar las gracias y respetar el uso de la palabra</strong>.</div>
 
     <table>
       <tr><th>Fórmula social</th><th>Cuándo se usa</th><th>Ejemplo</th></tr>
@@ -225,7 +222,7 @@
 <section class="pagina">
   <div class="contenido">
 
-    <h2 style="margin-top:0;">💬 2. Lo verbal y lo no verbal <span class="gr">7.º</span><span class="gr">8.º</span><span class="gr">9.º</span></h2>
+    <h2 style="margin-top:0;">💬 2. Lo verbal y lo no verbal</h2>
 
     <table>
       <tr><th>Lenguaje</th><th>Cómo comunica</th><th>Ejemplos</th></tr>
@@ -235,7 +232,7 @@
 
     <div class="caja idea">💡 <b>Cuando los dos no coinciden:</b> si dices «sí, te escucho» sin dejar de ver el teléfono, tus palabras dicen una cosa y tu cuerpo, otra. Así nacen los <strong>malentendidos</strong>: quien escucha entiende otra cosa que la que quisiste decir.</div>
 
-    <h2>🎵 3. La voz también habla <span class="gr">8.º</span></h2>
+    <h2>🎵 3. La voz también habla</h2>
 
     <p>Con las <strong>mismas palabras</strong> puedes decir cosas distintas. Lo deciden tres indicadores de tu <strong>intención</strong>, que es lo que buscas al hablar (pedir, avisar, bromear o regañar):</p>
 
@@ -250,11 +247,11 @@
     <h2>🎤 4. Hablar ante otros</h2>
 
     <table>
-      <tr><th>Forma</th><th>Cómo es</th><th>Grado</th></tr>
-      <tr><td class="k" style="white-space:normal;">🎤 Charla</td><td>Una persona expone un tema y el público escucha: va casi siempre en una sola dirección, como la conferencia. Se preparan el tema, la fecha, los responsables y los materiales de apoyo (tarjetas con las ideas clave, láminas con dibujos grandes, afiches, carteles).</td><td>7.º, 8.º y 9.º</td></tr>
-      <tr><td class="k" style="white-space:normal;">🧑‍🤝‍🧑 Trabajo de equipo</td><td>Varios compañeros se reparten las tareas para una misma meta. Todos opinan y todos escuchan.</td><td>7.º</td></tr>
-      <tr><td class="k" style="white-space:normal;">💬 Diálogo</td><td>Dos o más personas se alternan para hablar y responderse.</td><td>8.º</td></tr>
-      <tr><td class="k" style="white-space:normal;">🏫 Asamblea escolar</td><td>Reúne a personas con un propósito común para llegar a conclusiones sobre un problema. La preparan el coordinador, los organizadores y el comité de planeamiento.</td><td>9.º</td></tr>
+      <tr><th>Forma</th><th>Cómo es</th></tr>
+      <tr><td class="k" style="white-space:normal;">🎤 Charla</td><td>Una persona expone un tema y el público escucha: va casi siempre en una sola dirección, como la conferencia. Se preparan el tema, la fecha, los responsables y los materiales de apoyo (tarjetas con las ideas clave, láminas con dibujos grandes, afiches, carteles).</td></tr>
+      <tr><td class="k" style="white-space:normal;">🧑‍🤝‍🧑 Trabajo de equipo</td><td>Varios compañeros se reparten las tareas para una misma meta. Todos opinan y todos escuchan.</td></tr>
+      <tr><td class="k" style="white-space:normal;">💬 Diálogo</td><td>Dos o más personas se alternan para hablar y responderse.</td></tr>
+      <tr><td class="k" style="white-space:normal;">🏫 Asamblea escolar</td><td>Reúne a personas con un propósito común para llegar a conclusiones sobre un problema. La preparan el coordinador, los organizadores y el comité de planeamiento.</td></tr>
     </table>
 
     <div class="caja regla">⚡ <b>El circuito del habla:</b> para que haya comunicación hacen falta un <strong>hablante</strong>, un <strong>oyente</strong>, un <strong>mensaje</strong>, un <strong>código</strong> (el idioma que comparten) y un <strong>contexto</strong> (la situación en que hablan). Cada persona que toma parte en la conversación es un <strong>interlocutor</strong>.</div>
@@ -269,13 +266,13 @@
 <section class="pagina">
   <div class="contenido">
 
-    <h2 style="margin-top:0;">📶 5. Los niveles de uso de la lengua <span class="gr">7.º</span><span class="gr">8.º</span><span class="gr">9.º</span></h2>
+    <h2 style="margin-top:0;">📶 5. Los niveles de uso de la lengua</h2>
 
     <p>Todos hablamos el mismo idioma, pero no lo usamos igual en todas partes. Ningún nivel es «el bueno»: <strong>cada uno sirve para una situación</strong>.</p>
 
     <table>
       <tr><th>Grupo</th><th>Niveles</th><th>Dónde los oyes o los lees</th></tr>
-      <tr><td class="k" style="white-space:normal;">👄 Formas orales</td><td>Popular (el de todos los días), familiar (el de la casa, con confianza), vulgar y regionalismos (palabras propias de una zona). En 9.º, también modismos y jergas.</td><td>En la casa, la calle, el mercado, el bus.</td></tr>
+      <tr><td class="k" style="white-space:normal;">👄 Formas orales</td><td>Popular (el de todos los días), familiar (el de la casa, con confianza), vulgar y regionalismos (palabras propias de una zona), y también los modismos y las jergas.</td><td>En la casa, la calle, el mercado, el bus.</td></tr>
       <tr><td class="k" style="white-space:normal;">✍️ Formas escritas</td><td>Culto, científico-técnico, literario.</td><td>En una ley, un informe de Ciencias, un poema.</td></tr>
       <tr><td class="k" style="white-space:normal;">📣 Formas mixtas</td><td>Publicitario, periodístico.</td><td>En un anuncio, en un noticiero.</td></tr>
     </table>
@@ -291,13 +288,13 @@
       <tr><td>«Dividendo», «cociente» y «residuo».</td><td>«Lo que se va a repartir», «lo que le toca a cada uno» y «lo que sobra».</td></tr>
     </table>
 
-    <h2>🕊️ 6. Un lenguaje libre de discriminación <span class="gr">7.º</span><span class="gr">8.º</span><span class="gr">9.º</span></h2>
+    <h2>🕊️ 6. Un lenguaje libre de discriminación</h2>
 
     <p>Hablar distinto <strong>no es hablar mal</strong>. Cada quien habla como aprendió en su casa y en su comunidad. Un lenguaje libre de discriminación <strong>no se burla ni rebaja</strong> a nadie por su origen, por ser niña o niño ni por su manera de hablar. Y al opinar: das tus razones, respetas las de los demás y entre todos negocian (cada parte cede un poco) hasta llegar a un acuerdo.</p>
 
     <div class="caja hn">🇭🇳 <b>En Honduras:</b> además del español, en nuestro país se hablan el <strong>chortí</strong>, el <strong>tol</strong>, el <strong>tawaka</strong>, el <strong>miskito</strong>, el <strong>pech</strong>, el <strong>garífuna</strong> y el <strong>inglés criollo</strong>. Y la Constitución habla en lengua culta: su artículo 162 dice que la docencia «determina para el educador responsabilidades científicas y morales frente a sus discípulos».</div>
 
-    <div class="media">🎓 <b>Para Media (10.º y 11.º):</b> el programa de 10.º estudia la situación de comunicación con seis elementos (<strong>emisor, receptor, canal, mensaje, código y contexto</strong>) y los relaciona con las seis funciones del lenguaje: <strong>referencial, estética, metalingüística, fática, emotiva y apelativa</strong> (tu docente te dará la definición de cada una). En 11.º se estudian los <strong>estereotipos discriminatorios</strong> de tipo étnico, de género o religioso.</div>
+    <div class="amplia">🔭 <b>La situación de comunicación:</b> el circuito del habla también se estudia con seis elementos (<strong>emisor, receptor, canal, mensaje, código y contexto</strong>), que se relacionan con las seis funciones del lenguaje: <strong>referencial, estética, metalingüística, fática, emotiva y apelativa</strong> (tu docente te dará la definición de cada una). Y para hablar sin discriminar, cuidado con los <strong>estereotipos discriminatorios</strong> de tipo étnico, de género o religioso: ideas hechas sobre un grupo que se cuelan en la manera de hablar.</div>
 
   </div>
   <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Conversar en lengua estándar</span><span>Página 3</span></div>
@@ -512,7 +509,7 @@
     </div>
 
     <div class="nota-doc">
-      <strong>Nota para el docente:</strong> esta ficha está basada en el contenido interactivo de la plataforma M.E.T.A.S «Misión Conversar en lengua estándar» (III Ciclo y Bachillerato; primer parcial, febrero y marzo). Cada tema lleva señalado su grado según la programación mensual de Español de 7.º a 9.º; el recuadro «Para Media» es para 10.º y 11.º. La sección «Ponte a Prueba» <strong>no es el examen</strong>: ensaya los mismos datos que la prueba de la plataforma (completar, verdadero o falso, selección múltiple y pareados) con otras preguntas, para que el alumno practique sin haber visto la hoja que se le va a evaluar. Los ejemplos de habla popular y familiar son ejemplos: puede cambiarlos por los de su comunidad. Para la evaluación final imprima la prueba desde la plataforma, que genera formas distintas con su pauta.
+      <strong>Nota para el docente:</strong> esta ficha está basada en el contenido interactivo de la plataforma M.E.T.A.S «Misión Conversar en lengua estándar» (III Ciclo; primer parcial, febrero y marzo). La misión sirve a todo el III Ciclo y la hoja no dice grados, para que una misma fotocopia sirva en cualquier grado: el reparto de los temas por grado y la referencia curricular están en la misión, en Recursos (tarjetas «Para el docente» y «Referencia curricular y bibliografía»). La sección «Ponte a Prueba» <strong>no es el examen</strong>: ensaya los mismos datos que la prueba de la plataforma (completar, verdadero o falso, selección múltiple y pareados) con otras preguntas, para que el alumno practique sin haber visto la hoja que se le va a evaluar. Los ejemplos de habla popular y familiar son ejemplos: puede cambiarlos por los de su comunidad. Para la evaluación final imprima la prueba desde la plataforma, que genera formas distintas con su pauta.
     </div>
 
   </div>

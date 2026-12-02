@@ -51,14 +51,11 @@ const FICHA = {
   archivo: 'ficha-n4-leer-para-investigar',
   mision: 'Leer para investigar',
   asignatura: 'Español',
-  nivel: 'III Ciclo y Bachillerato',
+  nivel: 'III Ciclo',
   tema: 'Las etapas de la lectura, las partes del libro, las fichas bibliográficas y hemerográficas, las técnicas de síntesis, el comentario crítico y los textos de consulta',
   qr: 'qr-mision-n4-leer-para-investigar.png',
 
   estilos: `
-  /* La etiqueta del grado: lleva texto, no solo color. */
-  .gr { display: inline-block; font-size: 8pt; font-weight: 700; padding: 0 6px; border-radius: 9px; border: 1px solid var(--materia); color: var(--materia-osc); background: #fff; margin-left: 4px; vertical-align: middle; white-space: nowrap; }
-  h2 .gr { border-color: #fff; }
   /* Dos textos uno al lado del otro */
   .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; text-align: left; }
   .dos > div { border-radius: 8px; padding: 7px 10px; font-size: 9.5pt; border: 1.5px solid var(--linea); background: #fff; }
@@ -70,13 +67,13 @@ const FICHA = {
   .llave { display: flex; align-items: center; gap: 6px; font-size: 9.5pt; text-align: left; }
   .llave .ll-t { font-weight: 800; color: var(--materia-osc); flex: 0 0 auto; }
   .llave .ll-s { font-size: 46pt; line-height: 1; font-weight: 300; color: var(--materia); flex: 0 0 auto; }
-  /* El recuadro de Media */
-  .media { border: 1.5px solid var(--materia); border-radius: 9px; padding: 7px 12px; margin: 6px 0; font-size: 10pt; background: var(--papel); break-inside: avoid; }
-  .media b { color: var(--materia-osc); }
+  /* El recuadro que abre un tema un poco más */
+  .amplia { border: 1.5px solid var(--materia); border-radius: 9px; padding: 7px 12px; margin: 6px 0; font-size: 10pt; background: var(--papel); break-inside: avoid; }
+  .amplia b { color: var(--materia-osc); }
   /* La escena de los pareados */
   .historia { background: var(--papel); border: 1.5px dashed var(--linea); border-radius: 9px; padding: 7px 12px; margin: 6px 0; font-size: 10.5pt; break-inside: avoid; }
   .historia b { color: var(--materia-osc); }
-  @media print { .dos > div, .tarjeta, .media, .historia, .gr { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }`,
+  @media print { .dos > div, .tarjeta, .amplia, .historia { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }`,
 
   objetivos: [
     'Aplicar las <strong>tres etapas de la lectura</strong>: estructural o analítica, interpretativa y crítica o evaluativa.',
@@ -90,29 +87,29 @@ const FICHA = {
     /* ───────── Hoja 1 ───────── */
     [
       { objetivos: true },
-      { h2: '🔎 1. Las tres etapas de la lectura <span class="gr">7.º</span><span class="gr">8.º</span><span class="gr">9.º</span>' },
+      { h2: '🔎 1. Las tres etapas de la lectura' },
       { html: `<div class="pasos">
       <div><span class="pn">1</span><b>🧱 Estructural o analítica</b>Conoces el libro por sus partes: portada, índice, títulos y subtítulos. Supones de qué tratará (prelectura): esa es tu predicción.</div>
       <div><span class="pn">2</span><b>💡 Interpretativa</b>Entiendes el contenido: lees, relees, desentrañas las ideas, seleccionas las que sirven y reflexionas.</div>
       <div><span class="pn">3</span><b>⚖️ Crítica o evaluativa</b>Haces la síntesis, evalúas lo leído y das tu juicio: una opinión razonada.</div>
     </div>` },
       { caja: 'idea', html: '💡 <b>Para leer mejor:</b> ten claro tu <strong>propósito</strong> (para qué lees). Usa la <strong>concentración</strong> (atención sin distraerte), la <strong>observación</strong> (leer con cuidado) y la <strong>memoria</strong> (retener las ideas). <strong>Relee</strong> por párrafos, subraya y <strong>toma notas</strong>. Si no conoces una palabra, búscala en el diccionario o fíjate en la frase donde aparece.' },
-      { h2: '📕 2. Las partes del libro <span class="gr">7.º</span><span class="gr">8.º</span><span class="gr">9.º</span>' },
+      { h2: '📕 2. Las partes del libro' },
       { tabla: { cab: ['Parte', 'Para qué sirve'], filas: [
         ['📕 Portada', 'Dice el título, el autor y la editorial (la empresa que publica el libro). La contraportada es la cara de atrás.'],
         ['🧭 Índice', 'Dice en qué página empieza cada parte. Es lo primero que se revisa.'],
         ['🚪 Prólogo e introducción', 'Van antes del contenido. El prólogo presenta la obra (a veces lo escribe otra persona); la introducción anuncia de qué tratará.'],
-        ['📖 Cuerpo', 'La parte más extensa: ahí se desarrolla el contenido, en capítulos numerados (8.º).'],
-        ['🔤 Glosario', 'Lista de palabras difíciles con su significado, casi siempre al final (8.º).'],
-        ['📚 Bibliografía', 'Lista de los libros y demás obras que se consultaron (8.º).'],
+        ['📖 Cuerpo', 'La parte más extensa: ahí se desarrolla el contenido, en capítulos numerados.'],
+        ['🔤 Glosario', 'Lista de palabras difíciles con su significado, casi siempre al final.'],
+        ['📚 Bibliografía', 'Lista de los libros y demás obras que se consultaron.'],
         ['📎 Anexo o apéndice', 'Guarda los cuadros, mapas o documentos que amplían lo que el libro dice.'],
-        ['🏁 Epílogo', 'Texto que cierra la obra, después de su última parte (9.º).']
+        ['🏁 Epílogo', 'Texto que cierra la obra, después de su última parte.']
       ] } }
     ],
 
     /* ───────── Hoja 2 ───────── */
     [
-      { h2: '🎯 3. Idea principal e ideas secundarias <span class="gr">7.º</span><span class="gr">8.º</span><span class="gr">9.º</span>', pegado: true },
+      { h2: '🎯 3. Idea principal e ideas secundarias', pegado: true },
       { p: 'Cada párrafo tiene una <strong>idea principal</strong>: la que dice lo más importante. Si la quitas, el párrafo deja de entenderse. Las <strong>ideas secundarias</strong> la explican o la amplían. Aquello de lo que trata todo el texto es su <strong>tema</strong>.' },
       { html: `<div class="ilus">
       <div class="ilus-t">Un párrafo, con su idea principal y sus ideas secundarias</div>
@@ -121,11 +118,11 @@ const FICHA = {
         <div><b>➕ Ideas secundarias</b>«El viernes llegaron las editoriales, el sábado hubo cuentacuentos y el domingo se premió al mejor lector».</div>
       </div>
     </div>` },
-      { h2: '🗃️ 4. Las fichas: de dónde salió cada dato <span class="gr">7.º</span><span class="gr">8.º</span><span class="gr">9.º</span>' },
+      { h2: '🗃️ 4. Las fichas: de dónde salió cada dato' },
       { p: 'Quien investiga anota cada fuente <strong>en el momento en que la consulta</strong>. Así puede decir después de dónde tomó la información y, al final, armar la <strong>bibliografía</strong> de su trabajo. Las fichas se guardan en orden en un <strong>fichero</strong> (una caja o un mueble).' },
       { tabla: { k: 'normal', cab: ['Ficha', 'Qué registra', 'Qué datos lleva'], filas: [
-        ['📚 Bibliográfica (7.º)', 'Un libro.', 'Autor, título, editorial, lugar y año de publicación.'],
-        ['📰 Hemerográfica (8.º y 9.º)', 'Un artículo de periódico o de revista.', 'Nombre del periódico o de la revista, fecha, título del artículo, autor y página.']
+        ['📚 Bibliográfica', 'Un libro.', 'Autor, título, editorial, lugar y año de publicación.'],
+        ['📰 Hemerográfica', 'Un artículo de periódico o de revista.', 'Nombre del periódico o de la revista, fecha, título del artículo, autor y página.']
       ] } },
       { html: '<div class="tarjeta">🗃️ <b>La ficha de un libro inventado</b> (este libro no existe: es un ejemplo). <b>Autora:</b> Zelaya, Marta Lidia. <b>Título:</b> Un mundo que no se ve. <b>Editorial:</b> Ediciones Pupitre. <b>Lugar:</b> Tegucigalpa. <b>Año:</b> 2024. El orden de los datos y los signos entre uno y otro te los indicará tu docente.</div>' },
       { h3: '🗂️ Fichas de trabajo: lo que sacas de la lectura' },
@@ -140,7 +137,7 @@ const FICHA = {
 
     /* ───────── Hoja 3 ───────── */
     [
-      { h2: '✂️ 5. Técnicas de síntesis <span class="gr">7.º</span><span class="gr">8.º</span><span class="gr">9.º</span>', pegado: true },
+      { h2: '✂️ 5. Técnicas de síntesis', pegado: true },
       { p: 'Sintetizar es quedarte con <strong>lo fundamental</strong> de un texto. Además del resumen están la <strong>sinopsis</strong>, que ordena las ideas con llaves; el <strong>mapa conceptual</strong>, que une conceptos con líneas y palabras de enlace; la <strong>tabla</strong>, y la <strong>gráfica</strong>, que con barras o líneas deja comparar cantidades.' },
       { html: `<div class="ilus">
       <div class="ilus-t">Los mismos datos, en una tabla y en una sinopsis (la tabla de los viajes)</div>
@@ -150,17 +147,17 @@ const FICHA = {
       </div>
     </div>` },
       { caja: 'truco', html: '🧠 <b>Truco para resumir:</b> un resumen queda <strong>más corto</strong> que el texto y <strong>no cambia</strong> lo que dijo el autor. Si al releerlo dice otra cosa que el original, no es un resumen. <b>Esquemas y planes:</b> antes de escribir tu trabajo, ordena en un <strong>esquema</strong> los temas y subtemas.' },
-      { h2: '💬 6. El comentario crítico <span class="gr">8.º</span>' },
+      { h2: '💬 6. El comentario crítico' },
       { p: 'Un <strong>comentario crítico</strong> da tu opinión sobre lo leído y la sostiene con razones: cada razón es un <strong>argumento</strong>. Puedes estar de acuerdo o <strong>en desacuerdo</strong> con el autor, pero dices por qué. Separa el <strong>hecho</strong> (lo que pasó y se puede comprobar) de la opinión (lo que alguien piensa sobre eso), y fíjate en la actitud del autor: es <strong>objetiva</strong> si solo presenta datos, y subjetiva si da su parecer.' },
       { caja: 'idea', html: '💡 <b>Resumen:</b> «El texto cuenta cómo Hooke descubrió la célula». <b>Comentario:</b> «Me parece claro, porque compara el corcho con un panal; pero le falta un dibujo».' },
-      { h2: '📗 7. Textos de consulta e investigación fuera del libro <span class="gr">9.º</span>' },
+      { h2: '📗 7. Textos de consulta e investigación fuera del libro' },
       { tabla: { k: 'normal', cab: ['Texto de consulta', 'Qué te da'], filas: [
-        ['🔤 Diccionario', 'El significado de las palabras, en orden alfabético. El de sinónimos y antónimos da palabras que dicen lo mismo o lo contrario. El especializado (8.º), solo el vocabulario de un campo.'],
+        ['🔤 Diccionario', 'El significado de las palabras, en orden alfabético. El de sinónimos y antónimos da palabras que dicen lo mismo o lo contrario. El especializado, solo el vocabulario de un campo.'],
         ['📚 Enciclopedia', 'Artículos sobre muchos asuntos distintos.'],
         ['🗺️ Atlas', 'Mapas: te dice dónde queda cada lugar.']
       ] } },
       { caja: 'hn', html: '🌐 <b>Fuera del libro</b> también se investiga: en <strong>periódicos</strong>, <strong>revistas</strong>, <strong>folletos</strong> (pocas hojas sobre un solo asunto), en internet y con una <strong>entrevista</strong>. Oriéntate con cinco preguntas: ¿qué?, ¿dónde?, ¿cuándo?, ¿cómo? y ¿por qué? Si un dato no dice quién lo afirma, búscalo donde sí se diga.' },
-      { html: '<div class="media">🎓 <b>Para Media (10.º y 11.º):</b> en 10.º se estudian la lectura y sus técnicas y se cita con las <strong>Normas APA</strong> (7.ª edición). En 11.º se escriben <strong>reportes de lectura</strong>, comentarios y síntesis. El formato de esas normas te lo dará tu docente.</div>' }
+      { html: '<div class="amplia">🔭 <b>Citar con normas:</b> en los informes y las investigaciones más largos se cita con unas reglas fijas; unas de las más usadas son las <strong>Normas APA</strong> (7.ª edición). Con ellas también se presentan los <strong>reportes de lectura</strong>. El formato exacto te lo dará tu docente: anotar la fuente, resumir con tus palabras y citar entre comillas, como aquí, es la base.</div>' }
     ],
 
     /* ───────── Hoja 4: la práctica ───────── */
@@ -255,5 +252,5 @@ const FICHA = {
     nota: 'Recuerde que ya aprendió a sacar el promedio: sume el total del valor obtenido y divídalo entre cuatro. El resultado será su nota final. Perderá puntos si no completa el trabajo, si su letra no es legible o si escribe con faltas de ortografía.'
   },
 
-  notaDocente: 'esta ficha está basada en el contenido interactivo de la plataforma M.E.T.A.S «Misión Leer para investigar» (III Ciclo y Bachillerato; primer parcial, febrero y marzo). Cada tema lleva señalado su grado según la programación mensual de Español de 7.º a 9.º; el recuadro «Para Media» es para 10.º y 11.º. La sección «Ponte a Prueba» <strong>no es el examen</strong>: ensaya los mismos datos que la prueba de la plataforma (completar, verdadero o falso, selección múltiple y pareados) con otras preguntas, para que el alumno practique sin haber visto la hoja que se le va a evaluar. El libro de la ficha modelo no existe: se inventó como ejemplo. La ficha enseña qué datos lleva cada ficha, no un orden obligatorio: use el formato que usted pide en su clase. Para la evaluación final imprima la prueba desde la plataforma, que genera formas distintas con su pauta.'
+  notaDocente: 'esta ficha está basada en el contenido interactivo de la plataforma M.E.T.A.S «Misión Leer para investigar» (III Ciclo; primer parcial, febrero y marzo). La misión sirve a todo el III Ciclo y la hoja no dice grados, para que una misma fotocopia sirva en cualquier grado: el reparto de los temas por grado y la referencia curricular están en la misión, en Recursos (tarjetas «Para el docente» y «Referencia curricular y bibliografía»). La sección «Ponte a Prueba» <strong>no es el examen</strong>: ensaya los mismos datos que la prueba de la plataforma (completar, verdadero o falso, selección múltiple y pareados) con otras preguntas, para que el alumno practique sin haber visto la hoja que se le va a evaluar. El libro de la ficha modelo no existe: se inventó como ejemplo. La ficha enseña qué datos lleva cada ficha, no un orden obligatorio: use el formato que usted pide en su clase. Para la evaluación final imprima la prueba desde la plataforma, que genera formas distintas con su pauta.'
 };

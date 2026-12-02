@@ -231,9 +231,9 @@ const classGroups=[
   {label:['Hecho','Opinión'],headA:'📰 Informa de un hecho',headB:'💬 Da una opinión',colA:'hec',colB:'opi',
    words:[{w:'«El partido terminó 2 a 1»',t:'hec'},{w:'«Fue el mejor partido del año»',t:'opi'},{w:'«La feria abre a las ocho»',t:'hec'},{w:'«La feria estuvo aburrida»',t:'opi'},{w:'«Sembraron 40 árboles»',t:'hec'},{w:'«Sembrar árboles es lo más bonito»',t:'opi'},{w:'«El río creció un metro»',t:'hec'},{w:'«Ese río da miedo»',t:'opi'},{w:'«Asistieron 30 alumnos»',t:'hec'},{w:'«Deberían venir más alumnos»',t:'opi'}]},
   {label:['Carta personal','Carta de lector'],headA:'💌 Carta personal',headB:'📮 Carta de lector',colA:'per',colB:'lec',
-   words:[{w:'«Querida abuela:»',t:'per'},{w:'«Señores del periódico:»',t:'lec'},{w:'«Te extraño mucho»',t:'per'},{w:'«Opino que la nota fue incompleta»',t:'lec'},{w:'«Con cariño, tu nieta»',t:'per'},{w:'«Atentamente, un lector de octavo grado»',t:'lec'},{w:'«¿Cómo sigue el perro?»',t:'per'},{w:'«Sugiero publicar el horario de la biblioteca»',t:'lec'},{w:'«Un abrazo para mis primos»',t:'per'},{w:'«Felicito al periódico por su reportaje»',t:'lec'}]},
+   words:[{w:'«Querida abuela:»',t:'per'},{w:'«Señores del periódico:»',t:'lec'},{w:'«Te extraño mucho»',t:'per'},{w:'«Opino que la nota fue incompleta»',t:'lec'},{w:'«Con cariño, tu nieta»',t:'per'},{w:'«Atentamente, un lector de la escuela»',t:'lec'},{w:'«¿Cómo sigue el perro?»',t:'per'},{w:'«Sugiero publicar el horario de la biblioteca»',t:'lec'},{w:'«Un abrazo para mis primos»',t:'per'},{w:'«Felicito al periódico por su reportaje»',t:'lec'}]},
   {label:['Acta','Noticia'],headA:'📝 Es de un acta',headB:'🗞️ Es de una noticia',colA:'act',colB:'not',
-   words:[{w:'«Se abrió la sesión a las 9:00 a. m.»',t:'act'},{w:'«Lluvias dañan el puente de la aldea»',t:'not'},{w:'«Lista de asistentes»',t:'act'},{w:'«El hecho ocurrió ayer por la tarde»',t:'not'},{w:'«Orden del día»',t:'act'},{w:'«Según informó la alcaldía»',t:'not'},{w:'«Se acordó por mayoría»',t:'act'},{w:'«Foto: vecinos reparan el camino»',t:'not'},{w:'«Firman la secretaria y el presidente»',t:'act'},{w:'«Octavo grado gana la feria de ciencias»',t:'not'}]},
+   words:[{w:'«Se abrió la sesión a las 9:00 a. m.»',t:'act'},{w:'«Lluvias dañan el puente de la aldea»',t:'not'},{w:'«Lista de asistentes»',t:'act'},{w:'«El hecho ocurrió ayer por la tarde»',t:'not'},{w:'«Orden del día»',t:'act'},{w:'«Según informó la alcaldía»',t:'not'},{w:'«Se acordó por mayoría»',t:'act'},{w:'«Foto: vecinos reparan el camino»',t:'not'},{w:'«Firman la secretaria y el presidente»',t:'act'},{w:'«La jornada vespertina gana la feria de ciencias»',t:'not'}]},
   {label:['Reglamento','Informe'],headA:'📜 Es de un reglamento',headB:'📊 Es de un informe interpretativo',colA:'reg',colB:'inf',
    words:[{w:'«Artículo 1. Llegamos puntuales»',t:'reg'},{w:'«Conclusiones»',t:'inf'},{w:'«Artículo 2. Pedimos la palabra»',t:'reg'},{w:'«Recomendaciones»',t:'inf'},{w:'«Está permitido usar la biblioteca del aula»',t:'reg'},{w:'«Carátula»',t:'inf'},{w:'«Artículo 5. Cuidamos los pupitres»',t:'reg'},{w:'«Bibliografía»',t:'inf'},{w:'«No se permite comer durante la clase»',t:'reg'},{w:'«Los datos indican que el agua bajó»',t:'inf'}]},
 ];
@@ -254,8 +254,8 @@ const idData=[
 // «Completa un acta»: las ocho oraciones son, en orden, las partes de un
 // acta (DCNB p. 133). El acta es inventada.
 const cmpData=[
-  {s:'Acta ___ 4 de la asamblea de octavo grado.',opts:['capítulo','número','página'],c:1},
-  {s:'En el ___ de octavo grado, a las 10:00 a. m. del lunes 9 de marzo, se abrió la sesión.',opts:['aula','titular','saludo'],c:0},
+  {s:'Acta ___ 4 de la asamblea del club de ecología.',opts:['capítulo','número','página'],c:1},
+  {s:'En el ___ del club de ecología, a las 10:00 a. m. del lunes 9 de marzo, se abrió la sesión.',opts:['aula','titular','saludo'],c:0},
   {s:'Lista de ___: 30 alumnos presentes y la profesora guía.',opts:['lectores','vendedores','asistentes'],c:2},
   {s:'Lista de ___: Kevin Mejía, por enfermedad.',opts:['titulares','ausentes','artículos'],c:1},
   {s:'___ del día: 1. La falta de sombra en el patio. 2. Asuntos varios.',opts:['Sección','Firma','Orden'],c:2},
@@ -289,10 +289,10 @@ const describeData=[
 // otra cosa.
 const emparejaData=[
   {term:'La biblioteca de la escuela cerrará este viernes, solo por un día, para limpieza.',resp:'La biblioteca cierra el viernes por limpieza',opts:['La biblioteca cierra el viernes por limpieza','¡Cierran la biblioteca!','La biblioteca es el lugar más aburrido','Llegan libros nuevos a la dirección']},
-  {term:'El equipo de noveno y el de octavo empataron 1 a 1 en la final del torneo.',resp:'Noveno y octavo empatan 1 a 1 en la final',opts:['Noveno y octavo empatan 1 a 1 en la final','¡Paliza histórica de noveno!','El peor partido que se ha visto','Se suspende el torneo']},
-  {term:'Treinta y dos alumnos de octavo grado sembraron 40 árboles en el predio de la escuela.',resp:'Octavo grado siembra 40 árboles en la escuela',opts:['Octavo grado siembra 40 árboles en la escuela','La escuela ya es un bosque','Sembrar árboles es lo máximo','Octavo grado gana el torneo']},
+  {term:'El equipo de la jornada matutina y el de la vespertina empataron 1 a 1 en la final del torneo.',resp:'Matutina y vespertina empatan 1 a 1 en la final',opts:['Matutina y vespertina empatan 1 a 1 en la final','¡Paliza histórica de la matutina!','El peor partido que se ha visto','Se suspende el torneo']},
+  {term:'Treinta y dos alumnos del club de ecología sembraron 40 árboles en el predio de la escuela.',resp:'El club de ecología siembra 40 árboles en la escuela',opts:['El club de ecología siembra 40 árboles en la escuela','La escuela ya es un bosque','Sembrar árboles es lo máximo','El club de ecología gana el torneo']},
   {term:'La dirección informó que el lunes habrá clases normales, a pesar del rumor.',resp:'El lunes hay clases normales, informa la dirección',opts:['El lunes hay clases normales, informa la dirección','Dicen que el lunes no hay clases','¡Semana de vacaciones!','La dirección no dice nada']},
-  {term:'Alumnos de noveno expusieron sobre la Reserva de la Biosfera del Río Plátano.',resp:'Noveno expone sobre la Biosfera del Río Plátano',opts:['Noveno expone sobre la Biosfera del Río Plátano','Descubren un río nuevo','La exposición más bonita del mundo','Noveno viaja a La Mosquitia']},
+  {term:'Alumnos del club de ciencias expusieron sobre la Reserva de la Biosfera del Río Plátano.',resp:'El club de ciencias expone sobre la Biosfera del Río Plátano',opts:['El club de ciencias expone sobre la Biosfera del Río Plátano','Descubren un río nuevo','La exposición más bonita del mundo','El club de ciencias viaja a La Mosquitia']},
 ];
 // Widget 4: «¿qué texto necesitas?»
 const situacionData=[
@@ -307,7 +307,7 @@ const situacionData=[
 // ===================== RETO =====================
 const retoPairs=[
   {label:['Hecho','Opinión'],btnA:'📰 Hecho',btnB:'💬 Opinión',colA:'hec',colB:'opi',
-   words:[{w:'«Llovió toda la noche»',t:'hec'},{w:'«Qué lluvia tan fea»',t:'opi'},{w:'«El acto empezó a las 8»',t:'hec'},{w:'«El acto estuvo largo»',t:'opi'},{w:'«Ganó noveno grado»',t:'hec'},{w:'«Noveno no merecía ganar»',t:'opi'},{w:'«Hay 12 aulas»',t:'hec'},{w:'«Las aulas son feas»',t:'opi'},{w:'«Faltaron 3 alumnos»',t:'hec'},{w:'«Faltar es de vagos»',t:'opi'}]},
+   words:[{w:'«Llovió toda la noche»',t:'hec'},{w:'«Qué lluvia tan fea»',t:'opi'},{w:'«El acto empezó a las 8»',t:'hec'},{w:'«El acto estuvo largo»',t:'opi'},{w:'«Ganó la jornada matutina»',t:'hec'},{w:'«La matutina no merecía ganar»',t:'opi'},{w:'«Hay 12 aulas»',t:'hec'},{w:'«Las aulas son feas»',t:'opi'},{w:'«Faltaron 3 alumnos»',t:'hec'},{w:'«Faltar es de vagos»',t:'opi'}]},
   {label:['Del periódico','De una carta'],btnA:'📰 Del periódico',btnB:'✉️ De una carta',colA:'per',colB:'car',
    words:[{w:'Titular',t:'per'},{w:'Saludo',t:'car'},{w:'Sección',t:'per'},{w:'Despedida',t:'car'},{w:'Editorial',t:'per'},{w:'Firma',t:'car'},{w:'Pie de foto',t:'per'},{w:'Remitente',t:'car'},{w:'Clasificados',t:'per'},{w:'Destinatario',t:'car'}]},
   {label:['De un acta','De un informe'],btnA:'📝 De un acta',btnB:'📊 De un informe',colA:'act',colB:'inf',
@@ -321,8 +321,8 @@ const identifyTaskDB=[
   {s:'Al final de la reunión se anotó: «Se cerró la sesión a las 11:00 a. m.».',type:'Cierre de un acta'},
   {s:'En la hoja del grado se lee: «Artículo 3. Pedimos la palabra antes de hablar».',type:'Artículo de un reglamento'},
   {s:'«El sábado, 32 alumnos sembraron 40 árboles en la escuela».',type:'Hecho (responde cuándo, quién, qué y dónde)'},
-  {s:'«Me parece que la nota sobre el torneo fue injusta con octavo grado».',type:'Opinión, propia de una carta de lector'},
-  {s:'Debajo de la fotografía decía: «Alumnos de octavo riegan los árboles».',type:'Pie de foto'},
+  {s:'«Me parece que la nota sobre el torneo fue injusta con nuestro equipo».',type:'Opinión, propia de una carta de lector'},
+  {s:'Debajo de la fotografía decía: «Alumnos del club de ecología riegan los árboles».',type:'Pie de foto'},
   {s:'La última parte del trabajo se titulaba «Recomendaciones».',type:'Parte de un informe interpretativo'},
   {s:'El papel decía quién vendía la vaca, quién la compraba y llevaba las dos firmas.',type:'Carta de venta'},
   {s:'La carta terminaba con «Un abrazo fuerte, tu sobrina Dania».',type:'Despedida y firma de una carta personal'},
@@ -430,14 +430,14 @@ const evalTFBank=[
   {q:'Una carta de lector puede dirigirse a un periódico o a una revista.',a:true,k:'tf-lector-destino',grado:'8.º',curriculo:'Prog. 7-9, PDF p. 15 (cartas de lector) · DCNB p. 127 (a una publicación: periódico, revista)'}
 ];
 const evalMCBank=[
-  {q:'«Octavo grado gana la feria de ciencias», escrito en letras grandes sobre una noticia, es…',o:['a) el cartel','b) el titular','c) el lema','d) el sello'],a:1,k:'mc-titular',grado:'7.º a 9.º',curriculo:'Prog. 7-9, PDF pp. 7, 15 y 23 (el periódico; titulares, en 9.º) · DCNB pp. 92, 125 y 166 (titulares) · la definición es redacción nuestra'},
+  {q:'«La jornada vespertina gana la feria de ciencias», escrito en letras grandes sobre una noticia, es…',o:['a) el cartel','b) el titular','c) el lema','d) el sello'],a:1,k:'mc-titular',grado:'7.º a 9.º',curriculo:'Prog. 7-9, PDF pp. 7, 15 y 23 (el periódico; titulares, en 9.º) · DCNB pp. 92, 125 y 166 (titulares) · la definición es redacción nuestra'},
   {q:'«Ayer, los bomberos apagaron un incendio en el mercado». ¿Qué pregunta de la noticia responde «en el mercado»?',o:['a) ¿Quién?','b) ¿Cuándo?','c) ¿Por qué?','d) ¿Dónde?'],a:3,k:'mc-donde',grado:'8.º',curriculo:'Prog. 7-9, PDF p. 15 (la noticia) · DCNB p. 97 (¿quién?, ¿qué?, ¿cuándo?, ¿dónde?, ¿cómo?, ¿por qué?) · el DCNB da esas preguntas para la crónica; aplicarlas a la noticia es redacción nuestra'},
   {q:'¿En qué parte del periódico buscas el resultado del partido de fútbol del domingo?',o:['a) En Deportes','b) En Clasificados','c) En Cultura','d) En Opinión'],a:0,k:'mc-deportes',grado:'9.º',curriculo:'Prog. 7-9, PDF p. 23 (el periódico: secciones) · DCNB p. 169 (sección del periódico: deportes, cultural, clasificados) · el nombre de la sección, tal como se escribe aquí, es redacción nuestra'},
   {q:'¿Para qué sirve un acta?',o:['a) Para vender un animal','b) Para felicitar a un familiar','c) Para que conste lo que se trató en una reunión','d) Para anunciar un producto'],a:2,k:'mc-acta-sirve',grado:'8.º',curriculo:'Prog. 7-9, PDF p. 15 (acta) · DCNB p. 127 (se registra todo lo sucedido, tratado y acordado en una reunión)'},
   {q:'Quieres contarle a tu prima, que vive lejos, cómo te fue en tu cumpleaños. ¿Qué texto le escribes?',o:['a) Un reglamento','b) Una carta personal','c) Un acta','d) Un informe'],a:1,k:'mc-carta-personal',grado:'7.º y 8.º',curriculo:'Prog. 7-9, PDF pp. 7 y 15 (cartas personales) · DCNB p. 132 (dirigidas a amigos o familiares)'},
   {q:'¿Cuál de estas oraciones es una opinión?',o:['a) «El desfile empezó a las ocho»','b) «Desfilaron seis escuelas»','c) «El desfile pasó por el parque»','d) «Fue el desfile más bonito de todos»'],a:3,k:'mc-opinion',grado:'7.º a 9.º',curriculo:'DCNB pp. 92, 126 y 166 (diferencian entre un hecho y una opinión)'},
   {q:'El texto en que un periódico da su propio punto de vista, sin el nombre de quien lo escribió, es…',o:['a) el editorial','b) el clasificado','c) el crucigrama','d) el horóscopo'],a:0,k:'mc-editorial',grado:'9.º',curriculo:'Prog. 7-9, PDF p. 23 (postura, línea editorial) · DCNB p. 166 (puntos de vista razonados y opiniones, no los firma nadie) · que el editorial es ese texto sin firma es nuestra lectura del paréntesis: redacción nuestra'},
-  {q:'Los alumnos de noveno quieren dejar por escrito, punto por punto, lo que se vale y lo que no se vale en el aula. ¿Qué texto necesitan?',o:['a) Una noticia','b) Una carta de lector','c) Un reglamento','d) Un acta'],a:2,k:'mc-reglamento',grado:'9.º',curriculo:'Prog. 7-9, PDF p. 23 (texto funcional: el reglamento) · DCNB p. 172 (reglamento interno del grado) · la definición es redacción nuestra'},
+  {q:'Los alumnos de una sección quieren dejar por escrito, punto por punto, lo que se vale y lo que no se vale en el aula. ¿Qué texto necesitan?',o:['a) Una noticia','b) Una carta de lector','c) Un reglamento','d) Un acta'],a:2,k:'mc-reglamento',grado:'9.º',curriculo:'Prog. 7-9, PDF p. 23 (texto funcional: el reglamento) · DCNB p. 172 (reglamento interno del grado) · la definición es redacción nuestra'},
   {q:'En una carta, la persona que la recibe es…',o:['a) el cartero','b) el testigo','c) el destinatario','d) el editor'],a:2,k:'mc-destinatario',grado:'7.º',curriculo:'Prog. 7-9, PDF p. 7 (cartas personales) · DCNB p. 93 (remitente, destinatario y asunto)'},
   {q:'¿Qué va primero en un informe interpretativo?',o:['a) La carátula','b) La bibliografía','c) Las recomendaciones','d) El cuerpo'],a:0,k:'mc-caratula',grado:'7.º',curriculo:'Prog. 7-9, PDF p. 7 (informe interpretativo) · DCNB p. 98 (carátula, índice, introducción, cuerpo, conclusiones, recomendaciones y bibliografía)'}
 ];
@@ -570,12 +570,12 @@ const critErrorBank=[
    g2:'registra todo lo sucedido, tratado y acordado, con fidelidad: no solo lo que le interesa a quien escribe.'},
 ];
 const critDecisionBank=[
-  'Formas parte del periódico escolar. El partido entre noveno y octavo quedó 1 a 1, y un compañero propone este titular: «¡Paliza histórica de noveno!». Dice que así lo leerá más gente.',
+  'Formas parte del periódico escolar. El partido entre la jornada matutina y la vespertina quedó 1 a 1, y un compañero propone este titular: «¡Paliza histórica de la matutina!». Dice que así lo leerá más gente.',
   'En el periódico mural hay una nota que dice que la biblioteca cerrará el viernes, solo ese día, por limpieza. Una compañera quiere ponerle este titular: «Cierran la biblioteca».',
 ];
 const critDecisionGuide='Un titular tiene que decir lo mismo que la noticia. Muchos lectores solo leen el titular: si exagera o calla una parte, se quedan con una idea falsa y el periódico pierde su confianza. Se recomienda decirle al compañero, con respeto, por qué ese titular engaña, y proponer uno exacto que también llame la atención (por ejemplo, con el resultado o con el día del cierre).';
 const critCompareBank=[
-  {k:'co-cancha',a:'«El sábado, los alumnos de séptimo limpiaron la cancha y pintaron las gradas».',b:'«Me parece que limpiar la cancha fue una gran idea, y pido que la cuidemos entre todos».',
+  {k:'co-cancha',a:'«El sábado, los alumnos del club de deportes limpiaron la cancha y pintaron las gradas».',b:'«Me parece que limpiar la cancha fue una gran idea, y pido que la cuidemos entre todos».',
    ga:'es un hecho, propio de una noticia: informa y se puede comprobar.',
    gb:'es una opinión con una petición, propia de una carta de lector.',
    gr:'El primero dice lo que pasó; el segundo, lo que alguien piensa y pide. Se nota en «me parece» y «pido».'},
@@ -610,7 +610,7 @@ const critEffectBank=[
 // el texto que va quedando (el paso «cómo lo cuentas» no pone ninguna).
 // `compara` es el cuadro de «qué cambia en cada una».
 const redaccionEscolar={
-  hechos:'El lunes 9 de marzo, la asamblea de octavo grado acordó sembrar árboles porque el patio no tiene sombra. El sábado 14, 32 alumnos sembraron 40 árboles en el predio de la escuela. Keyla, una alumna, teme que se sequen si nadie los riega. (Todo es inventado, para practicar.)',
+  hechos:'El lunes 9 de marzo, la asamblea del club de ecología acordó sembrar árboles porque el patio no tiene sombra. El sábado 14, 32 alumnos sembraron 40 árboles en el predio de la escuela. Keyla, una alumna, teme que se sequen si nadie los riega. (Todo es inventado, para practicar.)',
   textos:[
     {id:'noticia',emoji:'📰',nombre:'Una noticia',para:'para informar a toda la escuela'},
     {id:'carta',emoji:'📮',nombre:'Una carta de lector',para:'para opinar en el periódico escolar'},
@@ -618,13 +618,13 @@ const redaccionEscolar={
   ],
   pasos:[
     {id:'inicio',titulo:'🖊️ Cómo empieza',opciones:[
-      {id:'titular',txt:'Con un titular: «Octavo grado siembra 40 árboles en la escuela»',linea:'<strong>Octavo grado siembra 40 árboles en la escuela</strong>',
+      {id:'titular',txt:'Con un titular: «El club de ecología siembra 40 árboles en la escuela»',linea:'<strong>El club de ecología siembra 40 árboles en la escuela</strong>',
        sirve:{noticia:'si',carta:'no',acta:'no'},
        por:{noticia:'La noticia empieza con un titular que dice lo mismo que el texto.',carta:'Una carta no lleva titular: empieza con el saludo a quien va dirigida.',acta:'Un acta no lleva titular: empieza con su número, el lugar, la hora y la fecha.'}},
       {id:'senores',txt:'Con un saludo formal: «Señores del periódico escolar:»',linea:'Señores del periódico escolar:',
        sirve:{noticia:'no',carta:'si',acta:'no'},
        por:{noticia:'La noticia no saluda a nadie: va directo al hecho, bajo su titular.',carta:'La carta de lector se dirige al periódico con un saludo respetuoso.',acta:'El acta no saluda: registra la reunión desde su número, lugar, hora y fecha.'}},
-      {id:'numero',txt:'Con los datos de la reunión: «Acta número 3. En el aula de octavo grado, a las 10:00 a. m. del lunes 9 de marzo…»',linea:'Acta número 3. En el aula de octavo grado, a las 10:00 a. m. del lunes 9 de marzo, se abrió la sesión con 30 asistentes y 2 ausentes.',
+      {id:'numero',txt:'Con los datos de la reunión: «Acta número 3. En el aula del club de ecología, a las 10:00 a. m. del lunes 9 de marzo…»',linea:'Acta número 3. En el aula del club de ecología, a las 10:00 a. m. del lunes 9 de marzo, se abrió la sesión con 30 asistentes y 2 ausentes.',
        sirve:{noticia:'no',carta:'no',acta:'si'},
        por:{noticia:'Eso es el comienzo de un acta. La noticia empieza con su titular.',carta:'Eso es el comienzo de un acta. La carta empieza con un saludo.',acta:'Así empieza un acta: número, lugar, hora y fecha, y quiénes asistieron.'}},
       {id:'hola',txt:'Con un saludo de confianza: «¡Hola! ¿Cómo están todos?»',linea:'¡Hola! ¿Cómo están todos?',
@@ -632,7 +632,7 @@ const redaccionEscolar={
        por:{noticia:'La noticia no saluda a nadie: empieza con su titular.',carta:'Es un saludo, pero de carta personal. Al periódico se le escribe con un tono más formal.',acta:'El acta no saluda: es un documento que registra la reunión.'}}
     ]},
     {id:'cuerpo',titulo:'📄 Qué pones en el cuerpo',opciones:[
-      {id:'hecho',txt:'El hecho, con sus datos: «El sábado 14 de marzo, 32 alumnos de octavo grado sembraron 40 árboles en el predio de la escuela, para dar sombra al patio»',linea:'El sábado 14 de marzo, 32 alumnos de octavo grado sembraron 40 árboles en el predio de la escuela, para dar sombra al patio, según informó la profesora guía.',
+      {id:'hecho',txt:'El hecho, con sus datos: «El sábado 14 de marzo, 32 alumnos del club de ecología sembraron 40 árboles en el predio de la escuela, para dar sombra al patio»',linea:'El sábado 14 de marzo, 32 alumnos del club de ecología sembraron 40 árboles en el predio de la escuela, para dar sombra al patio, según informó la profesora guía.',
        sirve:{noticia:'si',carta:'medio',acta:'no'},
        por:{noticia:'Responde qué, quién, cuándo, dónde y por qué: eso es una noticia.',carta:'Sirve para recordar de qué hablas, pero a tu carta le falta lo principal: tu opinión y lo que propones.',acta:'El acta registra la reunión del lunes 9, no lo que pasó el sábado.'}},
       {id:'opinion',txt:'Tu opinión y una propuesta: «Me alegra que mi grado haya sembrado árboles, pero si nadie los riega se van a secar. Propongo que cada grado los riegue una semana»',linea:'Me alegra que mi grado haya sembrado árboles, pero si nadie los riega se van a secar. Propongo que cada grado los riegue una semana.',
@@ -657,7 +657,7 @@ const redaccionEscolar={
       {id:'dato',txt:'Con el último dato, sin despedida ni firma: «El comité de riego empieza el lunes»',linea:'El comité de riego empieza a trabajar el lunes.',
        sirve:{noticia:'si',carta:'no',acta:'no'},
        por:{noticia:'La noticia termina cuando se acaban los datos: no se despide.',carta:'A tu carta le falta la despedida y tu firma: sin nombre, no se sabe quién opina.',acta:'Al acta le falta el cierre: la hora en que terminó la sesión y las firmas.'}},
-      {id:'atentamente',txt:'Con despedida y firma: «Atentamente, Keyla Mejía, alumna de octavo grado»',linea:'Atentamente,<br>Keyla Mejía, alumna de octavo grado',
+      {id:'atentamente',txt:'Con despedida y firma: «Atentamente, Keyla Mejía, alumna del club de ecología»',linea:'Atentamente,<br>Keyla Mejía, alumna del club de ecología',
        sirve:{noticia:'no',carta:'si',acta:'no'},
        por:{noticia:'La noticia no lleva despedida.',carta:'Te despides y firmas con tu nombre: así se sabe quién opina.',acta:'El acta no se despide: cierra con la hora y con las firmas del secretario y de quien presidió.'}},
       {id:'firmas',txt:'Con la hora de cierre y las firmas: «Se cerró la sesión a las 10:40 a. m. Firman la secretaria y el presidente»',linea:'Se cerró la sesión a las 10:40 a. m. Firman la secretaria y el presidente de la asamblea.',

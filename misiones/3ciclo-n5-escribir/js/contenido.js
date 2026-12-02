@@ -175,7 +175,7 @@ const classGroups=[
   {label:['Descriptivo','Narrativo'],headA:'🖼️ Describe: dice cómo es',headB:'📖 Narra: cuenta qué pasó',colA:'des',colB:'nar',
    words:[{w:'La casa es blanca y fresca',t:'des'},{w:'Ayer llovió y se fue la luz',t:'nar'},{w:'El cerro es alto y verde',t:'des'},{w:'Salimos temprano y volvimos de noche',t:'nar'},{w:'Mi abuela tiene manos fuertes',t:'des'},{w:'El bus se detuvo y bajamos',t:'nar'},{w:'El patio es ancho, con un mango',t:'des'},{w:'Primero sembramos, luego regamos',t:'nar'},{w:'La laguna es honda y quieta',t:'des'},{w:'Tocaron la campana y entramos',t:'nar'}]},
   {label:['Sujeto','Predicado'],headA:'👤 Sujeto: de quién se habla',headB:'💬 Predicado: qué se dice',colA:'suj',colB:'pre',
-   words:[{w:'La mitocondria',t:'suj'},{w:'produce la energía',t:'pre'},{w:'Mis primos',t:'suj'},{w:'juegan en la cancha',t:'pre'},{w:'El núcleo de la célula',t:'suj'},{w:'guarda el ADN',t:'pre'},{w:'Doña Marta',t:'suj'},{w:'vende tortillas',t:'pre'},{w:'Los estudiantes de noveno',t:'suj'},{w:'escribieron un ensayo',t:'pre'}]},
+   words:[{w:'La mitocondria',t:'suj'},{w:'produce la energía',t:'pre'},{w:'Mis primos',t:'suj'},{w:'juegan en la cancha',t:'pre'},{w:'El núcleo de la célula',t:'suj'},{w:'guarda el ADN',t:'pre'},{w:'Doña Marta',t:'suj'},{w:'vende tortillas',t:'pre'},{w:'Los estudiantes de la tarde',t:'suj'},{w:'escribieron un ensayo',t:'pre'}]},
   {label:['Oración simple','Oración compuesta'],headA:'1️⃣ Simple: una sola oración',headB:'🔗 Compuesta: dos oraciones unidas',colA:'sim',colB:'com',
    words:[{w:'El hielo se derrite',t:'sim'},{w:'Llovió y se mojó la ropa',t:'com'},{w:'Mi tío maneja un bus',t:'sim'},{w:'Quise ir, pero no pude',t:'com'},{w:'El agua hierve',t:'sim'},{w:'Estudias o descansas',t:'com'},{w:'Las estelas son de piedra',t:'sim'},{w:'No vino ni avisó',t:'com'},{w:'Copán está en Honduras',t:'sim'},{w:'Es tarde, es decir, ya cerraron',t:'com'}]},
 ];
@@ -257,7 +257,7 @@ const retoPairs=[
 // ===================== GENERADOR DE TAREAS =====================
 const identifyTaskDB=[
   {s:'La mitocondria produce la energía de la célula.',type:'Sujeto: La mitocondria · Verbo: produce'},
-  {s:'Los estudiantes de octavo escribieron un informe.',type:'Sujeto: Los estudiantes de octavo · Verbo: escribieron'},
+  {s:'Los estudiantes del club de ciencias escribieron un informe.',type:'Sujeto: Los estudiantes del club de ciencias · Verbo: escribieron'},
   {s:'El hielo se derrite con el calor.',type:'Sujeto: El hielo · Verbo: se derrite'},
   {s:'Mañana entregaremos la versión final.',type:'Sujeto tácito (nosotros) · Verbo: entregaremos'},
   {s:'Mi abuela y mi tía venden tortillas en el mercado.',type:'Sujeto compuesto: Mi abuela y mi tía · Verbo: venden'},
@@ -433,7 +433,7 @@ const evalTFBankNuevo=[
 ];
 const evalMCBankNuevo=[
   {q:'«Estudié mucho, ___ no pude terminar el examen». ¿Qué va en el espacio?',o:['a) o','b) ni','c) pero','d) es decir'],a:2,k:'mc-pero-examen',fuente:'Guía (Aprende): Dos oraciones en una: la coordinación · Actividad Completa 1',grado:'9.º',curriculo:'Prog. 7-9, PDF p. 23 (coordinación adversativa)'},
-  {q:'El programa de 10.º dice que escribir es un proceso de tres pasos: planificación, ejecución y…',o:['a) impresión','b) dictado','c) portada','d) revisión'],a:3,k:'mc-media-proceso',fuente:'Guía (Aprende): Después del borrador: revisar (Para Media) · Ficha, página 2 (Para Media)',grado:'Media',curriculo:'CNB de 10.º, CE2.5 («la escritura como proceso: planificación, ejecución y revisión»)'},
+  {q:'Hay otra manera de nombrar las etapas: escribir es un proceso de tres pasos, planificación, ejecución y…',o:['a) impresión','b) dictado','c) portada','d) revisión'],a:3,k:'mc-media-proceso',fuente:'Guía (Aprende): Después del borrador: revisar (otra manera de nombrarlo) · Ficha, página 2 (otra manera de nombrarlo)',grado:'Media',curriculo:'CNB de 10.º, CE2.5 («la escritura como proceso: planificación, ejecución y revisión»)'},
   {q:'En «El perro negro de mi vecino ladra toda la noche», ¿cuál es la palabra principal del sujeto?',o:['a) negro','b) vecino','c) noche','d) perro'],a:3,k:'mc-nucleo',fuente:'Actividad Identifica 2 y 6',grado:'9.º',curriculo:'DCNB p. 189 (núcleo del sujeto)'},
   {q:'En «Mañana entregaremos el informe», ¿qué palabra dice cuándo?',o:['a) Mañana','b) entregaremos','c) el','d) informe'],a:0,k:'mc-cuando',fuente:'Guía (Aprende): La oración: sujeto, verbo y complemento · Actividad Identifica 3',grado:'8.º',curriculo:'DCNB p. 151 (complemento circunstancial de tiempo)'},
   {q:'Notas que dos oraciones de tu párrafo dicen exactamente lo mismo. ¿Qué haces?',o:['a) Dejas las dos','b) Las copias otra vez','c) Quitas una','d) Agregas una tercera igual'],a:2,k:'mc-repetida',fuente:'Guía (Aprende): Después del borrador: revisar · Actividad Laboratorio: El experimento, falla 2',grado:'7.º a 9.º',curriculo:'DCNB p. 95 (revisión del texto: progresión temática)'},
