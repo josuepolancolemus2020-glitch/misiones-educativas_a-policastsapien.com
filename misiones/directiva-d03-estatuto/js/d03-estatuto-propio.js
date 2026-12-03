@@ -518,6 +518,7 @@ const DD_DE_TU_A_USTED=[
   ['Copia y resuelve en tu cuaderno. Cada oración tiene un espacio ___. Elige y escribe la opción correcta.','Copie y resuelva en su cuaderno. Cada oración tiene un espacio ___. Elija y escriba la opción correcta.'],
   ['Copia las siguientes preguntas en tu cuaderno y responde cada una de forma clara y completa.','Copie las siguientes preguntas en su cuaderno y responda cada una de forma clara y completa.'],
   ['¡Encontraste: ','¡Encontró: '],
+  ['Busca: ','Busque: '],
   [' responde en pantalla y presiona ',' responda en pantalla y presione '],
   ['Revisa las respuestas marcadas.','Revise las respuestas marcadas.'],
   ['Genera una evaluación primero','Genere una evaluación primero'],

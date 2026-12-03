@@ -173,7 +173,7 @@ const TUTEO = /(?<![\p{L}\p{N}])(tú|tu|tus|ti|te|contigo|tienes|puedes|debes|qu
 const FRASES_MOTOR_DE_TU = [
   'Selecciona una respuesta.', 'Selecciona una opción.', 'Revisa la respuesta correcta.', 'Revisa bien la respuesta.',
   'Revisa el arreglo.', 'Vas bien, sigue practicando.', 'Repasa y vuelve a intentarlo.', 'Primero toca «Verificar».',
-  'Copia y resuelve en tu cuaderno.', 'Copia las siguientes preguntas en tu cuaderno', '¡Encontraste: ',
+  'Copia y resuelve en tu cuaderno.', 'Copia las siguientes preguntas en tu cuaderno', '¡Encontraste: ', 'Busca: ',
   'responde en pantalla y presiona', 'Revisa las respuestas marcadas.', 'Genera una evaluación primero', 'Genera una prueba primero',
   'Activa las ventanas emergentes', 'intenta de nuevo', 'Elige la forma', '1–5 (Completar)', '6–10: V=A', 'para escanear alumnos usa',
   'corrígelos con tus propias palabras', 'II. Corrige el error', 'Escribe el efecto...', 'Escribe la causa...',
