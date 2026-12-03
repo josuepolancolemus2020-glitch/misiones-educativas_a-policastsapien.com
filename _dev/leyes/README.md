@@ -103,7 +103,16 @@ aprueban los planes y presupuestos (arts. 25 a 28).
 - [x] **Acuerdo 0158-SE-2025**, evaluación y ponderación
       (`acuerdo-0158-se-2025-evaluacion-ponderacion.pdf`), La Gaceta n.º 36,777
       del 27 de febrero de 2025, 8 páginas (la última ya abre un acuerdo de
-      otra Secretaría).
+      otra Secretaría). Es la fuente de la misión D14
+      (`misiones/directiva-d14-evaluacion-0158/`). Cómo se lee: va a dos
+      columnas; el acuerdo está fechado el 06 de febrero de 2025; en la
+      página 8 solo es suya la columna izquierda (la derecha es el Acuerdo
+      SEDS 1057-2024). Las tablas son imágenes y la capa de texto las trae
+      revueltas: los puntos se leen ampliando la página
+      (`pdftoppm -r 170 -png`). La tabla de la formación específica de Media
+      (pág. 6) dice 60, 10, 10 y 20: valores y actitudes vale 10, no 5. Su
+      columna «Actividades de taller/laboratorio*» lleva un asterisco sin
+      nota al pie. El instructivo que anuncia el punto QUINTO no está aquí.
 - [x] **Acuerdo 0707-SE-2022**, reglamentos internos de las juntas de
       selección (`acuerdo-0707-se-2022-juntas-seleccion.pdf`), La Gaceta n.º
       35,985 del 26 de julio de 2022, 116 páginas. Era la fuente pendiente de

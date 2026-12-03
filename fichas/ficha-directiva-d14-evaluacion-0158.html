@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ficha Didáctica · Misión Evaluación de los aprendizajes y Acuerdo 0158-SE-2025</title>
+<meta name="robots" content="noindex">
+<!-- Solo para el maestro registrado: sin cuenta, la página se tapa. Va el
+     primero del <head> que corre, para decidir antes del primer pintado. -->
+<script src="../js/solo-docente.js?v=531"></script>
+<!-- ⚠️ ESTA FICHA NO SE EDITA A MANO. La arma `node _dev/arma-ficha.js directiva-d14-evaluacion-0158` desde
+     misiones/directiva-d14-evaluacion-0158/js/ficha.js y el CSS único de _dev/fichas-motor/ficha.css.
+     Una corrección hecha aquí se pierde en el siguiente armado. -->
+<style>
+  :root {
+    --materia: #6d28d9; --materia-osc: #4c1d95; --materia-claro: #f3eeff;
+    --tinta: #1a2733; --gris: #5b6773; --linea: #ddd3f3;
+    --fondo: #f4f1fa; --par: #f9f7fd; --papel: #fdfcff; --pauta: #f6f3fc; --sombra: rgba(109,40,217,.4);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 11pt; color: var(--tinta); background: var(--fondo); line-height: 1.42; }
+  .doc { max-width: 8.5in; margin: 0 auto; }
+
+  /* ─── PÁGINAS: bloques fijos con número, nada se corta ─── */
+  .pagina { background: #fff; padding: 0 0 34px; margin: 0 auto 14px; position: relative; min-height: 253mm; }
+  .pagina .contenido { padding: 26px 40px 0; }
+  .pag-pie {
+    position: absolute; bottom: 10px; left: 40px; right: 40px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 8.5pt; color: var(--gris); border-top: 1px solid var(--linea); padding-top: 5px;
+  }
+  .pag-pie b { color: var(--materia-osc); }
+
+  /* Línea de identificación a TODO lo ancho */
+  .idline { display: flex; align-items: flex-end; gap: 8px; font-size: 11pt; font-weight: 700; margin-bottom: 9px; }
+  .idline .raya { flex: 1; border-bottom: 1.3px solid var(--tinta); min-height: 1.15em; }
+  .idline .raya.corta { flex: 0 0 70px; }
+
+  /* Encabezado con QR */
+  .fh { display: flex; gap: 14px; border-left: 6px solid var(--materia); background: var(--materia-claro); border-radius: 8px; padding: 9px 14px; margin-bottom: 9px; align-items: center; }
+  .fh-txt { flex: 1; }
+  .fh .f-badge { font-size: 14pt; font-weight: 900; color: var(--materia-osc); }
+  .fh .f-meta { font-size: 9.5pt; margin-top: 3px; }
+  .fh .f-meta b { color: var(--materia-osc); }
+  .fh-qr { flex: 0 0 86px; text-align: center; }
+  .fh-qr img { width: 82px; height: 82px; background: #fff; border-radius: 8px; padding: 3px; border: 1px solid var(--linea); }
+  .fh-qr span { display: block; font-size: 6.8pt; color: var(--gris); line-height: 1.25; margin-top: 2px; }
+
+  h2 { font-size: 12pt; color: #fff; background: var(--materia); padding: 6px 12px; border-radius: 7px; margin: 8px 0 6px; }
+  h3 { font-size: 11pt; color: var(--materia-osc); margin: 9px 0 5px; }
+  p { font-size: 11pt; margin-bottom: 5px; text-align: justify; }
+  ul, ol { margin: 4px 0 6px 26px; font-size: 11pt; }
+  li { margin-bottom: 2px; }
+
+  /* Objetivos ENUMERADOS visibles */
+  ol.objetivos { list-style: decimal outside; margin-left: 26px; }
+  ol.objetivos li { margin-bottom: 3px; padding-left: 2px; }
+
+  .caja { border-radius: 8px; padding: 7px 12px; margin: 6px 0; font-size: 10.5pt; break-inside: avoid; }
+  .idea { background: #fff8e6; border: 1px solid #f0dca6; }
+  .idea b { color: #b07d00; }
+  .regla { background: var(--materia-claro); border: 1px solid var(--linea); }
+  .regla b { color: var(--materia-osc); }
+  .hn { background: #eef7ee; border: 1px solid #cfe6cf; }
+  .hn b { color: #1c7c43; }
+  .truco { background: #f3e8ff; border: 1px solid #ddc9f5; }
+  .truco b { color: #7c3aed; }
+
+  table { width: 100%; border-collapse: collapse; margin: 5px 0; font-size: 10pt; break-inside: avoid; }
+  th { background: var(--materia); color: #fff; text-align: left; padding: 3px 8px; font-size: 9.5pt; }
+  td { border: 1px solid var(--linea); padding: 2px 8px; vertical-align: top; }
+  tr:nth-child(even) td { background: var(--par); }
+  td.k { font-weight: 700; color: var(--materia-osc); white-space: nowrap; }
+
+  /* Ilustraciones (widgets de la misión) */
+  .ilus { border: 1.5px dashed var(--linea); border-radius: 9px; padding: 8px; margin: 7px 0; text-align: center; background: var(--papel); break-inside: avoid; }
+  .ilus-t { font-size: 9.5pt; font-weight: 700; color: var(--materia-osc); margin-bottom: 8px; }
+
+
+  /* Los 3 momentos de la estructura narrativa (chunking pedagógico) */
+  .pasos { display: flex; gap: 7px; margin: 9px 0; break-inside: avoid; }
+  .pasos > div { flex: 1; border: 1.5px solid var(--linea); border-radius: 9px; padding: 8px 9px; font-size: 9pt; background: var(--papel); text-align: center; }
+  .pasos .pn { display: inline-block; width: 22px; height: 22px; border-radius: 50%; background: var(--materia); color: #fff; font-weight: 900; line-height: 22px; font-size: 10.5pt; margin-bottom: 4px; }
+  .pasos b { display: block; color: var(--materia-osc); font-size: 9.5pt; margin-bottom: 2px; }
+
+  .tri { display: flex; gap: 7px; margin: 6px 0; break-inside: avoid; }
+  .tri > div { flex: 1; border-radius: 8px; padding: 7px 10px; font-size: 9.5pt; }
+  .tri b { display: block; font-size: 10pt; margin-bottom: 2px; }
+
+  /* Actividades */
+  .acts h3 { border-bottom: 2px solid var(--materia-claro); padding-bottom: 3px; }
+  .acts .val { font-size: 8.5pt; font-weight: 400; color: var(--gris); }
+  .acts ol { margin-left: 24px; }
+  .acts ol li { margin-bottom: 5px; padding-left: 3px; }
+  /* Números de ítem DIFERENCIADOS (paratexto): en negrita y del color de la materia */
+  .acts ol li::marker { font-weight: 800; color: var(--materia); }
+  .linea-resp { display: inline-block; min-width: 95px; border-bottom: 1px solid #9aa7b5; }
+
+  /* ─── Selección múltiple con jerarquía clara ───
+     número en cuadrito de color · pregunta en negrita · letras SIN círculo
+     impreso (el niño debe poder ENCERRARLAS y que su trazo se vea) */
+  .preg { padding: 4px 0; border-bottom: 1px dashed var(--linea); break-inside: avoid; }
+  .preg:last-child { border-bottom: none; }
+  .preg-q { font-weight: 700; color: var(--tinta); margin-bottom: 3px; display: flex; gap: 8px; align-items: baseline; }
+  .preg-n {
+    display: inline-block; flex: 0 0 22px; width: 22px; height: 22px;
+    background: var(--materia); color: #fff; border-radius: 6px;
+    text-align: center; line-height: 22px; font-size: 10.5pt; font-weight: 900;
+  }
+  .preg-ops { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 16px; padding-left: 30px; }
+  .preg-ops .op { font-size: 10pt; font-weight: 400; color: var(--tinta); display: flex; align-items: baseline; gap: 7px; }
+  .preg-ops .op i {
+    font-style: normal; flex: 0 0 auto;
+    font-size: 10.5pt; font-weight: 800; color: var(--materia-osc);
+  }
+  .preg-ops .op i::after { content: ')'; }
+  .preg-ops .op.full { grid-column: 1 / -1; }
+
+  .felic { background: linear-gradient(180deg, var(--materia-claro), #fff); border: 1px solid var(--linea); border-radius: 9px; padding: 9px 14px; margin: 8px 0; break-inside: avoid; font-size: 10.5pt; }
+  .felic b { color: var(--materia-osc); }
+
+  /* Rúbrica compacta */
+  table.rubrica td { padding: 3px 7px; font-size: 9.5pt; }
+  table.rubrica td.lg { white-space: nowrap; }
+
+  .pauta { background: var(--pauta); border: 1px solid var(--linea); border-radius: 9px; padding: 10px 15px; margin-top: 8px; font-size: 10.5pt; break-inside: avoid; }
+  .pauta .pt { font-weight: 800; color: var(--materia-osc); }
+  .pauta > div { margin-bottom: 4px; }
+  .nota-doc { font-size: 10pt; color: var(--gris); border-top: 1.5px solid var(--linea); margin-top: 11px; padding-top: 7px; text-align: justify; }
+
+  .imprimir-btn { position: fixed; right: 18px; bottom: 18px; z-index: 5; border: none; cursor: pointer; padding: 13px 20px; border-radius: 999px; font-size: 0.95rem; font-weight: 800; color: #fff; background: var(--materia); box-shadow: 0 6px 16px var(--sombra); font-family: Arial, sans-serif; }
+  .imprimir-btn:active { transform: scale(.97); }
+
+  @page { size: letter; margin: 11mm 11mm; }
+  @media print {
+    body { background: #fff; }
+    .doc { max-width: none; }
+    .pagina { margin: 0; page-break-after: always; min-height: 253mm; padding-bottom: 22px; }
+    .pagina:last-child { page-break-after: auto; }
+    .pagina .contenido { padding: 0 2px; }
+    .pag-pie { left: 2px; right: 2px; bottom: 0; }
+    .imprimir-btn { display: none; }
+    h2, th, .fh, .caja, .tri > div, .ilus, .felic, .pauta, .pasos > div, .pasos .pn
+      { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
+  /* ─── Lo propio de esta ficha ─── */
+  /* Dos textos, uno al lado del otro */
+  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; text-align: left; }
+  .dos > div { border-radius: 8px; padding: 6px 10px; font-size: 10pt; border: 1.5px solid var(--linea); background: #fff; }
+  .dos b { display: block; font-size: 10pt; margin-bottom: 2px; color: var(--materia-osc); }
+  /* El numeral y la página que respaldan cada dato: se leen, pero no le quitan el sitio al dato */
+  .norma { font-size: 9pt; font-weight: 700; color: var(--materia-osc); white-space: nowrap; }
+  /* Las palabras del acuerdo, tal como están impresas */
+  .cita { margin: 4px 0; padding: 6px 10px; border-left: 4px solid var(--materia); background: #fff; font-size: 10pt; border-radius: 0 8px 8px 0; }
+  /* Los renglones donde se escribe: altos, para letra de mano */
+  .renglones { margin: 4px 0; }
+  .renglones div { display: flex; align-items: flex-end; gap: 6px; height: 9mm; font-size: 9.5pt; font-weight: 700; color: var(--gris); }
+  .renglones div::after { content: ''; flex: 1; border-bottom: 1.5px solid var(--gris); }
+  @media print { .dos > div, .cita { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+</style>
+</head>
+<body>
+<button class="imprimir-btn" onclick="window.print()">🖨️ Imprimir la ficha</button>
+
+<div class="doc">
+
+<!-- ═══════════ PÁGINA 1 ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <div class="idline"><span>Nombre:</span><span class="raya"></span><span>Fecha:</span><span class="raya corta"></span></div>
+
+    <div class="fh">
+      <div class="fh-txt">
+        <div class="f-badge">📄 Ficha Didáctica: Misión Evaluación de los aprendizajes y Acuerdo 0158-SE-2025</div>
+        <div class="f-meta"><b>Misiones del maestro · Área:</b> Concurso de Directiva Docente</div>
+        <div class="f-meta"><b>Tema:</b> D14. Lo que dice el Acuerdo 0158-SE-2025 sobre la evaluación y ponderación progresiva de los aprendizajes: las tres funciones de la evaluación, la evaluación cualitativa de Prebásica, las tablas de puntos de Básica y Media, la nota mínima, la recuperación, la materia retrasada, los requisitos de egreso y los niveles de desempeño. Con un taller para aplicarlo en su centro</div>
+      </div>
+      <div class="fh-qr">
+        <img src="../img/qr-mision-directiva-d14-evaluacion-0158.png" alt="QR de la misión">
+        <span>📷 Abra la misión en su teléfono</span>
+      </div>
+    </div>
+
+    <h2>🎯 Objetivos de Aprendizaje</h2>
+
+    <ol class="objetivos">
+      <li>Decir <strong>qué aprueba el acuerdo</strong>, a quién alcanza y para qué año escolar es obligatorio.</li>
+      <li>Explicar las <strong>tres funciones</strong> de la evaluación: diagnóstica, formativa y sumativa.</li>
+      <li>Distinguir la evaluación <strong>cualitativa de Prebásica</strong> de las <strong>tablas de puntos</strong> de Básica y Media.</li>
+      <li>Aplicar la <strong>nota mínima, la recuperación, la materia retrasada</strong> y los requisitos de egreso.</li>
+      <li>Citar cada dato con <strong>su numeral y su página</strong>, sin mezclar las dos escalas.</li>
+    </ol>
+
+    <div class="caja idea">📜 <b>Una sola fuente.</b> Todo sale del Acuerdo No. 0158-SE-2025 de la Secretaría de Educación, publicado en el Diario Oficial La Gaceta núm. 36,777 del jueves 27 de febrero de 2025. Aquí lo llamamos «el acuerdo». Cada dato lleva su punto, su numeral y su página de La Gaceta, para que usted lo compruebe.</div>
+
+    <h2>📜 1. Qué aprueba el acuerdo</h2>
+
+    <div class="cita">«Aprobar la EVALUACIÓN Y PONDERACIÓN PROGRESIVA DE LOS APRENDIZAJES PARA LOS NIVELES DE EDUCACIÓN PREBÁSICA, BÁSICA Y MEDIA EN SUS DIFERENTES MODALIDADES DE ENTREGA Y CENTROS EDUCATIVOS <b>GUBERNAMENTALES Y NO GUBERNAMENTALES</b> del Sistema Nacional de Educación de Honduras, de <b>cumplimiento obligatorio para el año escolar 2025</b>.» <span class="norma">(PRIMERO, pág. 2)</span></div>
+
+    <p>Lo emite el Secretario de Estado en el Despacho de Educación. Lleva dos fechas: el acuerdo es del <strong>06 de febrero de 2025</strong> y La Gaceta que lo publica es del <strong>jueves 27 de febrero de 2025</strong> <span class="norma">(encabezado, pág. 1)</span>.</p>
+
+    <div class="caja regla">📅 <b>Ojo con el año.</b> El acuerdo dice «para el año escolar 2025». Estúdielo así. Esta ficha no dice si sigue vigente después: confírmelo con la convocatoria del concurso.</div>
+
+    <h2>🧭 El acuerdo de un vistazo</h2>
+
+    <table>
+      <tr><th>Punto</th><th>De qué trata</th><th>Pág.</th></tr>
+      <tr><td class="k" style="white-space:normal;">PRIMERO</td><td>Qué se aprueba, para qué niveles y centros, y para qué año escolar.</td><td>2</td></tr>
+      <tr><td class="k" style="white-space:normal;">SEGUNDO</td><td>Las tres funciones de la evaluación: Diagnóstica, Formativa y Sumativa.</td><td>2 y 3</td></tr>
+      <tr><td class="k" style="white-space:normal;">TERCERO</td><td>Disposiciones específicas por nivel educativo: A. Prebásica, B. Básica y C. Media.</td><td>3 a 7</td></tr>
+      <tr><td class="k" style="white-space:normal;">CUARTO</td><td>Niveles de desempeño en Educación Básica y Media.</td><td>7</td></tr>
+      <tr><td class="k" style="white-space:normal;">QUINTO</td><td>Disposiciones finales: el instructivo y las jornadas de inducción.</td><td>7 y 8</td></tr>
+      <tr><td class="k" style="white-space:normal;">SEXTO</td><td>Lo que el acuerdo deroga.</td><td>8</td></tr>
+      <tr><td class="k" style="white-space:normal;">SÉPTIMO</td><td>Desde cuándo entra en vigencia.</td><td>8</td></tr>
+    </table>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Evaluación de los aprendizajes y Acuerdo 0158-SE-2025</span><span>Página 1</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 2 ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <h2 style="margin-top:0;">⚖️ 2. Los cinco considerandos y el POR TANTO</h2>
+
+    <table>
+      <tr><th>N.º</th><th>Qué cita</th><th>Qué dice el acuerdo de esa norma</th><th>Pág.</th></tr>
+      <tr><td class="k" style="white-space:normal;">(1)</td><td>Artículo 157 de la Constitución de la República</td><td>La Secretaría tiene la responsabilidad de «organizar, dirigir, supervisar y evaluar la educación».</td><td>1</td></tr>
+      <tr><td class="k" style="white-space:normal;">(2)</td><td>Artículo 137 del Reglamento General de la Ley Fundamental de Educación</td><td>La evaluación de los aprendizajes «es permanente, sistemática, integral, participativa, flexible, diversificada y formativa».</td><td>1</td></tr>
+      <tr><td class="k" style="white-space:normal;">(3)</td><td>Artículo 159 del mismo Reglamento General</td><td>La Secretaría «deberá emitir las medidas académico-administrativas que regulen el proceso de evaluación».</td><td>1 y 2</td></tr>
+      <tr><td class="k" style="white-space:normal;">(4)</td><td>Artículo 39, inciso c), del Reglamento de la Secretaría</td><td>La Dirección General de Currículo y Evaluación diseña los lineamientos generales y los somete a la aprobación del nivel de Dirección Superior.</td><td>2</td></tr>
+      <tr><td class="k" style="white-space:normal;">(5)</td><td>El proceso de actualización curricular</td><td>Iniciado en el año 2022 en Prebásica, Básica y Media; «conlleva cambios en la evaluación de los aprendizajes».</td><td>2</td></tr>
+    </table>
+
+    <p>El considerando (2) añade que la evaluación «debe funcionar directamente vinculada a mecanismos correctivos y de recuperación de <strong>reacción inmediata</strong>» y que, para los educandos con necesidades educativas especiales, se realiza «de acuerdo a las <strong>adaptaciones curriculares</strong> correspondientes» <span class="norma">(CONSIDERANDO (2), pág. 1)</span>. El acuerdo se emite «en aplicación del <strong>Decreto 266-2013</strong>, que reforma el artículo 28 de la Ley General de la Administración Pública» <span class="norma">(POR TANTO, pág. 2)</span>.</p>
+
+    <h2>🔁 3. Las tres funciones de la evaluación</h2>
+
+    <p>La evaluación de los aprendizajes en Prebásica, Básica y Media «se realizará con fundamento en las funciones <strong>Diagnóstica, Formativa y Sumativa</strong>» <span class="norma">(SEGUNDO, pág. 2)</span>.</p>
+
+    <table>
+      <tr><th>Función</th><th>Cuándo</th><th>Para qué</th><th>Pág.</th></tr>
+      <tr><td class="k" style="white-space:normal;">Diagnóstica</td><td>Al inicio y durante el proceso de desarrollo de actividades educativas.</td><td>Indaga acerca de los conocimientos previos y factores asociados al aprendizaje, para articularlos con los nuevos y asegurar aprendizajes significativos.</td><td>2</td></tr>
+      <tr><td class="k" style="white-space:normal;">Formativa</td><td>Continuamente, a lo largo del proceso enseñanza-aprendizaje.</td><td>Contribuye a la adaptación de los procesos didácticos según los progresos y necesidades que se observan. Se espera que el educando se autoevalúe.</td><td>2 y 3</td></tr>
+      <tr><td class="k" style="white-space:normal;">Sumativa</td><td>Al término de un proceso, grado, ciclo o nivel.</td><td>Su propósito principal es certificar el alcance de los aprendizajes enunciados en las expectativas de logro o competencias.</td><td>3</td></tr>
+    </table>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Evaluación de los aprendizajes y Acuerdo 0158-SE-2025</span><span>Página 2</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 3 ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <h2 style="margin-top:0;">🧒 4. Prebásica: se evalúa de manera cualitativa</h2>
+
+    <div class="cita">«Evaluar de manera <b>cualitativa</b>, integrando criterios pedagógicos de las tres áreas de desarrollo: <b>Personal y social, relación con el entorno, la comunicación y la representación</b>, con el propósito de verificar y favorecer el desarrollo integral de niños y niñas.» <span class="norma">(TERCERO, A, numeral 1, pág. 3)</span></div>
+
+    <p>Para Prebásica el acuerdo <strong>no trae tabla de puntos ni nota mínima</strong>: eso es de Básica y Media.</p>
+
+    <h2>🧰 5. Prebásica: técnicas e instrumentos</h2>
+
+    <table>
+      <tr><th>Técnica e instrumento</th><th>Descripción del acuerdo (TERCERO, A, numeral 2, pág. 3)</th></tr>
+      <tr><td class="k" style="white-space:normal;">Cuaderno de trabajo</td><td>Se registra las acciones de comportamiento de la niña y el niño ante situaciones o durante algún momento especial.</td></tr>
+      <tr><td class="k" style="white-space:normal;">Registro anecdótico</td><td>Registro de textos escritos o grabados con breves descripciones de incidentes, anécdotas, ocurridas en el aula, en grupo o individual.</td></tr>
+      <tr><td class="k" style="white-space:normal;">Observación en actividades de seguimiento</td><td>Para obtener información acerca de cómo se desenvuelven los niños y las niñas en distintas situaciones a lo largo de la jornada pedagógica.</td></tr>
+      <tr><td class="k" style="white-space:normal;">Carpeta, expediente o portafolio</td><td>Conjunto de evidencias organizadas por el docente: información que aportan los padres, resultados de instrumentos aplicados e información que provean las niñas y los niños (dibujos, gráficos, pinturas, fotografías entre otros).</td></tr>
+      <tr><td class="k" style="white-space:normal;">Diálogos evaluativos</td><td>Conversación que ocurre durante el proceso de enseñanza aprendizaje, al término de una actividad o experiencia de evaluación.</td></tr>
+      <tr><td class="k" style="white-space:normal;">Pruebas formativas para 3° grado</td><td>Verifican trimestralmente el nivel de logro y avances. Utilizarla de forma natural o lúdica, para cuidar las emociones de la niña y el niño.</td></tr>
+      <tr><td class="k" style="white-space:normal;">Rúbrica</td><td>Describe los criterios a evaluar en cada actividad de aprendizaje.</td></tr>
+    </table>
+
+    <h2>🪜 6. Prebásica: la escala de valoración y el informe</h2>
+
+    <p>El docente elabora una <strong>rúbrica de verificación de aprendizajes</strong> para registrar los logros alcanzados, con esta escala de valoración del nivel de desarrollo <span class="norma">(TERCERO, A, numeral 3, pág. 4)</span>:</p>
+
+    <table>
+      <tr><th>Nivel de desarrollo</th><th>Descripción</th></tr>
+      <tr><td class="k" style="white-space:normal;">En inicio</td><td>Están empezando a desarrollar los aprendizajes previstos o evidencia dificultades. Requiere una atención personalizada por el docente o educadora y la familia durante el tiempo que sea necesario.</td></tr>
+      <tr><td class="k" style="white-space:normal;">En proceso</td><td>Evidencia avances en el logro de los aprendizajes previstos. Requiere una atención personalizada por el docente o educadora y la familia durante el tiempo que sea necesario.</td></tr>
+      <tr><td class="k" style="white-space:normal;">Logro previsto</td><td>Evidencia el logro de los aprendizajes previstos en el tiempo programado.</td></tr>
+    </table>
+
+    <p><strong>El informe pedagógico.</strong> «Al finalizar el año escolar <strong>para cada grado</strong>, el docente elabora y entrega, <strong>al padre, madre o tutor</strong> el informe pedagógico que describa las competencias, habilidades, destrezas y conocimientos de las áreas de desarrollo logradas por el educando» <span class="norma">(TERCERO, A, numeral 4, pág. 4)</span>.</p>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Evaluación de los aprendizajes y Acuerdo 0158-SE-2025</span><span>Página 3</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 4 ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <h2 style="margin-top:0;">📊 7. Básica: la Tabla Progresiva de Evaluación y Ponderación</h2>
+
+    <table>
+      <tr><th>Ciclo y grados</th><th>Actividades de aula</th><th>Actividades extra aula</th><th>Valores y actitudes</th><th>Expresiones artísticas, deportivas y humanísticas</th><th>Exámenes escritos/prácticos</th><th>Total</th></tr>
+      <tr><td class="k" style="white-space:normal;">I Ciclo: 1°, 2° y 3°</td><td>45</td><td>10</td><td>10</td><td>5</td><td>30</td><td>100</td></tr>
+      <tr><td class="k" style="white-space:normal;">II Ciclo: 4°, 5° y 6°</td><td>35</td><td>10</td><td>10</td><td>5</td><td>40</td><td>100</td></tr>
+      <tr><td class="k" style="white-space:normal;">III Ciclo: 7°, 8° y 9°</td><td>25</td><td>10</td><td>10</td><td>5</td><td>50</td><td>100</td></tr>
+    </table>
+
+    <p>Las cuatro primeras columnas de puntos son el <strong>acumulativo</strong> <span class="norma">(TERCERO, B, numeral 1, pág. 4)</span>.</p>
+
+    <div class="caja truco">🔎 <b>Cómo se lee.</b> De un ciclo al siguiente, las actividades de aula bajan diez puntos y los exámenes suben diez. Las otras tres columnas no cambian. La cuenta es nuestra; los números son los de la tabla.</div>
+
+    <h2>✅ 8. Básica: nota mínima y evaluación parcial</h2>
+
+    <div class="cita">«La nota mínima para aprobación de los educandos será de <b>setenta (70) puntos</b> en <b>cada una de las áreas curriculares y los campos de conocimiento</b>.» <span class="norma">(TERCERO, B, numeral 2, pág. 4)</span></div>
+
+    <p><strong>Evaluación parcial:</strong> los exámenes escritos y/o prácticos «son aplicables de acuerdo con la naturaleza del campo de conocimiento o área curricular (espacio curricular) y a las competencias que deben evidenciar los educandos en el grado» <span class="norma">(TERCERO, B, numeral 3, pág. 4)</span>. El acuerdo no dice cuántos parciales hay ni cuánto pesa cada uno.</p>
+
+    <h2>🧩 9. Básica: qué se evalúa en cada ciclo</h2>
+
+    <table>
+      <tr><th>Ciclo</th><th>Lo que dice el acuerdo (TERCERO, B, numerales 4, 5 y 6, pág. 5)</th></tr>
+      <tr><td class="k" style="white-space:normal;">I Ciclo: inician</td><td>El desarrollo de las habilidades lingüísticas, números y operaciones básicas iniciales, conocimiento de su entorno y convivencia social. Es necesario desarrollarlas en su mayoría con actividades dentro del aula de clases.</td></tr>
+      <tr><td class="k" style="white-space:normal;">II Ciclo: continúan</td><td>Con el desarrollo y demostración de esas habilidades, evidenciadas mediante evaluaciones teóricas y/o prácticas.</td></tr>
+      <tr><td class="k" style="white-space:normal;">III Ciclo: profundizan</td><td>En las habilidades lingüísticas, lógico matemático, conocimiento científico, alcanzando un mayor grado de autonomía, fortaleciendo la orientación vocacional y preparándolo para el ingreso al nivel de Educación Media.</td></tr>
+    </table>
+
+    <h2>🔧 10. Básica: talleres vocacionales del III Ciclo con orientación técnica</h2>
+
+    <table>
+      <tr><th>Actividades de taller/laboratorio</th><th>Actividades extra aula</th><th>Valores y actitudes</th><th>Examen escrito/práctico</th><th>Total</th></tr>
+      <tr><td>30</td><td>10</td><td>10</td><td>50</td><td>100</td></tr>
+    </table>
+
+    <p>Esta tabla <strong>no trae</strong> la columna de expresiones artísticas, deportivas y humanísticas <span class="norma">(TERCERO, B, numeral 7, pág. 5)</span>. En la educación técnica, las actividades de taller/laboratorio «se realizan mediante <strong>procedimientos y proyectos</strong>, con el fin de desarrollar las competencias vocacionales» <span class="norma">(TERCERO, B, numeral 8, pág. 5)</span>.</p>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Evaluación de los aprendizajes y Acuerdo 0158-SE-2025</span><span>Página 4</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 5 ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <h2 style="margin-top:0;">♻️ 11. Básica: recuperación y materia retrasada</h2>
+
+    <div class="dos">
+        <div><b>♻️ Recuperación</b>«Se realiza una vez (1) al finalizar el año escolar y es aplicable a los educandos que no alcanzaron la nota mínima de aprobación (70 puntos).» (TERCERO, B, numeral 9, pág. 5)</div>
+        <div><b>📚 Materia retrasada</b>«Los educandos del III ciclo, podrán cursar un área curricular o campo de conocimiento en carácter de retrasada de forma gratuita.» (TERCERO, B, numeral 10, pág. 5)</div>
+      </div>
+
+    <h2>🛠️ 12. Media: las dos tablas de ponderación</h2>
+
+    <table>
+      <tr><th>Para qué formación</th><th>Actividades de aula o de taller/laboratorio</th><th>Extra aula</th><th>Valores y actitudes</th><th>Examen escrito/práctico</th><th>Total</th></tr>
+      <tr><td class="k" style="white-space:normal;">Formación de fundamento del Décimo y Undécimo grado de Bachillerato en Ciencias y Humanidades, y formación orientada del Bachillerato Técnico Profesional (numeral 1, págs. 5 y 6)</td><td>35 (aula)</td><td>10</td><td>5</td><td>50</td><td>100</td></tr>
+      <tr><td class="k" style="white-space:normal;">Formación específica de la jornada extendida en Décimo, Undécimo y Duodécimo grado de los Bachilleratos Técnico Profesionales, y formación específica de los Bachilleratos en Ciencias y Humanidades con orientación en Música, orientación Militar (numeral 2, pág. 6)</td><td>60 (taller/laboratorio*)</td><td>10</td><td>10</td><td>20</td><td>100</td></tr>
+    </table>
+
+    <div class="caja regla">⚠️ <b>Dos detalles que se confunden.</b> Valores y actitudes vale 5 en la primera tabla y 10 en la segunda. El examen vale 50 en la primera y 20 en la segunda. El asterisco de «taller/laboratorio*» está en el original, sin nota al pie en la página <span class="norma">(TERCERO, C, numerales 1 y 2, págs. 5 y 6)</span>.</div>
+
+    <h2>🎯 13. Media: nota mínima, competencias, recuperación y retrasada</h2>
+
+    <table>
+      <tr><th>Tema</th><th>Lo que dice el acuerdo</th><th>Dónde</th></tr>
+      <tr><td class="k" style="white-space:normal;">Nota mínima</td><td>Setenta (70) puntos «en cada uno de los espacios curriculares del plan de estudio».</td><td>C, numeral 3, pág. 6</td></tr>
+      <tr><td class="k" style="white-space:normal;">Enfoque basado en competencias</td><td>En la educación técnica profesional, taller/laboratorio mediante procedimientos y proyectos, para garantizar al educando «su inserción al campo laboral y continuar estudios en el Nivel de Educación Superior».</td><td>C, numeral 4, pág. 6</td></tr>
+      <tr><td class="k" style="white-space:normal;">Evaluación parcial y recuperación</td><td>Como en Básica: exámenes escritos y/o prácticos según la naturaleza del espacio curricular, y recuperación una vez (1) al finalizar el año escolar.</td><td>C, numerales 5 y 6, pág. 6</td></tr>
+      <tr><td class="k" style="white-space:normal;">Materia retrasada</td><td>Los educandos de Media «podrán ser promovidos al grado subsiguiente con un (1) espacio curricular en carácter de retrasada de forma gratuita».</td><td>C, numeral 7, pág. 6</td></tr>
+    </table>
+
+    <p><strong>Fíjese en las palabras.</strong> Básica dice <strong>áreas curriculares y campos de conocimiento</strong>; Media dice <strong>espacios curriculares del plan de estudio</strong>. En Básica la retrasada es para <strong>cursar</strong> un área o campo, solo en el III ciclo; en Media, para <strong>ser promovido</strong> con un (1) espacio curricular.</p>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Evaluación de los aprendizajes y Acuerdo 0158-SE-2025</span><span>Página 5</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 6 ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <h2 style="margin-top:0;">🎓 14. Media: el último año y los requisitos de egreso</h2>
+
+    <div class="dos">
+        <div><b>⏳ Hasta tres (3) espacios curriculares reprobados</b>Después del proceso de recuperación, el educando del último año de Bachillerato puede completar su trayectoria educativa el año siguiente, «en un periodo de 20 semanas lectivas (6 meses)». (TERCERO, C, numeral 8, pág. 7)</div>
+        <div><b>📆 Cuatro (4) o más</b>«El educando que repruebe cuatro (4) o más espacios curriculares, deberá cursarlos de forma anual.» Vale para las modalidades de Científico Humanista y Técnico Profesional. (TERCERO, C, numeral 8, pág. 7)</div>
+      </div>
+
+    <p>Previo a la obtención del título de cualquiera de las modalidades de bachillerato, se aprueban cinco <strong>requisitos de egreso (graduación)</strong> <span class="norma">(TERCERO, C, numeral 9, pág. 7)</span>: <strong>a.</strong> Plan de Estudio; <strong>b.</strong> Evaluación del Himno Nacional; <strong>c.</strong> Seminario-Taller de la Cátedra Morazánica; <strong>d.</strong> Trabajo Educativo Social (TES); <strong>e.</strong> Práctica Profesional (aplicable a BTP).</p>
+
+    <h2>🏅 15. Los niveles de desempeño en Básica y Media</h2>
+
+    <table>
+      <tr><th>Ponderación (puntos)</th><th>Nivel de desempeño</th><th>Descripción (CUARTO, pág. 7)</th></tr>
+      <tr><td class="k" style="white-space:normal;">91 a 100</td><td>Excelente</td><td>Aplica los aprendizajes a situaciones variadas, propone soluciones y acciones de mejora; y supera lo esperado en el estándar o en la expectativa de logro evaluado.</td></tr>
+      <tr><td class="k" style="white-space:normal;">80 a 90</td><td>Avanzado</td><td>Demuestra dominio en su desempeño en los estándares o expectativas de logro evaluadas. Aplica conocimientos, se expresa con lenguaje adecuado a su edad.</td></tr>
+      <tr><td class="k" style="white-space:normal;">70 a 79</td><td>Básico</td><td>Demuestra un desempeño elemental de la expectativa de logro que se ha evaluado. Muestra avance en su proceso de aprendizaje.</td></tr>
+      <tr><td class="k" style="white-space:normal;">Hasta 69</td><td>Inicial</td><td>Las evidencias obtenidas demuestran debilidad para el logro del aprendizaje planificado. Requiere reforzamiento constante.</td></tr>
+    </table>
+
+    <div class="caja regla">⚠️ <b>No mezcle las dos escalas.</b> «En inicio», «En proceso» y «Logro previsto» son de Prebásica. «Excelente», «Avanzado», «Básico» e «Inicial» son de Básica y Media. Los rangos están impresos en números enteros: el acuerdo no dice a qué nivel va una nota con decimales.</div>
+
+    <h2>📌 16. Disposiciones finales, derogación y vigencia</h2>
+
+    <table>
+      <tr><th>Punto</th><th>Lo que dispone</th><th>Pág.</th></tr>
+      <tr><td class="k" style="white-space:normal;">QUINTO, numeral 1</td><td>La Dirección General de Currículo y Evaluación, a través de las Subdirecciones de Educación Prebásica, Básica y Media, emite en el mes de marzo el instructivo de evaluación de los aprendizajes.</td><td>7</td></tr>
+      <tr><td class="k" style="white-space:normal;">QUINTO, numeral 2</td><td>Publicado el acuerdo y emitido el instructivo, se llevan a cabo jornadas de inducción departamental.</td><td>8</td></tr>
+      <tr><td class="k" style="white-space:normal;">SEXTO</td><td>Deroga el Acuerdo No. 0668-SE-2022 y todo lo relacionado con evaluación de aprendizajes establecido en el Acuerdo No. 2943-SE-2024.</td><td>8</td></tr>
+      <tr><td class="k" style="white-space:normal;">SÉPTIMO</td><td>Entra en vigencia a partir de su publicación en el Diario Oficial «La Gaceta».</td><td>8</td></tr>
+    </table>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Evaluación de los aprendizajes y Acuerdo 0158-SE-2025</span><span>Página 6</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 7 ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <h2 style="margin-top:0;">📌 17. Lo que el acuerdo no dice</h2>
+
+    <div class="caja truco">📌 <b>Léalo así.</b> No trae un artículo que diga qué supervisa el director en la evaluación. No dice cuántos parciales hay, qué nota se registra después de la recuperación ni a qué nivel va una nota con decimales. El instructivo de marzo no está entre nuestras fuentes, y el temario del concurso de 2027 tampoco. Si la convocatoria le entrega una norma más reciente, créale a ella.</div>
+
+    <h2>🗂️ 18. Taller: mire su centro con el acuerdo en la mano</h2>
+
+    <p>Escriba lo que encuentra hoy en su centro y el numeral con que lo compararía. Es su punto de partida, no un informe.</p>
+
+    <div class="renglones"><div>Los niveles que atiende mi centro:</div><div>La tabla de puntos que le toca a mi grado o ciclo:</div><div>Cuánto vale hoy el examen en mi centro y cuánto dice la tabla:</div><div>Cómo se registra la recuperación y cuándo se hace:</div><div>Un caso de materia retrasada que conozco y su numeral:</div><div>Lo que le explicaría a una familia sobre la nota mínima:</div><div>Una duda que el acuerdo no resuelve y a quién se la consultaría:</div></div>
+
+    <h2>📈 19. Mi camino al 100 %</h2>
+
+    <p>La meta no es pasar: es que no le falte nada. Anote aquí cada intento y lo que le quedó pendiente.</p>
+
+    <table>
+      <tr><th>Intento</th><th>Diagnóstico (de 40)</th><th>Esta práctica (de 40)</th><th>Evaluación de la misión (%)</th><th>El tema que me falta</th></tr>
+      <tr><td>1</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>2</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>3</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+    </table>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Evaluación de los aprendizajes y Acuerdo 0158-SE-2025</span><span>Página 7</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 8 ═══════════ -->
+<section class="pagina">
+  <div class="contenido acts">
+
+    <h2>✍️ 20. Póngase a prueba</h2>
+
+    <p>El Centro Educativo Valle de Luz, la profesora Lidia y la niña Ana son inventados.</p>
+
+    <h3>I. Complete los espacios <span class="val">(Valor: 10 puntos c/u)</span></h3>
+
+    <ol>
+      <li>Un colega de Valle de Luz creyó que en 2025 cada centro decidía si aplicaba el acuerdo o no. No era a elección: el punto PRIMERO lo declara de cumplimiento <span class="linea-resp"></span>.</li>
+      <li>El primer día de clases, la profesora Lidia averigua lo que sus educandos ya saben, para unirlo con lo nuevo. Recoge sus conocimientos <span class="linea-resp"></span>.</li>
+      <li>Al cierre del grado, la evaluación sumativa no busca ordenar a los educandos del primero al último. Su propósito principal se dice con otro verbo: <span class="linea-resp"></span> lo que alcanzaron.</li>
+      <li>La prueba formativa de Prebásica no se aplica en silencio y con caras serias. Para cuidar las emociones va como un juego: de forma natural o <span class="linea-resp"></span>.</li>
+      <li>La profesora Lidia registra los logros de sus niñas y niños con la escala de valoración. El instrumento que elabora para eso es la <span class="linea-resp"></span> de verificación de aprendizajes.</li>
+      <li>En 2° grado de Básica, quite del acumulativo lo que valen las actividades extra aula, los valores y actitudes y las expresiones. Lo que queda, las actividades de aula, son <span class="linea-resp"></span> puntos.</li>
+      <li>Un educando de 8° grado sacó 69 en Matemáticas y reprobó por un punto. Le faltó llegar a <span class="linea-resp"></span>.</li>
+      <li>A lo largo de la Educación Básica, el educando necesita cada vez menos que lo lleven de la mano. De sus tres últimos grados, el acuerdo dice que alcanza un mayor grado de <span class="linea-resp"></span>.</li>
+      <li>Una joven del último año de Bachillerato reprobó dos espacios curriculares después de la recuperación. Los completa el año siguiente en 6 meses, que el acuerdo cuenta como <span class="linea-resp"></span> semanas lectivas.</li>
+      <li>Un egresado del Bachillerato Técnico Profesional debe poder continuar estudios o encontrar trabajo. A lo segundo, el acuerdo lo llama inserción al campo <span class="linea-resp"></span>.</li>
+    </ol>
+
+    <h3>II. Verdadero o Falso <span class="val">(Valor: 10 puntos c/u)</span></h3>
+
+    <ol>
+      <li>____ Un centro educativo no gubernamental también quedó dentro de lo que el acuerdo aprueba.</li>
+      <li>____ El acuerdo empezó a regir el día de su firma, antes de salir en el Diario Oficial.</li>
+      <li>____ Según el acuerdo, en la función formativa solo evalúa el docente y del educando no se espera nada.</li>
+      <li>____ En inicio, En proceso y Logro previsto: con esos tres se completa la escala de Prebásica.</li>
+      <li>____ El informe pedagógico se entrega una sola vez, cuando la niña o el niño termina todo el nivel de Prebásica.</li>
+      <li>____ En Básica, lo que se hace fuera del aula pesa más puntos en 9° grado que en 1° grado.</li>
+      <li>____ Quien reprobó en Básica tiene un solo proceso de recuperación, y es al finalizar el año escolar.</li>
+      <li>____ El nivel de desempeño Avanzado empieza en los 80 puntos.</li>
+      <li>____ El espacio curricular que un joven de Media lleva en carácter de retrasada no le cuesta dinero.</li>
+      <li>____ El acuerdo marca la Práctica Profesional como aplicable a todas las modalidades de bachillerato, sin distinción.</li>
+    </ol>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Evaluación de los aprendizajes y Acuerdo 0158-SE-2025</span><span>Página 8</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 9 ═══════════ -->
+<section class="pagina">
+  <div class="contenido acts">
+
+    <h3>III. Selección múltiple <span class="val">(Valor: 10 puntos c/u)</span>. Rellene el círculo de la letra de la respuesta correcta.</h3>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">1</span>Un docente dice que la evaluación le sirve para dejar sin recreo a quien falla. ¿En cuál de las funciones del acuerdo se apoya eso?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> en la diagnóstica</span>
+        <span class="op"><i>b</i> en la formativa</span>
+        <span class="op"><i>c</i> en la sumativa</span>
+        <span class="op"><i>d</i> en ninguna: el acuerdo nombra esas tres y ninguna dice eso</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">2</span>Del Acuerdo No. 2943-SE-2024, ¿qué quedó derogado?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> todo, de principio a fin</span>
+        <span class="op"><i>b</i> solo lo relacionado con evaluación de aprendizajes</span>
+        <span class="op"><i>c</i> nada: sigue entero</span>
+        <span class="op"><i>d</i> solo lo que trata de Prebásica</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">3</span>El informe de Ana, de Prebásica, habla de lo Personal y social y de la comunicación y la representación. ¿Qué área de desarrollo le falta?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> la relación con el entorno</span>
+        <span class="op"><i>b</i> la motricidad gruesa</span>
+        <span class="op"><i>c</i> el pensamiento numérico</span>
+        <span class="op"><i>d</i> ninguna: son solo dos</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">4</span>De las técnicas e instrumentos de Prebásica, ¿cuál verifica cada tres meses cuánto se ha avanzado?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> el cuaderno de trabajo</span>
+        <span class="op"><i>b</i> la observación en actividades de seguimiento</span>
+        <span class="op"><i>c</i> las pruebas formativas para 3° grado</span>
+        <span class="op"><i>d</i> los diálogos evaluativos</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">5</span>Un niño de Prebásica ya muestra adelantos, pero todavía no llega a lo que se esperaba. ¿Qué nivel de desarrollo le anota su docente?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> En inicio</span>
+        <span class="op"><i>b</i> Básico</span>
+        <span class="op"><i>c</i> En proceso</span>
+        <span class="op"><i>d</i> Logro previsto</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">6</span>Una educanda de 5° grado promedia 85, pero tiene 64 en Ciencias Naturales. ¿Aprobó todo?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> sí: su promedio pasa de la nota mínima</span>
+        <span class="op"><i>b</i> no: la nota mínima se pide en cada área curricular y campo de conocimiento</span>
+        <span class="op"><i>c</i> sí: basta con aprobar la mayoría</span>
+        <span class="op"><i>d</i> no: en ese grado se necesitan 80 puntos</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">7</span>¿En qué ciclo de Básica los exámenes escritos/prácticos valen la mitad de los 100 puntos?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> en el I Ciclo</span>
+        <span class="op"><i>b</i> en el II Ciclo</span>
+        <span class="op"><i>c</i> en el III Ciclo</span>
+        <span class="op"><i>d</i> en ninguno de los tres</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">8</span>En la formación específica de la jornada extendida, ¿cuál es la dimensión que más puntos vale?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> las actividades de taller/laboratorio</span>
+        <span class="op"><i>b</i> el examen escrito/práctico</span>
+        <span class="op"><i>c</i> las actividades extra aula</span>
+        <span class="op"><i>d</i> los valores y actitudes</span>
+      </div>
+    </div>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Evaluación de los aprendizajes y Acuerdo 0158-SE-2025</span><span>Página 9</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 10 ═══════════ -->
+<section class="pagina">
+  <div class="contenido acts">
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">9</span>Un joven del último año reprobó cuatro espacios curriculares después de la recuperación. ¿Cómo los cursa?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> en un periodo de 6 meses</span>
+        <span class="op"><i>b</i> de forma anual</span>
+        <span class="op"><i>c</i> en un curso de vacaciones</span>
+        <span class="op"><i>d</i> ya no puede cursarlos</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">10</span>Una joven de bachillerato aprobó el Plan de Estudio, la Evaluación del Himno Nacional y el Trabajo Educativo Social. De los requisitos comunes de egreso, ¿cuál le falta?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> un examen de admisión</span>
+        <span class="op"><i>b</i> un curso de inglés</span>
+        <span class="op"><i>c</i> ninguno: ya cumplió todos</span>
+        <span class="op"><i>d</i> el Seminario-Taller de la Cátedra Morazánica</span>
+      </div>
+    </div>
+
+    <h3>IV. Pareados <span class="val">(Valor: 10 puntos c/u)</span>. Escriba en la línea la letra de la Columna B que corresponde.</h3>
+
+    <p>Una cada término con lo que diría alguien en esa situación. Las frases son nuestras, no del acuerdo.</p>
+
+    <table>
+      <tr><th style="width:32%;">Columna A · El término</th><th>Columna B · Lo que alguien dice</th></tr>
+      <tr><td>1. ____ El artículo 157 de la Constitución</td><td>A. «Sacó 62: hay que apoyarlo de manera constante.»</td></tr>
+      <tr><td>2. ____ La Dirección General de Currículo y Evaluación</td><td>B. «Hoy anoté en dos líneas lo que pasó cuando una niña compartió su merienda.»</td></tr>
+      <tr><td>3. ____ El registro anecdótico</td><td>C. «En mi bachillerato técnico me evalúan por lo que sé hacer: seguí cada paso y entregué mi proyecto.»</td></tr>
+      <tr><td>4. ____ La carpeta, expediente o portafolio</td><td>D. «Cuando terminamos el juego, nos sentamos en ronda a platicar cómo nos fue.»</td></tr>
+      <tr><td>5. ____ Los diálogos evaluativos</td><td>E. «Mi hija ya aprobó el requisito de la letra d: en el centro lo llaman por sus tres iniciales.»</td></tr>
+      <tr><td>6. ____ El nivel de desempeño Excelente</td><td>F. «Pasé a undécimo, pero llevo pendiente una clase de décimo.»</td></tr>
+      <tr><td>7. ____ El nivel de desempeño Inicial</td><td>G. «A nosotros nos tocaba sacar en marzo el documento que explica cómo aplicar lo aprobado.»</td></tr>
+      <tr><td>8. ____ La sigla TES</td><td>H. «Aquí guardo sus dibujos, lo que me contaron sus padres y lo que arrojaron los instrumentos.»</td></tr>
+      <tr><td>9. ____ La materia retrasada del nivel medio</td><td>I. «Lo cita el primer considerando: es la base constitucional de todo lo demás.»</td></tr>
+      <tr><td>10. ____ El enfoque de evaluación basado en competencias</td><td>J. «Sacó 95: propuso mejoras por su cuenta y fue más allá de lo que se pedía.»</td></tr>
+    </table>
+
+    <div class="felic">
+      🏅 <b>Ya conoce el acuerdo, punto por punto y página por página.</b> Sabe qué aprueba y a quién alcanza, cuáles son las tres funciones de la evaluación, cómo se evalúa en Prebásica, cuánto vale cada dimensión en Básica y en Media, con cuánto se aprueba y qué pasa con quien no llega. Las dos escalas quedaron cada una en su nivel, y lo que el acuerdo no dice quedó dicho.
+    </div>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Evaluación de los aprendizajes y Acuerdo 0158-SE-2025</span><span>Página 10</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 11 · HOJA SUELTA DEL DOCENTE ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <h2>✅ Pauta de Respuestas</h2>
+
+    <p style="font-size:10pt;color:var(--gris);">Esta hoja se imprime <strong>suelta</strong>: conteste primero y compare después. Mirarla antes le quita el diagnóstico de lo que le falta.</p>
+
+    <div class="pauta">
+      <div><span class="pt">I. Completar:</span> 1. obligatorio &nbsp; 2. previos &nbsp; 3. certificar &nbsp; 4. lúdica &nbsp; 5. rúbrica &nbsp; 6. 45 &nbsp; 7. 70 &nbsp; 8. autonomía &nbsp; 9. 20 &nbsp; 10. laboral</div>
+      <div><span class="pt">II. Verdadero o Falso:</span> 1V, 2F, 3F, 4V, 5F, 6F, 7V, 8V, 9V, 10F</div>
+      <div><span class="pt">III. Selección múltiple:</span> 1d, 2b, 3a, 4c, 5c, 6b, 7c, 8a, 9b, 10d</div>
+      <div><span class="pt">IV. Pareados:</span> 1I, 2G, 3B, 4H, 5D, 6J, 7A, 8E, 9F, 10C</div>
+    </div>
+
+    <div class="nota-doc">
+      <strong>Nota:</strong> esta ficha acompaña a la misión «Evaluación de los aprendizajes y Acuerdo 0158-SE-2025», de las Misiones del maestro de M.E.T.A.S, y solo la ve el maestro registrado. Todo lo que afirma sale de una sola fuente, leída página por página en diciembre de 2026: el Acuerdo No. 0158-SE-2025 de la Secretaría de Educación, publicado en el Diario Oficial La Gaceta núm. 36,777 del jueves 27 de febrero de 2025. Las páginas que se citan son las de esa Gaceta (Sección A, de la A.1 a la A.8). El acuerdo se declara obligatorio para el año escolar 2025: esta ficha no afirma que siga vigente después. No sustituye a la convocatoria oficial ni al instructivo de evaluación, que no está entre nuestras fuentes. El centro y las personas de la práctica son inventados.
+    </div>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Evaluación de los aprendizajes y Acuerdo 0158-SE-2025 · Pauta</span><span>Página 11</span></div>
+</section>
+
+</div>
+</body>
+</html>
