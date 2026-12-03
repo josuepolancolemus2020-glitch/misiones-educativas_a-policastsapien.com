@@ -120,6 +120,12 @@ const MF_AREAS = [
       { t: 'Cómo se elabora el PEC, según la Guía metodológica de 2008',
         s: 'Los 7 pasos para construir el PEC, en 3 fases, tal como los propone la guía de la Secretaría de Educación de 2008: motivación, diagnóstico, visión, misión y principios, estrategias de acción, instrumentos de regulación, proyectos específicos y evaluación. Cada dato, con su paso y su página. Con diagnóstico de 40 preguntas, un laboratorio que recorre los 7 pasos, evaluación en 50 formas, prueba de pensamiento crítico y ficha imprimible.',
         url: 'misiones/directiva-pec-guia-2008/pec-guia-2008.html' },
+      /* D14 sale de UN acuerdo, el 0158-SE-2025. El acuerdo se declara
+         obligatorio «para el año escolar 2025»: la misión lo enseña así y
+         no dice si sigue vigente después. */
+      { t: 'D14 · Evaluación de los aprendizajes y Acuerdo 0158-SE-2025',
+        s: 'Cómo se evalúa y cómo se pondera en Prebásica, Básica y Media según el acuerdo publicado en La Gaceta: las tres funciones de la evaluación, la escala de Prebásica, las tablas de puntos por ciclo y por formación, la nota mínima, la recuperación, la materia retrasada, el último año de bachillerato, los requisitos de egreso y los niveles de desempeño. Cada dato, con su numeral y su página. Con diagnóstico de 40 preguntas, casos de director, evaluación en 50 formas, prueba de pensamiento crítico y ficha imprimible.',
+        url: 'misiones/directiva-d14-evaluacion-0158/d14-evaluacion-0158.html' },
     ],
   },
   /* Va entre las leyes y las estrategias a propósito, y ese orden es el
