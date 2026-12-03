@@ -73,8 +73,18 @@ const PALETAS = {
   'Educación Cívica':   { materia: '#3f6212', osc: '#365314', claro: '#f5f9e8', linea: '#dbe7c4', fondo: '#f2f6ea', par: '#f8fbf1', papel: '#fcfdf8', pauta: '#f7fbef', sombra: 'rgba(63,98,18,.4)' },
   'Programación':       { materia: '#0e7490', osc: '#155e75', claro: '#ecfeff', linea: '#cffafe', fondo: '#eefafc', par: '#f4fcfd', papel: '#f8feff', pauta: '#f2fbfd', sombra: 'rgba(14,116,144,.4)' },
   'Robótica':           { materia: '#0e7490', osc: '#155e75', claro: '#ecfeff', linea: '#cdeef6', fondo: '#eef8fa', par: '#f4fbfd', papel: '#fafdfe', pauta: '#f2fafc', sombra: 'rgba(14,116,144,.4)' },
-  'Inglés':             { materia: '#be185d', osc: '#831843', claro: '#fff1f5', linea: '#fbcfe8', fondo: '#fdf2f8', par: '#fdf2f8', papel: '#fffafc', pauta: '#fdf2f8', sombra: 'rgba(190,24,93,.4)' }
+  'Inglés':             { materia: '#be185d', osc: '#831843', claro: '#fff1f5', linea: '#fbcfe8', fondo: '#fdf2f8', par: '#fdf2f8', papel: '#fffafc', pauta: '#fdf2f8', sombra: 'rgba(190,24,93,.4)' },
+  /* No es una asignatura del alumno: es el área del Concurso de Directiva
+     Docente, de las Misiones del maestro. Lleva el morado de su misión
+     para que la hoja y la pantalla se reconozcan como la misma cosa. */
+  'Directiva Docente':  { materia: '#6d28d9', osc: '#4c1d95', claro: '#f3eeff', linea: '#ddd3f3', fondo: '#f4f1fa', par: '#f9f7fd', papel: '#fdfcff', pauta: '#f6f3fc', sombra: 'rgba(109,40,217,.4)' }
 };
+
+/* El candado de las páginas del maestro, con el mismo sello que llevan
+   todas (lo vigila `_dev/verifica-solo-docente.js`). */
+const CANDADO = '<!-- Solo para el maestro registrado: sin cuenta, la página se tapa. Va el\n'
+  + '     primero del <head> que corre, para decidir antes del primer pintado. -->\n'
+  + '<script src="../js/solo-docente.js?v=531"></script>\n';
 
 const ROMANOS = ['I', 'II', 'III', 'IV'];
 const SECCIONES = ['completar', 'vf', 'seleccion', 'pareados'];
@@ -132,6 +142,14 @@ function comprueba(B, carpeta, examen, sinQr) {
      no imprime «Nivel:». Si viene, no viene vacío. */
   exige(B.nivel === undefined || (typeof B.nivel === 'string' && B.nivel.trim()), '«nivel», si va en el bloque, no va vacío');
   exige(/^ficha-[a-z0-9-]+$/.test(B.archivo), '«archivo» tiene que ser ficha-<slug>, sin .html');
+  /* «maestro: true» es la ficha de una Misión del maestro: la lee un docente
+     y no un alumno, así que lleva el candado y no pide «N.º-Lista» ni habla
+     de «la Hoja del Docente». Su archivo tiene que llamarse de modo que la
+     sonda del candado la encuentre sola. */
+  exige(B.maestro === undefined || B.maestro === true, '«maestro», si va en el bloque, es true');
+  exige(!B.maestro || /^ficha-(docente|directiva)-/.test(B.archivo), 'la ficha de una Misión del maestro se llama ficha-docente-… o ficha-directiva-…: así la encuentra la sonda del candado');
+  exige(B.maestro || !/^ficha-(docente|directiva)-/.test(B.archivo), 'una ficha que se llama ficha-docente-… o ficha-directiva-… es del maestro: le falta «maestro: true»');
+  exige(!B.maestro || (typeof B.area === 'string' && B.area.trim()), 'la ficha de una Misión del maestro dice su «area» (el área de las Misiones del maestro a la que pertenece)');
   exige(PALETAS[B.asignatura], 'no hay paleta para la asignatura «' + B.asignatura + '». Las que hay: ' + Object.keys(PALETAS).join(', '));
   exige(/^qr-mision-[a-z0-9-]+\.png$/.test(B.qr), '«qr» tiene que ser qr-mision-<slug>.png');
   exige(sinQr || fs.existsSync(path.join(RAIZ, 'img', B.qr)), 'no existe img/' + B.qr + ' (se genera con _dev/genera-qr-mision.py)');
@@ -207,6 +225,15 @@ function tabla(t) {
 
 function titulosPractica(B) {
   const P = B.practica, valor = n => { const v = 100 / n; return Number.isInteger(v) ? ' <span class="val">(Valor: ' + v + ' puntos c/u)</span>' : ''; };
+  /* A un docente se le habla de usted. Los títulos siguen empezando con la
+     palabra por la que el lector de las sondas (`_dev/lib-ficha.js`)
+     reconoce cada sección: «Complet…», «Verdadero», «Selecci…», «Pareados». */
+  if (B.maestro) return {
+    completar: 'I. Complete los espacios' + valor(P.completar.length),
+    vf: 'II. Verdadero o Falso' + valor(P.vf.length),
+    seleccion: 'III. Selección múltiple' + valor(P.seleccion.length) + '. Rellene el círculo de la letra de la respuesta correcta.',
+    pareados: 'IV. Pareados' + valor(P.pareados.pares.length) + '. Escriba en la línea la letra de la Columna B que corresponde.'
+  };
   return {
     completar: 'I. Completa los espacios' + valor(P.completar.length),
     vf: 'II. Verdadero o Falso' + valor(P.vf.length),
@@ -264,13 +291,15 @@ function pintaBloque(B, b, ordenB) {
 function pinta(B) {
   const pal = PALETAS[B.asignatura], P = B.practica;
   const ordenB = barajaB(P.pareados.pares.length, B.archivo);
-  const pie = (n, docente) => '  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · ' + B.mision + (docente ? ' · Hoja del Docente' : '') + '</span><span>Página ' + n + '</span></div>';
+  const pie = (n, docente) => '  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · ' + B.mision + (docente ? (B.maestro ? ' · Pauta' : ' · Hoja del Docente') : '') + '</span><span>Página ' + n + '</span></div>';
 
-  const cabeza = '    <div class="idline"><span>Nombre:</span><span class="raya"></span><span>N.º-Lista:</span><span class="raya corta"></span></div>\n\n'
+  /* La ficha del maestro la contesta un docente que estudia solo: no hay
+     número de lista, y la hoja le habla de usted. */
+  const cabeza = '    <div class="idline"><span>Nombre:</span><span class="raya"></span><span>' + (B.maestro ? 'Fecha:' : 'N.º-Lista:') + '</span><span class="raya corta"></span></div>\n\n'
     + '    <div class="fh">\n      <div class="fh-txt">\n        <div class="f-badge">📄 Ficha Didáctica: Misión ' + B.mision + '</div>\n'
-    + '        <div class="f-meta"><b>Asignatura:</b> ' + B.asignatura + (B.nivel ? ' &nbsp;·&nbsp; <b>Nivel:</b> ' + B.nivel : '') + '</div>\n'
+    + '        <div class="f-meta"><b>' + (B.maestro ? 'Misiones del maestro · Área:' : 'Asignatura:') + '</b> ' + (B.maestro ? B.area : B.asignatura) + (B.nivel ? ' &nbsp;·&nbsp; <b>Nivel:</b> ' + B.nivel : '') + '</div>\n'
     + '        <div class="f-meta"><b>Tema:</b> ' + B.tema + '</div>\n      </div>\n      <div class="fh-qr">\n'
-    + '        <img src="../img/' + B.qr + '" alt="QR de la misión">\n        <span>📷 Juega la misión en tu teléfono</span>\n      </div>\n    </div>\n\n';
+    + '        <img src="../img/' + B.qr + '" alt="QR de la misión">\n        <span>' + (B.maestro ? '📷 Abra la misión en su teléfono' : '📷 Juega la misión en tu teléfono') + '</span>\n      </div>\n    </div>\n\n';
 
   const hojas = B.hojas.map((h, i) => {
     const actividades = h.some(b => b.practica || b.felicitacion || b.rubrica);
@@ -289,10 +318,10 @@ function pinta(B) {
     ['IV. Pareados:', P.pareados.pares.map((q, i) => (i + 1) + letraDe(i)).join(', ')]
   ];
   const docente = '<!-- ═══════════ PÁGINA ' + nDoc + ' · HOJA SUELTA DEL DOCENTE ═══════════ -->\n<section class="pagina">\n  <div class="contenido">\n\n'
-    + '    <h2>✅ Pauta de Respuestas · Hoja del Docente</h2>\n\n'
-    + '    <p style="font-size:10pt;color:var(--gris);">Esta hoja se imprime <strong>suelta</strong>: es solo para el docente o para la autoevaluación guiada.</p>\n\n'
+    + '    <h2>✅ Pauta de Respuestas' + (B.maestro ? '' : ' · Hoja del Docente') + '</h2>\n\n'
+    + '    <p style="font-size:10pt;color:var(--gris);">Esta hoja se imprime <strong>suelta</strong>: ' + (B.maestro ? 'conteste primero y compare después. Mirarla antes le quita el diagnóstico de lo que le falta.' : 'es solo para el docente o para la autoevaluación guiada.') + '</p>\n\n'
     + '    <div class="pauta">\n' + pauta.map(l => '      <div><span class="pt">' + l[0] + '</span> ' + l[1] + '</div>').join('\n') + '\n    </div>\n\n'
-    + '    <div class="nota-doc">\n      <strong>Nota para el docente:</strong> ' + B.notaDocente + '\n    </div>\n\n  </div>\n' + pie(nDoc, true) + '\n</section>';
+    + '    <div class="nota-doc">\n      <strong>' + (B.maestro ? 'Nota:' : 'Nota para el docente:') + '</strong> ' + B.notaDocente + '\n    </div>\n\n  </div>\n' + pie(nDoc, true) + '\n</section>';
 
   const raiz = '  :root {\n    --materia: ' + pal.materia + '; --materia-osc: ' + pal.osc + '; --materia-claro: ' + pal.claro + ';\n'
     + '    --tinta: #1a2733; --gris: #5b6773; --linea: ' + pal.linea + ';\n'
@@ -304,6 +333,7 @@ function pinta(B) {
 
   return '<!DOCTYPE html>\n<html lang="es">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0">\n'
     + '<title>Ficha Didáctica · Misión ' + B.mision + '</title>\n<meta name="robots" content="noindex">\n'
+    + (B.maestro ? CANDADO : '')
     + '<!-- ⚠️ ESTA FICHA NO SE EDITA A MANO. La arma `node _dev/arma-ficha.js ' + B._carpeta + '` desde\n'
     + '     misiones/' + B._carpeta + '/js/ficha.js y el CSS único de _dev/fichas-motor/ficha.css.\n'
     + '     Una corrección hecha aquí se pierde en el siguiente armado. -->\n'

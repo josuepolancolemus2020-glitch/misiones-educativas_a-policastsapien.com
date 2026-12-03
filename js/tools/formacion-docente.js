@@ -86,6 +86,34 @@ const MF_AREAS = [
         s: 'Qué dice la norma sobre inventarios, donaciones y reembolsos: lo que respalda su acta de inventario.' },
     ],
   },
+  /* EL CONCURSO DE DIRECTIVA DOCENTE. Es un área aparte y no un tema más de
+     «Leyes»: quien la abre no viene a actualizarse, viene a prepararse para
+     concursar por un puesto de director, subdirector o secretario. Por eso
+     sus misiones son de las completas (diagnóstico, laboratorio de casos,
+     evaluación en 50 formas y prueba de pensamiento crítico) y no del
+     formato corto de las demás Misiones del maestro.
+
+     Regla del área: solo se enseña lo que dice una norma que esté en
+     `_dev/leyes/`, con su artículo. Lo que no está ahí (la convocatoria, el
+     temario y la fecha de cada año, la Tabla de Ponderación de Méritos, el
+     Acuerdo 0707-SE-2022) se anota como fuente pendiente y no se afirma.
+
+     Solo se lista lo que ya existe: los temas que siguen se agregan cuando
+     se escriban, para no prometer un temario que nadie ha publicado. */
+  {
+    k: 'directiva',
+    chip: '🏛️ Concurso de Directiva',
+    titulo: 'Concurso de Directiva Docente',
+    intro: 'Para quien quiere dirigir un centro y va a concursar. Cada misión enseña solo lo que ' +
+           'dice la norma, con su artículo, y le dice qué le falta para llegar al 100 %. ' +
+           'Lo que la norma no dice se marca como pendiente: aquí no se inventa un temario.',
+    herramienta: '',
+    temas: [
+      { t: 'D01 · Cómo es el concurso de Directiva Docente y cómo se gana',
+        s: 'Quién hace el concurso, las dos clases de concurso, qué se califica, el 75 % que aparece dos veces y el orden en que se adjudica. Con diagnóstico de 40 preguntas, casos de director, evaluación en 50 formas, prueba de pensamiento crítico y ficha imprimible.',
+        url: 'misiones/directiva-d01-concurso/d01-concurso.html' },
+    ],
+  },
   /* Va entre las leyes y las estrategias a propósito, y ese orden es el
      argumento: la ley dice qué se le exige, el currículo dice QUÉ enseñar, y
      las estrategias dicen cómo. Puesta antes de las leyes parecería que el

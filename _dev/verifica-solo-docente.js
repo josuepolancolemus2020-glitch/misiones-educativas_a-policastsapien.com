@@ -40,12 +40,14 @@ const rel = p => path.relative(RAIZ, p).split(path.sep).join('/');
 
 /* ── qué páginas son del maestro ─────────────────────────────── */
 /* Por carpeta y por nombre, y además por el catálogo: una misión del
-   maestro que no se llamara `docente-…` se escaparía de la primera lista. */
+   maestro que no se llamara `docente-…` se escaparía de la primera lista.
+   `directiva-…` son las del Concurso de Directiva Docente: también son del
+   maestro y también van con candado. */
 const paginas = [];
-fs.readdirSync(path.join(RAIZ, 'misiones')).filter(c => /^docente-/.test(c)).sort().forEach(c => {
+fs.readdirSync(path.join(RAIZ, 'misiones')).filter(c => /^(docente|directiva)-/.test(c)).sort().forEach(c => {
   fs.readdirSync(path.join(RAIZ, 'misiones', c)).filter(f => f.endsWith('.html')).forEach(f => paginas.push(path.join(RAIZ, 'misiones', c, f)));
 });
-fs.readdirSync(path.join(RAIZ, 'fichas')).filter(f => /^ficha-docente-.*\.html$/.test(f)).sort().forEach(f => paginas.push(path.join(RAIZ, 'fichas', f)));
+fs.readdirSync(path.join(RAIZ, 'fichas')).filter(f => /^ficha-(docente|directiva)-.*\.html$/.test(f)).sort().forEach(f => paginas.push(path.join(RAIZ, 'fichas', f)));
 
 const catalogo = fs.readFileSync(path.join(RAIZ, 'js', 'tools', 'formacion-docente.js'), 'utf8');
 /* Sin los comentarios: el del principio del archivo trae una dirección de
@@ -141,7 +143,7 @@ ok('y el candado, por lo mismo', /METAS_DOCENTE_V1/.test(codigo) && /d\.codigo/.
 /* ── las sondas de navegador ─────────────────────────────────── */
 console.log('— Las sondas de navegador entran como maestro —');
 const lib = fs.readFileSync(path.join(__dirname, 'lib-navegador.js'), 'utf8');
-ok('lib-navegador entra como maestro en estas páginas y solo en estas', /function entraComoMaestro/.test(lib) && /misiones\\\/docente-\|fichas\\\/ficha-docente-/.test(lib) && /sinMaestro/.test(lib));
+ok('lib-navegador entra como maestro en estas páginas y solo en estas', /function entraComoMaestro/.test(lib) && /misiones\\\/\(docente\|directiva\)-\|fichas\\\/ficha-\(docente\|directiva\)-/.test(lib) && /sinMaestro/.test(lib));
 
 console.log(fallos === 0 ? '\n✅ Las ' + paginas.length + ' páginas del maestro piden cuenta, y al maestro con cuenta no le cambia nada.' : '\n❌ ' + fallos + ' fallo(s).');
 process.exit(fallos === 0 ? 0 : 1);

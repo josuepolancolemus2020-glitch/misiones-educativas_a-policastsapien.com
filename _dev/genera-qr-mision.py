@@ -18,6 +18,7 @@ Uso:
     python3 _dev/genera-qr-mision.py                 # los que falten
     python3 _dev/genera-qr-mision.py 62 63 64        # solo esos ids
     python3 _dev/genera-qr-mision.py --revisa        # solo comprobar
+    python3 _dev/genera-qr-mision.py directiva-d01-concurso   # una Misión del maestro, por su carpeta
 """
 import json
 import pathlib
@@ -39,6 +40,35 @@ def catalogo():
         m = re.search(r"\{ id: *(\d+),.*?title: '([^']+)'.*?url: '([^']+)'", linea)
         if m:
             misiones.append({'id': int(m.group(1)), 'title': m.group(2), 'url': m.group(3)})
+    return misiones
+
+
+def del_maestro():
+    """Las Misiones del maestro que llevan QR en su ficha.
+
+    No están en el catálogo del alumno (y no deben estar), así que
+    `catalogo()` no las ve. Se leen de su propio catálogo
+    (`js/tools/formacion-docente.js`) y solo cuentan las que tienen bloque de
+    ficha con `qr:`: las fichas del maestro escritas a mano no llevan QR, y
+    pedírselo aquí sería avisar de una falta que no lo es. Su `id` es el
+    nombre de la carpeta, porque no tienen número de catálogo.
+
+    El QR lleva a una página con candado: quien lo lea sin cuenta ve el aviso
+    de entrar, no la misión. Es lo que se quiere.
+    """
+    txt = (RAIZ / 'js' / 'tools' / 'formacion-docente.js').read_text(encoding='utf-8')
+    txt = re.sub(r'/\*.*?\*/', '', txt, flags=re.S)
+    misiones = []
+    for m in re.finditer(r"\{\s*t:\s*'([^']+)'.*?\}", txt, flags=re.S):
+        u = re.search(r"url:\s*'(misiones/([^/']+)/[^']+\.html)'", m.group(0))
+        if not u:
+            continue
+        bloque = RAIZ / 'misiones' / u.group(2) / 'js' / 'ficha.js'
+        if not bloque.exists():
+            continue
+        q = re.search(r"^\s*qr:\s*'(qr-mision-[a-z0-9-]+\.png)'", bloque.read_text(encoding='utf-8'), flags=re.M)
+        if q:
+            misiones.append({'id': u.group(2), 'title': m.group(1), 'url': u.group(1), 'qr': q.group(1)})
     return misiones
 
 
@@ -111,6 +141,10 @@ def destino_de(mision):
     """Dónde se escribe su QR: el que ya usa su ficha, y si no tiene, el del
     convenio. Escribirlo en el del convenio cuando la ficha enseña otro deja
     un PNG que no mira nadie y la ficha con el QR viejo."""
+    # Una Misión del maestro dice el nombre de su QR en el bloque de su ficha:
+    # ese manda, porque el armador va a buscar exactamente ese archivo.
+    if mision.get('qr'):
+        return IMG / mision['qr']
     return qr_de_la_ficha(mision) or nombre_qr(mision['url'])
 
 
@@ -327,9 +361,17 @@ def revisa(destino, url_esperada):
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     solo_revisa = '--revisa' in sys.argv
-    ids = {int(a) for a in args} if args else None
+    # Un número es un id del catálogo; lo demás, la carpeta de una Misión del
+    # maestro, que no tiene número.
+    ids = {int(a) if a.isdigit() else a for a in args} if args else None
 
-    misiones = catalogo()
+    misiones = catalogo() + del_maestro()
+    if ids is not None:
+        desconocidos = ids - {m['id'] for m in misiones}
+        for d in sorted(desconocidos, key=str):
+            print('  ❌ %s no es un id del catálogo ni la carpeta de una Misión del maestro con QR en su ficha' % d)
+        if desconocidos:
+            return 1
     fallos = 0
 
     # Dos misiones con el mismo nombre por convenio: se avisa SIEMPRE, aunque
@@ -337,7 +379,7 @@ def main():
     # a la primera y el papel de una lleva a la otra.
     for nombre, cuales in sorted(choques(misiones).items()):
         print('  ⚠️  %s le tocaría por convenio a %d misiones: %s' %
-              (nombre, len(cuales), ', '.join('%s (id %d)' % (c['title'], c['id']) for c in cuales)))
+              (nombre, len(cuales), ', '.join('%s (id %s)' % (c['title'], c['id']) for c in cuales)))
         print('      la que no se llame así necesita su propio nombre; se revisan por lo que LLEVAN dentro.')
 
     # ---------- generar ----------
