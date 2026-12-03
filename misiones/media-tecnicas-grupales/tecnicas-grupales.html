@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Misión Técnicas grupales y entrevista | policastsapien.com</title>
+<meta name="description" content="Misión Técnicas grupales y entrevista: la entrevista, el debate, la mesa redonda, el panel y el foro, con sus papeles, sus pasos y sus normas de cortesía y turnos de palabra, y un taller para preparar tu guía de entrevista y el plan de un debate sobre un tema de tu comunidad. PolicastSapien.">
+<meta property="og:title" content="Misión Técnicas grupales y entrevista">
+<meta property="og:description" content="Juega, aprende y desbloquea todos los logros. PolicastSapien.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Misiones PolicastSapien">
+<meta property="og:url" content="https://metas.policastsapien.com/misiones/media-tecnicas-grupales/tecnicas-grupales.html">
+<link rel="stylesheet" href="../../css/vendor/fuentes/fuentes.css">
+<link rel="stylesheet" href="css/tecnicas-grupales.css">
+<!-- La barra de secciones, arriba y siempre a la vista. Va DESPUÉS del CSS
+     de la misión a propósito: de ahí saca su color, y así sobrescribe su
+     position:static sin un solo !important. -->
+<link rel="stylesheet" href="../../css/barra-secciones.css">
+<!-- El acierto y el error NO se dicen solo con color: uno de cada doce
+     niños no distingue el rojo del verde. Va DESPUÉS del CSS de la misión,
+     que es lo que le deja pisar sus reglas. -->
+<link rel="stylesheet" href="../../css/senal-no-color.css">
+<link rel="stylesheet" href="../../css/lab-legible.css">
+<!-- Que las actividades se puedan hacer sin el dedo: el foco visible.
+     Va con js/teclado-actividades.js, que pone las paradas de tabulador
+     y hace que Enter y la barra espaciadora sirvan de algo. -->
+<link rel="stylesheet" href="../../css/teclado-actividades.css">
+<!-- La estrella se gana: antes del primer toque del alumno no se marca
+     ninguna sección, generar una prueba no la da y el XP no se vuelve a
+     ganar recargando. VA EN EL <head> a propósito: así envuelve fin()
+     antes de que el arranque de la misión lo llame. -->
+<script src="../../js/estrella-ganada.js"></script>
+</head>
+<body>
+
+<div class="xp-bar" role="status" aria-label="Barra de progreso XP">
+  <a href="../../index.html?view=misiones&filter=español" class="xp-back-btn" title="Regresar a misiones de Español">
+    <svg class="xp-back-arrow" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M12 5l-7 7 7 7"/></svg>
+    <img src="../../img/logo.png" alt="Logo" class="xp-back-logo">
+  </a>
+  <span class="xp-lbl">🎮 XP</span>
+  <div class="xp-track" aria-hidden="true"><div class="xp-fill" id="xpFill"></div></div>
+  <a href="#" class="xp-share-wa" onclick="compartirMision(); return false;" title="Compartir misión por WhatsApp" aria-label="Compartir misión por WhatsApp">
+    <img src="../../img/comparte_whatsapp.webp" alt="WhatsApp" class="xp-share-icon">
+  </a>
+  <span class="xp-pts" id="xpPts">⭐ 0</span>
+  <span class="xp-lvl" id="xpLvl">Oyente 🌱</span>
+</div>
+
+<header class="hero" role="banner">
+  <div class="hero-inner">
+    <div class="hero-mascot" aria-hidden="true">🎙️</div>
+    <div class="hero-text">
+      <h1>Misión <span>Técnicas grupales y entrevista</span></h1>
+      <p class="sub">¡Aprende a preguntar, a escuchar y a discutir con orden, y prepara tu propia entrevista! 🤝</p>
+      <!-- Sin grado ni nivel a propósito (regla de Josué del 2 de diciembre
+           de 2026): qué año la usa se lee en Recursos, en las tarjetas del
+           docente. -->
+      <div class="badge">✍️ Ruta de la Palabra · Etapa 17 de 17 · Español</div>
+    </div>
+  </div>
+</header>
+
+<main class="main" id="main-content">
+
+<!-- ===== APRENDE ===== -->
+<!-- Todos los ejemplos, situaciones y diálogos de esta misión son
+     inventados: se escribieron para ella y cada uno lo dice («Ejemplo
+     nuestro»). No hay citas de autor ni datos de personas reales. Lo
+     comprueba _dev/verifica-tecnicas-grupales.js. -->
+<div class="sec active" id="s-aprende" role="tabpanel">
+  <div class="card ac-amber" data-situacion>
+    <h2>🗣️ «¡Todos hablan y nadie se entiende!»</h2>
+    <p>El grado se reúne para organizar la feria. Hablan seis a la vez, Brayan repite lo mismo tres veces, a Sofía nadie la deja terminar
+    y, cuando suena el timbre, no han decidido nada. (La escena es inventada.)</p>
+    <div class="tip"><span class="ti">❓</span><div>No les faltaban ideas: les faltaba <strong>orden</strong>. Conversar en grupo también se aprende.
+    Para eso sirven las <strong>técnicas grupales</strong> y la <strong>entrevista</strong>: en esta misión vas a reconocerlas, a preparar tu propia entrevista
+    y a planear un debate o una mesa redonda sobre un tema de tu comunidad.</div></div>
+    <p style="font-size:0.85rem;color:var(--gray);">Todos los ejemplos y los diálogos de esta misión son nuestros: se escribieron para que veas cómo funciona cada técnica. Las personas que hablan en ellos no existen.</p>
+  </div>
+
+  <div class="card ac-teal">
+    <h2>👥 ¿Qué es una técnica grupal?</h2>
+    <p>Una <strong>técnica grupal</strong> es una manera <strong>ordenada</strong> de conversar o discutir en grupo. Todas tienen cuatro cosas:</p>
+    <div class="type-grid">
+      <div class="type-chip tc-teal"><div class="t-art">🎯 Un tema</div><div class="t-info">De qué se va a hablar y para qué</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">🎭 Papeles</div><div class="t-info">Quién dirige, quiénes hablan y quiénes escuchan</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">🪜 Pasos</div><div class="t-info">Un comienzo, una parte central y un final</div></div>
+      <div class="type-chip tc-purple"><div class="t-art">🤝 Normas</div><div class="t-info">Cortesía y turnos de palabra</div></div>
+    </div>
+    <p>En esta misión vas a conocer cinco:</p>
+    <div class="type-grid">
+      <div class="type-chip tc-amber"><div class="t-art">🎙️ Entrevista</div><div class="t-info">Una persona pregunta y otra responde</div></div>
+      <div class="type-chip tc-teal"><div class="t-art">⚔️ Debate</div><div class="t-info">Dos posturas contrarias</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">⭕ Mesa redonda</div><div class="t-info">Un grupo pequeño, sin bandos</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">🪑 Panel</div><div class="t-info">Exponen quienes conocen el tema</div></div>
+      <div class="type-chip tc-purple"><div class="t-art">🙋 Foro</div><div class="t-info">Opina todo el público</div></div>
+    </div>
+    <p style="font-size:0.85rem;color:var(--gray);">La entrevista tiene su propia pestaña: «La entrevista».</p>
+  </div>
+
+  <div class="card ac-gold">
+    <h2>⚔️ El debate</h2>
+    <p>El <strong>debate</strong> es una discusión ordenada entre <strong>dos posturas contrarias</strong>: un equipo está <strong>a favor</strong> de algo y el otro, <strong>en contra</strong>.
+    Sirve para oír las razones de cada lado antes de decidir.</p>
+    <div class="type-grid">
+      <div class="type-chip tc-teal"><div class="t-art">🧱 Postura</div><div class="t-info">Lo que un equipo piensa y defiende sobre el asunto</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">💡 Argumento</div><div class="t-info">Cada razón que se da para defender la postura</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">↩️ Réplica</div><div class="t-info">La respuesta que un equipo da a las razones del otro</div></div>
+    </div>
+    <div class="dialogo">
+      <span class="d-l"><b>Daniela (modera):</b> Buenos días. Hoy debatimos si se debe permitir el teléfono en el aula. Cada equipo tiene dos minutos. Empieza el equipo a favor.</span>
+      <span class="d-l"><b>Kevin (a favor):</b> Creemos que sí. Con el teléfono buscamos información que el libro no trae. La semana pasada lo usamos para ver un mapa de Honduras.</span>
+      <span class="d-l"><b>Sofía (en contra):</b> Nosotros pensamos que no. En clase, un mensaje basta para distraerse, y quien se distrae se pierde la explicación.</span>
+      <span class="d-l"><b>Daniela:</b> Gracias. Ahora la réplica. Equipo a favor, un minuto.</span>
+      <span class="d-l"><b>Kevin:</b> Sofía tiene razón en que distrae. Por eso proponemos usarlo solo cuando el profesor lo indique.</span>
+      <span class="d-autor">Ejemplo nuestro</span>
+      <span class="d-nota">Fíjate: hay dos posturas, cada una con su razón. Nadie interrumpe. Y la réplica contesta la razón del otro equipo, no ataca a la persona.</span>
+    </div>
+    <div class="tip"><span class="ti">💡</span><div>Una razón pesa más cuando se apoya en <strong>hechos o ejemplos</strong> que cuando solo dice «porque sí».
+    Y para debatir hace falta una pregunta que se pueda contestar a favor o en contra: «¿Se debe permitir el teléfono en el aula?».</div></div>
+  </div>
+
+  <div class="card ac-jade">
+    <h2>⭕ La mesa redonda</h2>
+    <p>En la <strong>mesa redonda</strong>, un <strong>grupo pequeño</strong> conversa sobre un tema. <strong>Nadie defiende un bando</strong>: cada quien aporta lo que sabe y todos hablan
+    en <strong>igualdad</strong> de condiciones. Sirve para mirar un asunto entre varios y sacar conclusiones.</p>
+    <p>Se organiza por <strong>rondas</strong>: en cada ronda, todos los participantes hablan una vez.</p>
+    <div class="dialogo">
+      <span class="d-l"><b>Marlen (modera):</b> Bienvenidos. Somos seis vecinos y vamos a conversar sobre la cancha del barrio. En la primera ronda, cada uno tiene dos minutos. Empiece usted, don Rafael.</span>
+      <span class="d-l"><b>Don Rafael:</b> Yo entreno a los niños. La cancha no tiene luz y a las seis de la tarde ya no se puede jugar.</span>
+      <span class="d-l"><b>Doña Lupe:</b> Yo vivo enfrente. Cuando llueve, el agua de la cancha se mete a mi patio.</span>
+      <span class="d-l"><b>Elmer:</b> Los jóvenes podemos limpiar y pintar, pero necesitamos materiales.</span>
+      <span class="d-l"><b>Marlen:</b> Gracias. Segunda ronda: de todo lo que oímos, ¿qué podemos resolver nosotros mismos?</span>
+      <span class="d-autor">Ejemplo nuestro</span>
+      <span class="d-nota">Fíjate: aquí nadie compite. Cada vecino cuenta lo que conoce y, entre todos, arman el cuadro completo.</span>
+    </div>
+  </div>
+
+  <div class="card ac-purple">
+    <h2>🪑 El panel</h2>
+    <p>En el <strong>panel</strong>, varias personas que <strong>conocen bien un tema</strong> lo exponen ante un público, cada una desde su experiencia.
+    Cada invitado que expone es un <strong>panelista</strong>. Sirve para entender un tema desde varios lados.</p>
+    <div class="dialogo">
+      <span class="d-l"><b>Óscar (modera):</b> Buenas tardes. Hoy hablamos de la basura del barrio. Les presento a nuestras invitadas y a nuestro invitado: la enfermera Karen, don Mario, que trabaja en el camión recolector, y la profesora Iris, de Ciencias Naturales. Cada quien tiene cinco minutos.</span>
+      <span class="d-l"><b>Enfermera Karen:</b> Los zancudos que transmiten el dengue se crían en el agua que queda en llantas y botes tirados.</span>
+      <span class="d-l"><b>Don Mario:</b> El camión pasa dos veces por semana. Si sacan la bolsa otro día, los perros la rompen.</span>
+      <span class="d-l"><b>Profesora Iris:</b> Las cáscaras y las hojas secas no son basura: con ellas se puede hacer abono.</span>
+      <span class="d-l"><b>Óscar:</b> Muchas gracias. ¿Alguien desea preguntar?</span>
+      <span class="d-autor">Ejemplo nuestro</span>
+      <span class="d-nota">Fíjate: el mismo tema, visto desde la salud, desde el servicio de recolección y desde la ciencia. Al final, el público pregunta.</span>
+    </div>
+  </div>
+
+  <div class="card ac-teal">
+    <h2>🙋 El foro</h2>
+    <p>En el <strong>foro</strong>, <strong>todo el público</strong> opina y pregunta sobre un tema, y una persona dirige y da la palabra.
+    Suele abrirse después de una charla, una película, una lectura o un panel. Sirve para que todos participen.</p>
+    <div class="dialogo">
+      <span class="d-l"><b>Profesora Wendy (modera):</b> Ya vimos el documental sobre el río. Ahora opinan ustedes. Pidan la palabra levantando la mano. Cada intervención dura un minuto.</span>
+      <span class="d-l"><b>Allan:</b> A mí me sorprendió ver tanta basura en la orilla. Yo creía que el río estaba limpio.</span>
+      <span class="d-l"><b>Génesis:</b> Yo quiero preguntar qué podemos hacer nosotros desde el centro.</span>
+      <span class="d-l"><b>Profesora Wendy:</b> Buena pregunta. ¿Quién quiere contestarle a Génesis? Tiene la palabra Dariela.</span>
+      <span class="d-autor">Ejemplo nuestro</span>
+      <span class="d-nota">Fíjate: no hay invitados especiales. Habla quien pide la palabra, y quien modera reparte los turnos.</span>
+    </div>
+  </div>
+
+  <div class="card ac-amber">
+    <h2>🧭 ¿Cuál es cuál?</h2>
+    <p>Para reconocer una técnica, hazte tres preguntas: <strong>¿quiénes hablan?</strong>, <strong>¿hay dos bandos?</strong> y <strong>¿quién dirige?</strong></p>
+    <div class="type-grid">
+      <div class="type-chip tc-amber"><div class="t-art">🎙️ Entrevista</div><div class="t-info">Hablan dos: una persona pregunta y la otra responde</div></div>
+      <div class="type-chip tc-teal"><div class="t-art">⚔️ Debate</div><div class="t-info">Hablan dos equipos: uno a favor y otro en contra</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">⭕ Mesa redonda</div><div class="t-info">Habla un grupo pequeño, en igualdad y sin bandos</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">🪑 Panel</div><div class="t-info">Hablan unos pocos invitados que conocen el tema</div></div>
+      <div class="type-chip tc-purple"><div class="t-art">🙋 Foro</div><div class="t-info">Habla quien quiera del público, pidiendo la palabra</div></div>
+    </div>
+    <p><strong>Otras que vas a oír:</strong></p>
+    <div class="type-grid">
+      <div class="type-chip tc-teal"><div class="t-art">🏛️ Asamblea</div><div class="t-info">Reunión de personas con un fin común que toman acuerdos entre todas, como la del patronato o la de padres de familia</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">📚 Conversatorio</div><div class="t-info">Conversación abierta sobre una lectura o un tema</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">🧩 Plenaria</div><div class="t-info">Reunión de todo el grupo para compartir lo que trabajó cada equipo</div></div>
+      <div class="type-chip tc-purple"><div class="t-art">🎓 Simposio</div><div class="t-info">Varios expositores presentan, uno tras otro, una parte del mismo tema</div></div>
+    </div>
+    <p style="font-size:0.85rem;color:var(--gray);">El conversatorio, la plenaria y el simposio no entran en el examen de esta misión.</p>
+  </div>
+
+  <div class="card ac-gold">
+    <h2>🎭 Quién hace qué: los papeles</h2>
+    <div class="type-grid">
+      <div class="type-chip tc-teal"><div class="t-art">⚖️ Moderador o moderadora</div><div class="t-info">Presenta el tema, da la palabra, cuida el tiempo y mantiene el orden. No toma partido</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">🙋 Participantes</div><div class="t-info">Exponen, dan sus razones y escuchan. En el panel se llaman panelistas</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">📝 Secretario o secretaria</div><div class="t-info">Anota los acuerdos de la reunión. También se le dice relator</div></div>
+      <div class="type-chip tc-purple"><div class="t-art">👥 Público</div><div class="t-info">Escucha y, cuando se abre la participación, pregunta u opina</div></div>
+      <div class="type-chip tc-amber"><div class="t-art">🧑‍⚖️ Jurado</div><div class="t-info">En un debate escolar, el grupo de personas que decide qué equipo razonó mejor</div></div>
+    </div>
+    <div class="tip"><span class="ti">⚖️</span><div>Quien modera <strong>no gana ni pierde</strong>: su trabajo es que todos puedan hablar. Si apoya a un bando, deja de ser moderador.</div></div>
+  </div>
+
+  <div class="card ac-jade">
+    <h2>🪜 Los pasos de una técnica grupal</h2>
+    <div class="type-grid">
+      <div class="type-chip tc-teal"><div class="t-art">1. Preparación</div><div class="t-info">Se escoge el tema, se reparten los papeles, se acuerda el tiempo y cada quien averigua sobre el tema</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">2. Apertura</div><div class="t-info">Quien modera presenta el tema y a los participantes, y dice las normas antes de que hable el primero</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">3. Desarrollo</div><div class="t-info">Los participantes hablan por rondas, en el tiempo acordado</div></div>
+      <div class="type-chip tc-purple"><div class="t-art">4. Preguntas del público</div><div class="t-info">Quien modera abre la participación de los asistentes</div></div>
+      <div class="type-chip tc-amber"><div class="t-art">5. Cierre</div><div class="t-info">Quien modera resume lo dicho, presenta las conclusiones y agradece</div></div>
+    </div>
+    <p>Así suena quien modera en cada momento (frases nuestras):</p>
+    <div class="dialogo">
+      <span class="d-l"><b>Al comenzar:</b> «Les presento a nuestras invitadas.»</span>
+      <span class="d-l"><b>Antes del cierre:</b> «¿Alguien desea preguntar?»</span>
+      <span class="d-l"><b>Al terminar:</b> «Resumo lo que se dijo.»</span>
+      <span class="d-autor">Ejemplo nuestro</span>
+    </div>
+    <div class="tip"><span class="ti">📚</span><div>Una técnica grupal sale bien cuando el tema se <strong>averigua antes</strong>. Improvisar todo es la manera más segura de repetir lo que ya se sabía.</div></div>
+  </div>
+
+  <div class="card ac-purple">
+    <h2>🤝 Cortesía y turnos de palabra</h2>
+    <p>La <strong>cortesía</strong> es el trato amable y respetuoso hacia los demás. El <strong>turno de palabra</strong> es el momento en que le toca hablar a cada quien:
+    se pide, se espera y se respeta.</p>
+    <div class="type-grid">
+      <div class="type-chip tc-teal"><div class="t-art">✋ Pide la palabra</div><div class="t-info">Levanta la mano y espera a que te la den: así todos pueden participar</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">🤐 No interrumpas</div><div class="t-info">Interrumpir no demuestra interés: corta la idea del otro</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">⏱️ Respeta el tiempo</div><div class="t-info">Se acuerda antes de empezar y es igual para todos. Cuando se acaba, se termina la frase y se cede la palabra</div></div>
+      <div class="type-chip tc-purple"><div class="t-art">👀 Escucha de verdad</div><div class="t-info">Mira a quien habla y guarda el teléfono</div></div>
+      <div class="type-chip tc-amber"><div class="t-art">💡 Discute la idea, no a la persona</div><div class="t-info">Se puede criticar una idea sin ofender a quien la dijo. Burlarse nunca es válido, aunque la mayoría piense como tú</div></div>
+      <div class="type-chip tc-teal"><div class="t-art">🔈 Da razones, no gritos</div><div class="t-info">Una razón no vale más por decirse más fuerte</div></div>
+    </div>
+    <div class="vs-grid">
+      <div class="vs-box vs-a">
+        <h4>✗ Sin respeto</h4>
+        <p>«Eso que dices es una tontería.»</p>
+      </div>
+      <div class="vs-box vs-b">
+        <h4>✓ Con respeto</h4>
+        <p>«Entiendo tu punto, pero yo lo veo de otra manera.»</p>
+      </div>
+    </div>
+    <p>Frases de quien modera, y para qué sirven (son nuestras):</p>
+    <div class="dialogo">
+      <span class="d-l"><b>«Tiene usted la palabra.»</b> Cede el uso de la voz.</span>
+      <span class="d-l"><b>«Le queda medio minuto.»</b> Avisa que el tiempo se acaba.</span>
+      <span class="d-l"><b>«Volvamos al asunto de hoy.»</b> Evita que la conversación se desvíe.</span>
+      <span class="d-autor">Ejemplo nuestro</span>
+    </div>
+    <p>Para que un grupo llegue a algo, hacen falta cuatro destrezas:</p>
+    <div class="type-grid">
+      <div class="type-chip tc-teal"><div class="t-art">👂 Escuchar</div><div class="t-info">Entender lo que dice el otro antes de contestar</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">💡 Argumentar</div><div class="t-info">Dar razones para defender lo que se piensa</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">⚖️ Negociar</div><div class="t-info">Ceder cada parte en algo para encontrar un punto medio entre dos propuestas</div></div>
+      <div class="type-chip tc-purple"><div class="t-art">🤝 Consensuar</div><div class="t-info">Llegar a un consenso: el acuerdo que todos aceptan después de discutir</div></div>
+    </div>
+  </div>
+
+  <button class="next-sec-btn" aria-label="Ir a la siguiente sección" onclick="go('s-estructura')">
+    <span class="nsb-icon">🎙️</span>
+    <span class="nsb-arrow">→</span>
+  </button>
+</div>
+
+<!-- ===== LA ENTREVISTA ===== -->
+<div class="sec" id="s-estructura" role="tabpanel">
+  <div class="card ac-amber">
+    <h2>🎙️ ¿Qué es una entrevista?</h2>
+    <p>Una <strong>entrevista</strong> es un diálogo en que <strong>una persona pregunta y otra responde</strong>, para conseguir información u opiniones.</p>
+    <div class="dos-voces">
+      <div class="dv-a"><span class="dv-t">🎤 Entrevistador o entrevistadora</span>Quien <strong>hace las preguntas</strong>.</div>
+      <div class="dv-b"><span class="dv-t">🗣️ Entrevistado o entrevistada</span>Quien <strong>las responde</strong>. Te da datos que no tenías: por eso se dice que es tu <strong>fuente</strong> de información.</div>
+    </div>
+    <p>Una entrevista sirve, por ejemplo, para:</p>
+    <div class="type-grid">
+      <div class="type-chip tc-teal"><div class="t-art">📋 Reunir información</div><div class="t-info">Para una exposición o para un informe</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">📰 Conocer una opinión</div><div class="t-info">La de un vecino sobre una noticia, por ejemplo</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">🧓 Conocer a una persona</div><div class="t-info">Su vida, su oficio, lo que recuerda</div></div>
+    </div>
+  </div>
+
+  <div class="card ac-teal">
+    <h2>🪜 Las cuatro etapas de la entrevista</h2>
+    <div class="type-grid">
+      <div class="type-chip tc-teal"><div class="t-art">1. Preparación</div><div class="t-info">Antes de ver a la persona: decide para qué quieres la información, escoge a quién entrevistar, averigua sobre el tema, escribe tus preguntas y acuerda con ella el día, el lugar y la hora</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">2. Apertura</div><div class="t-info">Al llegar: el saludo, la presentación (quién eres) y la explicación del propósito. Pide permiso antes de grabar: «¿Me permite grabar la conversación?»</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">3. Desarrollo</div><div class="t-info">La etapa más larga: preguntas y escuchas. Toma notas para no cambiar después lo que la persona dijo</div></div>
+      <div class="type-chip tc-purple"><div class="t-art">4. Cierre</div><div class="t-info">La última etapa: preguntas si quiere agregar algo, agradeces el tiempo y te despides</div></div>
+    </div>
+    <div class="tip"><span class="ti">👂</span><div>En el desarrollo, <strong>escucha más de lo que hablas</strong>. No le discutas las respuestas a la persona: fuiste a oírla, no a convencerla.
+    Y si una respuesta lo pide, puedes hacer una pregunta que no estaba escrita.</div></div>
+    <p style="font-size:0.9rem;">Después de la entrevista, ordena tus notas ese mismo día y presenta lo que averiguaste.</p>
+  </div>
+
+  <div class="card ac-gold">
+    <h2>❓ Preguntas abiertas y preguntas cerradas</h2>
+    <div class="vs-grid">
+      <div class="vs-box vs-a">
+        <h4>💬 Pregunta abierta</h4>
+        <p>Pide <strong>explicar, contar u opinar</strong> con libertad. Suele empezar con «¿Cómo…?», «¿Por qué…?» o «¿Qué opina de…?».</p>
+        <p>«¿Cómo llegó el agua al barrio?»</p>
+      </div>
+      <div class="vs-box vs-b">
+        <h4>☑️ Pregunta cerrada</h4>
+        <p>Se contesta con <strong>«sí», «no» o un dato corto</strong>.</p>
+        <p>«¿Nació usted aquí?», «¿En qué año se fundó la junta?»</p>
+      </div>
+    </div>
+    <p>Las dos sirven, y una misma entrevista puede combinarlas: las cerradas confirman datos; las abiertas hacen que la persona cuente.</p>
+    <div class="tip"><span class="ti">🔄</span><div>Una pregunta cerrada se puede volver abierta. De «¿Le gusta vivir aquí?» a
+    <strong>«¿Qué es lo que más le gusta de vivir aquí?»</strong>. Si casi todas tus preguntas son cerradas, vas a recibir respuestas muy cortas.</div></div>
+    <p style="font-size:0.85rem;color:var(--gray);">Las preguntas de ejemplo son nuestras.</p>
+  </div>
+
+  <div class="card ac-jade">
+    <h2>📝 La guía de entrevista</h2>
+    <p>La <strong>guía de entrevista</strong> es la lista de preguntas que preparas antes y llevas escrita. También se le llama guion. Esta es la de Karla:</p>
+    <div class="dialogo">
+      <span class="d-l"><b>Persona:</b> don Julio, presidente de la junta de agua.</span>
+      <span class="d-l"><b>Propósito:</b> saber cómo llegó el agua al barrio, para el periódico mural.</span>
+      <span class="d-l"><b>1.</b> ¿Desde qué año es usted presidente de la junta? (cerrada)</span>
+      <span class="d-l"><b>2.</b> ¿Cómo era el barrio cuando no había agua? (abierta)</span>
+      <span class="d-l"><b>3.</b> ¿Cómo se organizaron los vecinos para traerla? (abierta)</span>
+      <span class="d-l"><b>4.</b> ¿Qué fue lo más difícil? (abierta)</span>
+      <span class="d-l"><b>5.</b> ¿Cuántas familias reciben el agua hoy? (cerrada)</span>
+      <span class="d-l"><b>6.</b> ¿Qué les diría a los jóvenes del barrio? (abierta)</span>
+      <span class="d-autor">Ejemplo nuestro</span>
+    </div>
+    <div class="tip"><span class="ti">💡</span><div>La guía te ayuda a no olvidar nada, pero no es una lista para leer de corrido: mira a la persona, escucha y sigue la conversación.</div></div>
+  </div>
+
+  <div class="card ac-purple">
+    <h2>💬 Una entrevista de ejemplo</h2>
+    <p>Así le fue a Karla con su guía. Mira dónde empieza y dónde termina cada etapa:</p>
+    <div class="dialogo">
+      <span class="d-nota">Apertura</span>
+      <span class="d-l"><b>Karla:</b> Buenas tardes, don Julio. Soy Karla, alumna del instituto. Estoy escribiendo para el periódico mural sobre cómo llegó el agua al barrio. ¿Me permite hacerle unas preguntas y grabar la conversación?</span>
+      <span class="d-l"><b>Don Julio:</b> Claro que sí, con mucho gusto.</span>
+      <span class="d-nota">Desarrollo</span>
+      <span class="d-l"><b>Karla:</b> ¿Cómo era el barrio cuando no había agua?</span>
+      <span class="d-l"><b>Don Julio:</b> Había que ir a traerla a la quebrada, muy de mañana.</span>
+      <span class="d-l"><b>Karla:</b> ¿Podría darme un ejemplo de cómo era un día así?</span>
+      <span class="d-l"><b>Don Julio:</b> Mi mamá nos levantaba a las cuatro. Cada quien cargaba su cántaro.</span>
+      <span class="d-l"><b>Karla:</b> ¿Cómo se organizaron los vecinos para traerla?</span>
+      <span class="d-l"><b>Don Julio:</b> Nos reunimos todos los domingos durante un año, y cada familia puso su trabajo.</span>
+      <span class="d-nota">Cierre</span>
+      <span class="d-l"><b>Karla:</b> ¿Quisiera agregar algo más?</span>
+      <span class="d-l"><b>Don Julio:</b> Solo que cuiden el agua, que costó mucho.</span>
+      <span class="d-l"><b>Karla:</b> Muchas gracias por su tiempo, don Julio. Que pase buena tarde.</span>
+      <span class="d-autor">Ejemplo nuestro. Karla y don Julio no existen</span>
+    </div>
+    <div class="tip"><span class="ti">🔎</span><div>«¿Podría darme un ejemplo?» no estaba en la guía: Karla la hizo para <strong>pedir una aclaración</strong>, porque la respuesta anterior quedó corta.
+    Y fíjate que lo trata de <strong>usted</strong> de principio a fin.</div></div>
+  </div>
+
+  <div class="card ac-amber">
+    <h2>💼 La entrevista laboral</h2>
+    <p>La entrevista que se hace para decidir a quién se le da un empleo se llama <strong>entrevista laboral</strong>. En ella, la persona entrevistada eres tú.</p>
+    <div class="type-grid">
+      <div class="type-chip tc-teal"><div class="t-art">Antes</div><div class="t-info">Averigua sobre el lugar, piensa qué vas a contar de ti y llega a tiempo: la tardanza causa mala impresión</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">Durante</div><div class="t-info">Saluda, escucha la pregunta completa y contesta con claridad y con la verdad</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">Si no sabes hacer algo</div><div class="t-info">Dilo con sinceridad y di que quieres aprender. Asegurar lo que no sabes se nota pronto</div></div>
+      <div class="type-chip tc-purple"><div class="t-art">Al final</div><div class="t-info">Pregunta lo que necesites saber del trabajo y da las gracias</div></div>
+    </div>
+    <p style="font-size:0.85rem;color:var(--gray);">Son consejos de cortesía, no reglas oficiales.</p>
+  </div>
+
+  <button class="next-sec-btn" aria-label="Ir a la siguiente sección" onclick="go('s-lab')">
+    <span class="nsb-icon">🧪</span>
+    <span class="nsb-arrow">→</span>
+  </button>
+</div>
+
+<!-- ===== LAB ===== -->
+<!-- El laboratorio lo pinta js/tecnicas-grupales-propio.js con los datos de
+     `laboratorioOral` (js/contenido.js). No da XP, no se arrastra nada y lo
+     que el alumno escribe no se guarda ni se envía. -->
+<div class="sec" id="s-lab" role="tabpanel">
+  <div class="card ac-jade">
+    <h2>🧪 Laboratorio: ¿qué técnica es?</h2>
+    <p style="margin-bottom:0.8rem;">Lee la situación y toca la técnica. Aquí no hay puntos que ganar ni que perder: es para afinar el ojo.</p>
+    <div class="lab-stage">
+      <div id="lab-display" class="lab-display-box" role="status" aria-live="polite"></div>
+    </div>
+    <div class="lt-paso">
+      <div class="lt-paso-t">🏷️ ¿Qué técnica es?</div>
+      <div class="lt-ops" id="lt-tecnicas" role="group" aria-label="Técnicas"></div>
+    </div>
+    <div id="lt-res1" role="status" aria-live="polite"></div>
+    <div style="display:flex;gap:0.6rem;flex-wrap:wrap;justify-content:center;margin-top:0.9rem;">
+      <button class="lab-btn" style="min-height:44px;" onclick="ltOtraSituacion()">▶ Otra situación</button>
+    </div>
+    <p class="lt-cuenta" id="lt-cuenta1" aria-live="polite"></p>
+  </div>
+
+  <div class="card ac-gold">
+    <h2>🪜 Ordena la entrevista</h2>
+    <p style="margin-bottom:0.6rem;">Estas ocho acciones están revueltas. Ponlas en orden con las flechas <strong>▲ ▼</strong>:
+    primero lo que se hace en la preparación, después la apertura, el desarrollo y el cierre.</p>
+    <p class="lt-paso-t" id="lt-orden-titulo"></p>
+    <ol class="lt-orden" id="lt-orden" aria-label="Acciones de la entrevista, para ordenar"></ol>
+    <div style="display:flex;gap:0.6rem;flex-wrap:wrap;justify-content:center;margin-top:0.9rem;">
+      <button class="lab-btn" style="min-height:44px;" onclick="ltCompruebaOrden()">✔ Comprobar</button>
+      <button class="lab-btn" style="min-height:44px;" onclick="ltIniciaOrden()">🔄 Volver a revolver</button>
+      <button class="lab-btn" style="min-height:44px;" onclick="ltOtraEntrevista()">▶ Otra entrevista</button>
+    </div>
+    <div id="lt-res2" role="status" aria-live="polite"></div>
+  </div>
+
+  <div class="card ac-teal">
+    <h2>❓ ¿Abierta o cerrada?</h2>
+    <p style="margin-bottom:0.8rem;">Lee la pregunta y decide de qué clase es.</p>
+    <div class="lab-stage">
+      <div id="lt-pregunta" class="lab-display-box" role="status" aria-live="polite"></div>
+    </div>
+    <div class="lt-paso">
+      <div class="lt-paso-t">🏷️ Esta pregunta es…</div>
+      <div class="lt-ops" id="lt-tipos" role="group" aria-label="Clase de pregunta"></div>
+    </div>
+    <div id="lt-res3" role="status" aria-live="polite"></div>
+    <div style="display:flex;gap:0.6rem;flex-wrap:wrap;justify-content:center;margin-top:0.9rem;">
+      <button class="lab-btn" style="min-height:44px;" onclick="ltOtraPregunta()">▶ Otra pregunta</button>
+    </div>
+    <p class="lt-cuenta" id="lt-cuenta3" aria-live="polite"></p>
+  </div>
+
+  <div class="card ac-purple">
+    <h2>📝 Tu guía de entrevista</h2>
+    <p>Ahora prepara la tuya. Piensa en una persona de tu comunidad que sepa algo que tú quieres saber: una abuela, un agricultor, la enfermera, quien dirige el patronato.</p>
+    <label for="lt-g-persona" class="lt-campo-t">¿A quién vas a entrevistar?</label>
+    <input type="text" id="lt-g-persona" class="lt-campo" autocomplete="off" maxlength="120">
+    <label for="lt-g-proposito" class="lt-campo-t">¿Para qué? Escribe tu propósito en una oración</label>
+    <input type="text" id="lt-g-proposito" class="lt-campo" autocomplete="off" maxlength="200">
+    <label for="lt-g-preguntas" class="lt-campo-t">Tus preguntas, una en cada renglón (al menos seis)</label>
+    <textarea id="lt-g-preguntas" class="lt-caja" rows="8" autocomplete="off" spellcheck="true"></textarea>
+    <p style="font-size:0.85rem;color:var(--gray);margin-top:0.4rem;">Lo que escribas aquí no se guarda ni se envía a ningún lado: cuando te guste, <strong>cópialo en tu cuaderno</strong>.</p>
+    <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:0.6rem;">
+      <button class="lab-btn" style="min-height:44px;" onclick="ltRevisaGuia()">🔎 Revisar mi guía</button>
+      <button class="lab-btn" style="min-height:44px;" onclick="ltArmaGuia()">📄 Armar la hoja</button>
+    </div>
+    <div id="lt-revision" role="status" aria-live="polite"></div>
+    <div id="lt-hoja-guia" role="status" aria-live="polite"></div>
+    <div class="lt-paso">
+      <div class="lt-paso-t">📝 Lo que revisas tú</div>
+      <ul class="lt-lista" id="lt-lista-guia"></ul>
+    </div>
+  </div>
+
+  <div class="card ac-amber">
+    <h2>🗺️ Tu plan de debate o de mesa redonda</h2>
+    <p>Escoge un tema de <strong>tu comunidad</strong> que le importe a tu grado: el agua, la basura, la cancha, el transporte, la feria. Después arma el plan.</p>
+    <div class="lt-paso">
+      <div class="lt-paso-t">1. ¿Qué vas a organizar?</div>
+      <div class="lt-ops" id="lt-plan-tec" role="group" aria-label="Técnica del plan"></div>
+    </div>
+    <label for="lt-p-tema" class="lt-campo-t">2. El tema</label>
+    <p id="lt-p-pide" style="font-size:0.85rem;color:var(--gray);margin:0 0 0.3rem;"></p>
+    <input type="text" id="lt-p-tema" class="lt-campo" autocomplete="off" maxlength="200">
+    <label for="lt-p-modera" class="lt-campo-t">3. ¿Quién modera?</label>
+    <input type="text" id="lt-p-modera" class="lt-campo" autocomplete="off" maxlength="80">
+    <div id="lt-p-solo-debate">
+      <label for="lt-p-favor" class="lt-campo-t">4. Equipo a favor (nombres)</label>
+      <input type="text" id="lt-p-favor" class="lt-campo" autocomplete="off" maxlength="200">
+      <label for="lt-p-contra" class="lt-campo-t">Equipo en contra (nombres)</label>
+      <input type="text" id="lt-p-contra" class="lt-campo" autocomplete="off" maxlength="200">
+    </div>
+    <div id="lt-p-solo-mesa" hidden>
+      <label for="lt-p-participantes" class="lt-campo-t">4. Participantes (de cuatro a seis nombres)</label>
+      <input type="text" id="lt-p-participantes" class="lt-campo" autocomplete="off" maxlength="240">
+    </div>
+    <label for="lt-p-tiempo" class="lt-campo-t">5. Tiempo de cada turno</label>
+    <select id="lt-p-tiempo" class="lt-campo"></select>
+    <div class="lt-paso">
+      <div class="lt-paso-t">6. Normas: marca al menos tres</div>
+      <ul class="lt-lista" id="lt-plan-normas"></ul>
+    </div>
+    <p style="font-size:0.85rem;color:var(--gray);margin-top:0.4rem;">Tampoco esto se guarda: cuando esté listo, <strong>cópialo en tu cuaderno</strong>.</p>
+    <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:0.6rem;">
+      <button class="lab-btn" style="min-height:44px;" onclick="ltArmaPlan()">📄 Armar mi plan</button>
+    </div>
+    <div id="lt-hoja-plan" role="status" aria-live="polite"></div>
+    <div class="lt-paso">
+      <div class="lt-paso-t">📝 Lo que revisas tú</div>
+      <ul class="lt-lista" id="lt-lista-plan"></ul>
+    </div>
+  </div>
+
+  <button class="next-sec-btn" aria-label="Ir a la siguiente sección" onclick="go('s-flash')">
+    <span class="nsb-icon">🃏</span>
+    <span class="nsb-arrow">→</span>
+  </button>
+</div>
+
+<!-- ===== FLASHCARDS ===== -->
+<div class="sec" id="s-flash" role="tabpanel">
+  <div class="card ac-teal">
+    <h2>🃏 Tarjetas: toca para voltear</h2>
+    <div class="fc-wrap">
+      <div class="fc-inner" id="fcInner" onclick="flipCard()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();flipCard();}" tabindex="0" role="button" aria-label="Tarjeta de estudio. Presiona Enter para voltear">
+        <div class="fc-front"><div class="fw" id="fcW"></div><div class="fhint">🃏 Toca · Enter para voltear</div></div>
+        <div class="fc-back"><div class="fca" id="fcA"></div></div>
+      </div>
+    </div>
+    <div class="fc-nav">
+      <button class="btn btn-d" onclick="prevFC()">◀ Anterior</button>
+      <span class="fc-ctr" id="fcCtr" aria-live="polite">1 / 14</span>
+      <button class="btn btn-pri" onclick="nextFC()">Siguiente ▶</button>
+    </div>
+    <div id="fbFlash" class="fb" role="alert"></div>
+  </div>
+  <button class="next-sec-btn" aria-label="Ir a la siguiente sección" onclick="go('s-quiz')">
+    <span class="nsb-icon">🧠</span>
+    <span class="nsb-arrow">→</span>
+  </button>
+</div>
+
+<!-- ===== QUIZ ===== -->
+<div class="sec" id="s-quiz" role="tabpanel">
+  <div class="card ac-gold">
+    <h2>🧠 Quiz de Comprensión</h2>
+    <p class="qz-prog" id="qzProg" aria-live="polite">Pregunta 1 de 9</p>
+    <div class="qz-q" id="qzQ" role="heading" aria-level="3"></div>
+    <div class="qz-opts" id="qzOpts" role="group" aria-label="Opciones"></div>
+    <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+      <button class="btn btn-g" onclick="checkQz()">✔ Verificar</button><button class="btn btn-pri" onclick="nextQz()">▶ Siguiente</button>
+      <button class="btn btn-d" onclick="resetQz()">🔄 Reiniciar Quiz</button>
+    </div>
+    <div id="fbQz" class="fb" role="alert"></div>
+  </div>
+  <button class="next-sec-btn" aria-label="Ir a la siguiente sección" onclick="go('s-clasifica')">
+    <span class="nsb-icon">🗂️</span>
+    <span class="nsb-arrow">→</span>
+  </button>
+</div>
+
+<!-- ===== CLASIFICA ===== -->
+<div class="sec" id="s-clasifica" role="tabpanel">
+  <div class="card ac-jade">
+    <h2>🗂️ Clasifica: ¿de qué lado va?</h2>
+    <p style="font-size:0.88rem;margin-bottom:0.5rem;">Selecciona una frase del banco y toca la columna donde va.</p>
+    <p style="font-size:0.82rem;color:var(--pri);font-weight:600;margin-bottom:1rem;">💡 Consejo: usa el botón «Variar grupo». Hay cuatro grupos: preguntas abiertas y cerradas, lo que ayuda o estorba a la conversación, el antes y el durante de la entrevista, y lo que le toca a quien modera.</p>
+    <div class="word-bank" id="clsBank" role="list"></div>
+    <div class="drop-cols">
+      <div class="drop-col" id="col-left" role="list" aria-label="Columna izquierda"><h4 id="col-left-head">Columna A</h4><div id="items-left"></div></div>
+      <div class="drop-col" id="col-right" role="list" aria-label="Columna derecha"><h4 id="col-right-head">Columna B</h4><div id="items-right"></div></div>
+    </div>
+    <div style="margin-top:0.8rem;display:flex;gap:0.6rem;flex-wrap:wrap;">
+      <button class="btn btn-g" onclick="checkClass()">✔ Verificar</button>
+      <button class="btn btn-pri" onclick="nextClassGroup()">🔄 Variar grupo</button>
+      <button class="btn btn-d" onclick="resetClass()">🔄 Reiniciar</button>
+    </div>
+    <div id="fbCls" class="fb" role="alert"></div>
+  </div>
+  <button class="next-sec-btn" aria-label="Ir a la siguiente sección" onclick="go('s-identifica')">
+    <span class="nsb-icon">🔍</span>
+    <span class="nsb-arrow">→</span>
+  </button>
+</div>
+
+<!-- ===== IDENTIFICA ===== -->
+<div class="sec" id="s-identifica" role="tabpanel">
+  <div class="card ac-purple">
+    <h2>🔍 Identifica: toca la palabra que se pide</h2>
+    <p class="id-prog" id="idProg" aria-live="polite">Oración 1 de 8</p>
+    <p style="font-size:0.85rem;margin-bottom:0.8rem;">Lee la oración y toca la palabra que se te pide:</p>
+    <div class="id-sent" id="idSent" role="group"></div>
+    <div class="id-info" id="idInfo" role="status" aria-live="polite" style="font-size:0.82rem;color:var(--gray);font-style:italic;margin-top:0.4rem;"></div>
+    <div style="margin-top:0.8rem;display:flex;gap:0.6rem;flex-wrap:wrap;">
+      <button class="btn btn-pri" onclick="nextId()">▶ Siguiente</button>
+      <button class="btn btn-d" onclick="resetId()">🔄 Reiniciar</button>
+    </div>
+    <div id="fbId" class="fb" role="alert"></div>
+  </div>
+  <button class="next-sec-btn" aria-label="Ir a la siguiente sección" onclick="go('s-completa')">
+    <span class="nsb-icon">✏️</span>
+    <span class="nsb-arrow">→</span>
+  </button>
+</div>
+
+<!-- ===== COMPLETA ===== -->
+<div class="sec" id="s-completa" role="tabpanel">
+  <div class="card ac-amber">
+    <h2>✏️ Completa la oración</h2>
+    <p style="font-family:'Fredoka',sans-serif;font-size:0.82rem;color:var(--gray);margin-bottom:0.6rem;" id="cmpProg" aria-live="polite">Oración 1 de 8</p>
+    <div class="cmp-sent" id="cmpSent"></div>
+    <div class="cmp-opts" id="cmpOpts" role="group"></div>
+    <button class="btn btn-g" onclick="checkCmp()">✔ Verificar</button><button class="btn btn-pri" onclick="nextCmp()">▶ Siguiente</button>
+    <div id="fbCmp" class="fb" role="alert"></div>
+  </div>
+  <button class="next-sec-btn" aria-label="Ir a la siguiente sección" onclick="go('s-widgets')">
+    <span class="nsb-icon">🧩</span>
+    <span class="nsb-arrow">→</span>
+  </button>
+</div>
+
+<!-- ===== WIDGETS ===== -->
+<!-- Los cuatro widgets llevan los ids por lo que hacen (describe, empareja,
+     situacion): son los que el motor busca primero. Sus datos, en
+     js/contenido.js, se llaman igual: ordenaData, describeData,
+     emparejaData y situacionData. -->
+<div class="sec" id="s-widgets" role="tabpanel">
+
+  <div class="card ac-teal">
+    <h2>🔀 Ponlo en orden</h2>
+    <p style="font-size:0.85rem;margin-bottom:0.8rem;">Usa las flechas <strong>▲ ▼</strong> para poner en orden las etapas de la entrevista y los pasos de una mesa redonda.</p>
+    <div class="sort-list" id="routeList"></div>
+    <div style="display:flex;gap:0.6rem;margin-top:0.8rem;flex-wrap:wrap;">
+      <button class="btn btn-g" onclick="checkRoute()">✅ Verificar orden</button>
+      <button class="btn btn-pri" onclick="nextRoute()">🔄 Nueva secuencia</button>
+    </div>
+    <div id="fbRoute" class="fb" role="alert"></div>
+  </div>
+
+  <div class="card ac-gold">
+    <h2>🎙️ ¿Qué técnica es?</h2>
+    <p class="id-prog" id="describeProg" aria-live="polite">Situación 1 de 8</p>
+    <p style="font-size:0.85rem;margin-bottom:0.6rem;">Lee la situación y elige la técnica. Todas son inventadas:</p>
+    <div class="neuron-desc" id="describeDesc">Cargando...</div>
+    <div class="cmp-opts" id="describeOpts" role="group" style="margin-top:0.8rem;"></div>
+    <div id="fbDescribe" class="fb" role="alert"></div>
+    <div style="margin-top:0.8rem;display:flex;gap:0.6rem;flex-wrap:wrap;">
+      <button class="btn btn-pri" onclick="nextDescribe()">▶ Siguiente</button>
+      <button class="btn btn-d" onclick="resetDescribe()">🔄 Reiniciar</button>
+    </div>
+  </div>
+
+  <div class="card ac-jade">
+    <h2>💬 ¿Para qué lo dice?</h2>
+    <p class="id-prog" id="emparejaProg" aria-live="polite">1 de 5</p>
+    <p style="font-size:0.85rem;margin-bottom:0.6rem;">Son frases de quien modera o de quien entrevista. Lee cada una y elige para qué sirve:</p>
+    <div class="neuro-trans-display" id="emparejaTerm">Cargando...</div>
+    <div class="qz-opts" id="emparejaOpts" role="group" style="margin-top:0.8rem;"></div>
+    <div id="fbEmpareja" class="fb" role="alert"></div>
+    <div style="margin-top:0.8rem;">
+      <button class="btn btn-d" onclick="resetEmpareja()">🔄 Reiniciar</button>
+    </div>
+  </div>
+
+  <div class="card ac-purple">
+    <h2>🧭 ¿Qué técnica te sirve?</h2>
+    <p class="id-prog" id="situacionProg" aria-live="polite">1 de 6</p>
+    <p style="font-size:0.85rem;margin-bottom:0.6rem;">Ahora decides tú, como quien organiza. Lee lo que necesitas y elige la técnica:</p>
+    <div class="neuro-trans-display" id="situacionTerm">Cargando...</div>
+    <div class="qz-opts" id="situacionOpts" role="group" style="margin-top:0.8rem;"></div>
+    <div id="fbSituacion" class="fb" role="alert"></div>
+    <div style="margin-top:0.8rem;">
+      <button class="btn btn-d" onclick="resetSituacion()">🔄 Reiniciar</button>
+    </div>
+  </div>
+
+  <button class="next-sec-btn" aria-label="Ir a la siguiente sección" onclick="go('s-reto')">
+    <span class="nsb-icon">🏆</span>
+    <span class="nsb-arrow">→</span>
+  </button>
+</div>
+
+<!-- ===== RETO ===== -->
+<div class="sec" id="s-reto" role="tabpanel">
+  <div class="card ac-teal">
+    <h2>🏆 Reto Final: ¡30 segundos!</h2>
+    <p style="font-size:0.88rem;margin-bottom:0.8rem;">Decide rápido de qué lado va cada frase.</p>
+    <p style="font-size:0.82rem;color:var(--pri);font-weight:600;margin-bottom:1rem;">💡 Consejo: al terminar, usa «Variar pareja» para jugar con debate y mesa redonda, o con panel y foro.</p>
+    <div class="game" aria-live="polite">
+      <div class="reto-timer" id="retoTimer">⏱ 30</div>
+      <div class="reto-word" id="retoWord" aria-live="assertive">¡Prepárate!</div>
+      <div class="reto-btns">
+        <button class="btn btn-pri" onclick="">💬 Abierta</button>
+        <button class="btn btn-sec" onclick="">☑️ Cerrada</button>
+      </div>
+      <div class="reto-score" id="retoScore" aria-live="polite">✅ 0 correctas | ❌ 0 errores</div>
+    </div>
+    <div style="margin-top:1rem;display:flex;gap:0.6rem;justify-content:center;flex-wrap:wrap;">
+      <button class="btn btn-pri" onclick="startReto()">🚀 ¡Iniciar!</button>
+      <button class="btn btn-g" onclick="nextRetoPair()">🔄 Variar pareja</button>
+      <button class="btn btn-d" onclick="resetReto()">🔄 Reiniciar</button>
+    </div>
+    <div id="fbReto" class="fb" role="alert"></div>
+  </div>
+  <button class="next-sec-btn" aria-label="Ir a la siguiente sección" onclick="go('s-sopa')">
+    <span class="nsb-icon">🤍</span>
+    <span class="nsb-arrow">→</span>
+  </button>
+</div>
+
+<!-- ===== SOPA ===== -->
+<div class="sec" id="s-sopa" role="tabpanel">
+  <div class="card ac-teal">
+    <h2>🤍 Sopa de Letras</h2>
+    <div class="sopa-words" id="sopaWords"></div>
+    <p class="sopa-hint" id="sopaHint">👆 Toca la primera letra y luego la última (o desliza el dedo sobre la palabra)</p>
+    <div class="sopa-container">
+      <div class="sopa-grid" id="sopaGrid"></div>
+    </div>
+    <div style="margin-top:1rem;display:flex;gap:0.6rem;justify-content:center;flex-wrap:wrap;">
+      <button class="btn btn-pri" onclick="nextSopaSet()">🔄 Variar sopa</button>
+    </div>
+    <div id="fbSopa" class="fb" role="alert"></div>
+  </div>
+  <button class="next-sec-btn" aria-label="Ir a la siguiente sección" onclick="go('s-tareas')">
+    <span class="nsb-icon">📋</span>
+    <span class="nsb-arrow">→</span>
+  </button>
+</div>
+
+<!-- ===== TAREAS ===== -->
+<div class="sec" id="s-tareas" role="tabpanel">
+  <div class="card ac-gold">
+    <h2>📋 Generador de Tareas</h2>
+    <div class="tg-controls">
+      <select class="tg-sel" id="tgType">
+        <option value="identify">🔍 ¿Abierta o cerrada?</option>
+        <option value="classify">🗂️ Analizar situaciones en una tabla</option>
+        <option value="complete">✏️ Completar oraciones</option>
+        <option value="explain">✒️ Explicar y preparar</option>
+      </select>
+      <select class="tg-sel" id="tgCount">
+        <option value="5">5 tareas</option>
+        <option value="8" selected>8 tareas</option>
+        <option value="10">10 tareas</option>
+        <option value="15">15 tareas</option>
+      </select>
+      <button class="btn btn-pri" onclick="genTask()">⚡ Generar</button>
+      <button class="btn btn-d" onclick="toggleAns()">👁 Respuestas</button>
+    </div>
+    <div id="tgOut"></div>
+  </div>
+  <div class="card ac-teal" id="tarea-guia-entrevista">
+    <h2>🎙️ Tarea: mi guía de entrevista</h2>
+    <p>Escoge a una persona de <strong>tu comunidad</strong> que sepa algo que tú quieres saber, y prepara en tu cuaderno la guía para entrevistarla.</p>
+    <div class="type-grid">
+      <div class="type-chip tc-teal"><div class="t-art">1. La persona y el propósito</div><div class="t-info">Escribe a quién vas a entrevistar y, en una oración, para qué</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">2. Ocho preguntas</div><div class="t-info">Al menos cinco abiertas. Al lado de cada una, escribe si es abierta o cerrada</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">3. La apertura y el cierre</div><div class="t-info">Escribe cómo vas a saludar y a explicar para qué es, y cómo vas a agradecer</div></div>
+      <div class="type-chip tc-amber"><div class="t-art">4. Hazla de verdad</div><div class="t-info">Pide permiso, trata a la persona de usted, toma notas y cuenta en clase lo que averiguaste</div></div>
+    </div>
+    <div class="tip"><span class="ti">🤝</span><div>No hace falta grabadora ni teléfono: bastan un cuaderno, un lápiz y saber escuchar.
+    Si no sabes por dónde empezar, arma un borrador en el <strong>Laboratorio</strong> y sigue desde ahí.</div></div>
+  </div>
+  <div class="card ac-purple" id="tarea-plan-debate">
+    <h2>🗺️ Tarea en equipo: el plan de un debate o de una mesa redonda</h2>
+    <p>Con tu equipo, escojan un tema de <strong>su comunidad</strong> sobre el que valga la pena conversar, y escriban el plan en el cuaderno:</p>
+    <div class="type-grid">
+      <div class="type-chip tc-teal"><div class="t-art">1. La técnica y el tema</div><div class="t-info">Si es debate, escriban el tema como una pregunta que se pueda contestar a favor o en contra</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">2. Los papeles</div><div class="t-info">Quién modera, quiénes participan y quién anota los acuerdos</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">3. Los pasos y el tiempo</div><div class="t-info">Apertura, rondas, preguntas del público y cierre, con los minutos de cada turno</div></div>
+      <div class="type-chip tc-amber"><div class="t-art">4. Las normas</div><div class="t-info">Al menos tres normas de cortesía y de turnos de palabra</div></div>
+    </div>
+    <p style="font-size:0.9rem;">Antes de presentarlo, cada integrante averigua una parte del tema: preguntando en casa, leyendo o entrevistando a alguien.</p>
+  </div>
+  <button class="next-sec-btn" aria-label="Ir a la siguiente sección" onclick="go('s-evaluacion')">
+    <span class="nsb-icon">🎓</span>
+    <span class="nsb-arrow">→</span>
+  </button>
+</div>
+
+<!-- ===== EVALUACIÓN ===== -->
+<div class="sec" id="s-evaluacion" role="tabpanel">
+  <div class="eval-mode-toggle" role="tablist" aria-label="Tipo de evaluación">
+    <button class="eval-mode-btn active" id="evalModeBtnConcept" role="tab" aria-selected="true" onclick="evalSwitchMode('concept')">🎓 Evaluación Conceptual</button>
+    <button class="eval-mode-btn" id="evalModeBtnCrit" role="tab" aria-selected="false" onclick="evalSwitchMode('crit')">🧠 Pensamiento Crítico</button>
+  </div>
+  <div id="evalConceptWrap">
+  <div class="card ac-purple">
+    <div class="eval-print-header">
+      <h2>Evaluación Final · Técnicas grupales y entrevista · Español</h2>
+      <div class="eval-ph-nombre"><strong>Nombre:</strong><span class="eval-ph-line-full">&nbsp;</span><strong>Fecha:</strong><span class="eval-ph-line-fecha">&nbsp;</span></div>
+      <div class="eval-ph-nombre"><strong>Centro Educativo:</strong><span class="eval-ph-line-full">&nbsp;</span><strong>Grado y Sección:</strong><span class="eval-ph-line-xs">&nbsp;</span><strong>N.º Lista:</strong><span class="eval-ph-line-xs">&nbsp;</span></div>
+      <p style="font-size:0.72rem;margin-top:0.2rem;text-align:center;">Valor total: 100 puntos · Cada respuesta vale 5 puntos</p>
+    </div>
+    <h2 id="eval-screen-title">🎓 Evaluación Final · Técnicas grupales y entrevista</h2>
+    <div class="eval-controls">
+      <button class="btn btn-purple" onclick="genEval()">🔄 Nueva Evaluación</button>
+      <button class="btn btn-d" onclick="toggleEvalAns()">👁 Ver Pauta</button>
+      <button class="btn btn-g" onclick="gradeEval()">🧮 Calificar prueba</button>
+      <button class="btn btn-amber" onclick="printEval()">🖨️ Imprimir</button>
+    </div>
+    <div id="evalOut"></div>
+  </div>
+  </div>
+  <div id="evalCritWrap" style="display:none;">
+  <div class="card ac-amber">
+    <div class="eval-print-header">
+      <h2>Evaluación Competencial · Pensamiento Crítico · Técnicas grupales y entrevista · Español</h2>
+      <div class="eval-ph-nombre"><strong>Nombre:</strong><span class="eval-ph-line-full">&nbsp;</span><strong>Fecha:</strong><span class="eval-ph-line-fecha">&nbsp;</span></div>
+      <div class="eval-ph-nombre"><strong>Centro Educativo:</strong><span class="eval-ph-line-full">&nbsp;</span><strong>Grado y Sección:</strong><span class="eval-ph-line-xs">&nbsp;</span><strong>N.º Lista:</strong><span class="eval-ph-line-xs">&nbsp;</span></div>
+      <p style="font-size:0.72rem;margin-top:0.2rem;text-align:center;">Valor total: 100 puntos · 5 secciones de 20 puntos</p>
+    </div>
+    <h2 id="evalcrit-screen-title">🧠 Prueba de Pensamiento Crítico · Técnicas grupales y entrevista</h2>
+    <p class="eval-desc" style="font-size:0.9rem;margin-bottom:0.8rem;">Responde cada caso con tus propias palabras (en pantalla o en tu cuaderno), compara con la <strong>Pauta</strong> y anótate el puntaje de cada sección. <strong>Genera una nueva prueba cuando quieras.</strong></p>
+    <div class="eval-controls">
+      <button class="btn btn-purple" onclick="genEvalCrit()">🔄 Nueva Prueba</button>
+      <button class="btn btn-d" onclick="toggleEvalCritAns()">👁 Ver Pauta</button>
+      <button class="btn btn-g" onclick="calcCritTotal()">🧮 Calcular Total</button>
+      <button class="btn btn-amber" onclick="printEvalCrit()">🖨️ Imprimir</button>
+    </div>
+    <div id="evalCritOut"></div>
+  </div>
+  </div>
+  <div id="eval-pauta-sheet"></div>
+  <button class="next-sec-btn" onclick="openDiploma()" style="background:linear-gradient(135deg,var(--pri),var(--sec));">
+    <span class="nsb-icon">🏅</span>
+    <span class="nsb-label"><span class="nsb-hint">¡Misión completada!</span><span class="nsb-name">Ver mi Constancia</span></span>
+    <span class="nsb-arrow">🎙️</span>
+  </button>
+</div>
+
+<div class="sec" id="s-recursos" role="tabpanel">
+  <div class="card ac-blue">
+    <h2>📁 Recursos del Tema</h2>
+<div style="border:1.5px solid var(--border,#e2e8f0);border-radius:12px;padding:1rem 1.2rem;margin-bottom:1.2rem;background:rgba(0,0,0,0.02);">
+      <p style="font-size:0.98rem;font-weight:800;margin-bottom:0.4rem;">📄 Ficha didáctica imprimible</p>
+      <p style="font-size:0.86rem;margin-bottom:0.85rem;">Guía de estudio de 9 páginas (teoría, una hoja para escribir tu guía de entrevista y el plan de tu debate o mesa redonda, y una práctica con su pauta) para imprimir o resolver antes del examen. Su código QR trae de vuelta a esta misión.</p>
+      <a href="../../fichas/ficha-tecnicas-grupales.html" target="_blank" rel="noopener noreferrer" class="btn btn-pri" style="display:inline-flex;align-items:center;gap:0.5rem;text-decoration:none;font-size:1rem;padding:0.7rem 1.4rem;">📄 Abrir / Imprimir la ficha</a>
+    </div>
+    <p style="font-size:0.9rem;margin-bottom:0.6rem;"><strong>Para seguir practicando</strong> con misiones que ya están publicadas:</p>
+    <p style="font-size:0.9rem;margin-bottom:0.4rem;">🗣️ Hablar según la situación y quien escucha: <a href="../3ciclo-n1-conversacion/n1-conversacion.html">Conversar en lengua estándar</a>.</p>
+    <p style="font-size:0.9rem;margin-bottom:0.4rem;">📰 La noticia y los textos de todos los días, donde también se publican entrevistas: <a href="../3ciclo-n3-periodico/n3-periodico.html">El periódico y los textos de todos los días</a>.</p>
+    <p style="font-size:0.9rem;margin-bottom:0.4rem;">🔎 Buscar y ordenar información antes de una entrevista o de un debate: <a href="../3ciclo-n4-leer-para-investigar/n4-leer-para-investigar.html">Leer para investigar</a>.</p>
+    <p style="font-size:0.9rem;margin-bottom:0;">🌹 Dar fuerza a lo que dices con una imagen o una pregunta: <a href="../media-figuras-retoricas/figuras-retoricas.html">Figuras retóricas en la poesía</a>.</p>
+  </div>
+  <!-- Las dos tarjetas que siguen son solo para el docente, y son la única
+       parte de la misión que dice grados y bachilleratos (regla de Josué
+       del 2 de diciembre de 2026). La sonda
+       _dev/verifica-sin-marcas-de-grado-espanol-iii.js las deja pasar por
+       su id «docente-». Las páginas están comprobadas en los PDF de
+       _dev/dcnb-pdf/: cnb-media-bch-ciencias-y-humanidades.pdf,
+       cnb-media-btp-administracion-empresas-2025.pdf,
+       cnb-media-btp-sistematizacion-informatica-12-2025.pdf y
+       dcneb-basica-iii-ciclo.pdf. -->
+  <div class="card ac-purple" id="docente-grados">
+    <h2>🧑‍🏫 Para el docente</h2>
+    <p style="font-size:0.95rem;">Esta misión es de Español de Educación Media y sirve a los dos años del Bachillerato. Ni la pantalla del alumno ni la ficha impresa dicen grado ni modalidad: lo que le toca a cada uno está aquí.</p>
+    <div class="type-grid" id="indicadores-grado">
+      <div class="type-chip tc-teal"><div class="t-art">11.º grado, BCH</div><div class="t-info">Criterio de evaluación CE1.3: «Elabora y realiza entrevistas, debates, propagandas publicitarias, con personas de su comunidad, compañeros y docentes». Contenidos «Técnicas grupales», «La entrevista» y «El debate, mesa redonda y el panel». Es el grado al que la misión va dirigida de lleno. La publicidad y la propaganda no están en esta misión</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">11.º grado, BTP</div><div class="t-info">Criterios CE1.4, «Conoce los elementos de una entrevista para el ámbito laboral y social, dramatizándolos en el lugar que ocupa el laboratorio de español», y CE1.6, «Aplica las diferentes técnicas grupales en el desarrollo de temas previamente investigados, dramatizando casos reales en el lugar que ocupa el laboratorio de español». Contenidos «La entrevista laboral», «Elementos y comportamiento en la entrevista» y «El debate, la mesa redonda y el panel.»</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">10.º grado, BCH y BTP</div><div class="t-info">Apoyo para el CE1.4, «Ejercita estrategias discursivas como: escuchar, argumentar, negociar y consensuar ideas a través de las diferentes formas de intercambio», para la cortesía y para las «Formas de expresión oral (debates, entrevistas, foros, etc.)»</div></div>
+    </div>
+    <p style="font-size:0.95rem;"><strong>Cuándo darla es una propuesta.</strong> Los programas de Media no reparten los contenidos por mes, y el de 10.º dice que cada docente puede decidir el orden. El plan de Español de la plataforma la propone en 11.º, dentro de la primera unidad («Fundamentos de la comunicación»), después de <a href="../3ciclo-n1-conversacion/n1-conversacion.html">Conversar en lengua estándar</a>.</p>
+    <p style="font-size:0.95rem;"><strong>Lo que el alumno prepara.</strong> Su guía de entrevista y el plan de un debate o de una mesa redonda sobre un tema de su comunidad. Los escribe en tres lugares: el Laboratorio («Tu guía de entrevista» y «Tu plan de debate o de mesa redonda»), las dos tareas de la pestaña Tareas y la hoja de trabajo de la ficha. El revisor del Laboratorio no califica: solo cuenta las preguntas y mira cómo empiezan. La valoración es tuya, y la rúbrica sugerida está en la ficha. Lo que el alumno escribe en la pantalla no se guarda ni se envía.</p>
+    <p style="font-size:0.95rem;margin-bottom:0;"><strong>Para dramatizar.</strong> El programa del BTP pide dramatizar la entrevista y las técnicas grupales. Los diálogos de la guía (el debate del teléfono, la mesa redonda de la cancha, el panel de la basura, el foro del río y la entrevista de Karla) sirven de guion para leerlos en voz alta por papeles antes de que cada equipo prepare el suyo. Todos son inventados.</p>
+  </div>
+  <div class="card ac-purple" id="docente-referencia">
+    <h2>📚 Referencia curricular y bibliografía</h2>
+    <p style="font-size:0.95rem;">Para ti, docente: de dónde sale lo que enseña esta misión y qué queda pendiente de fuente.</p>
+    <h3 style="font-size:1rem;margin:0.9rem 0 0.4rem;">De dónde sale el contenido</h3>
+    <ul style="font-size:0.9rem;padding-left:1.2rem;margin:0;">
+      <li><strong>Bachillerato en Ciencias y Humanidades (BCH)</strong>, Versión Preliminar 2025 (Secretaría de Educación). Español de 11.º: CE1.3, «Elabora y realiza entrevistas, debates, propagandas publicitarias, con personas de su comunidad, compañeros y docentes», en la p. 109; el conceptual «Técnicas grupales» y el CE3.4, «Organiza y participa en conversatorios sobre la lectura de las obras de escritores hondureños», en la p. 110; los procedimentales «La entrevista» y «El debate, mesa redonda y el panel» y los actitudinales «Tolerancia y respeto por la opinión ajena» y «Cortesía» en la p. 111; «Disposición para seguir reglas y normas de trabajo» y «Plenarias y conversatorios» en la p. 112. Español de 10.º: CE1.4, «Ejercita estrategias discursivas como: escuchar, argumentar, negociar y consensuar ideas a través de las diferentes formas de intercambio», en la p. 11; «El contrato comunicativo y los ejes de relación interpersonal (La persona social, la cortesía)» en la p. 14; «Respeto a sus interlocutores en la práctica del discurso oral» y «Emisión de juicios de pensamiento propio y respeta el pensamiento divergente» en la p. 15; «Formas de expresión oral (debates, entrevistas, foros, etc.)» en la p. 16; la nota sobre el orden de los contenidos en la p. 17.</li>
+      <li><strong>Bachillerato Técnico Profesional (BTP) en Administración de Empresas</strong>, 2025 (Secretaría de Educación). Español de 11.º: CE1.4, «Conoce los elementos de una entrevista para el ámbito laboral y social», y CE1.6, «Aplica las diferentes técnicas grupales en el desarrollo de temas previamente investigados», en la p. 94; «La entrevista laboral», «Técnicas grupales» y «Elementos y comportamiento en la entrevista» en la p. 96; «El debate, la mesa redonda y el panel.» y «Participación ordenada en las discusiones» en la p. 97; «Planifica y realiza entrevistas locales y/o nacionales» en la p. 98. Español de 10.º: el CE1.4 en la p. 12; la cortesía en la p. 14; el respeto a los interlocutores en la p. 15; las formas de expresión oral en la p. 16; la nota sobre el orden en la p. 18.</li>
+      <li><strong>BTP en Sistematización Informática</strong>, 2025: trae el mismo programa de Español, corrido unas páginas. En 11.º, el CE1.4 y el CE1.6 están en la p. 96; «La entrevista laboral», en la p. 97; «Técnicas grupales», «Elementos y comportamiento en la entrevista» y «El debate, la mesa redonda y el panel.», en la p. 98. En 10.º, el CE1.4 está en la p. 11 y las formas de expresión oral, en la p. 15.</li>
+      <li><strong>Las definiciones.</strong> El programa de Media nombra la entrevista, el debate, la mesa redonda, el panel y el foro, y no define ninguno. Las únicas definiciones que hay entre las fuentes de la plataforma son las del <strong>Diseño Curricular Nacional para la Educación Básica, III Ciclo</strong>, que las da para la Básica. En la p. 85 del PDF: debate, «conversación ordenada y metódica acerca de un tema específico»; mesa redonda, «diálogo sostenido por un grupo reducido de personas»; foro, «discusión de un tema, por parte de un público y con la dirección de una persona designada»; panel, «reunión de especialistas o personas bien informadas acerca de determinado tema, quienes aportan puntos de vista divergentes»; y la asamblea, que «reúne a personas vinculadas por un propósito común». En esa misma página están los pasos de la entrevista («Definen el propósito de la entrevista», «Seleccionan las personas a entrevistar», «Elaboran la guía o guion de la entrevista», «Definen el momento de su realización») y el «uso correcto de turnos de intercambio». La p. 158 pide abrir con la «presentación de los expositores» y las «indicaciones de las normas a seguir en el desarrollo del evento». La misión las dice con palabras propias, sin comillas.</li>
+      <li><strong>Qué técnicas.</strong> Las cinco del examen son las que el programa nombra: la entrevista, el debate, la mesa redonda, el panel y el foro. La asamblea entra con la definición del III Ciclo. El conversatorio, la plenaria y el simposio se nombran en la guía con una línea cada uno y quedan fuera del examen.</li>
+      <li><strong>Los ejemplos.</strong> Todas las situaciones, las frases y los diálogos son inventados para esta misión, y cada uno lo dice («Ejemplo nuestro»). No hay citas de autor, datos de personas reales ni cifras.</li>
+    </ul>
+    <h3 style="font-size:1rem;margin:0.9rem 0 0.4rem;">Pendiente de fuente</h3>
+    <ul style="font-size:0.9rem;padding-left:1.2rem;margin:0;" id="docente-pendientes">
+      <li><strong>Un manual de comunicación oral o un libro de texto oficial de Español</strong> para estos grados: no hay ninguno entre las fuentes de la plataforma. Con él habría que contrastar la definición de entrevista, la de pregunta abierta y pregunta cerrada, y los papeles (moderador, panelista, secretario o relator, jurado). Los programas sugieren bibliografía, pero esos libros no están entre las fuentes.</li>
+      <li><strong>Los nombres de las cuatro etapas de la entrevista</strong> (preparación, apertura, desarrollo y cierre) son redacción de la plataforma. El currículo de III Ciclo da los pasos, no los nombres.</li>
+      <li><strong>La raya entre mesa redonda y panel.</strong> Aquí la mesa redonda es un grupo pequeño que conversa sin bandos, y el panel, la exposición de personas que conocen el tema. Los manuales no las separan todos igual, y el currículo de III Ciclo dice que en el panel los puntos de vista son divergentes.</li>
+      <li><strong>Que el debate enfrente dos posturas</strong>, una a favor y otra en contra, es la forma escolar más común. El currículo de III Ciclo solo dice que es una conversación ordenada y metódica.</li>
+      <li><strong>El conversatorio, la plenaria y el simposio</strong>: el programa los nombra y no hay con qué acreditar una definición. Por eso no se preguntan.</li>
+      <li><strong>Los consejos para la entrevista laboral y las normas de cortesía</strong>: el programa pide el contenido y no da la lista. La de la misión es de sentido común y así se le dice al alumno.</li>
+      <li><strong>Diccionario de la lengua española</strong>: no se consultó al escribir la misión. De ninguna palabra se afirma cómo la define.</li>
+      <li><strong>Programación mensual de Media</strong>: no existe una oficial. El lugar de esta misión en el año es una propuesta.</li>
+    </ul>
+  </div>
+</div>
+
+</main>
+
+<!-- DIPLOMA -->
+<div class="diploma-overlay" id="diplomaOverlay" role="dialog" aria-modal="true">
+  <div class="diploma-card">
+    <div class="diploma-stars" id="diplStars">⭐⭐⭐</div>
+    <div class="diploma-title">CONSTANCIA DE LOGRO</div>
+    <div class="diploma-sub">Misión Técnicas grupales y entrevista</div>
+    <div class="diploma-mascot" aria-hidden="true">🎙️</div>
+    <div class="diploma-name" id="diplName">Estudiante</div>
+    <div class="diploma-pct" id="diplPct" style="color:var(--jade)">0%</div>
+    <div class="diploma-bar-wrap"><div class="diploma-bar" id="diplBar" style="width:0%"></div></div>
+    <div class="diploma-msg" id="diplMsg">¡Sigue adelante!</div>
+    <div class="diploma-date" id="diplDate"></div>
+    <div class="diploma-ach" id="diplAch"></div>
+    <div class="diploma-fam">🏠 Proyecto Educativo M.E.T.A.S</div>
+    <hr style="margin:0.8rem 0;border-color:var(--border);">
+    <input class="diploma-input" type="text" placeholder="Escribe tu nombre aquí..." oninput="updateDiplomaName(this.value)">
+    <div class="diploma-actions">
+      <button class="btn btn-wa" onclick="shareWA()">📲 WhatsApp</button>
+      <button class="btn btn-pri" onclick="captureDiploma()">📷 Guardar foto</button>
+      <button class="btn btn-d" onclick="closeDiploma()">✖ Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- LOGROS -->
+<div class="ach-panel" id="achPanel" role="region" aria-label="Logros desbloqueados">
+  <h4>🏅 Mis Logros</h4>
+  <div id="achList"></div>
+</div>
+
+<!-- NAV -->
+<nav class="nav" role="tablist" aria-label="Secciones de la misión">
+  <button class="nav-t active" role="tab" aria-selected="true" aria-controls="s-aprende" data-s="s-aprende" onclick="go('s-aprende')"><span class="ico">📖</span> Aprende</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-estructura" data-s="s-estructura" onclick="go('s-estructura')"><span class="ico">🎙️</span> La entrevista</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-lab" data-s="s-lab" onclick="go('s-lab')"><span class="ico">🧪</span> Lab</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-flash" data-s="s-flash" onclick="go('s-flash')"><span class="ico">🃏</span> Tarjetas</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-quiz" data-s="s-quiz" onclick="go('s-quiz')"><span class="ico">🧠</span> Quiz</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-clasifica" data-s="s-clasifica" onclick="go('s-clasifica')"><span class="ico">🗂️</span> Clasifica</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-identifica" data-s="s-identifica" onclick="go('s-identifica')"><span class="ico">🔍</span> Identifica</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-completa" data-s="s-completa" onclick="go('s-completa')"><span class="ico">✏️</span> Completa</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-widgets" data-s="s-widgets" onclick="go('s-widgets')"><span class="ico">🧩</span> Widgets</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-reto" data-s="s-reto" onclick="go('s-reto')"><span class="ico">🏆</span> Reto</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-sopa" data-s="s-sopa" onclick="go('s-sopa')"><span class="ico">🤍</span> Sopa</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-tareas" data-s="s-tareas" onclick="go('s-tareas')"><span class="ico">📋</span> Tareas</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-evaluacion" data-s="s-evaluacion" onclick="go('s-evaluacion')"><span class="ico">🎓</span> Evaluación</button>
+  <button class="nav-t" role="button" onclick="openDiploma()" style="border-color:var(--purple);" aria-haspopup="dialog"><span class="ico">🏅</span> Constancia</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-recursos" data-s="s-recursos" onclick="go('s-recursos')"><span class="ico">📁</span> Recursos</button>
+</nav>
+
+<footer class="credits">
+  <p class="fam">🏠 Proyecto Educativo M.E.T.A.S</p>
+  <p class="ppl">Desarrolladores: Josué E. Polanco_Evelyn Castellanos_Jael &amp; Angelly Polanco</p>
+  <div class="mot">«Limita el uso del teléfono móvil solo como herramienta de aprendizaje de lo contrario puede ser perjudicial» 🌱 · Lee, interactúa, recuerda el saber.</div>
+  <div class="cred-contact">
+    <span>💬 <a href="mailto:josuepolancolemus2020@gmail.com">📧 josuepolancolemus2020@gmail.com</a></span>
+    <span>🌐 <a href="https://policastsapien.com/" target="_blank">🔗 policastsapien.com</a></span>
+  </div>
+  <div class="cred-tools">
+    <button class="cred-btn" id="sndBtn" onclick="toggleSnd()">🔊 Sonido</button>
+    <button class="cred-btn" id="themeBtn" onclick="toggleTheme()">🌙 Tema</button>
+    <button class="cred-btn" id="achBtn" onclick="toggleAchPanel()">🏅 Logros</button>
+    <button class="cred-btn" onclick="toggleLetra()">🔤 Letra</button>
+    <button class="cred-btn" onclick="resetXP()">🔄 Reiniciar XP</button>
+  </div>
+</footer>
+
+  <script src="../../js/html2canvas.min.js?v=462"></script>
+  <script src="../../js/metas-centro.js?v=575"></script>
+  <script src="../../js/motor-misiones.js?v=579"></script>
+  <!-- La misión son tres archivos. El motor compartido hace lo que toda
+       misión hace; contenido.js es lo que esta dice y pregunta (solo
+       datos); y tecnicas-grupales-propio.js, lo que es solo suyo (su
+       laboratorio). En ese orden. La ficha imprimible tiene su bloque en
+       js/ficha.js, que esta página no carga. -->
+  <script src="../../js/motor-mision.js?v=594"></script>
+  <script src="js/contenido.js?v=594"></script>
+  <script src="js/tecnicas-grupales-propio.js?v=594"></script>
+  <!-- Registro local de evidencia de aprendizaje (panel: registro.html) -->
+  <script src="../../js/metas-presentacion.js"></script>
+  <script src="../../js/metas-registro.js?v=571"></script>
+<script src="../../js/barra-secciones.js"></script>
+<script src="../../js/teclado-actividades.js"></script>
+</body>
+</html>

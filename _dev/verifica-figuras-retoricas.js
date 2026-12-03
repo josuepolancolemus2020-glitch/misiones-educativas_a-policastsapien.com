@@ -221,8 +221,12 @@ function revisa(a) {
     'su nivel se dice sin número de grado ni modalidad', M.grade);
   const deRuta = (cat.MISSIONS || []).filter(m => m.ruta === 'palabra');
   const tope = deRuta.length;
-  ok(deRuta.filter(m => m.etapa === M.etapa).length === 1 && M.etapa === tope,
-    'es la última etapa de su ruta y no pisa la de otra', [M.etapa, tope]);
+  /* Nació siendo la última etapa (la 16 de 16). Desde el 3 de diciembre de
+     2026 la ruta sigue con «Técnicas grupales y entrevista», así que ya no
+     se le exige ser la última: se le exige no pisar la etapa de otra, caber
+     en la ruta y que la página diga el total de hoy. */
+  ok(deRuta.filter(m => m.etapa === M.etapa).length === 1 && M.etapa >= 1 && M.etapa <= tope,
+    'su etapa cabe en la ruta y no pisa la de otra', [M.etapa, tope]);
   ok(new RegExp('Etapa ' + M.etapa + ' de ' + tope + '\\b').test(sinEtiquetas(alumno)),
     'la página dice la misma etapa y el mismo total que el catálogo', 'Etapa ' + M.etapa + ' de ' + tope);
 
@@ -541,7 +545,8 @@ function cambia(txt, de, a) {
 const ENSAYOS = [
   ['el catálogo le pone un grado', /nivel se dice sin número/, a => { a.catalogo = cambia(a.catalogo, /grade: 'Bachillerato'(?=[^\n]*media-figuras-retoricas)/, "grade: '10.º y 11.º'"); }],
   ['el catálogo la llama distinto', /la llaman igual/, a => { a.catalogo = cambia(a.catalogo, "title: 'Figuras retóricas en la poesía'", "title: 'Figuras retóricas'"); }],
-  ['la página se queda con el total viejo de etapas', /misma etapa/, a => { a.pagina = cambia(a.pagina, 'Etapa 16 de 16', 'Etapa 16 de 15'); }],
+  ['la página se queda con el total viejo de etapas', /misma etapa/, a => { a.pagina = cambia(a.pagina, /Etapa 16 de \d+/, 'Etapa 16 de 15'); }],
+  ['el catálogo le da la etapa de otra misión', /no pisa la de otra/, a => { a.catalogo = cambia(a.catalogo, /etapa: 16(?=[^\n]*media-figuras-retoricas)/, 'etapa: 15'); }],
   ['se le quita la tarjeta a una figura', /Epíteto: /, a => { a.contenido = cambia(a.contenido, "{w:'Epíteto'", "{w:'Adjetivo que adorna'"); }],
   ['una figura se queda sin pregunta con ejemplo', /Onomatopeya: /, a => { a.contenido = cambia(a.contenido, /la definición de onomatopeya/g, 'la definición'); }],
   ['una figura se queda sin su definición en los pareados', /Hipérbaton: /, a => { a.contenido = cambia(a.contenido, /\{term:'Hipérbaton'/g, "{term:'Desorden'"); }],

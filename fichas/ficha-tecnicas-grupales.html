@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ficha Didáctica · Misión Técnicas grupales y entrevista</title>
+<meta name="robots" content="noindex">
+<!-- ⚠️ ESTA FICHA NO SE EDITA A MANO. La arma `node _dev/arma-ficha.js media-tecnicas-grupales` desde
+     misiones/media-tecnicas-grupales/js/ficha.js y el CSS único de _dev/fichas-motor/ficha.css.
+     Una corrección hecha aquí se pierde en el siguiente armado. -->
+<style>
+  :root {
+    --materia: #b45309; --materia-osc: #78350f; --materia-claro: #fefce8;
+    --tinta: #1a2733; --gris: #5b6773; --linea: #ecdcc0;
+    --fondo: #f7f3ea; --par: #fdf9f0; --papel: #fffdf7; --pauta: #faf6ec; --sombra: rgba(180,83,9,.4);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 11pt; color: var(--tinta); background: var(--fondo); line-height: 1.42; }
+  .doc { max-width: 8.5in; margin: 0 auto; }
+
+  /* ─── PÁGINAS: bloques fijos con número, nada se corta ─── */
+  .pagina { background: #fff; padding: 0 0 34px; margin: 0 auto 14px; position: relative; min-height: 253mm; }
+  .pagina .contenido { padding: 26px 40px 0; }
+  .pag-pie {
+    position: absolute; bottom: 10px; left: 40px; right: 40px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 8.5pt; color: var(--gris); border-top: 1px solid var(--linea); padding-top: 5px;
+  }
+  .pag-pie b { color: var(--materia-osc); }
+
+  /* Línea de identificación a TODO lo ancho */
+  .idline { display: flex; align-items: flex-end; gap: 8px; font-size: 11pt; font-weight: 700; margin-bottom: 9px; }
+  .idline .raya { flex: 1; border-bottom: 1.3px solid var(--tinta); min-height: 1.15em; }
+  .idline .raya.corta { flex: 0 0 70px; }
+
+  /* Encabezado con QR */
+  .fh { display: flex; gap: 14px; border-left: 6px solid var(--materia); background: var(--materia-claro); border-radius: 8px; padding: 9px 14px; margin-bottom: 9px; align-items: center; }
+  .fh-txt { flex: 1; }
+  .fh .f-badge { font-size: 14pt; font-weight: 900; color: var(--materia-osc); }
+  .fh .f-meta { font-size: 9.5pt; margin-top: 3px; }
+  .fh .f-meta b { color: var(--materia-osc); }
+  .fh-qr { flex: 0 0 86px; text-align: center; }
+  .fh-qr img { width: 82px; height: 82px; background: #fff; border-radius: 8px; padding: 3px; border: 1px solid var(--linea); }
+  .fh-qr span { display: block; font-size: 6.8pt; color: var(--gris); line-height: 1.25; margin-top: 2px; }
+
+  h2 { font-size: 12pt; color: #fff; background: var(--materia); padding: 6px 12px; border-radius: 7px; margin: 8px 0 6px; }
+  h3 { font-size: 11pt; color: var(--materia-osc); margin: 9px 0 5px; }
+  p { font-size: 11pt; margin-bottom: 5px; text-align: justify; }
+  ul, ol { margin: 4px 0 6px 26px; font-size: 11pt; }
+  li { margin-bottom: 2px; }
+
+  /* Objetivos ENUMERADOS visibles */
+  ol.objetivos { list-style: decimal outside; margin-left: 26px; }
+  ol.objetivos li { margin-bottom: 3px; padding-left: 2px; }
+
+  .caja { border-radius: 8px; padding: 7px 12px; margin: 6px 0; font-size: 10.5pt; break-inside: avoid; }
+  .idea { background: #fff8e6; border: 1px solid #f0dca6; }
+  .idea b { color: #b07d00; }
+  .regla { background: var(--materia-claro); border: 1px solid var(--linea); }
+  .regla b { color: var(--materia-osc); }
+  .hn { background: #eef7ee; border: 1px solid #cfe6cf; }
+  .hn b { color: #1c7c43; }
+  .truco { background: #f3e8ff; border: 1px solid #ddc9f5; }
+  .truco b { color: #7c3aed; }
+
+  table { width: 100%; border-collapse: collapse; margin: 5px 0; font-size: 10pt; break-inside: avoid; }
+  th { background: var(--materia); color: #fff; text-align: left; padding: 3px 8px; font-size: 9.5pt; }
+  td { border: 1px solid var(--linea); padding: 2px 8px; vertical-align: top; }
+  tr:nth-child(even) td { background: var(--par); }
+  td.k { font-weight: 700; color: var(--materia-osc); white-space: nowrap; }
+
+  /* Ilustraciones (widgets de la misión) */
+  .ilus { border: 1.5px dashed var(--linea); border-radius: 9px; padding: 8px; margin: 7px 0; text-align: center; background: var(--papel); break-inside: avoid; }
+  .ilus-t { font-size: 9.5pt; font-weight: 700; color: var(--materia-osc); margin-bottom: 8px; }
+
+
+  /* Los 3 momentos de la estructura narrativa (chunking pedagógico) */
+  .pasos { display: flex; gap: 7px; margin: 9px 0; break-inside: avoid; }
+  .pasos > div { flex: 1; border: 1.5px solid var(--linea); border-radius: 9px; padding: 8px 9px; font-size: 9pt; background: var(--papel); text-align: center; }
+  .pasos .pn { display: inline-block; width: 22px; height: 22px; border-radius: 50%; background: var(--materia); color: #fff; font-weight: 900; line-height: 22px; font-size: 10.5pt; margin-bottom: 4px; }
+  .pasos b { display: block; color: var(--materia-osc); font-size: 9.5pt; margin-bottom: 2px; }
+
+  .tri { display: flex; gap: 7px; margin: 6px 0; break-inside: avoid; }
+  .tri > div { flex: 1; border-radius: 8px; padding: 7px 10px; font-size: 9.5pt; }
+  .tri b { display: block; font-size: 10pt; margin-bottom: 2px; }
+
+  /* Actividades */
+  .acts h3 { border-bottom: 2px solid var(--materia-claro); padding-bottom: 3px; }
+  .acts .val { font-size: 8.5pt; font-weight: 400; color: var(--gris); }
+  .acts ol { margin-left: 24px; }
+  .acts ol li { margin-bottom: 5px; padding-left: 3px; }
+  /* Números de ítem DIFERENCIADOS (paratexto): en negrita y del color de la materia */
+  .acts ol li::marker { font-weight: 800; color: var(--materia); }
+  .linea-resp { display: inline-block; min-width: 95px; border-bottom: 1px solid #9aa7b5; }
+
+  /* ─── Selección múltiple con jerarquía clara ───
+     número en cuadrito de color · pregunta en negrita · letras SIN círculo
+     impreso (el niño debe poder ENCERRARLAS y que su trazo se vea) */
+  .preg { padding: 4px 0; border-bottom: 1px dashed var(--linea); break-inside: avoid; }
+  .preg:last-child { border-bottom: none; }
+  .preg-q { font-weight: 700; color: var(--tinta); margin-bottom: 3px; display: flex; gap: 8px; align-items: baseline; }
+  .preg-n {
+    display: inline-block; flex: 0 0 22px; width: 22px; height: 22px;
+    background: var(--materia); color: #fff; border-radius: 6px;
+    text-align: center; line-height: 22px; font-size: 10.5pt; font-weight: 900;
+  }
+  .preg-ops { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 16px; padding-left: 30px; }
+  .preg-ops .op { font-size: 10pt; font-weight: 400; color: var(--tinta); display: flex; align-items: baseline; gap: 7px; }
+  .preg-ops .op i {
+    font-style: normal; flex: 0 0 auto;
+    font-size: 10.5pt; font-weight: 800; color: var(--materia-osc);
+  }
+  .preg-ops .op i::after { content: ')'; }
+  .preg-ops .op.full { grid-column: 1 / -1; }
+
+  .felic { background: linear-gradient(180deg, var(--materia-claro), #fff); border: 1px solid var(--linea); border-radius: 9px; padding: 9px 14px; margin: 8px 0; break-inside: avoid; font-size: 10.5pt; }
+  .felic b { color: var(--materia-osc); }
+
+  /* Rúbrica compacta */
+  table.rubrica td { padding: 3px 7px; font-size: 9.5pt; }
+  table.rubrica td.lg { white-space: nowrap; }
+
+  .pauta { background: var(--pauta); border: 1px solid var(--linea); border-radius: 9px; padding: 10px 15px; margin-top: 8px; font-size: 10.5pt; break-inside: avoid; }
+  .pauta .pt { font-weight: 800; color: var(--materia-osc); }
+  .pauta > div { margin-bottom: 4px; }
+  .nota-doc { font-size: 10pt; color: var(--gris); border-top: 1.5px solid var(--linea); margin-top: 11px; padding-top: 7px; text-align: justify; }
+
+  .imprimir-btn { position: fixed; right: 18px; bottom: 18px; z-index: 5; border: none; cursor: pointer; padding: 13px 20px; border-radius: 999px; font-size: 0.95rem; font-weight: 800; color: #fff; background: var(--materia); box-shadow: 0 6px 16px var(--sombra); font-family: Arial, sans-serif; }
+  .imprimir-btn:active { transform: scale(.97); }
+
+  @page { size: letter; margin: 11mm 11mm; }
+  @media print {
+    body { background: #fff; }
+    .doc { max-width: none; }
+    .pagina { margin: 0; page-break-after: always; min-height: 253mm; padding-bottom: 22px; }
+    .pagina:last-child { page-break-after: auto; }
+    .pagina .contenido { padding: 0 2px; }
+    .pag-pie { left: 2px; right: 2px; bottom: 0; }
+    .imprimir-btn { display: none; }
+    h2, th, .fh, .caja, .tri > div, .ilus, .felic, .pauta, .pasos > div, .pasos .pn
+      { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
+  /* ─── Lo propio de esta ficha ─── */
+  /* Dos textos, uno al lado del otro */
+  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; text-align: left; }
+  .dos > div { border-radius: 8px; padding: 6px 10px; font-size: 10pt; border: 1.5px solid var(--linea); background: #fff; }
+  .dos b { display: block; font-size: 10pt; margin-bottom: 2px; color: var(--materia-osc); }
+  /* Un diálogo: cada intervención en su renglón, con quien habla en negrita,
+     y al pie la marca de que el ejemplo es nuestro */
+  .dialogo { border-left: 4px solid var(--materia); background: var(--papel); border-radius: 0 8px 8px 0; padding: 5px 12px; margin: 5px 0; font-size: 10pt; break-inside: avoid; }
+  .dialogo i { display: block; font-style: normal; }
+  .dialogo i b { color: var(--materia-osc); }
+  .dialogo small { display: block; font-size: 9pt; font-weight: 700; color: var(--gris); margin-top: 2px; }
+  /* Una lista corta dentro de una caja de borde punteado: la guía de Karla */
+  .historia { background: var(--papel); border: 1.5px dashed var(--linea); border-radius: 9px; padding: 6px 12px; margin: 5px 0; font-size: 10pt; break-inside: avoid; }
+  .historia b { color: var(--materia-osc); }
+  .historia i { display: block; font-style: normal; }
+  .historia .cols { columns: 2; column-gap: 14px; margin-top: 2px; }
+  .historia small { display: block; font-size: 9pt; font-weight: 700; color: var(--gris); margin-top: 2px; }
+  /* Los renglones donde el alumno escribe: altos, para letra de mano */
+  .renglones { margin: 4px 0; }
+  .renglones div { display: flex; align-items: flex-end; gap: 6px; height: 9mm; font-size: 9.5pt; font-weight: 700; color: var(--gris); }
+  .renglones div::after { content: ''; flex: 1; border-bottom: 1.5px solid var(--gris); }
+  @media print { .dos > div, .dialogo, .historia { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+</style>
+</head>
+<body>
+<button class="imprimir-btn" onclick="window.print()">🖨️ Imprimir la ficha</button>
+
+<div class="doc">
+
+<!-- ═══════════ PÁGINA 1 ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <div class="idline"><span>Nombre:</span><span class="raya"></span><span>N.º-Lista:</span><span class="raya corta"></span></div>
+
+    <div class="fh">
+      <div class="fh-txt">
+        <div class="f-badge">📄 Ficha Didáctica: Misión Técnicas grupales y entrevista</div>
+        <div class="f-meta"><b>Asignatura:</b> Español</div>
+        <div class="f-meta"><b>Tema:</b> La entrevista, el debate, la mesa redonda, el panel y el foro: para qué sirve cada una, quién hace qué, sus pasos, la cortesía y los turnos de palabra. Con tu guía de entrevista y el plan de tu debate</div>
+      </div>
+      <div class="fh-qr">
+        <img src="../img/qr-mision-tecnicas-grupales.png" alt="QR de la misión">
+        <span>📷 Juega la misión en tu teléfono</span>
+      </div>
+    </div>
+
+    <h2>🎯 Objetivos de Aprendizaje</h2>
+
+    <ol class="objetivos">
+      <li>Reconocer la <strong>entrevista</strong>, el <strong>debate</strong>, la <strong>mesa redonda</strong>, el <strong>panel</strong> y el <strong>foro</strong>, y decir para qué sirve cada uno.</li>
+      <li>Explicar qué hace quien <strong>modera</strong>, quienes <strong>participan</strong> y quienes <strong>escuchan</strong>, y seguir los <strong>pasos</strong> de una técnica grupal.</li>
+      <li>Practicar la <strong>cortesía</strong> y respetar los <strong>turnos de palabra</strong> al conversar y al discutir.</li>
+      <li>Ordenar las <strong>cuatro etapas</strong> de una entrevista y distinguir las <strong>preguntas abiertas</strong> de las <strong>cerradas</strong>.</li>
+      <li>Preparar una <strong>guía de entrevista</strong> propia y el <strong>plan</strong> de un debate o de una mesa redonda sobre un tema de tu comunidad.</li>
+    </ol>
+
+    <h2>👥 1. ¿Qué es una técnica grupal?</h2>
+
+    <p>Cuando en una reunión hablan seis a la vez, no faltan ideas: falta <strong>orden</strong>. Una <strong>técnica grupal</strong> es una manera ordenada de conversar o discutir en grupo. Todas tienen cuatro cosas: un <strong>tema</strong> (de qué se habla y para qué), unos <strong>papeles</strong> (quién dirige, quiénes hablan y quiénes escuchan), unos <strong>pasos</strong> (comienzo, parte central y final) y unas <strong>normas</strong> (cortesía y turnos de palabra).</p>
+
+    <h2>🧭 2. Cinco técnicas para hablar en orden</h2>
+
+    <table>
+      <tr><th></th><th>¿Quiénes hablan?</th><th>¿Para qué sirve?</th></tr>
+      <tr><td class="k">🎙️ Entrevista</td><td>DOS: una persona pregunta y la otra responde.</td><td>Para conseguir información u opiniones de alguien.</td></tr>
+      <tr><td class="k">⚔️ Debate</td><td>DOS EQUIPOS: uno a favor y otro en contra.</td><td>Para oír las razones de cada lado antes de decidir.</td></tr>
+      <tr><td class="k">⭕ Mesa redonda</td><td>UN GRUPO PEQUEÑO, en igualdad y sin bandos.</td><td>Para mirar un asunto entre varios y sacar conclusiones.</td></tr>
+      <tr><td class="k">🪑 Panel</td><td>UNOS POCOS INVITADOS que conocen el tema.</td><td>Para entender un tema desde varios lados.</td></tr>
+      <tr><td class="k">🙋 Foro</td><td>QUIEN QUIERA DEL PÚBLICO, pidiendo la palabra.</td><td>Para que todos participen.</td></tr>
+    </table>
+
+    <div class="caja truco">🧠 <b>Para reconocer una técnica, hazte tres preguntas:</b> ¿quiénes hablan?, ¿hay dos bandos? y ¿quién dirige?</div>
+
+    <div class="caja idea">💡 <b>Otra que vas a oír: la asamblea.</b> Es una reunión de personas con un fin común que toman acuerdos entre todas, como la del patronato o la de padres de familia.</div>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Técnicas grupales y entrevista</span><span>Página 1</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 2 ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <h2 style="margin-top:0;">⚔️ 3. El debate</h2>
+
+    <p>El <strong>debate</strong> es una discusión ordenada entre dos posturas contrarias. La <strong>postura</strong> es lo que un equipo piensa y defiende; el <strong>argumento</strong> es cada razón que da para defenderla; la <strong>réplica</strong> es la respuesta que un equipo da a las razones del otro. Hace falta una pregunta que se pueda contestar a favor o en contra.</p>
+
+    <div class="dialogo"><i><b>Daniela (modera):</b> Hoy debatimos si se debe permitir el teléfono en el aula. Cada equipo tiene dos minutos. Empieza el equipo a favor.</i><i><b>Kevin (a favor):</b> Creemos que sí. Con el teléfono buscamos información que el libro no trae.</i><i><b>Sofía (en contra):</b> Pensamos que no. Un mensaje basta para distraerse, y quien se distrae se pierde la explicación.</i><i><b>Daniela:</b> Gracias. Ahora la réplica. Equipo a favor, un minuto.</i><i><b>Kevin:</b> Sofía tiene razón en que distrae. Por eso proponemos usarlo solo cuando el profesor lo indique.</i><small>Ejemplo nuestro. Nadie interrumpe, y la réplica contesta la razón del otro equipo: no ataca a la persona.</small></div>
+
+    <h2>⭕ 4. La mesa redonda, el panel y el foro</h2>
+
+    <table>
+      <tr><th></th><th>Cómo es</th><th>Así empieza quien modera (ejemplo nuestro)</th></tr>
+      <tr><td class="k" style="white-space:normal;">⭕ Mesa redonda</td><td>Un grupo pequeño conversa sobre un tema. NADIE DEFIENDE UN BANDO: cada quien aporta lo que sabe. Se organiza por rondas: en cada ronda, todos hablan una vez.</td><td>«Somos seis vecinos y vamos a conversar sobre la cancha del barrio. En la primera ronda, cada uno tiene dos minutos.»</td></tr>
+      <tr><td class="k" style="white-space:normal;">🪑 Panel</td><td>Varias personas que CONOCEN BIEN EL TEMA lo exponen ante un público, cada una desde su experiencia. Cada invitado es un panelista.</td><td>«Hoy hablamos de la basura del barrio con una enfermera, un recolector y una profesora de Ciencias Naturales.»</td></tr>
+      <tr><td class="k" style="white-space:normal;">🙋 Foro</td><td>TODO EL PÚBLICO opina y pregunta, y una persona da la palabra. Suele abrirse después de una charla, una película o un panel.</td><td>«Ya vimos el documental sobre el río. Ahora opinan ustedes. Pidan la palabra levantando la mano.»</td></tr>
+    </table>
+
+    <div class="caja regla">⚡ <b>No las confundas:</b> en el debate hay <strong>dos bandos</strong> y en la mesa redonda, ninguno. En el panel hablan <strong>los invitados</strong> y en el foro, <strong>el público</strong>.</div>
+
+    <div class="caja truco">🧠 <b>Una razón pesa más</b> cuando se apoya en hechos o en ejemplos que cuando solo dice «porque sí». Y no vale más por decirse más fuerte.</div>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Técnicas grupales y entrevista</span><span>Página 2</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 3 ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <h2 style="margin-top:0;">🎭 5. Quién hace qué: los papeles</h2>
+
+    <table>
+      <tr><th></th><th>Qué hace</th></tr>
+      <tr><td class="k">⚖️ Moderador o moderadora</td><td>Presenta el tema, da la palabra, cuida el tiempo y mantiene el orden. NO TOMA PARTIDO: si apoya a un bando, deja de moderar.</td></tr>
+      <tr><td class="k">🙋 Participantes</td><td>Exponen, dan sus razones y escuchan. En el panel se llaman panelistas.</td></tr>
+      <tr><td class="k">📝 Secretario o secretaria</td><td>Anota los acuerdos de la reunión.</td></tr>
+      <tr><td class="k">👥 Público</td><td>Escucha y, cuando se abre la participación, pregunta u opina.</td></tr>
+    </table>
+
+    <h2>🪜 6. Los pasos de una técnica grupal</h2>
+
+    <table>
+      <tr><th></th><th>Qué se hace</th></tr>
+      <tr><td class="k">1. Antes</td><td>Se escoge el tema, se reparten los papeles, se acuerda el tiempo y CADA QUIEN AVERIGUA sobre el tema.</td></tr>
+      <tr><td class="k">2. Al comenzar</td><td>Quien modera presenta el tema y a los participantes, y dice las normas antes de que hable el primero.</td></tr>
+      <tr><td class="k">3. La parte central</td><td>Los participantes hablan por rondas, en el tiempo acordado. Después pregunta el público.</td></tr>
+      <tr><td class="k">4. Al terminar</td><td>Quien modera resume lo dicho, presenta las conclusiones y agradece.</td></tr>
+    </table>
+
+    <h2>🤝 7. Cortesía y turnos de palabra</h2>
+
+    <p>La <strong>cortesía</strong> es el trato amable y respetuoso hacia los demás. El <strong>turno de palabra</strong> es el momento en que le toca hablar a cada quien: se pide, se espera y se respeta.</p>
+
+    <table>
+      <tr><th></th><th>Por qué</th></tr>
+      <tr><td class="k">✋ Pide la palabra</td><td>Levanta la mano y espera a que te la den: así todos pueden participar.</td></tr>
+      <tr><td class="k">🤐 No interrumpas</td><td>Interrumpir no demuestra interés: corta la idea del otro.</td></tr>
+      <tr><td class="k">⏱️ Respeta el tiempo</td><td>Se acuerda antes de empezar y es igual para todos.</td></tr>
+      <tr><td class="k">💡 Discute la idea</td><td>Se puede criticar una idea sin ofender a quien la dijo. Burlarse nunca es válido.</td></tr>
+    </table>
+
+    <div class="dos">
+        <div><b>✗ Sin respeto</b>«Eso que dices es una tontería.»</div>
+        <div><b>✓ Con respeto</b>«Entiendo tu punto, pero yo lo veo de otra manera.»</div>
+      </div>
+
+    <div class="caja idea">🗣️ <b>Así suena quien modera (frases nuestras):</b> «Tiene usted la palabra.» · «Le queda medio minuto.» · «Volvamos al asunto de hoy.» · «¿Alguien desea preguntar?»</div>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Técnicas grupales y entrevista</span><span>Página 3</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 4 ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <h2 style="margin-top:0;">🎙️ 8. La entrevista y sus cuatro etapas</h2>
+
+    <p>Una <strong>entrevista</strong> es un diálogo en que una persona pregunta y otra responde, para conseguir información u opiniones. Quien pregunta es el <strong>entrevistador</strong> o la <strong>entrevistadora</strong>; quien responde, el <strong>entrevistado</strong> o la <strong>entrevistada</strong>.</p>
+
+    <table>
+      <tr><th></th><th>Qué se hace</th></tr>
+      <tr><td class="k">1. Preparación</td><td>ANTES de ver a la persona: decides para qué quieres la información, escoges a quién entrevistar, averiguas sobre el tema, escribes tus preguntas y acuerdas el día, el lugar y la hora.</td></tr>
+      <tr><td class="k">2. Apertura</td><td>AL LLEGAR: el saludo, la presentación (quién eres) y la explicación del propósito. Pide permiso antes de grabar.</td></tr>
+      <tr><td class="k">3. Desarrollo</td><td>LA ETAPA MÁS LARGA: preguntas y escuchas. Toma notas. Si una respuesta lo pide, puedes hacer una pregunta que no estaba escrita.</td></tr>
+      <tr><td class="k">4. Cierre</td><td>LA ÚLTIMA: preguntas si quiere agregar algo, agradeces el tiempo y te despides.</td></tr>
+    </table>
+
+    <h2>❓ 9. Preguntas abiertas y preguntas cerradas</h2>
+
+    <div class="dos">
+        <div><b>💬 Pregunta abierta</b>Pide explicar, contar u opinar con libertad. Suele empezar con «¿Cómo…?», «¿Por qué…?» o «¿Qué opina de…?». Ejemplo nuestro: «¿Cómo llegó el agua al barrio?».</div>
+        <div><b>☑️ Pregunta cerrada</b>Se contesta con «sí», «no» o un dato corto. Ejemplos nuestros: «¿Nació usted aquí?», «¿En qué año se fundó la junta?».</div>
+      </div>
+
+    <div class="caja truco">🧠 <b>Las dos sirven:</b> las cerradas confirman datos y las abiertas hacen que la persona cuente. Una cerrada se puede volver abierta: de «¿Le gusta vivir aquí?» a «¿Qué es lo que más le gusta de vivir aquí?».</div>
+
+    <h2>📝 10. La guía de entrevista</h2>
+
+    <p>La <strong>guía de entrevista</strong> es la lista de preguntas que preparas antes y llevas escrita. También se le llama guion. Esta es la de Karla:</p>
+
+    <div class="historia"><b>Persona:</b> don Julio, presidente de la junta de agua. <b>Propósito:</b> saber cómo llegó el agua al barrio, para el periódico mural.<div class="cols"><i>1. ¿Desde qué año es usted presidente de la junta? (cerrada)</i><i>2. ¿Cómo era el barrio cuando no había agua? (abierta)</i><i>3. ¿Cómo se organizaron los vecinos para traerla? (abierta)</i><i>4. ¿Qué fue lo más difícil? (abierta)</i><i>5. ¿Cuántas familias reciben el agua hoy? (cerrada)</i><i>6. ¿Qué les diría a los jóvenes del barrio? (abierta)</i></div><small>Ejemplo nuestro. Karla y don Julio no existen.</small></div>
+
+    <div class="caja idea">💼 <b>La entrevista laboral</b> es la que se hace para decidir a quién se le da un empleo: allí la persona entrevistada eres tú. Llega a tiempo, escucha la pregunta completa y contesta con la verdad. Si no sabes hacer algo, dilo y di que quieres aprender.</div>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Técnicas grupales y entrevista</span><span>Página 4</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 5 ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <h2 style="margin-top:0;">✒️ 11. Taller: tu guía de entrevista</h2>
+
+    <p>Escoge a una persona de tu comunidad que sepa algo que tú quieras averiguar. Escribe <strong>seis preguntas</strong>, por lo menos <strong>cuatro abiertas</strong>, y anota al final de cada una si es abierta (A) o cerrada (C). Trátala de usted.</p>
+
+    <div class="renglones"><div>Persona:</div><div>Propósito:</div><div>1.</div><div>2.</div><div>3.</div><div>4.</div><div>5.</div><div>6.</div><div>Para cerrar, le voy a decir:</div></div>
+
+    <h2>🗓️ 12. Taller: el plan de tu debate o de tu mesa redonda</h2>
+
+    <p>Con tu equipo, escoge un <strong>tema de tu comunidad</strong>. Si hay dos posturas contrarias, planea un <strong>debate</strong> y escribe el tema como pregunta; si quieren mirarlo entre todos, planea una <strong>mesa redonda</strong>.</p>
+
+    <div class="renglones"><div>Tema:</div><div>Técnica y por qué:</div><div>Quién modera:</div><div>Equipos o participantes:</div><div>Tiempo de cada turno:</div><div>Norma 1:</div><div>Norma 2:</div><div>Norma 3:</div><div>Cómo vamos a cerrar:</div></div>
+
+    <div class="caja idea">🎤 <b>Antes de hacerlo:</b> cada quien averigua sobre el tema, y quien modera ensaya cómo va a presentar, a dar la palabra y a cerrar. Después, anoten las conclusiones en el cuaderno.</div>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Técnicas grupales y entrevista</span><span>Página 5</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 6 ═══════════ -->
+<section class="pagina">
+  <div class="contenido acts">
+
+    <h2>✍️ 13. ¡Ponte a Prueba! Actividades</h2>
+
+    <h3>I. Completa los espacios <span class="val">(Valor: 10 puntos c/u)</span></h3>
+
+    <ol>
+      <li>Karla le hace preguntas a don Julio para el periódico mural. En esa conversación, Karla es la <span class="linea-resp"></span>.</li>
+      <li>Don Julio contesta lo que Karla quiere saber. En esa conversación, don Julio es el <span class="linea-resp"></span>.</li>
+      <li>Antes de visitar a doña Marta, Luis averigua sobre su oficio y escribe lo que le va a preguntar. Está en la etapa de <span class="linea-resp"></span>.</li>
+      <li>«Buenos días, doña Marta. Soy Luis y vengo a conversar con usted sobre su oficio.» Con esas palabras empieza la etapa de <span class="linea-resp"></span>.</li>
+      <li>Luis pregunta, doña Marta responde y él toma notas. Esa parte de la conversación, la que más dura, es el <span class="linea-resp"></span>.</li>
+      <li>«Con el teléfono buscamos información que el libro no trae.» Esa razón que da Kevin para defender lo que piensa su equipo es un <span class="linea-resp"></span>.</li>
+      <li>Cuando cada parte cede un poco y al final nadie queda en contra, el grupo llegó a un <span class="linea-resp"></span>, es decir, a un acuerdo aceptado por todos.</li>
+      <li>Antes de despedir al público, Óscar resume en tres ideas lo más importante que dijeron los invitados. Esas ideas finales son las <span class="linea-resp"></span>.</li>
+      <li>Para no olvidar nada, Karla escribió en su cuaderno lo que le iba a preguntar a don Julio. Esa hoja es su <span class="linea-resp"></span>.</li>
+      <li>Allan levanta la mano y espera. Cuando la profesora dice su nombre, le llegó el <span class="linea-resp"></span> de hablar.</li>
+    </ol>
+
+    <h3>II. Verdadero o Falso <span class="val">(Valor: 10 puntos c/u)</span></h3>
+
+    <ol>
+      <li>____ Dejar que la otra persona termine su idea antes de contestarle es una muestra de respeto.</li>
+      <li>____ En una reunión ordenada, cada quien puede hablar cuando se le ocurra, sin pedir la palabra.</li>
+      <li>____ Quien dirige una discusión no toma partido por ninguno de los equipos.</li>
+      <li>____ Decirle «eso es una tontería» a un compañero es una forma respetuosa de mostrar desacuerdo.</li>
+      <li>____ Quien entrevista solo puede decir lo que lleva escrito, aunque una respuesta haya quedado a medias.</li>
+      <li>____ Agradecerle su tiempo a la persona invitada forma parte del final de una entrevista.</li>
+      <li>____ En una discusión ordenada, quien habla mejor tiene derecho a más minutos que los demás.</li>
+      <li>____ Una razón dicha con calma y con un ejemplo convence más que una dicha a gritos.</li>
+      <li>____ Una entrevista solo sirve para conocer la vida de personas famosas.</li>
+      <li>____ Averiguar sobre el tema antes de la reunión ayuda a no repetir lo que ya se sabía.</li>
+    </ol>
+
+    <h3>III. Selección múltiple <span class="val">(Valor: 10 puntos c/u)</span>. Rellena el círculo de la letra de la respuesta correcta.</h3>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">1</span>En la aldea, un grupo de vecinos quiere que la feria se haga en la plaza y otro grupo quiere que se haga en la cancha. Cada grupo da sus razones y responde a las del otro. ¿Qué técnica es?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> mesa redonda</span>
+        <span class="op"><i>b</i> debate</span>
+        <span class="op"><i>c</i> panel</span>
+        <span class="op"><i>d</i> entrevista</span>
+      </div>
+    </div>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Técnicas grupales y entrevista</span><span>Página 6</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 7 ═══════════ -->
+<section class="pagina">
+  <div class="contenido acts">
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">2</span>Un caficultor, una ingeniera y un comerciante explican ante los alumnos, cada quien desde su oficio, cómo llega el café de la finca a la taza. ¿Qué técnica es?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> foro</span>
+        <span class="op"><i>b</i> debate</span>
+        <span class="op"><i>c</i> entrevista</span>
+        <span class="op"><i>d</i> panel</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">3</span>Terminada la obra de teatro, el director invita a todos los asistentes a decir qué les pareció y a preguntar, y va dando la palabra a quien levanta la mano. ¿Qué técnica es?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> foro</span>
+        <span class="op"><i>b</i> mesa redonda</span>
+        <span class="op"><i>c</i> panel</span>
+        <span class="op"><i>d</i> entrevista</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">4</span>Cinco madres de familia se sientan a conversar sobre la merienda escolar. Ninguna compite con las otras: cada una cuenta lo que sabe y una de ellas coordina. ¿Qué técnica es?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> debate</span>
+        <span class="op"><i>b</i> foro</span>
+        <span class="op"><i>c</i> mesa redonda</span>
+        <span class="op"><i>d</i> entrevista</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">5</span>Para una tarea, Mario visita a su abuela, le pregunta cómo era la escuela cuando ella era niña y apunta lo que le cuenta. ¿Qué técnica es?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> entrevista</span>
+        <span class="op"><i>b</i> foro</span>
+        <span class="op"><i>c</i> panel</span>
+        <span class="op"><i>d</i> mesa redonda</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">6</span>¿Con cuál de estas preguntas va a contar más la persona?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> «¿Tiene usted hermanos?»</span>
+        <span class="op"><i>b</i> «¿Qué recuerda de su primer día de trabajo?»</span>
+        <span class="op"><i>c</i> «¿Vive cerca del mercado?»</span>
+        <span class="op"><i>d</i> «¿A qué hora abre la pulpería?»</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">7</span>¿Cuál de estas preguntas se contesta con un dato corto?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> «¿Por qué le gusta su oficio?»</span>
+        <span class="op"><i>b</i> «¿Cómo aprendió a hacer rosquillas?»</span>
+        <span class="op"><i>c</i> «¿Qué opina de la nueva carretera?»</span>
+        <span class="op"><i>d</i> «¿En qué año llegó usted al barrio?»</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">8</span>Wendy dirige una reunión y tres compañeros levantan la mano al mismo tiempo. ¿Qué le conviene hacer?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> dejar que hablen los tres juntos</span>
+        <span class="op"><i>b</i> escoger solo a su mejor amigo</span>
+        <span class="op"><i>c</i> anotar el orden y darles la palabra uno por uno</span>
+        <span class="op"><i>d</i> pasar a otro tema</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">9</span>Luis quiere conversar con doña Marta para una tarea. ¿Qué debe decidir antes que cualquier otra cosa?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> qué quiere averiguar y con qué fin</span>
+        <span class="op"><i>b</i> con qué frase se va a despedir</span>
+        <span class="op"><i>c</i> cuántos minutos va a tardar</span>
+        <span class="op"><i>d</i> dónde va a pegar las fotos</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">10</span>Lo que pasa en una entrevista: 1) agradecer y despedirse; 2) saludar y decir quién eres; 3) preguntar y escuchar; 4) escribir las preguntas. ¿Cuál es el orden correcto?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> 2, 4, 3, 1</span>
+        <span class="op"><i>b</i> 4, 2, 3, 1</span>
+        <span class="op"><i>c</i> 4, 3, 2, 1</span>
+        <span class="op"><i>d</i> 2, 3, 4, 1</span>
+      </div>
+    </div>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Técnicas grupales y entrevista</span><span>Página 7</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 8 ═══════════ -->
+<section class="pagina">
+  <div class="contenido acts">
+
+    <h3>IV. Relaciona (Pareados) <span class="val">(Valor: 10 puntos c/u)</span>. Escribe en la línea la letra de la Columna B que corresponde.</h3>
+
+    <p>Une cada término con lo que diría alguien en esa situación. Las frases son nuestras.</p>
+
+    <table>
+      <tr><th style="width:30%;">Columna A · El término</th><th>Columna B · Lo que alguien dice</th></tr>
+      <tr><td>1. ____ Entrevista</td><td>A. «¿Cómo celebraban la Navidad cuando usted era joven?»</td></tr>
+      <tr><td>2. ____ Debate</td><td>B. «Les presento a los tres invitados, que conocen el tema por su trabajo.»</td></tr>
+      <tr><td>3. ____ Mesa redonda</td><td>C. «Nuestro equipo está en contra, y esta es la primera razón.»</td></tr>
+      <tr><td>4. ____ Panel</td><td>D. «Nosotros pensamos que el recreo debe durar más.»</td></tr>
+      <tr><td>5. ____ Foro</td><td>E. «¿Cuántos años tiene usted de vivir aquí?»</td></tr>
+      <tr><td>6. ____ Moderador</td><td>F. «Aquí nadie compite: cada uno de los seis cuenta lo que sabe.»</td></tr>
+      <tr><td>7. ____ Pregunta abierta</td><td>G. «Se le acabó el tiempo. Tiene la palabra el siguiente.»</td></tr>
+      <tr><td>8. ____ Pregunta cerrada</td><td>H. «Disculpe, ¿me permite agregar algo? Muchas gracias.»</td></tr>
+      <tr><td>9. ____ Cortesía</td><td>I. «Ya terminó la película. Ahora opina quien quiera del público.»</td></tr>
+      <tr><td>10. ____ Postura</td><td>J. «Don Julio, ¿me permite hacerle unas preguntas para el periódico mural?»</td></tr>
+    </table>
+
+    <div class="felic">
+      🏅 <b>¡Felicidades! Has completado la Misión Técnicas grupales y entrevista.</b> Ahora sabes que conversar en grupo también se aprende: reconoces una entrevista, un debate, una mesa redonda, un panel y un foro; sabes qué hace quien modera; pides la palabra y discutes la idea, no a la persona. Y ya tienes tu guía de entrevista y el plan de tu equipo. Lo que sigue es hacerlo de verdad.
+    </div>
+
+    <h2>📏 Rúbrica de Evaluación</h2>
+
+    <table class="rubrica">
+      <tr><th>Actividad</th><th>Lugar</th><th>Valor</th><th>Nota obtenida</th><th>Observación</th></tr>
+      <tr><td>Copió los contenidos de este material en su cuaderno de Español.</td><td class="lg">Tarea en el hogar</td><td>100</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>Resolvió la sección «Ponte a Prueba» directamente en esta ficha.</td><td class="lg">Tarea en el aula, un día antes del examen</td><td>100</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>Preparó su guía de entrevista y, con su equipo, el plan de un debate o de una mesa redonda sobre un tema de su comunidad (hoja 5).</td><td class="lg">Tarea en el hogar y trabajo en el aula</td><td>100</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>Prueba impresa realizada en el aula.</td><td class="lg">Evaluación en el aula</td><td>100</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td colspan="3" style="text-align:right;font-weight:700;">Promedio nota final →</td><td colspan="2">&nbsp; %</td></tr>
+    </table>
+
+    <p style="font-size:9pt;color:var(--gris);">Recuerde que ya aprendió a sacar el promedio: sume el total del valor obtenido y divídalo entre cuatro. El resultado será su nota final. Perderá puntos si no completa el trabajo, si su letra no es legible o si escribe con faltas de ortografía.</p>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Técnicas grupales y entrevista</span><span>Página 8</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 9 · HOJA SUELTA DEL DOCENTE ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <h2>✅ Pauta de Respuestas · Hoja del Docente</h2>
+
+    <p style="font-size:10pt;color:var(--gris);">Esta hoja se imprime <strong>suelta</strong>: es solo para el docente o para la autoevaluación guiada.</p>
+
+    <div class="pauta">
+      <div><span class="pt">I. Completar:</span> 1. entrevistadora &nbsp; 2. entrevistado &nbsp; 3. preparación &nbsp; 4. apertura &nbsp; 5. desarrollo &nbsp; 6. argumento &nbsp; 7. consenso &nbsp; 8. conclusiones &nbsp; 9. guía &nbsp; 10. turno</div>
+      <div><span class="pt">II. Verdadero o Falso:</span> 1V, 2F, 3V, 4F, 5F, 6V, 7F, 8V, 9F, 10V</div>
+      <div><span class="pt">III. Selección múltiple:</span> 1b, 2d, 3a, 4c, 5a, 6b, 7d, 8c, 9a, 10b</div>
+      <div><span class="pt">IV. Pareados:</span> 1J, 2C, 3F, 4B, 5I, 6G, 7A, 8E, 9H, 10D</div>
+    </div>
+
+    <div class="nota-doc">
+      <strong>Nota para el docente:</strong> esta ficha está basada en el contenido interactivo de la plataforma M.E.T.A.S «Misión Técnicas grupales y entrevista». La hoja no dice a qué año ni a qué modalidad va dirigida, para que una misma fotocopia sirva en cualquier aula: eso, las páginas del programa oficial de donde sale el contenido y lo que queda pendiente de fuente están en la misión, en la pestaña Recursos (tarjetas «Para el docente» y «Referencia curricular y bibliografía»). Todos los diálogos, las guías y las frases de ejemplo se escribieron para la misión, y las personas que hablan en ellos no existen. La hoja 5 es de trabajo y se puede fotocopiar sola: la guía de entrevista y el plan no tienen una sola respuesta correcta. Valore que las preguntas sirvan al propósito, que la mayoría sean abiertas, que el tema sea de la comunidad y que las normas que el equipo escribió se puedan cumplir. En el completar 9 también vale «guion».
+    </div>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Técnicas grupales y entrevista · Hoja del Docente</span><span>Página 9</span></div>
+</section>
+
+</div>
+</body>
+</html>
