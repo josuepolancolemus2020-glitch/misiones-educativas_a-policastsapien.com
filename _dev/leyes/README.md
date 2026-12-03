@@ -43,6 +43,23 @@ reglamento-general-lfe-acuerdo-1358-se-2014.pdf
 - [x] **Estatuto del Docente Hondureño**, Decreto 136-97 (`estatuto-docente-decreto-136-97.pdf`), 101 artículos.
 - [x] **Reglamento General del Estatuto del Docente Hondureño**, Acuerdo 0760-SE-99
       (`reglamento-estatuto-docente-acuerdo-0760-se-99.pdf`), 229 artículos.
+      Los dos son también la fuente de la misión D03
+      (`misiones/directiva-d03-estatuto/`). Cómo se leen: los dos PDF son
+      digitales y van a una columna (36 y 45 páginas); la capa de texto
+      coincide con la imagen en las páginas que usa la misión, que se miraron
+      una por una (`pdftoppm -r 105 -png`). Lo que hay que saber antes de
+      citar: la Ley imprime «Estar escrito en el Escalafón» (art. 7, pág. 4)
+      y «antes de (1) año… medida diciplinaria» (art. 29, págs. 13 y 14); el
+      Reglamento imprime «Suspender las valores» (art. 23, numeral 2, pág. 9),
+      numera 4, 5 y 6 a la Directiva Docente del centro (art. 63, págs. 16 y
+      17), escribe «1. Leyes;» en la clasificación de las faltas (art. 134,
+      págs. 24 y 25) y trae DOS «ARTÍCULO 141» en la pág. 28: el segundo se
+      corta en «; y,» y no imprime la destitución, que está en la Ley,
+      art. 38, pág. 16. La permuta temporal no dice lo mismo en la Ley
+      (art. 27) que en el Reglamento (art. 106). El PDF de la Ley no trae la
+      fecha ni el número de La Gaceta. El Reglamento numera sus artículos más
+      allá del 229 que dice la línea de arriba: ese número no se ha vuelto a
+      contar.
 - [x] **Código de la Niñez y la Adolescencia**, Decreto 73-96
       (`codigo-ninez-adolescencia-decreto-73-96.pdf`), texto con reformas del Poder
       Judicial. Con él se escribió «Derechos de la niñez en la escuela».
