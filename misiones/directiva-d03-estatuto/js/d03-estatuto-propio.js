@@ -559,7 +559,7 @@ function ddAUsted(texto){
     /* Los grupos del selector de formas («1–10») llevan raya entre dos
        números: se leen «1 a 10», como ya dice su etiqueta para el lector
        de pantalla. El motor los reconoce por su atributo, no por el texto. */
-    if(/^\d+–\d+$/.test(s))s=s.replace('–',' a ');
+    if(/^\d+\u2013\d+$/.test(s))s=s.replace('\u2013',' a ');
     if(s!==v)n.nodeValue=s;
   }
   function atributos(el){
@@ -582,6 +582,9 @@ function ddAUsted(texto){
     /* El motor pinta cuando quien estudia toca algo: se mira lo que va
        apareciendo. Corregir una frase no vuelve a despertar nada, porque
        la frase corregida ya no está en la lista. */
+    /* Las sondas rápidas cargan este guion fuera de un navegador, donde no
+       hay nada que vigilar: sin vigilante, se deja como está. */
+    if(typeof MutationObserver!=='function')return;
     new MutationObserver(cambios=>{
       for(const c of cambios){
         if(c.type==='characterData')texto(c.target);
@@ -594,7 +597,7 @@ function ddAUsted(texto){
   /* La hoja impresa se escribe en una ventana aparte, donde no llega el
      vigilante de arriba: se corrige el texto antes de escribirlo. */
   const abre=window.open;
-  window.open=function(){
+  if(typeof abre==='function')window.open=function(){
     const w=abre.apply(window,arguments);
     try{
       if(w&&w.document){
