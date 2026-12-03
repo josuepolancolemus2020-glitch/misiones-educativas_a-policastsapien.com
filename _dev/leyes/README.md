@@ -60,7 +60,86 @@ reglamento-general-lfe-acuerdo-1358-se-2014.pdf
       sitio donde nombra una pantalla, y le recuerda al maestro la línea de
       soporte del SACE: **104**.
 
-Con esos dos se escribió la misión «Estatuto del Docente: sus derechos». El
+### Para el Concurso de Directiva Docente (entraron en diciembre de 2026)
+
+Se bajaron de sus portales públicos y se comprobó cada uno con `pdfinfo` y
+`pdftotext` (título y número de acuerdo o decreto) antes de guardarlo.
+
+**Recortes de La Gaceta n.º 33,533, del 17 de septiembre de 2014.** La Gaceta
+entera tiene 256 páginas y no se guarda: de ella salen estos cuatro recortes.
+Las páginas son las del PDF de la Gaceta, contando desde 1.
+
+- [x] **Reglamento General de la Ley Fundamental de Educación**, Acuerdo
+      Ejecutivo 1358-SE-2014 (`reglamento-general-lfe-acuerdo-1358-se-2014.pdf`),
+      páginas 1 a 19. La última hoja también abre el Acuerdo 1359-SE-2014.
+- [x] **Reglamento de Financiamiento de la Educación Pública**, Acuerdo
+      Ejecutivo 1369-SE-2014
+      (`reglamento-financiamiento-educacion-publica-acuerdo-1369-se-2014.pdf`),
+      páginas 157 a 163. La última hoja también abre el Acuerdo 1370-SE-2014.
+- [x] **Reglamento de la Gestión de la Educación**, Acuerdo Ejecutivo
+      1370-SE-2014 (`reglamento-gestion-educacion-acuerdo-1370-se-2014.pdf`),
+      páginas 163 a 169, 43 artículos. La columna izquierda de la primera hoja
+      trae el cierre del Acuerdo 1369-SE-2014: el reglamento empieza en la
+      columna derecha.
+- [x] **Reglamento de Centros Educativos**, Acuerdo Ejecutivo 1361-SE-2014
+      (`reglamento-centros-educativos-acuerdo-1361-se-2014.pdf`), páginas 218 a
+      226, 76 artículos.
+
+Con los cuatro se escribió la misión D08 del concurso, «PEC, PCC, POA y
+planificación estratégica». El 1369 no estaba en el encargo: entró a la misión
+porque es el que define el plan operativo anual (art. 6) y el orden en que se
+aprueban los planes y presupuestos (arts. 25 a 28).
+
+**Documentos enteros:**
+
+- [x] **Ley Fundamental de Educación**, Decreto 262-2011
+      (`ley-fundamental-educacion-decreto-262-2011.pdf`), La Gaceta n.º 32,754
+      del 22 de febrero de 2012, 15 páginas.
+
+      ⚠️ **Es una imagen escaneada, sin capa de texto.** `pdftotext` no saca
+      nada y `grep` no encuentra nada: hay que leerla hoja por hoja
+      (`pdftoppm -r 100 -png`). Mientras no tenga texto, un artículo de esta
+      ley se cita solo después de mirarlo en la imagen.
+- [x] **Acuerdo 0158-SE-2025**, evaluación y ponderación
+      (`acuerdo-0158-se-2025-evaluacion-ponderacion.pdf`), La Gaceta n.º 36,777
+      del 27 de febrero de 2025, 8 páginas (la última ya abre un acuerdo de
+      otra Secretaría).
+- [x] **Acuerdo 0707-SE-2022**, reglamentos internos de las juntas de
+      selección (`acuerdo-0707-se-2022-juntas-seleccion.pdf`), La Gaceta n.º
+      35,985 del 26 de julio de 2022, 116 páginas. Era la fuente pendiente de
+      la misión D01: ya se puede leer.
+- [x] **Código de Conducta Ética del Servidor Público**, Decreto 36-2007
+      (`codigo-conducta-etica-servidor-publico.pdf`), La Gaceta n.º 31,439 del
+      24 de octubre de 2007, 11 páginas. Escaneado con texto reconocido por
+      máquina, con erratas: el número del decreto se lee en la imagen, no en
+      el texto.
+- [x] **Reforma de la Ley de Transparencia**, Decreto 60-2022
+      (`ley-transparencia-reforma-decreto-60-2022.pdf`), La Gaceta n.º 35,965
+      del 2 de julio de 2022, 3 páginas.
+- [x] **Reglamento de Convivencia Escolar**, Acuerdo Ministerial 0766-SE-2019
+      (`reglamento-convivencia-escolar-acuerdo-0766-se-2019.pdf`), La Gaceta
+      n.º 35,016 del 7 de agosto de 2019, 12 páginas.
+
+      ⚠️ **El texto sale con las letras corridas.** Los títulos se leen bien,
+      pero el cuerpo sale en clave (cada letra 29 puestos atrás en la tabla) y
+      sin tildes. Para buscar un artículo, mirar la hoja como imagen.
+- [x] **Ley Contra el Acoso Escolar**, Decreto 96-2014
+      (`ley-contra-acoso-escolar-decreto-96-2014.pdf`), La Gaceta n.º 33,637
+      del 21 de enero de 2015, 5 páginas, escaneada con texto reconocido.
+
+**No se pudieron bajar** (el portal del Poder Judicial corta la conexión desde
+el entorno de desarrollo; no es que el documento no exista):
+
+- [ ] **Constitución de la República de Honduras**, Decreto 131 de 1982,
+      edición del CEDIJ actualizada a 2025. Iría como
+      `constitucion-republica-honduras.pdf`.
+- [ ] **Ley de Transparencia y Acceso a la Información Pública**. Iría como
+      `ley-transparencia-acceso-informacion-publica.pdf`. Sin ella, la reforma
+      del Decreto 60-2022 se lee suelta: dice qué cambia, no qué decía la ley.
+
+Mientras no entren, ninguna misión cita un artículo de esos dos documentos.
+
+Con el Estatuto y su Reglamento se escribió la misión «Estatuto del Docente: sus derechos». El
 antes y el después está contado en `INVESTIGACION-ESTATUTO-DOCENTE.md`: leer el
 documento corrigió media docena de números de artículo que la búsqueda web daba
 por buenos, y destapó un error ya publicado en la primera misión.
@@ -85,8 +164,10 @@ Y para el área «Dominar M.E.T.A.S», ahora que los manuales del SACE ya están
 
 ### Cómo se consiguieron los manuales del SACE, por si vuelve a pasar
 
-El entorno de desarrollo **no alcanza los portales del Estado**: se.gob.hn,
-sace.se.gob.hn y tsc.gob.hn contestan 403 a través del proxy, y así quedó
+El entorno de desarrollo **no alcanzaba los portales del Estado**: se.gob.hn,
+sace.se.gob.hn y tsc.gob.hn contestaban 403 a través del proxy (desde diciembre
+de 2026 tsc.gob.hn y siteal.iiep.unesco.org sí están permitidos, y de ahí
+salieron los documentos del concurso), y así quedó
 también la primera versión de esa misión, escrita sin citar nada. Los PDF los
 subió el autor a mano, desde su equipo, por la web de GitHub. **Esa es la vía
 cuando el entorno no alcanza una fuente**: no buscar más, sino pedir el
