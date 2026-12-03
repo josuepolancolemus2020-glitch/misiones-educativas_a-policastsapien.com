@@ -41,7 +41,9 @@
    misión de Español de Educación Media (figuras retóricas en la poesía),
    que nació con el mismo motor y el mismo patrón. Por eso ya no cuenta
    «seis»: cuenta las carpetas de su lista. El archivo conserva su nombre
-   porque `npm test` y el plan de Español lo conocen así.
+   porque `npm test` y el plan de Español lo conocen así. Desde el 3 de
+   diciembre de 2026 entra la segunda de Media (técnicas grupales y
+   entrevista).
 
    La sonda se ensaya a sí misma al final: un QR cruzado, un dibujo
    con un módulo cambiado, un enlace fuera de Recursos y una ficha
@@ -67,7 +69,8 @@ const CARPETAS = [
   '3ciclo-n5-escribir',
   '3ciclo-n6-palabras',
   /* Educación Media: misma Ruta de la Palabra, mismo motor de fichas. */
-  'media-figuras-retoricas'
+  'media-figuras-retoricas',
+  'media-tecnicas-grupales'
 ];
 const N = CARPETAS.length;
 

@@ -89,6 +89,7 @@ const MISSIONS = [
      «III Ciclo»: qué año y qué bachillerato la usan se lee en la pestaña
      Recursos de la misión, en las tarjetas del docente. */
   { id: 92, title: 'Figuras retóricas en la poesía',               subject: 'español',     color: 'bach', grade: 'Bachillerato',   cycle: 'bach',     ruta: 'palabra', etapa: 16, xp: 35, icon: '🌹', pais: 'HN', url: 'misiones/media-figuras-retoricas/figuras-retoricas.html' },
+  { id: 93, title: 'Técnicas grupales y entrevista',               subject: 'español',     color: 'bach', grade: 'Bachillerato',   cycle: 'bach',     ruta: 'palabra', etapa: 17, xp: 35, icon: '🎙️', pais: 'HN', url: 'misiones/media-tecnicas-grupales/tecnicas-grupales.html' },
   { id: 23, title: 'Las Fracciones',                           subject: 'matemáticas', color: 'mat',  grade: 'II y III Ciclo', cycle: '2y3ciclo', ruta: 'numero',  etapa: 6, xp: 30, icon: '🍕', pais: 'HN', url: 'misiones/2y3ciclo-fracciones/fracciones.html' },
   { id: 62, title: 'Multiplicación y División de Fracciones',        subject: 'matemáticas', color: 'mat',  grade: '6º grado',        cycle: '2ciclo',   ruta: 'numero',  etapa: 7, xp: 30, icon: '🍕', pais: 'HN', url: 'misiones/2ciclo-fracciones-multiplicar-dividir/fracciones-multiplicar-dividir.html' },
   { id: 24, title: 'Valor Posicional hasta el Millón',         subject: 'matemáticas', color: 'mat',  grade: 'II Ciclo',       cycle: '2ciclo',   ruta: 'numero',  etapa: 1, xp: 30, icon: '🔢', pais: 'HN', url: 'misiones/2ciclo-valor-posicional/valor-posicional.html' },

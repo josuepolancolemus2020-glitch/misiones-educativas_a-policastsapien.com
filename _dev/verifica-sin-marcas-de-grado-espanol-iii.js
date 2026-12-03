@@ -20,6 +20,13 @@
    programa) va en sus tarjetas «docente-» de Recursos, y que ESO no se
    pierda lo vigila verifica-figuras-retoricas.js.
 
+   Y desde el 3 de diciembre de 2026 cubre la segunda de Media,
+   «Técnicas grupales y entrevista», con la misma regla estricta; lo
+   suyo curricular lo vigila verifica-tecnicas-grupales.js. El ensayo
+   de Media ya no prueba solo la última de la lista: rompe cada misión
+   de Media, una por una, para que ninguna entre a la lista sin que se
+   compruebe que la sonda la ve de verdad.
+
    Por qué otra sonda, si ya está verifica-secuencia-espanol-iii.js:
    aquella solo buscaba «7.º», «8.º» y «9.º», y solo en el texto de
    la página fuera de Recursos. No veía «Para Media», «10.º y 11.º»,
@@ -66,7 +73,8 @@ const MISIONES = [
   ['3ciclo-n5-escribir', 'n5-escribir'],
   ['3ciclo-n6-palabras', 'n6-palabras'],
   /* Educación Media. Aquí ni el nivel se dice: ver la cabecera. */
-  ['media-figuras-retoricas', 'figuras-retoricas']
+  ['media-figuras-retoricas', 'figuras-retoricas'],
+  ['media-tecnicas-grupales', 'tecnicas-grupales']
 ];
 
 /* Las marcas. Cada una con su nombre, para que el rojo diga qué vio.
@@ -261,22 +269,32 @@ console.log('\nEnsayo: la sonda ve lo que vigila');
   const notaRota = ficha.replace(/(<strong>Nota para el docente:<\/strong>)/, '$1 de 7.º a 9.º');
   ok('la ficha: ve un grado en la nota del docente (también va al papel)', notaRota !== ficha && revisaFicha(notaRota).length > 0);
 
-  /* La de Media: el nivel mismo es la marca. */
-  const [carpetaM, baseM] = MISIONES[MISIONES.length - 1];
-  const m = archivos(carpetaM, baseM);
-  const pagM = leer(m.pagina);
-  ['Para Media', 'Educación Media', 'Bachillerato', '10.º BCH', 'BTP', 'décimo grado'].forEach(marca => {
-    const roto = pagM.replace('<div class="badge">', '<div class="badge">' + marca + ' · ');
-    ok('la de Media: ve «' + marca + '» en la insignia', roto !== pagM && revisaPagina(roto).length > 0);
+  /* Las de Media: el nivel mismo es la marca. Se rompe cada una, no solo
+     la última: una misión que entra a la lista sin insignia, sin tarjetas
+     «docente-» o sin «fuente» en sus preguntas haría que el ensayo no
+     encontrara qué romper, y eso también es rojo. */
+  const deMedia = MISIONES.filter(([c]) => c.indexOf('media-') === 0);
+  ok('hay misiones de Media que ensayar', deMedia.length >= 2, deMedia.map(x => x[0]));
+  deMedia.forEach(([carpetaM, baseM]) => {
+    const m = archivos(carpetaM, baseM);
+    const pagM = leer(m.pagina);
+    ['Para Media', 'Educación Media', 'Bachillerato', '10.º BCH', 'BTP', 'décimo grado'].forEach(marca => {
+      const roto = pagM.replace('<div class="badge">', '<div class="badge">' + marca + ' · ');
+      ok(baseM + ': ve «' + marca + '» en la insignia', roto !== pagM && revisaPagina(roto).length > 0);
+    });
+    const sinTarjetas = pagM.replace(/id="docente-/g, 'id="maestro-');
+    ok(baseM + ': sin el id «docente-», sus tarjetas curriculares la ponen en rojo', sinTarjetas !== pagM && revisaPagina(sinTarjetas).length > 0);
+    const fichaM = leer(m.ficha);
+    const conNivel = fichaM.replace(/(<b>Asignatura:<\/b> Español)/, '$1 &nbsp;·&nbsp; <b>Nivel:</b> Educación Media');
+    ok(baseM + ': ve el nivel puesto en la portada de la ficha', conNivel !== fichaM && revisaFicha(conNivel).length > 0);
+    const notaM = fichaM.replace(/(<strong>Nota para el docente:<\/strong>)/, '$1 para 11.º,');
+    ok(baseM + ': ve un grado en la nota del docente de la ficha', notaM !== fichaM && revisaFicha(notaM).length > 0);
+    const contM = leer(m.contenido);
+    const fuenteRota = contM.replace(/fuente\s*:\s*'/, "fuente:'Para 10.º: ");
+    ok(baseM + ': ve un grado en la «fuente» de una pregunta (esa sí se pinta)', fuenteRota !== contM && revisaContenido(fuenteRota).malas.length > 0);
+    const guiM = leer(m.guiones[0]);
+    ok(baseM + ': ve «Bachillerato» en una cadena de su laboratorio', revisaGuion(guiM + "\nvar x = 'Solo para Bachillerato';").length > revisaGuion(guiM).length);
   });
-  const sinTarjetas = pagM.replace(/id="docente-/g, 'id="maestro-');
-  ok('la de Media: sin el id «docente-», sus tarjetas curriculares la ponen en rojo', sinTarjetas !== pagM && revisaPagina(sinTarjetas).length > 0);
-  const fichaM = leer(m.ficha);
-  const conNivel = fichaM.replace(/(<b>Asignatura:<\/b> Español)/, '$1 &nbsp;·&nbsp; <b>Nivel:</b> Educación Media');
-  ok('la de Media: ve el nivel puesto en la portada de la ficha', conNivel !== fichaM && revisaFicha(conNivel).length > 0);
-  const contM = leer(m.contenido);
-  const fuenteRota = contM.replace(/fuente\s*:\s*'/, "fuente:'Para 10.º: ");
-  ok('la de Media: ve un grado en la «fuente» de una pregunta (esa sí se pinta)', fuenteRota !== contM && revisaContenido(fuenteRota).malas.length > 0);
 }
 
 console.log('\n' + '─'.repeat(50));

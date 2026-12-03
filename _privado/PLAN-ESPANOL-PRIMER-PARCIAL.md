@@ -216,7 +216,7 @@ lenguaje libre de discriminación sociocultural, étnica y de género» (N1).
 | febrero | CE1.1, CE1.2 | Reglas básicas de lectura, redacción y expresión oral; reporte de lectura | N4, N5, N1 |
 | febrero | RA1 (contenido) | Nivel morfológico del habla | Las cinco de gramática y El Adjetivo Avanzado |
 | marzo | RA1 (contenido) | Estereotipos discriminatorios; lenguaje sin discriminación | N1 |
-| marzo | CE1.3 | Técnicas grupales; la entrevista; el debate, la mesa redonda y el panel | **sin misión el 6 de diciembre** (la oratoria pasa al segundo parcial de Básica) |
+| marzo | CE1.3 | Técnicas grupales; la entrevista; el debate, la mesa redonda y el panel | **Técnicas grupales y entrevista** (misión nueva del 3 de diciembre, ver 3.7; espera el visto bueno de Josué) |
 | marzo | CE1.3 | Publicidad y propaganda | sin misión (después) |
 
 **11.º BTP** [CNB BTP pp. 94 a 105], 3 horas por semana: **las mismas
@@ -319,10 +319,13 @@ semana, sin unidades. Sus primeros contenidos: reglas básicas de lectura,
 redacción y expresión oral; vicios de lenguaje (barbarismo, anfibología);
 ortografía y léxico; la entrevista laboral; género periodístico (la prensa en
 Honduras); protocolo (atención al público, informes orales); técnicas
-grupales; nivel morfológico del habla. [pendiente de verificar: el BTP de
-Sistematización Informática, `cnb-media-btp-sistematizacion-informatica-12-2025-18-espanol.md`,
-no se leyó entero; se supone igual al de Administración porque el texto que
-se comparó coincide.]
+grupales; nivel morfológico del habla. El BTP de Sistematización Informática
+(`cnb-media-btp-sistematizacion-informatica-12-2025-18-espanol.md`) trae el
+mismo programa corrido dos páginas en lo que toca a la comunicación oral: se
+leyó el 3 de diciembre para la misión de técnicas grupales (CE1.4 y CE1.6 en
+la p. 96, «La entrevista laboral» en la p. 97, «Técnicas grupales» y «El
+debate, la mesa redonda y el panel.» en la p. 98). [pendiente de verificar:
+el resto de ese programa no se cotejó línea por línea.]
 
 ---
 
@@ -650,8 +653,9 @@ Nombre de carpeta provisional; se fija al escribirla.
 - **Abril y mayo**: la homonimia; la leyenda; topografía y prosopografía
   [pp. 8, 16, 24]; lengua, habla y norma en 8.º [p. 17].
 - **Después del 6 de diciembre**: ampliar Los Verbos con las perífrasis, si
-  la línea de la programación no es errata; técnicas grupales y publicidad
-  para 11.º. Las figuras retóricas para 10.º ya tienen misión (ver 3.6).
+  la línea de la programación no es errata; publicidad y propaganda para
+  11.º. Las figuras retóricas para 10.º ya tienen misión (ver 3.6), y las
+  técnicas grupales y la entrevista para 11.º, también (ver 3.7).
 
 ### 3.5 Cobertura del bloque oficial el 6 de diciembre
 
@@ -661,7 +665,7 @@ Nombre de carpeta provisional; se fija al escribirla.
 | 8.º | 20 | 20 (la línea de perífrasis, solo como sinónimos y antónimos) |
 | 9.º | 20 | 20 (igual) |
 | 10.º | propuesta | completa en lo propuesto: las figuras retóricas tienen misión desde el 2 de diciembre (3.6), que espera el visto bueno de Josué |
-| 11.º BCH y BTP | propuesta | falta la oratoria y la publicidad |
+| 11.º BCH y BTP | propuesta | las técnicas grupales y la entrevista tienen misión desde el 3 de diciembre (3.7), que espera el visto bueno de Josué; falta la publicidad y la propaganda |
 
 ### 3.6 Figuras retóricas en la poesía (2 de diciembre)
 
@@ -693,6 +697,58 @@ p. 111] y a «Sensibilidad en la interpretación de poemas» [BTP p. 98].
 - **Sondas**: `verifica-figuras-retoricas.js` y su par de navegador, más las
   compartidas (`verifica-sin-marcas-de-grado-espanol-iii.js` y
   `verifica-fichas-espanol-iii.js` ya la cuentan).
+
+### 3.7 Técnicas grupales y entrevista (3 de diciembre)
+
+La segunda misión de Español hecha para Educación Media. Sale del CE1.3 de
+11.º del BCH, «Elabora y realiza entrevistas, debates, propagandas
+publicitarias, con personas de su comunidad, compañeros y docentes» [CNB BCH
+p. 109], y de sus contenidos «Técnicas grupales» [p. 110], «La entrevista» y
+«El debate, mesa redonda y el panel» [p. 111]; del CE1.4 y el CE1.6 de 11.º
+del BTP [Administración p. 94; Sistematización p. 96], con «La entrevista
+laboral», «Técnicas grupales» y «Elementos y comportamiento en la
+entrevista» [p. 96] y «El debate, la mesa redonda y el panel.» [p. 97]. En
+10.º apoya al CE1.4, «escuchar, argumentar, negociar y consensuar ideas»
+[BCH p. 11; BTP p. 12], a la cortesía [p. 14] y a las «Formas de expresión
+oral (debates, entrevistas, foros, etc.)» [p. 16].
+
+- **Dónde está**: `misiones/media-tecnicas-grupales/` (página, contenido,
+  laboratorio y bloque de ficha), `fichas/ficha-tecnicas-grupales.html`,
+  `img/qr-mision-tecnicas-grupales.png`. En el catálogo es la misión 93 y la
+  etapa 17 de la Ruta de la Palabra, con nivel «Bachillerato», sin número de
+  grado. Las 17 páginas de la ruta dicen «de 17».
+- **Qué enseña**: la entrevista, el debate, la mesa redonda, el panel y el
+  foro (propósito, quiénes hablan y quién dirige); los papeles (moderador,
+  panelistas, secretario, público, jurado; entrevistador y entrevistado);
+  los pasos de una técnica grupal; la cortesía y los turnos de palabra; las
+  cuatro etapas de la entrevista (preparación, apertura, desarrollo y
+  cierre); preguntas abiertas y cerradas; la guía de entrevista y la
+  entrevista laboral. La asamblea entra con una línea y una pregunta; el
+  conversatorio, la plenaria y el simposio se nombran y no se preguntan.
+- **Qué prepara el alumno**: su guía de entrevista y el plan de un debate o
+  de una mesa redonda sobre un tema de su comunidad. En tres sitios: el
+  laboratorio (con un revisor que cuenta y no califica, y que no guarda
+  nada), dos tareas y la hoja 5 de la ficha, con renglones.
+- **De dónde salen las definiciones**: el programa de Media nombra las
+  técnicas y no define ninguna. Las únicas definiciones que hay entre las
+  fuentes son las del DCNEB de III Ciclo [p. 85: debate, mesa redonda, foro,
+  panel, asamblea y los pasos de la entrevista; p. 158: presentación de los
+  expositores y normas del evento]. La misión las dice con palabras propias.
+- **Los ejemplos**: todos los diálogos, situaciones, guías y frases son
+  inventados para la misión y lo dicen («Ejemplo nuestro»). No hay citas,
+  autores ni cifras, y la sonda lo vigila.
+- **Pendiente de fuente**: un manual de comunicación oral o un libro de
+  texto oficial de Español de Media; los nombres de las cuatro etapas de la
+  entrevista (son redacción nuestra: el currículo da los pasos, no los
+  nombres); la raya entre mesa redonda y panel; que el debate sea de dos
+  posturas; el conversatorio, la plenaria y el simposio; los consejos de la
+  entrevista laboral; el DLE (no se consultó) y una programación mensual de
+  Media.
+- **Queda fuera, a propósito**: la publicidad y la propaganda del mismo
+  CE1.3, que piden otra misión; y la oratoria, que es del segundo parcial.
+- **Sondas**: `verifica-tecnicas-grupales.js` y su par de navegador, más las
+  compartidas, que ya la cuentan. La de figuras retóricas dejó de exigir que
+  aquella fuera la última etapa de la ruta.
 
 ---
 
