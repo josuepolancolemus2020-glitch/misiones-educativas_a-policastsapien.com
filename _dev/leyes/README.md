@@ -127,6 +127,41 @@ aprueban los planes y presupuestos (arts. 25 a 28).
       (`ley-contra-acoso-escolar-decreto-96-2014.pdf`), La Gaceta n.º 33,637
       del 21 de enero de 2015, 5 páginas, escaneada con texto reconocido.
 
+**Guías de la Secretaría de Educación (no son leyes):**
+
+- [x] **Guía metodológica, proceso de elaboración del Proyecto Educativo de
+      Centro (PEC)**, Secretaría de Educación, Subsecretaría Técnico
+      Pedagógica, Dirección General de Servicios Pedagógicos, © 2008
+      (`guia-metodologica-pec-2008.pdf`), 76 hojas. Es la guía metodológica
+      del PEC de 2008: los 7 pasos para construir el PEC, en 3 fases, el
+      glosario, la bibliografía y el anexo de instrumentos para el
+      diagnóstico. Llegó en tres partes (hojas 1 a 25, 26 a 50 y 51 a 76) y
+      aquí se unieron en ese orden con `pdfunite`, sin tocar las hojas. Las
+      hojas 1 y 2 son anchas: la cubierta abierta (contraportada, lomo y
+      portada) y su interior, con el «Cuadro de metas e indicadores
+      EFA-FTI». Cada una de las demás es UNA página impresa, cuadrada y a
+      dos columnas, no un pliego de dos. La página impresa es el número de
+      hoja menos 2 (la hoja 5 es la página 03, la hoja 55 es la página 53);
+      el Anexo sigue la misma cuenta (hojas 61 a 74, páginas 59 a 72). El
+      índice de la propia guía va corrido dos páginas: para citar vale el
+      número impreso al pie de cada página, no el del índice.
+
+      ⚠️ **Es una imagen, sin capa de texto.** Salió de CorelDRAW con las
+      letras convertidas en trazos: `pdftotext` no saca nada y `grep` no
+      encuentra nada. Hay que leerla en la imagen, hoja por hoja
+      (`pdftoppm -r 150 -png`), y un dato de esta guía se cita solo después
+      de mirarlo en la imagen. Con ella se escribió la misión «Cómo se
+      elabora el PEC, según la Guía metodológica de 2008».
+
+      ⚠️ **Ojo con el permiso y con la fecha.** La página de créditos dice:
+      «Se permite su reproducción parcial o total con el permiso por escrito
+      de sus autores y el compromiso expreso de citar la fuente.» Está aquí
+      porque es la fuente de la misión, que la cita; **no se enlaza desde la
+      misión ni desde la ficha** para que el público la descargue. Y es de
+      2008: sus metas apuntan a 2015 (Plan Educación para Todos) y sus
+      cronogramas de ejemplo usan años de 2003 a 2008. Se enseñan como
+      ejemplos de la guía, no como metas ni fechas vigentes.
+
 **No se pudieron bajar** (el portal del Poder Judicial corta la conexión desde
 el entorno de desarrollo; no es que el documento no exista):
 
