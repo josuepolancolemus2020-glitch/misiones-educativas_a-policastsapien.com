@@ -23,8 +23,9 @@
       en una pregunta, en la guía o en la ficha y no esté en las dos
       listas es un artículo que nadie comprobó.
    3. LO QUE NO ESTÁ EN `_dev/leyes/` NO SE AFIRMA. El Acuerdo
-      0707-SE-2022 solo se nombra como fuente pendiente mientras su PDF
-      no esté; el lector electrónico se dice «dato de prensa»; 2027 solo
+      0707-SE-2022 solo se nombra como fuente pendiente mientras la
+      misión lo cuente entre sus pendientes (el PDF ya entró, pero falta
+      leerlo para esta misión); el lector electrónico se dice «dato de prensa»; 2027 solo
       aparece para decir que no hay fecha ni temario; y nada de eso se
       pregunta.
    4. EL DIAGNÓSTICO DE ENTRADA: cuarenta preguntas mixtas, diez por
@@ -263,8 +264,12 @@ function revisa(a) {
     'Recursos trae la lista de fuentes pendientes: el Acuerdo 0707, la tabla de méritos, los manuales, la convocatoria y el temario, el lector y las reformas', nPend);
   const erratas = sinEtiquetas(bloque(pagina, 'docente-erratas', 'ul') || '');
   ok(/art\. 92/.test(erratas) && /no se enseña ni se pregunta/.test(erratas) && /art\. 78/.test(erratas), 'y las erratas del texto, con el plazo del artículo 92 que no se enseña');
-  if (a.hay0707) {
-    ok(true, 'el PDF del Acuerdo 0707-SE-2022 ya está en _dev/leyes/: la misión puede citarlo (y esta regla, retirarse)');
+  /* El PDF entró a _dev/leyes/ en diciembre de 2026, pero nadie lo ha leído
+     todavía para esta misión, que lo sigue contando entre sus pendientes. Tener
+     el archivo no es haberlo leído: la regla se retira el día que la misión lo
+     saque de esa lista (y lo cite con su artículo), no antes. */
+  if (a.hay0707 && !/0707-SE-2022/.test(textoPend)) {
+    ok(true, 'el PDF del Acuerdo 0707-SE-2022 ya está en _dev/leyes/ y la misión dejó de contarlo como pendiente: puede citarlo');
   } else {
     /* Fuera de la lista de pendientes y de la tarjeta «Lo que no está en la
        norma», ni la pantalla ni los datos lo nombran. */
