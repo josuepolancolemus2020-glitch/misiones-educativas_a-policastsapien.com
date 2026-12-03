@@ -115,6 +115,11 @@ const MF_AREAS = [
       { t: 'D08 · PEC, PCC, POA y planificación estratégica',
         s: 'Las herramientas de planificación del centro: qué debe especificar el PEC, quién lo elabora y con quién, qué es el POA y quién aprueba el plan y presupuesto de quién. Con diagnóstico de 40 preguntas, un laboratorio para armar el PEC de un centro, evaluación en 50 formas, prueba de pensamiento crítico y ficha imprimible.',
         url: 'misiones/directiva-d08-pec-poa-pcc/d08-pec-poa-pcc.html' },
+      /* Esta no lleva número de tema: no sale de un reglamento, sino de UNA
+         guía de la Secretaría (la de 2008), y por eso va aparte de D08. */
+      { t: 'Cómo se elabora el PEC, según la Guía metodológica de 2008',
+        s: 'Los 7 pasos para construir el PEC, en 3 fases, tal como los propone la guía de la Secretaría de Educación de 2008: motivación, diagnóstico, visión, misión y principios, estrategias de acción, instrumentos de regulación, proyectos específicos y evaluación. Cada dato, con su paso y su página. Con diagnóstico de 40 preguntas, un laboratorio que recorre los 7 pasos, evaluación en 50 formas, prueba de pensamiento crítico y ficha imprimible.',
+        url: 'misiones/directiva-pec-guia-2008/pec-guia-2008.html' },
     ],
   },
   /* Va entre las leyes y las estrategias a propósito, y ese orden es el
