@@ -397,7 +397,7 @@ function ddPintaFalta(){
    con la pauta. */
 const ddSeccionesCriticas=[
   'I. Caso de análisis: ver qué regla se dejó de cumplir y en qué artículo está',
-  'II. Corrige el error: tener exactos los plazos y las palabras de cada texto',
+  'II. Corrija el error: tener exactos los plazos y las palabras de cada texto',
   'III. Toma de decisiones: pesar cada camino con su artículo de la Ley o del Reglamento',
   'IV. Comparación razonada: distinguir dos casos parecidos',
   'V. Causas y efectos: saber qué consecuencia trae cada decisión'
@@ -491,4 +491,117 @@ MotorMisiones.registrarLaboratorio(function(){
     window.addEventListener('resize',todas);
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arranca);else arranca();
+})();
+
+/* ===================== DE USTED =====================
+   El motor compartido se escribió para el alumno y le habla de tú:
+   «Selecciona una respuesta», «anota tu puntaje (0–20)», «Corrige el
+   error». Aquí estudia un maestro que se prepara para dirigir, y a él se
+   le habla de usted. El motor no se toca, porque lo usan todas las
+   misiones: lo que se hace es corregir cada frase suya en cuanto aparece,
+   en la pantalla y en la hoja que se manda a imprimir. De paso se quitan
+   sus rayas («0–20», «1–5»), que en esta misión no van.
+
+   La lista es cerrada: cada par es una frase que el motor escribe hoy y
+   su forma de usted. La sonda rápida comprueba que la primera siga en el
+   motor (si el motor cambia la frase, avisa) y que la segunda no tutee. */
+/* DE_TU:INICIO */
+const DD_DE_TU_A_USTED=[
+  ['Primero toca «Verificar».','Primero toque «Verificar».'],
+  ['Selecciona una respuesta.','Seleccione una respuesta.'],
+  ['Selecciona una opción.','Seleccione una opción.'],
+  ['Incorrecto. Revisa la respuesta correcta.','Incorrecto. Revise la respuesta correcta.'],
+  ['Incorrecto. Revisa bien la respuesta.','Incorrecto. Revise bien la respuesta.'],
+  ['Hay pasos fuera de orden. Revisa el arreglo.','Hay pasos fuera de orden. Revise el arreglo.'],
+  ['Vas bien, sigue practicando.','Va bien, siga practicando.'],
+  ['Todavía no. Repasa y vuelve a intentarlo.','Todavía no. Repase y vuelva a intentarlo.'],
+  ['Copia y resuelve en tu cuaderno. Cada oración tiene un espacio ___. Elige y escribe la opción correcta.','Copie y resuelva en su cuaderno. Cada oración tiene un espacio ___. Elija y escriba la opción correcta.'],
+  ['Copia las siguientes preguntas en tu cuaderno y responde cada una de forma clara y completa.','Copie las siguientes preguntas en su cuaderno y responda cada una de forma clara y completa.'],
+  ['¡Encontraste: ','¡Encontró: '],
+  [' responde en pantalla y presiona ',' responda en pantalla y presione '],
+  ['Revisa las respuestas marcadas.','Revise las respuestas marcadas.'],
+  ['Genera una evaluación primero','Genere una evaluación primero'],
+  ['Genera una prueba primero','Genere una prueba primero'],
+  ['Activa las ventanas emergentes para imprimir','Active las ventanas emergentes para imprimir'],
+  ['Cargando... intenta de nuevo','Cargando... intente de nuevo'],
+  ['Elige la forma','Elija la forma'],
+  ['1–5 (Completar)','1 a 5 (Completar)'],
+  ['6–10: V=A','6 a 10: V=A'],
+  ['para escanear alumnos usa la hoja oficial de ZipGrade','para escanear se usa la hoja oficial de ZipGrade'],
+  ['Identifica dos errores y corrígelos con tus propias palabras:','Identifique dos errores y corríjalos con sus propias palabras:'],
+  ['Identifica <strong>dos errores</strong> y corrígelos con tus propias palabras:','Identifique <strong>dos errores</strong> y corríjalos con sus propias palabras:'],
+  [' y corrígelos con tus propias palabras:',' y corríjalos con sus propias palabras:'],
+  ['II. Corrige el error','II. Corrija el error'],
+  ['Escribe el efecto...','Escriba el efecto...'],
+  ['Escribe la causa...','Escriba la causa...'],
+  [' responde cada sección, compara con la ',' responda cada sección, compare con la '],
+  [' y anota tu puntaje (0–20) en cada casilla. Luego presiona ',' y anote su puntaje (de 0 a 20) en cada casilla. Luego presione '],
+  ['Compara siempre tus respuestas con la Pauta antes de anotar el puntaje de cada sección.','Compare siempre sus respuestas con la Pauta antes de anotar el puntaje de cada sección.'],
+  ['¡Sigue practicando!','¡Siga practicando!'],
+  ['Sigue completando secciones para desbloquear logros','Siga completando secciones para desbloquear logros'],
+];
+/* DE_TU:FIN */
+function ddAUsted(texto){
+  let s=texto;
+  for(const par of DD_DE_TU_A_USTED){if(s.indexOf(par[0])!==-1)s=s.split(par[0]).join(par[1]);}
+  return s;
+}
+(function(){
+  const NO_SE_TOCA={SCRIPT:1,STYLE:1,TEXTAREA:1};
+  const ATRIBUTOS=['placeholder','aria-label','title'];
+  function texto(n){
+    const v=n.nodeValue;
+    if(!v||v.length<3||(n.parentNode&&NO_SE_TOCA[n.parentNode.nodeName]))return;
+    /* «Identifica» suelto es también el nombre de una pestaña: solo se
+       cambia el que abre la instrucción «Identifica dos errores…». */
+    const sig=n.nextSibling;
+    let s=(v==='Identifica '&&sig&&sig.nodeName==='STRONG'&&sig.textContent==='dos errores')?'Identifique ':ddAUsted(v);
+    /* Los grupos del selector de formas («1–10») llevan raya entre dos
+       números: se leen «1 a 10», como ya dice su etiqueta para el lector
+       de pantalla. El motor los reconoce por su atributo, no por el texto. */
+    if(/^\d+–\d+$/.test(s))s=s.replace('–',' a ');
+    if(s!==v)n.nodeValue=s;
+  }
+  function atributos(el){
+    for(const a of ATRIBUTOS){
+      const v=el.getAttribute&&el.getAttribute(a);
+      if(v){const s=ddAUsted(v);if(s!==v)el.setAttribute(a,s);}
+    }
+  }
+  function rama(raiz){
+    if(!raiz)return;
+    if(raiz.nodeType===3){texto(raiz);return;}
+    if(raiz.nodeType!==1||NO_SE_TOCA[raiz.nodeName])return;
+    atributos(raiz);
+    const camina=document.createTreeWalker(raiz,NodeFilter.SHOW_TEXT);
+    let n;while((n=camina.nextNode()))texto(n);
+    raiz.querySelectorAll('[placeholder],[aria-label],[title]').forEach(atributos);
+  }
+  function arranca(){
+    rama(document.body);
+    /* El motor pinta cuando quien estudia toca algo: se mira lo que va
+       apareciendo. Corregir una frase no vuelve a despertar nada, porque
+       la frase corregida ya no está en la lista. */
+    new MutationObserver(cambios=>{
+      for(const c of cambios){
+        if(c.type==='characterData')texto(c.target);
+        else c.addedNodes.forEach(rama);
+      }
+    }).observe(document.body,{childList:true,subtree:true,characterData:true});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arranca);else arranca();
+
+  /* La hoja impresa se escribe en una ventana aparte, donde no llega el
+     vigilante de arriba: se corrige el texto antes de escribirlo. */
+  const abre=window.open;
+  window.open=function(){
+    const w=abre.apply(window,arguments);
+    try{
+      if(w&&w.document){
+        const escribe=w.document.write;
+        w.document.write=function(html){return escribe.call(w.document,ddAUsted(String(html)));};
+      }
+    }catch(e){/* una ventana de otro sitio no es nuestra hoja: se deja como está */}
+    return w;
+  };
 })();

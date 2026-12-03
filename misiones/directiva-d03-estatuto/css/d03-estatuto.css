@@ -680,3 +680,10 @@ body.letra-grande .norma{font-size:1rem;}
 /* El aviso de que la tabla sigue hacia la derecha: lo pone el guion solo
    en la tabla que no cabe. Con palabras y con su marca, no solo con color. */
 .tabla-aviso{font-size:0.85rem;font-weight:700;color:var(--dark);background:var(--pri-gl);border-radius:8px;padding:0.35rem 0.6rem;margin:0.5rem 0 0.2rem;}
+
+/* Pareados del examen en el teléfono: dos columnas no caben en 360 px y la
+   segunda se salía de la tarjeta. En pantalla angosta van una bajo la otra,
+   y un término largo se parte en vez de empujar el borde. */
+.eval-match-col{min-width:0;}
+.eval-match-item{overflow-wrap:anywhere;}
+@media (max-width:520px){.eval-match-grid{grid-template-columns:1fr;}}
