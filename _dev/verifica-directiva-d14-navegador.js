@@ -35,7 +35,8 @@
       20 y cuántos puntos faltan.
    7. SE TOCA Y CABE: todo lo que se toca mide 44 px o más y nada se
       sale a lo ancho, en el teléfono ni en una tableta: las tablas de
-      puntos se deslizan dentro de su caja. Nada se dice solo con color.
+      puntos se deslizan dentro de su caja, y la que no cabe lo avisa con
+      palabras (la que cabe, no). Nada se dice solo con color.
    8. LA FICHA ABRE con sus hojas y su QR pintado, y Recursos lleva a
       ella. Ni la misión ni la ficha enlazan la carpeta de fuentes, que
       no se publica.
@@ -386,6 +387,23 @@ async function parteAncho(nav, L, medidas) {
       if (mal.length) anchas.push(id + ': ' + mal.slice(0, 3).join(', '));
     }
     L.ok(!anchas.length, 'ninguna pestaña se sale a lo ancho ' + nombre, anchas);
+    /* La tabla ancha se desliza en su caja, y eso esconde las columnas del
+       examen y del total. Se exige el aviso con palabras en la que no cabe y
+       que no salga en la que sí cabe (un aviso de más enseña a no leerlo). */
+    const avisos = [];
+    for (const id of await page.evaluate(() => [...document.querySelectorAll('table.tabla-guia')].map(t => t.id))) {
+      await page.evaluate(i => { const t = document.getElementById(i); go(t.closest('.sec').id); t.scrollIntoView({ block: 'center' }); }, id);
+      await page.waitForTimeout(150);
+      const [sobra, avisa, teclado] = await page.evaluate(i => {
+        const c = document.getElementById(i).parentElement, a = c.previousElementSibling;
+        return [c.scrollWidth - c.clientWidth, !!(a && a.classList.contains('tabla-aviso') && a.offsetHeight && /deslice/i.test(a.textContent)), c.tabIndex === 0];
+      }, id);
+      if (sobra > 8 && !avisa) avisos.push(id + ' esconde ' + sobra + ' px y no avisa');
+      if (sobra > 8 && !teclado) avisos.push(id + ' no se alcanza con el teclado');
+      if (sobra <= 8 && avisa) avisos.push(id + ' cabe y aun así avisa');
+      if (id === 'tabla-basica' && m.viewport.width <= 400 && sobra <= 8) avisos.push('la tabla de Básica ya cabe en el teléfono: revise este control');
+    }
+    L.ok(!avisos.length, 'la tabla que no cabe avisa que sigue hacia la derecha, y la que cabe no, ' + nombre, avisos);
     await contexto.close();
   }
 }
@@ -464,6 +482,8 @@ const ENSAYOS = [
   ['el botón de «Abrir la misión» vuelve a medir 35 px', /su botón abre la misión/, '/css/app.css', t => cambia(t, 'display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box;', 'display: inline-block;'), partePortada],
   ['un párrafo de Aprende se sale de la pantalla', /se sale a lo ancho en el teléfono/, CSS, t => t + '\n#s-aprende .card p{white-space:nowrap !important}', (nav, L) => parteAncho(nav, L, [['en el teléfono', TELEFONO]])],
   ['una tabla de puntos deja de deslizarse dentro de su caja', /se sale a lo ancho en el teléfono/, RUTA_MISION, t => cambia(t, /<div style="overflow-x:auto;">(\s*<table class="tabla-guia" id="tabla-basica">)/, '<div>$1'), (nav, L) => parteAncho(nav, L, [['en el teléfono', TELEFONO]])],
+  ['la tabla ancha deja de avisar que sigue hacia la derecha', /avisa que sigue hacia la derecha/, PROPIO, t => cambia(t, "if(sobra&&!tiene)caja.parentNode.insertBefore(ddNodo('p','tabla-aviso',AVISO),caja);", ''), (nav, L) => parteAncho(nav, L, [['en el teléfono', TELEFONO]])],
+  ['el aviso de deslizar sale también en la tabla que cabe', /avisa que sigue hacia la derecha/, PROPIO, t => cambia(t, 'const sobra=caja.scrollWidth>caja.clientWidth+8;', 'const sobra=true;'), (nav, L) => parteAncho(nav, L, [['en la tableta', TABLETA]])],
   ['Recursos enlaza el PDF de la carpeta de fuentes', /no enlaza la carpeta de fuentes/, RUTA_MISION, t => cambia(t, 'id="docente-pendientes">', 'id="docente-pendientes"><li><a href="../../_dev/leyes/acuerdo-0158-se-2025-evaluacion-ponderacion.pdf">Descargar el acuerdo</a></li>'), parteFicha],
   ['Recursos deja de listar las fuentes pendientes', /las fuentes pendientes/, RUTA_MISION, t => cambia(t, '>Fuentes pendientes<', '>Otros datos<'), parteFicha],
   ['la ficha enlaza el PDF de la carpeta de fuentes', /tampoco enlaza la carpeta de fuentes/, FICHA, t => cambia(t, '</body>', '<a href="../_dev/leyes/acuerdo-0158-se-2025-evaluacion-ponderacion.pdf">El acuerdo</a></body>'), parteFicha],

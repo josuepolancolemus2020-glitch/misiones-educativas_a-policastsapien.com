@@ -458,3 +458,36 @@ MotorMisiones.registrarLaboratorio(function(){
   fin('s-aprende',false);
   fin('s-estructura',false);
 });
+
+/* Una tabla ancha se desliza dentro de su caja, y en un teléfono eso
+   esconde las últimas columnas (justo las del examen y el total) sin que
+   nada lo diga. Se avisa con palabras, y solo en la tabla que de verdad no
+   cabe: se mide cuando la caja se ve, porque escondida mide cero. La caja
+   que se desliza también se puede alcanzar con el teclado, para moverla
+   con las flechas. */
+(function(){
+  const AVISO='👉 Deslice la tabla con el dedo: sigue hacia la derecha.';
+  function cajas(){
+    return Array.from(document.querySelectorAll('table.tabla-guia')).map(t=>t.parentElement).filter(Boolean);
+  }
+  function revisa(caja){
+    if(!caja.clientWidth)return; // escondida: no se sabe si cabe
+    const antes=caja.previousElementSibling;
+    const tiene=!!(antes&&antes.classList&&antes.classList.contains('tabla-aviso'));
+    const sobra=caja.scrollWidth>caja.clientWidth+8;
+    if(sobra&&!tiene)caja.parentNode.insertBefore(ddNodo('p','tabla-aviso',AVISO),caja);
+    if(!sobra&&tiene)antes.remove();
+    if(sobra){caja.tabIndex=0;caja.setAttribute('role','region');caja.setAttribute('aria-label','Tabla que se desliza de lado');}
+    else{caja.removeAttribute('tabindex');caja.removeAttribute('role');caja.removeAttribute('aria-label');}
+  }
+  function todas(){cajas().forEach(revisa);}
+  function arranca(){
+    todas();
+    if('IntersectionObserver' in window){
+      const ojo=new IntersectionObserver(vistas=>vistas.forEach(v=>{if(v.isIntersecting)revisa(v.target);}));
+      cajas().forEach(c=>ojo.observe(c));
+    }
+    window.addEventListener('resize',todas);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arranca);else arranca();
+})();

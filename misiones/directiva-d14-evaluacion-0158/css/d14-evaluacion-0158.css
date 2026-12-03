@@ -674,6 +674,9 @@ body.letra-grande .norma{font-size:1rem;}
    poder leer al sol, y lleva su marca (📜) además del color. */
 .fuente-guia{font-size:0.85rem;font-weight:700;color:var(--pri);border-top:1px dashed var(--border);margin-top:0.8rem;padding-top:0.5rem;}
 .cita-guia{margin:0.6rem 0;padding:0.7rem 0.9rem;border-left:4px solid var(--pri);background:var(--pri-gl);border-radius:0 10px 10px 0;font-style:italic;font-size:0.95rem;line-height:1.55;}
-.tabla-guia{width:100%;border-collapse:collapse;font-size:0.88rem;margin:0.5rem 0;min-width:300px;}
+.tabla-guia{width:100%;border-collapse:collapse;font-size:0.88rem;margin:0.5rem 0;}
 .tabla-guia th,.tabla-guia td{border:1px solid var(--border);padding:0.45rem 0.5rem;text-align:left;vertical-align:top;}
 .tabla-guia th{background:var(--pri-gl);font-weight:800;}
+/* El aviso de que la tabla sigue hacia la derecha: lo pone el guion solo
+   en la tabla que no cabe. Con palabras y con su marca, no solo con color. */
+.tabla-aviso{font-size:0.85rem;font-weight:700;color:var(--dark);background:var(--pri-gl);border-radius:8px;padding:0.35rem 0.6rem;margin:0.5rem 0 0.2rem;}
