@@ -77,7 +77,9 @@ def nombre_qr(url):
     # el mismo contenido a I, II y III Ciclo, así que su carpeta no puede
     # llevar el prefijo de un ciclo. Sin esta entrada, el nombre por convenio
     # saldría `qr-mision-basica-el-asombro.png` y no `qr-mision-el-asombro.png`.
-    carpeta = re.sub(r'^(1ciclo|2ciclo|3ciclo|2y3ciclo|mat-2y3ciclo|bach-uni|basica)-', '', carpeta)
+    # `media` es el prefijo de las misiones de Educación Media: es un nivel,
+    # igual que los ciclos, y tampoco va en el nombre del QR.
+    carpeta = re.sub(r'^(1ciclo|2ciclo|3ciclo|2y3ciclo|mat-2y3ciclo|bach-uni|basica|media)-', '', carpeta)
     return IMG / ('qr-mision-' + carpeta + '.png')
 
 

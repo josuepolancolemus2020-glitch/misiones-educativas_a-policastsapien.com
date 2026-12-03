@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Misión Figuras retóricas en la poesía | policastsapien.com</title>
+<meta name="description" content="Misión Figuras retóricas en la poesía: símil, metáfora, personificación, hipérbole, antítesis, anáfora, hipérbaton, epíteto, aliteración y onomatopeya en versos de Darío, Bécquer, Garcilaso, Molina y el Himno Nacional, con un taller para escribir tu propio poema. PolicastSapien.">
+<meta property="og:title" content="Misión Figuras retóricas en la poesía">
+<meta property="og:description" content="Juega, aprende y desbloquea todos los logros. PolicastSapien.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Misiones PolicastSapien">
+<meta property="og:url" content="https://metas.policastsapien.com/misiones/media-figuras-retoricas/figuras-retoricas.html">
+<link rel="stylesheet" href="../../css/vendor/fuentes/fuentes.css">
+<link rel="stylesheet" href="css/figuras-retoricas.css">
+<!-- La barra de secciones, arriba y siempre a la vista. Va DESPUÉS del CSS
+     de la misión a propósito: de ahí saca su color, y así sobrescribe su
+     position:static sin un solo !important. -->
+<link rel="stylesheet" href="../../css/barra-secciones.css">
+<!-- El acierto y el error NO se dicen solo con color: uno de cada doce
+     niños no distingue el rojo del verde. Va DESPUÉS del CSS de la misión,
+     que es lo que le deja pisar sus reglas. -->
+<link rel="stylesheet" href="../../css/senal-no-color.css">
+<link rel="stylesheet" href="../../css/lab-legible.css">
+<!-- Que las actividades se puedan hacer sin el dedo: el foco visible.
+     Va con js/teclado-actividades.js, que pone las paradas de tabulador
+     y hace que Enter y la barra espaciadora sirvan de algo. -->
+<link rel="stylesheet" href="../../css/teclado-actividades.css">
+<!-- La estrella se gana: antes del primer toque del alumno no se marca
+     ninguna sección, generar una prueba no la da y el XP no se vuelve a
+     ganar recargando. VA EN EL <head> a propósito: así envuelve fin()
+     antes de que el arranque de la misión lo llame. -->
+<script src="../../js/estrella-ganada.js"></script>
+</head>
+<body>
+
+<div class="xp-bar" role="status" aria-label="Barra de progreso XP">
+  <a href="../../index.html?view=misiones&filter=español" class="xp-back-btn" title="Regresar a misiones de Español">
+    <svg class="xp-back-arrow" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M12 5l-7 7 7 7"/></svg>
+    <img src="../../img/logo.png" alt="Logo" class="xp-back-logo">
+  </a>
+  <span class="xp-lbl">🎮 XP</span>
+  <div class="xp-track" aria-hidden="true"><div class="xp-fill" id="xpFill"></div></div>
+  <a href="#" class="xp-share-wa" onclick="compartirMision(); return false;" title="Compartir misión por WhatsApp" aria-label="Compartir misión por WhatsApp">
+    <img src="../../img/comparte_whatsapp.webp" alt="WhatsApp" class="xp-share-icon">
+  </a>
+  <span class="xp-pts" id="xpPts">⭐ 0</span>
+  <span class="xp-lvl" id="xpLvl">Aprendiz 🌱</span>
+</div>
+
+<header class="hero" role="banner">
+  <div class="hero-inner">
+    <div class="hero-mascot" aria-hidden="true">🌹</div>
+    <div class="hero-text">
+      <h1>Misión <span>Figuras retóricas en la poesía</span></h1>
+      <p class="sub">¡Descubre cómo un verso dice más de lo que dice, y escribe los tuyos! ✒️</p>
+      <!-- Sin grado ni nivel a propósito (regla de Josué del 2 de diciembre
+           de 2026): qué año la usa se lee en Recursos, en las tarjetas del
+           docente. -->
+      <div class="badge">✍️ Ruta de la Palabra · Etapa 16 de 16 · Español</div>
+    </div>
+  </div>
+</header>
+
+<main class="main" id="main-content">
+
+<!-- ===== APRENDE ===== -->
+<!-- Cada verso con autor está cotejado y anotado en
+     _dev/fuentes-poemas/figuras-retoricas.json (los del Himno, en
+     js/data/himno.js). El que dice «Ejemplo nuestro» se escribió para esta
+     misión. Lo comprueba _dev/verifica-figuras-retoricas.js. -->
+<div class="sec active" id="s-aprende" role="tabpanel">
+  <div class="card ac-amber" data-situacion>
+    <h2>🗣️ «Tu mochila pesa una tonelada»</h2>
+    <p>En el recreo, Génesis le dice a su amigo: «Te lo he dicho mil veces: esa mochila pesa una tonelada y caminas como tortuga».
+    (La escena es inventada.)</p>
+    <div class="tip"><span class="ti">❓</span><div>Nadie se lo dijo mil veces, ninguna mochila pesa una tonelada y su amigo no es una tortuga.
+    Y, sin embargo, se entiende todo. En esa sola frase hay tres <strong>figuras retóricas</strong>. No son solo cosa de poetas: las usas todos los días.
+    Los poetas las usan a propósito, y en esta misión vas a aprender a reconocerlas en sus versos y a escribir las tuyas.</div></div>
+    <p style="font-size:0.85rem;color:var(--gray);">Los versos que llevan autor son de poetas cuya obra ya es de dominio público. Los que dicen «Ejemplo nuestro» se escribieron para esta misión.</p>
+  </div>
+
+  <div class="card ac-teal">
+    <h2>🌹 ¿Qué es una figura retórica?</h2>
+    <p>Una <strong>figura retórica</strong> es una manera de usar las palabras que <strong>se aparta de la forma más directa</strong> de decir algo, para darle fuerza o belleza.</p>
+    <div class="dos-voces">
+      <div class="dv-a"><span class="dv-t">📘 Sentido literal</span>Lo que las palabras dicen <strong>al pie de la letra</strong>. «El hielo está frío».</div>
+      <div class="dv-b"><span class="dv-t">🌹 Sentido figurado</span>Lo que las palabras <strong>dan a entender</strong>. «La noticia me dejó helado»: me sorprendió mucho.</div>
+    </div>
+    <p>En el habla de todos los días hay muchas: «tiene un corazón de piedra» (no se conmueve con nada), «anda en las nubes» (está distraído),
+    «me muero de sueño» (necesito dormir ya).</p>
+    <p>Para estudiarlas, aquí las ordenamos en tres grupos:</p>
+    <div class="type-grid">
+      <div class="type-chip tc-purple"><div class="t-art">💭 De sentido</div><div class="t-info">Símil, metáfora, personificación, hipérbole, antítesis, ironía y pregunta retórica</div></div>
+      <div class="type-chip tc-teal"><div class="t-art">🧱 De construcción</div><div class="t-info">Anáfora, hipérbaton y epíteto</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">🎶 De sonido</div><div class="t-info">Aliteración y onomatopeya</div></div>
+    </div>
+    <p style="font-size:0.85rem;color:var(--gray);">Los libros las agrupan de varias maneras. Lo que importa es reconocerlas y entender qué dan a entender.</p>
+  </div>
+
+  <div class="card ac-gold">
+    <h2>🔗 Símil y metáfora</h2>
+    <div class="vs-grid">
+      <div class="vs-box vs-a">
+        <h4>🔗 Símil o comparación</h4>
+        <p>Relaciona dos cosas que se parecen con una <strong>palabra de enlace</strong>: «como», «cual», «igual que», «parece».</p>
+      </div>
+      <div class="vs-box vs-b">
+        <h4>✨ Metáfora</h4>
+        <p>Llama a una cosa <strong>con el nombre de otra</strong> a la que se parece, <strong>sin palabra de enlace</strong>.</p>
+      </div>
+    </div>
+    <div class="verso">
+      <span class="v-l">El mar como un vasto cristal azogado</span>
+      <span class="v-autor">Rubén Darío, «Sinfonía en gris mayor»</span>
+      <span class="v-nota">🔗 Símil: el mar se parece a un cristal, y el poeta lo dice con «como».</span>
+    </div>
+    <div class="verso">
+      <span class="v-l">porque la vieja luna</span>
+      <span class="v-l">como un mágico espejo entre las olas brilla</span>
+      <span class="v-autor">Juan Ramón Molina, «Pesca de sirenas»</span>
+      <span class="v-nota">🔗 Símil de un poeta hondureño: la luna brilla «como un mágico espejo».</span>
+    </div>
+    <div class="verso">
+      <span class="v-l">como un ave de negro plumaje,</span>
+      <span class="v-l">la colonia fugaz se perdió.</span>
+      <span class="v-autor">Himno Nacional de Honduras, letra de Augusto C. Coello</span>
+      <span class="v-nota">🔗 Símil: la colonia se va como un pájaro negro que se pierde de vista.</span>
+    </div>
+    <div class="verso">
+      <span class="v-l">Tu bandera es un lampo de cielo</span>
+      <span class="v-autor">Himno Nacional de Honduras, letra de Augusto C. Coello</span>
+      <span class="v-nota">✨ Metáfora: un lampo es un resplandor. El verso no dice «es como»: dice que la bandera ES un resplandor del cielo.</span>
+    </div>
+    <div class="verso">
+      <span class="v-l">Los suspiros se escapan de su boca de fresa,</span>
+      <span class="v-autor">Rubén Darío, «Sonatina»</span>
+      <span class="v-nota">✨ Metáfora: «boca de fresa». La boca de la princesa es roja y delicada, pero el poeta no escribe «como una fresa».</span>
+    </div>
+    <div class="tip"><span class="ti">💡</span><div>Quita la palabra de enlace y el símil se vuelve metáfora: de «Tu abuela es fuerte como un roble» a «Tu abuela es un roble».
+    Y no hacen falta palabras difíciles ni antiguas: una buena metáfora se escribe con <strong>palabras de todos los días</strong>.</div></div>
+    <p style="font-size:0.85rem;color:var(--gray);">Los versos del Himno y su vocabulario están en la misión
+    <a href="../2y3ciclo-himno-nacional/himno-nacional.html">El Himno Nacional de Honduras</a>.</p>
+  </div>
+
+  <div class="card ac-jade">
+    <h2>🧍 Personificación</h2>
+    <p>La <strong>personificación</strong>, que también se llama <strong>prosopopeya</strong>, presenta cosas, animales o ideas que
+    <strong>actúan o sienten como personas</strong>.</p>
+    <div class="verso">
+      <span class="v-l">y en un vaso olvidada se desmaya una flor.</span>
+      <span class="v-autor">Rubén Darío, «Sonatina»</span>
+      <span class="v-nota">La flor «se desmaya», como una persona triste.</span>
+    </div>
+    <div class="verso">
+      <span class="v-l">Y están tristes las flores por la flor de la corte;</span>
+      <span class="v-autor">Rubén Darío, «Sonatina»</span>
+      <span class="v-nota">Las flores sienten, igual que la gente del palacio.</span>
+    </div>
+    <div class="verso">
+      <span class="v-l">La lluvia toca la ventana y pide permiso para entrar.</span>
+      <span class="v-autor">Ejemplo nuestro</span>
+      <span class="v-nota">La lluvia toca y pide permiso: dos acciones de persona.</span>
+    </div>
+  </div>
+
+  <div class="card ac-amber">
+    <h2>🎈 Hipérbole</h2>
+    <p>La <strong>hipérbole</strong> <strong>exagera a propósito</strong>, agrandando o achicando, para dar fuerza a lo que se dice.
+    No es una mentira: nadie la toma al pie de la letra.</p>
+    <div class="verso">
+      <span class="v-l">Érase un hombre a una nariz pegado,</span>
+      <span class="v-autor">Francisco de Quevedo, «A una nariz»</span>
+      <span class="v-nota">No dice que el hombre tenía la nariz grande: dice que el hombre iba pegado a su nariz.</span>
+    </div>
+    <div class="verso">
+      <span class="v-l">Por una mirada, un mundo;</span>
+      <span class="v-l">por una sonrisa, un cielo;</span>
+      <span class="v-l">por un beso... ¡yo no sé</span>
+      <span class="v-l">qué te diera por un beso!</span>
+      <span class="v-autor">Gustavo Adolfo Bécquer, Rima XXIII</span>
+      <span class="v-nota">Nadie puede regalar un mundo ni un cielo: el poeta exagera para decir cuánto quiere.</span>
+    </div>
+    <div class="dos-voces">
+      <div class="dv-a"><span class="dv-t">⬆️ Agranda</span>«Me muero de sueño», «te llamé mil veces», «tardó un siglo en llegar».</div>
+      <div class="dv-b"><span class="dv-t">⬇️ Achica</span>«Es más pequeño que una hormiga», «no tengo ni un centavo», «vive a dos pasos de aquí».</div>
+    </div>
+  </div>
+
+  <div class="card ac-purple">
+    <h2>⚖️ Antítesis</h2>
+    <p>La <strong>antítesis</strong> pone juntas dos palabras o ideas <strong>opuestas</strong>, para que cada una resalte a la otra.</p>
+    <div class="verso">
+      <span class="v-l">Juventud, divino tesoro,</span>
+      <span class="v-l">¡ya te vas para no volver!</span>
+      <span class="v-l">Cuando quiero llorar, no lloro...</span>
+      <span class="v-l">y a veces lloro sin querer...</span>
+      <span class="v-autor">Rubén Darío, «Canción de otoño en primavera»</span>
+      <span class="v-nota">Querer llorar y no poder; llorar sin querer. Las dos ideas chocan, y de ese choque sale la tristeza del poema.</span>
+    </div>
+    <p>En la Rima LIII, Gustavo Adolfo Bécquer arma todo el poema sobre dos ideas opuestas: lo que volverá («Volverán las oscuras golondrinas»)
+    y lo que no («esas... ¡no volverán!»).</p>
+    <div class="verso">
+      <span class="v-l">Tanto ruido en la calle</span>
+      <span class="v-l">y tanto silencio en mi casa.</span>
+      <span class="v-autor">Ejemplo nuestro</span>
+      <span class="v-nota">Ruido y silencio, calle y casa.</span>
+    </div>
+  </div>
+
+  <div class="card ac-teal">
+    <h2>🙃 Ironía y pregunta retórica</h2>
+    <p>Son las dos que más usas al conversar.</p>
+    <div class="vs-grid">
+      <div class="vs-box vs-a">
+        <h4>🙃 Ironía</h4>
+        <p>Da a entender <strong>lo contrario de lo que dice</strong>. La delatan el tono de voz y la situación.</p>
+      </div>
+      <div class="vs-box vs-b">
+        <h4>❓ Pregunta retórica</h4>
+        <p>Pregunta que <strong>no espera respuesta</strong>: se hace para afirmar algo con más fuerza o para hacer pensar.</p>
+      </div>
+    </div>
+    <div class="dos-voces">
+      <div class="dv-a"><span class="dv-t">🙃 «¡Qué puntual!»</span>Dicho a quien llega una hora tarde, quiere decir «llegaste tarde». (Ejemplo nuestro.)</div>
+      <div class="dv-b"><span class="dv-t">❓ «¿Cuántas veces te lo tengo que decir?»</span>No pide un número: quiere decir «ya te lo dije muchas veces». (Ejemplo nuestro.)</div>
+    </div>
+    <div class="verso">
+      <span class="v-l">¿Qué es poesía? ¿Y tú me lo preguntas?</span>
+      <span class="v-l">Poesía... eres tú.</span>
+      <span class="v-autor">Gustavo Adolfo Bécquer, Rima XXI</span>
+      <span class="v-nota">«¿Y tú me lo preguntas?» no espera respuesta: da a entender que ella debería saberlo mejor que nadie.</span>
+    </div>
+    <div class="tip"><span class="ti">⚠️</span><div>La ironía por escrito es arriesgada: sin el tono de voz, alguien puede leerla <strong>al pie de la letra</strong>.
+    Antes de mandarla en un mensaje, piénsalo dos veces.</div></div>
+  </div>
+
+  <button class="next-sec-btn" aria-label="Ir a la siguiente sección" onclick="go('s-estructura')">
+    <span class="nsb-icon">🎶</span>
+    <span class="nsb-arrow">→</span>
+  </button>
+</div>
+
+<!-- ===== SONIDO Y ORDEN ===== -->
+<div class="sec" id="s-estructura" role="tabpanel">
+  <div class="card ac-teal">
+    <h2>🔁 Anáfora</h2>
+    <p>La <strong>anáfora</strong> repite una o varias palabras <strong>al comienzo</strong> de versos o frases seguidas.
+    Insiste en una idea y le da ritmo al poema.</p>
+    <div class="verso">
+      <span class="v-l">que ha perdido la risa, que ha perdido el color.</span>
+      <span class="v-autor">Rubén Darío, «Sonatina»</span>
+      <span class="v-nota">Repite «que ha perdido» al comienzo de cada mitad del verso.</span>
+    </div>
+    <div class="verso">
+      <span class="v-l">Por ti el silencio de la selva umbrosa,</span>
+      <span class="v-l">por ti la esquividad y apartamiento</span>
+      <span class="v-l">del solitario monte me agradaba;</span>
+      <span class="v-l">por ti la verde hierba, el fresco viento,</span>
+      <span class="v-autor">Garcilaso de la Vega, Égloga I</span>
+      <span class="v-nota">Tres veces «por ti»: todo lo que al pastor le gustaba, le gustaba por ella.</span>
+    </div>
+    <p>En la Rima LIII, Gustavo Adolfo Bécquer empieza tres estrofas con la misma palabra: «Volverán».</p>
+  </div>
+
+  <div class="card ac-gold">
+    <h2>🔀 Hipérbaton</h2>
+    <p>El <strong>hipérbaton</strong> <strong>cambia el orden habitual</strong> de las palabras de la oración (sujeto, verbo y complementos).
+    Las palabras son las mismas y dicen lo mismo, pero el verso suena distinto y resalta otra cosa.</p>
+    <div class="verso">
+      <span class="v-l">Volverán las oscuras golondrinas</span>
+      <span class="v-l">en tu balcón sus nidos a colgar,</span>
+      <span class="v-autor">Gustavo Adolfo Bécquer, Rima LIII</span>
+      <span class="v-nota">➡️ En el orden habitual: «Las oscuras golondrinas volverán a colgar sus nidos en tu balcón».</span>
+    </div>
+    <div class="verso">
+      <span class="v-l">Del salón en el ángulo oscuro,</span>
+      <span class="v-l">de su dueño tal vez olvidada,</span>
+      <span class="v-l">silenciosa y cubierta de polvo</span>
+      <span class="v-l">veíase el arpa.</span>
+      <span class="v-autor">Gustavo Adolfo Bécquer, Rima VII</span>
+      <span class="v-nota">➡️ En el orden habitual: «El arpa se veía en el ángulo oscuro del salón, silenciosa y cubierta de polvo, tal vez olvidada de su dueño». El poeta deja el arpa para el final.</span>
+    </div>
+    <div class="verso">
+      <span class="v-l">India virgen y hermosa dormías</span>
+      <span class="v-l">de tus mares al canto sonoro,</span>
+      <span class="v-autor">Himno Nacional de Honduras, letra de Augusto C. Coello</span>
+      <span class="v-nota">➡️ En el orden habitual: «dormías al canto sonoro de tus mares».</span>
+    </div>
+    <div class="tip"><span class="ti">💡</span><div>Para entender un verso difícil, búscale <strong>el verbo y el sujeto</strong> y escríbelo en el orden habitual.</div></div>
+  </div>
+
+  <div class="card ac-jade">
+    <h2>🎨 Epíteto</h2>
+    <p>El <strong>epíteto</strong> es un adjetivo que <strong>resalta una cualidad que el sustantivo ya tiene</strong>.
+    No agrega un dato: lo subraya. Suele ir delante del sustantivo.</p>
+    <div class="verso">
+      <span class="v-l">por ti la verde hierba, el fresco viento,</span>
+      <span class="v-l">el blanco lirio y colorada rosa</span>
+      <span class="v-autor">Garcilaso de la Vega, Égloga I</span>
+      <span class="v-nota">La hierba ya es verde y el lirio ya es blanco: los adjetivos pintan lo que ya se sabía.</span>
+    </div>
+    <div class="dos-voces">
+      <div class="dv-a"><span class="dv-t">🎨 Es epíteto</span>«La blanca nieve», «el frío hielo», «la oscura noche». (Ejemplos nuestros.)</div>
+      <div class="dv-b"><span class="dv-t">📋 No es epíteto</span>«La camisa rota»: no todas las camisas están rotas. Aquí el adjetivo sí da un dato nuevo.</div>
+    </div>
+  </div>
+
+  <div class="card ac-amber">
+    <h2>🎶 Aliteración</h2>
+    <p>La <strong>aliteración</strong> repite <strong>un mismo sonido</strong> en palabras cercanas, para que el verso suene de cierta manera.
+    Se nota mejor al leer en voz alta.</p>
+    <div class="verso">
+      <span class="v-l">bajo el ala aleve del leve abanico!</span>
+      <span class="v-autor">Rubén Darío, «Era un aire suave»</span>
+      <span class="v-nota">Léelo en voz alta: hay un sonido suave que se repite, como el ir y venir de un abanico.</span>
+    </div>
+    <div class="verso">
+      <span class="v-l">En el silencio sólo se escuchaba</span>
+      <span class="v-l">un susurro de abejas que sonaba.</span>
+      <span class="v-autor">Garcilaso de la Vega, Égloga III</span>
+      <span class="v-nota">El sonido repetido hace oír el zumbido.</span>
+    </div>
+    <div class="verso">
+      <span class="v-l">¡Ya viene el cortejo! Ya se oyen los claros clarines.</span>
+      <span class="v-autor">Rubén Darío, «Marcha triunfal»</span>
+      <span class="v-nota">«Claros clarines»: las dos palabras empiezan igual, y suenan a trompeta.</span>
+    </div>
+  </div>
+
+  <div class="card ac-purple">
+    <h2>🔔 Onomatopeya</h2>
+    <p>La <strong>onomatopeya</strong> es una <strong>palabra que imita un sonido</strong>.</p>
+    <div class="type-grid">
+      <div class="type-chip tc-teal"><div class="t-art">Tictac</div><div class="t-info">el reloj</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">Quiquiriquí</div><div class="t-info">el gallo</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">Guau y miau</div><div class="t-info">el perro y el gato</div></div>
+      <div class="type-chip tc-amber"><div class="t-art">Toc, toc</div><div class="t-info">golpes en una puerta</div></div>
+      <div class="type-chip tc-purple"><div class="t-art">Achís</div><div class="t-info">un estornudo</div></div>
+      <div class="type-chip tc-blue"><div class="t-art">Din, don</div><div class="t-info">una campana</div></div>
+      <div class="type-chip tc-teal"><div class="t-art">Zas y pum</div><div class="t-info">un golpe</div></div>
+    </div>
+    <div class="verso">
+      <span class="v-l">¡Aserrín!</span>
+      <span class="v-l">¡Aserrán!</span>
+      <span class="v-l">Los maderos de San Juan,</span>
+      <span class="v-autor">José Asunción Silva, «Los maderos de San Juan»</span>
+      <span class="v-nota">«Aserrín, aserrán» suena al serrucho que va y viene.</span>
+    </div>
+    <div class="tip"><span class="ti">💡</span><div>No las confundas: la onomatopeya es <strong>una palabra</strong> que imita un sonido; la aliteración es <strong>un sonido repetido</strong> en varias palabras.</div></div>
+  </div>
+
+  <div class="card ac-teal">
+    <h2>🔎 Un poema, muchas figuras</h2>
+    <p>Un mismo verso puede tener más de una figura a la vez. Mira cómo empieza «Sonatina», de Rubén Darío:</p>
+    <div class="verso">
+      <span class="v-l">La princesa está triste... ¿qué tendrá la princesa?</span>
+      <span class="v-l">Los suspiros se escapan de su boca de fresa,</span>
+      <span class="v-l">que ha perdido la risa, que ha perdido el color.</span>
+      <span class="v-autor">Rubén Darío, «Sonatina»</span>
+    </div>
+    <div class="type-grid">
+      <div class="type-chip tc-gold"><div class="t-art">✨ Metáfora</div><div class="t-info">«boca de fresa»</div></div>
+      <div class="type-chip tc-teal"><div class="t-art">🔁 Anáfora</div><div class="t-info">«que ha perdido..., que ha perdido...»</div></div>
+      <div class="type-chip tc-amber"><div class="t-art">🎶 Aliteración</div><div class="t-info">la s del segundo verso, que suena a suspiro</div></div>
+    </div>
+    <p>Para analizar una figura, hazte tres preguntas:</p>
+    <div class="type-grid">
+      <div class="type-chip tc-teal"><div class="t-art">1. ¿Qué dice?</div><div class="t-info">Lo que las palabras dicen al pie de la letra</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">2. ¿Qué da a entender?</div><div class="t-info">Lo que el poeta quiere que veas o sientas</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">3. ¿Dónde se nota?</div><div class="t-info">Las palabras exactas donde está la figura</div></div>
+    </div>
+    <div class="tip"><span class="ti">🎤</span><div>Un poema se escribió para oírse. <strong>Declamar</strong> es decir un poema en voz alta, con entonación y sentimiento:
+    así se aprecian sus sonidos y sus pausas.</div></div>
+  </div>
+
+  <button class="next-sec-btn" aria-label="Ir a la siguiente sección" onclick="go('s-lab')">
+    <span class="nsb-icon">🧪</span>
+    <span class="nsb-arrow">→</span>
+  </button>
+</div>
+
+<!-- ===== LAB ===== -->
+<div class="sec" id="s-lab" role="tabpanel">
+  <div class="card ac-jade">
+    <h2>🧪 Laboratorio: caza la figura</h2>
+    <p style="margin-bottom:0.8rem;">Elige unos versos, marca todas las figuras que creas que tienen y comprueba.
+    Un verso puede tener varias. Aquí no hay puntos que ganar ni que perder: es para afinar el ojo y el oído.</p>
+    <div class="tv-paso">
+      <div class="tv-paso-t">📜 Elige unos versos</div>
+      <div class="tv-ops" id="tv-versos" role="group" aria-label="Versos para analizar"></div>
+    </div>
+    <div class="lab-stage" style="margin-top:1rem;">
+      <div id="lab-display" class="lab-display-box" role="status" aria-live="polite"></div>
+    </div>
+    <div class="tv-paso">
+      <div class="tv-paso-t">🏷️ ¿Qué figuras tiene? Marca las que veas</div>
+      <div class="tv-ops" id="tv-figuras" role="group" aria-label="Figuras retóricas"></div>
+    </div>
+    <div style="display:flex;gap:0.6rem;flex-wrap:wrap;justify-content:center;margin-top:0.9rem;">
+      <button class="lab-btn" style="min-height:44px;" onclick="tvComprueba()">✔ Comprobar</button>
+      <button class="lab-btn" style="min-height:44px;" onclick="tvLimpia()">🔄 Quitar mis marcas</button>
+    </div>
+    <div id="tv-resultado" role="status" aria-live="polite"></div>
+  </div>
+
+  <div class="card ac-gold">
+    <h2>🧩 Arma tu verso</h2>
+    <p style="margin-bottom:0.6rem;">Ahora al revés: elige un tema y una figura, y arma el verso con las piezas.
+    Cambia la figura sin cambiar el tema y mira cómo cambia el verso.</p>
+    <div class="tv-paso">
+      <div class="tv-paso-t">🌄 Elige un tema</div>
+      <div class="tv-ops" id="tv-temas" role="group" aria-label="Temas"></div>
+    </div>
+    <div class="tv-paso">
+      <div class="tv-paso-t">🏷️ Elige una figura</div>
+      <div class="tv-ops" id="tv-moldes" role="group" aria-label="Figuras para armar"></div>
+    </div>
+    <div class="tv-paso" id="tv-piezas"></div>
+    <div class="lab-stage" style="margin-top:1rem;">
+      <div id="tv-armado" class="lab-display-box" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div class="card ac-purple">
+    <h2>✒️ Tu poema</h2>
+    <p>Ahora escribe el tuyo: <strong>al menos cuatro versos</strong>, sobre algo que conozcas de verdad (tu barrio, tu familia, el camino a clases), con <strong>tres figuras distintas</strong>.</p>
+    <label for="tv-poema" class="tv-paso-t" style="display:block;margin-top:0.6rem;">Escribe aquí, un verso en cada renglón</label>
+    <textarea id="tv-poema" class="tv-poema" rows="7" autocomplete="off" spellcheck="true"></textarea>
+    <p style="font-size:0.85rem;color:var(--gray);margin-top:0.4rem;">Lo que escribas aquí no se guarda ni se envía a ningún lado: si te gusta, <strong>cópialo en tu cuaderno</strong>.</p>
+    <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:0.6rem;">
+      <button class="lab-btn" style="min-height:44px;" onclick="tvRevisa()">🔎 Revisar mi poema</button>
+    </div>
+    <div id="tv-revision" role="status" aria-live="polite"></div>
+    <div class="tv-paso">
+      <div class="tv-paso-t">📝 Lo que revisas tú</div>
+      <ul class="tv-lista" id="tv-lista"></ul>
+    </div>
+  </div>
+
+  <button class="next-sec-btn" aria-label="Ir a la siguiente sección" onclick="go('s-flash')">
+    <span class="nsb-icon">🃏</span>
+    <span class="nsb-arrow">→</span>
+  </button>
+</div>
+
+<!-- ===== FLASHCARDS ===== -->
+<div class="sec" id="s-flash" role="tabpanel">
+  <div class="card ac-teal">
+    <h2>🃏 Tarjetas: toca para voltear</h2>
+    <div class="fc-wrap">
+      <div class="fc-inner" id="fcInner" onclick="flipCard()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();flipCard();}" tabindex="0" role="button" aria-label="Tarjeta de estudio. Presiona Enter para voltear">
+        <div class="fc-front"><div class="fw" id="fcW"></div><div class="fhint">🃏 Toca · Enter para voltear</div></div>
+        <div class="fc-back"><div class="fca" id="fcA"></div></div>
+      </div>
+    </div>
+    <div class="fc-nav">
+      <button class="btn btn-d" onclick="prevFC()">◀ Anterior</button>
+      <span class="fc-ctr" id="fcCtr" aria-live="polite">1 / 14</span>
+      <button class="btn btn-pri" onclick="nextFC()">Siguiente ▶</button>
+    </div>
+    <div id="fbFlash" class="fb" role="alert"></div>
+  </div>
+  <button class="next-sec-btn" aria-label="Ir a la siguiente sección" onclick="go('s-quiz')">
+    <span class="nsb-icon">🧠</span>
+    <span class="nsb-arrow">→</span>
+  </button>
+</div>
+
+<!-- ===== QUIZ ===== -->
+<div class="sec" id="s-quiz" role="tabpanel">
+  <div class="card ac-gold">
+    <h2>🧠 Quiz de Comprensión</h2>
+    <p class="qz-prog" id="qzProg" aria-live="polite">Pregunta 1 de 9</p>
+    <div class="qz-q" id="qzQ" role="heading" aria-level="3"></div>
+    <div class="qz-opts" id="qzOpts" role="group" aria-label="Opciones"></div>
+    <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+      <button class="btn btn-g" onclick="checkQz()">✔ Verificar</button><button class="btn btn-pri" onclick="nextQz()">▶ Siguiente</button>
+      <button class="btn btn-d" onclick="resetQz()">🔄 Reiniciar Quiz</button>
+    </div>
+    <div id="fbQz" class="fb" role="alert"></div>
+  </div>
+  <button class="next-sec-btn" aria-label="Ir a la siguiente sección" onclick="go('s-clasifica')">
+    <span class="nsb-icon">🗂️</span>
+    <span class="nsb-arrow">→</span>
+  </button>
+</div>
+
+<!-- ===== CLASIFICA ===== -->
+<div class="sec" id="s-clasifica" role="tabpanel">
+  <div class="card ac-jade">
+    <h2>🗂️ Clasifica: ¿de qué lado va?</h2>
+    <p style="font-size:0.88rem;margin-bottom:0.5rem;">Selecciona una frase del banco y toca la columna donde va.</p>
+    <p style="font-size:0.82rem;color:var(--pri);font-weight:600;margin-bottom:1rem;">💡 Consejo: usa el botón «Variar grupo» varias veces. Practicar con otras parejas de figuras te ayuda a no confundirlas.</p>
+    <div class="word-bank" id="clsBank" role="list"></div>
+    <div class="drop-cols">
+      <div class="drop-col" id="col-left" role="list" aria-label="Columna izquierda"><h4 id="col-left-head">Columna A</h4><div id="items-left"></div></div>
+      <div class="drop-col" id="col-right" role="list" aria-label="Columna derecha"><h4 id="col-right-head">Columna B</h4><div id="items-right"></div></div>
+    </div>
+    <div style="margin-top:0.8rem;display:flex;gap:0.6rem;flex-wrap:wrap;">
+      <button class="btn btn-g" onclick="checkClass()">✔ Verificar</button>
+      <button class="btn btn-pri" onclick="nextClassGroup()">🔄 Variar grupo</button>
+      <button class="btn btn-d" onclick="resetClass()">🔄 Reiniciar</button>
+    </div>
+    <div id="fbCls" class="fb" role="alert"></div>
+  </div>
+  <button class="next-sec-btn" aria-label="Ir a la siguiente sección" onclick="go('s-identifica')">
+    <span class="nsb-icon">🔍</span>
+    <span class="nsb-arrow">→</span>
+  </button>
+</div>
+
+<!-- ===== IDENTIFICA ===== -->
+<div class="sec" id="s-identifica" role="tabpanel">
+  <div class="card ac-purple">
+    <h2>🔍 Identifica: ¿en qué palabra está la figura?</h2>
+    <p class="id-prog" id="idProg" aria-live="polite">Oración 1 de 8</p>
+    <p style="font-size:0.85rem;margin-bottom:0.8rem;">Toca en la frase la palabra que se te pide:</p>
+    <div class="id-sent" id="idSent" role="group"></div>
+    <div class="id-info" id="idInfo" role="status" aria-live="polite" style="font-size:0.82rem;color:var(--gray);font-style:italic;margin-top:0.4rem;"></div>
+    <div style="margin-top:0.8rem;display:flex;gap:0.6rem;flex-wrap:wrap;">
+      <button class="btn btn-pri" onclick="nextId()">▶ Siguiente</button>
+      <button class="btn btn-d" onclick="resetId()">🔄 Reiniciar</button>
+    </div>
+    <div id="fbId" class="fb" role="alert"></div>
+  </div>
+  <button class="next-sec-btn" aria-label="Ir a la siguiente sección" onclick="go('s-completa')">
+    <span class="nsb-icon">✏️</span>
+    <span class="nsb-arrow">→</span>
+  </button>
+</div>
+
+<!-- ===== COMPLETA ===== -->
+<div class="sec" id="s-completa" role="tabpanel">
+  <div class="card ac-amber">
+    <h2>✏️ Completa el verso con la figura que se pide</h2>
+    <p style="font-family:'Fredoka',sans-serif;font-size:0.82rem;color:var(--gray);margin-bottom:0.6rem;" id="cmpProg" aria-live="polite">Oración 1 de 8</p>
+    <div class="cmp-sent" id="cmpSent"></div>
+    <div class="cmp-opts" id="cmpOpts" role="group"></div>
+    <button class="btn btn-g" onclick="checkCmp()">✔ Verificar</button><button class="btn btn-pri" onclick="nextCmp()">▶ Siguiente</button>
+    <div id="fbCmp" class="fb" role="alert"></div>
+  </div>
+  <button class="next-sec-btn" aria-label="Ir a la siguiente sección" onclick="go('s-widgets')">
+    <span class="nsb-icon">🧩</span>
+    <span class="nsb-arrow">→</span>
+  </button>
+</div>
+
+<!-- ===== WIDGETS ===== -->
+<!-- Los cuatro widgets llevan los ids por lo que hacen (describe, empareja,
+     situacion): son los que el motor busca primero. Sus datos, en
+     js/contenido.js, se llaman igual: ordenaData, describeData,
+     emparejaData y situacionData. -->
+<div class="sec" id="s-widgets" role="tabpanel">
+
+  <div class="card ac-teal">
+    <h2>🔀 Ponlo en orden</h2>
+    <p style="font-size:0.85rem;margin-bottom:0.8rem;">Usa las flechas <strong>▲ ▼</strong> para ordenar. En los versos, deshaz el hipérbaton: pon las piezas en el orden habitual de la oración.</p>
+    <div class="sort-list" id="routeList"></div>
+    <div style="display:flex;gap:0.6rem;margin-top:0.8rem;flex-wrap:wrap;">
+      <button class="btn btn-g" onclick="checkRoute()">✅ Verificar orden</button>
+      <button class="btn btn-pri" onclick="nextRoute()">🔄 Nueva secuencia</button>
+    </div>
+    <div id="fbRoute" class="fb" role="alert"></div>
+  </div>
+
+  <div class="card ac-gold">
+    <h2>🌹 ¿Qué figura es?</h2>
+    <p class="id-prog" id="describeProg" aria-live="polite">Verso 1 de 8</p>
+    <p style="font-size:0.85rem;margin-bottom:0.6rem;">Lee el verso y elige la figura retórica que tiene:</p>
+    <div class="neuron-desc" id="describeDesc">Cargando...</div>
+    <div class="cmp-opts" id="describeOpts" role="group" style="margin-top:0.8rem;"></div>
+    <div id="fbDescribe" class="fb" role="alert"></div>
+    <div style="margin-top:0.8rem;display:flex;gap:0.6rem;flex-wrap:wrap;">
+      <button class="btn btn-pri" onclick="nextDescribe()">▶ Siguiente</button>
+      <button class="btn btn-d" onclick="resetDescribe()">🔄 Reiniciar</button>
+    </div>
+  </div>
+
+  <div class="card ac-jade">
+    <h2>💬 ¿Qué quiere decir?</h2>
+    <p class="id-prog" id="emparejaProg" aria-live="polite">1 de 5</p>
+    <p style="font-size:0.85rem;margin-bottom:0.6rem;">Estas se oyen todos los días. Lee la frase y elige lo que de verdad da a entender:</p>
+    <div class="neuro-trans-display" id="emparejaTerm">Cargando...</div>
+    <div class="qz-opts" id="emparejaOpts" role="group" style="margin-top:0.8rem;"></div>
+    <div id="fbEmpareja" class="fb" role="alert"></div>
+    <div style="margin-top:0.8rem;">
+      <button class="btn btn-d" onclick="resetEmpareja()">🔄 Reiniciar</button>
+    </div>
+  </div>
+
+  <div class="card ac-purple">
+    <h2>✒️ ¿Qué figura te sirve?</h2>
+    <p class="id-prog" id="situacionProg" aria-live="polite">1 de 6</p>
+    <p style="font-size:0.85rem;margin-bottom:0.6rem;">Ahora decides tú, como quien escribe. Lee lo que quieres lograr y elige la figura:</p>
+    <div class="neuro-trans-display" id="situacionTerm">Cargando...</div>
+    <div class="qz-opts" id="situacionOpts" role="group" style="margin-top:0.8rem;"></div>
+    <div id="fbSituacion" class="fb" role="alert"></div>
+    <div style="margin-top:0.8rem;">
+      <button class="btn btn-d" onclick="resetSituacion()">🔄 Reiniciar</button>
+    </div>
+  </div>
+
+  <button class="next-sec-btn" aria-label="Ir a la siguiente sección" onclick="go('s-reto')">
+    <span class="nsb-icon">🏆</span>
+    <span class="nsb-arrow">→</span>
+  </button>
+</div>
+
+<!-- ===== RETO ===== -->
+<div class="sec" id="s-reto" role="tabpanel">
+  <div class="card ac-teal">
+    <h2>🏆 Reto Final: ¡30 segundos!</h2>
+    <p style="font-size:0.88rem;margin-bottom:0.8rem;">Decide rápido de qué lado va cada frase.</p>
+    <p style="font-size:0.82rem;color:var(--pri);font-weight:600;margin-bottom:1rem;">💡 Consejo: al terminar, usa «Variar pareja» para jugar con otras figuras.</p>
+    <div class="game" aria-live="polite">
+      <div class="reto-timer" id="retoTimer">⏱ 30</div>
+      <div class="reto-word" id="retoWord" aria-live="assertive">¡Prepárate!</div>
+      <div class="reto-btns">
+        <button class="btn btn-pri" onclick="">🔗 Símil</button>
+        <button class="btn btn-sec" onclick="">✨ Metáfora</button>
+      </div>
+      <div class="reto-score" id="retoScore" aria-live="polite">✅ 0 correctas | ❌ 0 errores</div>
+    </div>
+    <div style="margin-top:1rem;display:flex;gap:0.6rem;justify-content:center;flex-wrap:wrap;">
+      <button class="btn btn-pri" onclick="startReto()">🚀 ¡Iniciar!</button>
+      <button class="btn btn-g" onclick="nextRetoPair()">🔄 Variar pareja</button>
+      <button class="btn btn-d" onclick="resetReto()">🔄 Reiniciar</button>
+    </div>
+    <div id="fbReto" class="fb" role="alert"></div>
+  </div>
+  <button class="next-sec-btn" aria-label="Ir a la siguiente sección" onclick="go('s-sopa')">
+    <span class="nsb-icon">🤍</span>
+    <span class="nsb-arrow">→</span>
+  </button>
+</div>
+
+<!-- ===== SOPA ===== -->
+<div class="sec" id="s-sopa" role="tabpanel">
+  <div class="card ac-teal">
+    <h2>🤍 Sopa de Letras</h2>
+    <div class="sopa-words" id="sopaWords"></div>
+    <p class="sopa-hint" id="sopaHint">👆 Toca la primera letra y luego la última (o desliza el dedo sobre la palabra)</p>
+    <div class="sopa-container">
+      <div class="sopa-grid" id="sopaGrid"></div>
+    </div>
+    <div style="margin-top:1rem;display:flex;gap:0.6rem;justify-content:center;flex-wrap:wrap;">
+      <button class="btn btn-pri" onclick="nextSopaSet()">🔄 Variar sopa</button>
+    </div>
+    <div id="fbSopa" class="fb" role="alert"></div>
+  </div>
+  <button class="next-sec-btn" aria-label="Ir a la siguiente sección" onclick="go('s-tareas')">
+    <span class="nsb-icon">📋</span>
+    <span class="nsb-arrow">→</span>
+  </button>
+</div>
+
+<!-- ===== TAREAS ===== -->
+<div class="sec" id="s-tareas" role="tabpanel">
+  <div class="card ac-gold">
+    <h2>📋 Generador de Tareas</h2>
+    <div class="tg-controls">
+      <select class="tg-sel" id="tgType">
+        <option value="identify">🔍 Identificar la figura</option>
+        <option value="classify">🗂️ Analizar en una tabla</option>
+        <option value="complete">✏️ Completar oraciones</option>
+        <option value="explain">✒️ Explicar y crear</option>
+      </select>
+      <select class="tg-sel" id="tgCount">
+        <option value="5">5 tareas</option>
+        <option value="8" selected>8 tareas</option>
+        <option value="10">10 tareas</option>
+        <option value="15">15 tareas</option>
+      </select>
+      <button class="btn btn-pri" onclick="genTask()">⚡ Generar</button>
+      <button class="btn btn-d" onclick="toggleAns()">👁 Respuestas</button>
+    </div>
+    <div id="tgOut"></div>
+  </div>
+  <div class="card ac-teal" id="tarea-poema">
+    <h2>✒️ Tarea creativa: mi poema de ocho versos</h2>
+    <p>Escribe en tu cuaderno un poema de <strong>ocho versos</strong> sobre un lugar, una persona o un momento de tu vida. No hace falta que rime.</p>
+    <div class="type-grid">
+      <div class="type-chip tc-teal"><div class="t-art">1. Tres figuras, por lo menos</div><div class="t-info">Distintas entre sí: por ejemplo, un símil, una personificación y una anáfora</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">2. Subráyalas y ponles nombre</div><div class="t-info">Al margen, escribe qué figura es cada una</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">3. Di qué das a entender</div><div class="t-info">Debajo del poema, explica una de tus figuras: qué dice y qué quiere decir</div></div>
+      <div class="type-chip tc-amber"><div class="t-art">4. Léelo en voz alta</div><div class="t-info">Primero a solas, para corregir lo que no suene bien; después, a alguien de tu casa o de tu clase</div></div>
+    </div>
+    <div class="tip"><span class="ti">🤝</span><div>No hace falta comprar nada ni usar palabras raras: lo que importa es mirar con atención lo que tienes cerca y decirlo a tu manera.
+    Si no sabes por dónde empezar, arma un par de versos en el <strong>Laboratorio</strong> y sigue desde ahí.</div></div>
+  </div>
+  <div class="card ac-purple">
+    <h2>👂 Tarea para la casa: cazador de figuras</h2>
+    <p>Durante un día, escucha con atención en tu casa, en la calle, en una canción o en un anuncio, y anota en tu cuaderno:</p>
+    <div class="type-grid">
+      <div class="type-chip tc-teal"><div class="t-art">1. Tres exageraciones</div><div class="t-info">Como «me muero de hambre». Escribe qué quieren decir</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">2. Dos símiles o metáforas</div><div class="t-info">De una canción, de un refrán o de alguien de tu casa</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">3. Una pregunta que no espera respuesta</div><div class="t-info">Y lo que de verdad afirma</div></div>
+    </div>
+  </div>
+  <button class="next-sec-btn" aria-label="Ir a la siguiente sección" onclick="go('s-evaluacion')">
+    <span class="nsb-icon">🎓</span>
+    <span class="nsb-arrow">→</span>
+  </button>
+</div>
+
+<!-- ===== EVALUACIÓN ===== -->
+<div class="sec" id="s-evaluacion" role="tabpanel">
+  <div class="eval-mode-toggle" role="tablist" aria-label="Tipo de evaluación">
+    <button class="eval-mode-btn active" id="evalModeBtnConcept" role="tab" aria-selected="true" onclick="evalSwitchMode('concept')">🎓 Evaluación Conceptual</button>
+    <button class="eval-mode-btn" id="evalModeBtnCrit" role="tab" aria-selected="false" onclick="evalSwitchMode('crit')">🧠 Pensamiento Crítico</button>
+  </div>
+  <div id="evalConceptWrap">
+  <div class="card ac-purple">
+    <div class="eval-print-header">
+      <h2>Evaluación Final · Figuras retóricas en la poesía · Español</h2>
+      <div class="eval-ph-nombre"><strong>Nombre:</strong><span class="eval-ph-line-full">&nbsp;</span><strong>Fecha:</strong><span class="eval-ph-line-fecha">&nbsp;</span></div>
+      <div class="eval-ph-nombre"><strong>Centro Educativo:</strong><span class="eval-ph-line-full">&nbsp;</span><strong>Grado y Sección:</strong><span class="eval-ph-line-xs">&nbsp;</span><strong>N.º Lista:</strong><span class="eval-ph-line-xs">&nbsp;</span></div>
+      <p style="font-size:0.72rem;margin-top:0.2rem;text-align:center;">Valor total: 100 puntos · Cada respuesta vale 5 puntos</p>
+    </div>
+    <h2 id="eval-screen-title">🎓 Evaluación Final · Figuras retóricas en la poesía</h2>
+    <div class="eval-controls">
+      <button class="btn btn-purple" onclick="genEval()">🔄 Nueva Evaluación</button>
+      <button class="btn btn-d" onclick="toggleEvalAns()">👁 Ver Pauta</button>
+      <button class="btn btn-g" onclick="gradeEval()">🧮 Calificar prueba</button>
+      <button class="btn btn-amber" onclick="printEval()">🖨️ Imprimir</button>
+    </div>
+    <div id="evalOut"></div>
+  </div>
+  </div>
+  <div id="evalCritWrap" style="display:none;">
+  <div class="card ac-amber">
+    <div class="eval-print-header">
+      <h2>Evaluación Competencial · Pensamiento Crítico · Figuras retóricas en la poesía · Español</h2>
+      <div class="eval-ph-nombre"><strong>Nombre:</strong><span class="eval-ph-line-full">&nbsp;</span><strong>Fecha:</strong><span class="eval-ph-line-fecha">&nbsp;</span></div>
+      <div class="eval-ph-nombre"><strong>Centro Educativo:</strong><span class="eval-ph-line-full">&nbsp;</span><strong>Grado y Sección:</strong><span class="eval-ph-line-xs">&nbsp;</span><strong>N.º Lista:</strong><span class="eval-ph-line-xs">&nbsp;</span></div>
+      <p style="font-size:0.72rem;margin-top:0.2rem;text-align:center;">Valor total: 100 puntos · 5 secciones de 20 puntos</p>
+    </div>
+    <h2 id="evalcrit-screen-title">🧠 Prueba de Pensamiento Crítico · Figuras retóricas en la poesía</h2>
+    <p class="eval-desc" style="font-size:0.9rem;margin-bottom:0.8rem;">Responde cada caso con tus propias palabras (en pantalla o en tu cuaderno), compara con la <strong>Pauta</strong> y anótate el puntaje de cada sección. <strong>Genera una nueva prueba cuando quieras.</strong></p>
+    <div class="eval-controls">
+      <button class="btn btn-purple" onclick="genEvalCrit()">🔄 Nueva Prueba</button>
+      <button class="btn btn-d" onclick="toggleEvalCritAns()">👁 Ver Pauta</button>
+      <button class="btn btn-g" onclick="calcCritTotal()">🧮 Calcular Total</button>
+      <button class="btn btn-amber" onclick="printEvalCrit()">🖨️ Imprimir</button>
+    </div>
+    <div id="evalCritOut"></div>
+  </div>
+  </div>
+  <div id="eval-pauta-sheet"></div>
+  <button class="next-sec-btn" onclick="openDiploma()" style="background:linear-gradient(135deg,var(--pri),var(--sec));">
+    <span class="nsb-icon">🏅</span>
+    <span class="nsb-label"><span class="nsb-hint">¡Misión completada!</span><span class="nsb-name">Ver mi Constancia</span></span>
+    <span class="nsb-arrow">🌹</span>
+  </button>
+</div>
+
+<div class="sec" id="s-recursos" role="tabpanel">
+  <div class="card ac-blue">
+    <h2>📁 Recursos del Tema</h2>
+<div style="border:1.5px solid var(--border,#e2e8f0);border-radius:12px;padding:1rem 1.2rem;margin-bottom:1.2rem;background:rgba(0,0,0,0.02);">
+      <p style="font-size:0.98rem;font-weight:800;margin-bottom:0.4rem;">📄 Ficha didáctica imprimible</p>
+      <p style="font-size:0.86rem;margin-bottom:0.85rem;">Guía de estudio de 8 páginas (teoría, un taller para escribir tu poema y una práctica con su pauta) para imprimir o resolver antes del examen. Su código QR trae de vuelta a esta misión.</p>
+      <a href="../../fichas/ficha-figuras-retoricas.html" target="_blank" rel="noopener noreferrer" class="btn btn-pri" style="display:inline-flex;align-items:center;gap:0.5rem;text-decoration:none;font-size:1rem;padding:0.7rem 1.4rem;">📄 Abrir / Imprimir la ficha</a>
+    </div>
+    <p style="font-size:0.9rem;margin-bottom:0.6rem;"><strong>Para seguir practicando</strong> con misiones que ya están publicadas:</p>
+    <p style="font-size:0.9rem;margin-bottom:0.4rem;">🇭🇳 Los versos del Himno, estrofa por estrofa, y su vocabulario: <a href="../2y3ciclo-himno-nacional/himno-nacional.html">El Himno Nacional de Honduras</a>.</p>
+    <p style="font-size:0.9rem;margin-bottom:0.4rem;">🔤 Lo que una palabra dice y lo que sugiere (denotación y connotación): <a href="../3ciclo-n6-palabras/n6-palabras.html">Las palabras y sus significados</a>.</p>
+    <p style="font-size:0.9rem;margin-bottom:0.4rem;">🗣️ Hablar según la situación y quien escucha: <a href="../3ciclo-n1-conversacion/n1-conversacion.html">Conversar en lengua estándar</a>.</p>
+    <p style="font-size:0.9rem;margin-bottom:0;">💭 Para pensar qué hace una frase además de nombrar: <a href="../basica-palabras-que-piensan/palabras-que-piensan.html">Palabras que piensan: qué hace una frase</a>.</p>
+  </div>
+  <!-- Las dos tarjetas que siguen son solo para el docente, y son la única
+       parte de la misión que dice grados y bachilleratos (regla de Josué
+       del 2 de diciembre de 2026). La sonda
+       _dev/verifica-sin-marcas-de-grado-espanol-iii.js las deja pasar por
+       su id «docente-». Las páginas están comprobadas en los PDF de
+       _dev/dcnb-pdf/: cnb-media-bch-ciencias-y-humanidades.pdf,
+       cnb-media-btp-administracion-empresas-2025.pdf y
+       cnb-media-btp-sistematizacion-informatica-12-2025.pdf. -->
+  <div class="card ac-purple" id="docente-grados">
+    <h2>🧑‍🏫 Para el docente</h2>
+    <p style="font-size:0.95rem;">Esta misión es de Español de Educación Media y sirve a los dos años del Bachillerato. Ni la pantalla del alumno ni la ficha impresa dicen grado ni modalidad: lo que le toca a cada uno está aquí.</p>
+    <div class="type-grid" id="indicadores-grado">
+      <div class="type-chip tc-teal"><div class="t-art">10.º grado, BCH y BTP</div><div class="t-info">Criterio de evaluación CE1.6: «Aplica las figuras retóricas en conversaciones cotidianas y en el ámbito profesional, identificándolos en textos poéticos y líricos». Es el grado al que la misión va dirigida de lleno</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">11.º grado, BCH</div><div class="t-info">Apoyo para «Elementos de fondo y forma sobre poesía», «Modernismo en Honduras, principales representantes» y «Análisis del Himno Nacional»: los versos son de Darío, de Molina y del Himno</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">11.º grado, BTP</div><div class="t-info">Apoyo para «Conceptos elementales sobre poesía» y «Sensibilidad en la interpretación de poemas». La métrica del Himno (CE4.5) no está en esta misión</div></div>
+    </div>
+    <p style="font-size:0.95rem;"><strong>Cuándo darla es una propuesta.</strong> Los programas de Media no reparten los contenidos por mes, y el de 10.º dice que cada docente puede decidir el orden. El plan de Español de la plataforma propone las figuras retóricas en 10.º después de los registros del habla, que ya cubre <a href="../3ciclo-n1-conversacion/n1-conversacion.html">Conversar en lengua estándar</a>.</p>
+    <p style="font-size:0.95rem;margin-bottom:0;"><strong>Lo creativo.</strong> El alumno escribe versos en tres lugares: el Laboratorio («Arma tu verso» y «Tu poema»), la tarea creativa de la pestaña Tareas y la hoja 4 de la ficha. El revisor del Laboratorio no califica el poema: solo señala lo que una máquina alcanza a ver. La valoración es tuya, y la rúbrica sugerida está en la ficha. Lo que el alumno escribe en la pantalla no se guarda ni se envía.</p>
+  </div>
+  <div class="card ac-purple" id="docente-referencia">
+    <h2>📚 Referencia curricular y bibliografía</h2>
+    <p style="font-size:0.95rem;">Para ti, docente: de dónde sale lo que enseña esta misión, de dónde sale cada verso y qué queda pendiente de fuente.</p>
+    <h3 style="font-size:1rem;margin:0.9rem 0 0.4rem;">De dónde sale el contenido</h3>
+    <ul style="font-size:0.9rem;padding-left:1.2rem;margin:0;">
+      <li><strong>Bachillerato en Ciencias y Humanidades (BCH)</strong>, Versión Preliminar 2025 (Secretaría de Educación). Español de 10.º: CE1.6 en la p. 11; «Decir el discurso: Los registros y los procedimientos retóricos» en la p. 13; «El registro y los procedimientos retóricos» en la p. 14; y, en la p. 15, los actitudinales «Participación en eventos discursivos (oratoria, declamación)» y «Valoración del significado de las figuras retóricas en diversos textos». Español de 11.º: «Género lírico, épico y dramático» en la p. 110; «Elementos de fondo y forma sobre poesía», «Modernismo en Honduras, principales representantes» y «Análisis del Himno Nacional» en la p. 111.</li>
+      <li><strong>Bachillerato Técnico Profesional (BTP) en Administración de Empresas</strong>, 2025 (Secretaría de Educación). Español de 10.º: CE1.6 en la p. 12; los procedimientos retóricos en la p. 14; los dos actitudinales en la p. 15; la nota sobre el orden de los contenidos en la p. 18. Español de 11.º: CE4.4 y CE4.5 en la p. 95; «Conceptos elementales sobre poesía» en la p. 96; «Sensibilidad en la interpretación de poemas» en la p. 98. El 10.º es la formación de fundamento, común a las modalidades: en el BTP en Sistematización Informática, el CE1.6 está en la p. 11 y el actitudinal en la p. 14.</li>
+      <li><strong>Qué figuras.</strong> El programa nombra «las figuras retóricas» y no dice cuáles. La lista es decisión de la plataforma: símil o comparación, metáfora, personificación o prosopopeya, hipérbole, antítesis, anáfora, hipérbaton, epíteto, aliteración y onomatopeya. Se agregaron la ironía y la pregunta retórica porque el CE1.6 pide aplicarlas «en conversaciones cotidianas», y son las que más se usan al hablar.</li>
+      <li><strong>Las definiciones</strong> son redacción propia de la plataforma, no cita de ningún manual. Los tres grupos (de sentido, de construcción y de sonido) son una manera de ordenarlas para estudiar; el examen no pregunta por ellos.</li>
+    </ul>
+    <h3 style="font-size:1rem;margin:0.9rem 0 0.4rem;">De dónde sale cada verso</h3>
+    <ul style="font-size:0.9rem;padding-left:1.2rem;margin:0;" id="docente-versos">
+      <li><strong>Rubén Darío</strong> (1867-1916): «Sonatina», «Era un aire suave» y «Sinfonía en gris mayor», de <em>Prosas profanas</em>; «Canción de otoño en primavera» y «Marcha triunfal», de <em>Cantos de vida y esperanza</em>.</li>
+      <li><strong>Gustavo Adolfo Bécquer</strong> (1836-1870): Rimas VII, XXI, XXIII y LIII, de la edición de 1885 de sus <em>Obras</em>.</li>
+      <li><strong>Garcilaso de la Vega</strong> (muerto en 1536): Églogas I y III.</li>
+      <li><strong>Francisco de Quevedo</strong> (1580-1645): «A una nariz».</li>
+      <li><strong>José Asunción Silva</strong> (1865-1896): «Los maderos de San Juan».</li>
+      <li><strong>Juan Ramón Molina</strong> (Comayagüela, 1875; San Salvador, 1908): «Pesca de sirenas». Solo se cita su primera estrofa.</li>
+      <li><strong>Himno Nacional de Honduras</strong>, letra de Augusto C. Coello (1883-1941): los versos y su vocabulario son los de la misión del Himno.</li>
+      <li>Todos se cotejaron el 2 de diciembre de 2026 con el texto publicado en es.wikisource.org, que transcribe ediciones ya en dominio público. Se modernizó la ortografía («á colgar» pasa a «a colgar») y se quitó la mayúscula con que las ediciones viejas abren cada verso.</li>
+      <li>Todo verso o frase que no lleva autor, o que dice «Ejemplo nuestro», se escribió para esta misión.</li>
+    </ul>
+    <h3 style="font-size:1rem;margin:0.9rem 0 0.4rem;">Pendiente de fuente</h3>
+    <ul style="font-size:0.9rem;padding-left:1.2rem;margin:0;" id="docente-pendientes">
+      <li><strong>Diccionario de la lengua española (RAE)</strong>: no se pudo consultar al escribir la misión. Las definiciones, el significado de «azogado» y las onomatopeyas quedan pendientes de cotejar con él; de ninguna se afirma cómo la define el diccionario.</li>
+      <li><strong>Un manual de retórica o un libro de texto oficial de Español</strong> para estos grados: no hay ninguno entre las fuentes de la plataforma. Con él habría que contrastar la manera de agrupar las figuras y los casos en que un verso admite dos nombres («Cuando quiero llorar, no lloro» se trata aquí como antítesis; un manual podría llamarla paradoja).</li>
+      <li><strong>Plazo del derecho de autor en Honduras</strong>: no se pudo confirmar en la ley. Por prudencia solo se citan autores muertos hace más de 75 años. No hay versos de Gabriela Mistral, que murió en 1957.</li>
+      <li><strong>Froylán Turcios</strong>: no se encontró un texto suyo que se pudiera cotejar. No se cita.</li>
+      <li><strong>Las ediciones</strong>: el cotejo se hizo con las transcripciones de es.wikisource.org, no con los libros impresos. En la Rima XXI, esa transcripción dice «proguntas»; aquí se escribe «preguntas».</li>
+      <li><strong>Programación mensual de Media</strong>: no existe una oficial. El lugar de esta misión en el año es una propuesta.</li>
+    </ul>
+  </div>
+</div>
+
+</main>
+
+<!-- DIPLOMA -->
+<div class="diploma-overlay" id="diplomaOverlay" role="dialog" aria-modal="true">
+  <div class="diploma-card">
+    <div class="diploma-stars" id="diplStars">⭐⭐⭐</div>
+    <div class="diploma-title">CONSTANCIA DE LOGRO</div>
+    <div class="diploma-sub">Misión Figuras retóricas en la poesía</div>
+    <div class="diploma-mascot" aria-hidden="true">🌹</div>
+    <div class="diploma-name" id="diplName">Estudiante</div>
+    <div class="diploma-pct" id="diplPct" style="color:var(--jade)">0%</div>
+    <div class="diploma-bar-wrap"><div class="diploma-bar" id="diplBar" style="width:0%"></div></div>
+    <div class="diploma-msg" id="diplMsg">¡Sigue adelante!</div>
+    <div class="diploma-date" id="diplDate"></div>
+    <div class="diploma-ach" id="diplAch"></div>
+    <div class="diploma-fam">🏠 Proyecto Educativo M.E.T.A.S</div>
+    <hr style="margin:0.8rem 0;border-color:var(--border);">
+    <input class="diploma-input" type="text" placeholder="Escribe tu nombre aquí..." oninput="updateDiplomaName(this.value)">
+    <div class="diploma-actions">
+      <button class="btn btn-wa" onclick="shareWA()">📲 WhatsApp</button>
+      <button class="btn btn-pri" onclick="captureDiploma()">📷 Guardar foto</button>
+      <button class="btn btn-d" onclick="closeDiploma()">✖ Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- LOGROS -->
+<div class="ach-panel" id="achPanel" role="region" aria-label="Logros desbloqueados">
+  <h4>🏅 Mis Logros</h4>
+  <div id="achList"></div>
+</div>
+
+<!-- NAV -->
+<nav class="nav" role="tablist" aria-label="Secciones de la misión">
+  <button class="nav-t active" role="tab" aria-selected="true" aria-controls="s-aprende" data-s="s-aprende" onclick="go('s-aprende')"><span class="ico">📖</span> Aprende</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-estructura" data-s="s-estructura" onclick="go('s-estructura')"><span class="ico">🎶</span> Sonido y orden</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-lab" data-s="s-lab" onclick="go('s-lab')"><span class="ico">🧪</span> Lab</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-flash" data-s="s-flash" onclick="go('s-flash')"><span class="ico">🃏</span> Tarjetas</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-quiz" data-s="s-quiz" onclick="go('s-quiz')"><span class="ico">🧠</span> Quiz</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-clasifica" data-s="s-clasifica" onclick="go('s-clasifica')"><span class="ico">🗂️</span> Clasifica</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-identifica" data-s="s-identifica" onclick="go('s-identifica')"><span class="ico">🔍</span> Identifica</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-completa" data-s="s-completa" onclick="go('s-completa')"><span class="ico">✏️</span> Completa</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-widgets" data-s="s-widgets" onclick="go('s-widgets')"><span class="ico">🧩</span> Widgets</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-reto" data-s="s-reto" onclick="go('s-reto')"><span class="ico">🏆</span> Reto</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-sopa" data-s="s-sopa" onclick="go('s-sopa')"><span class="ico">🤍</span> Sopa</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-tareas" data-s="s-tareas" onclick="go('s-tareas')"><span class="ico">📋</span> Tareas</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-evaluacion" data-s="s-evaluacion" onclick="go('s-evaluacion')"><span class="ico">🎓</span> Evaluación</button>
+  <button class="nav-t" role="button" onclick="openDiploma()" style="border-color:var(--purple);" aria-haspopup="dialog"><span class="ico">🏅</span> Constancia</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-recursos" data-s="s-recursos" onclick="go('s-recursos')"><span class="ico">📁</span> Recursos</button>
+</nav>
+
+<footer class="credits">
+  <p class="fam">🏠 Proyecto Educativo M.E.T.A.S</p>
+  <p class="ppl">Desarrolladores: Josué E. Polanco_Evelyn Castellanos_Jael &amp; Angelly Polanco</p>
+  <div class="mot">«Limita el uso del teléfono móvil solo como herramienta de aprendizaje de lo contrario puede ser perjudicial» 🌱 · Lee, interactúa, recuerda el saber.</div>
+  <div class="cred-contact">
+    <span>💬 <a href="mailto:josuepolancolemus2020@gmail.com">📧 josuepolancolemus2020@gmail.com</a></span>
+    <span>🌐 <a href="https://policastsapien.com/" target="_blank">🔗 policastsapien.com</a></span>
+  </div>
+  <div class="cred-tools">
+    <button class="cred-btn" id="sndBtn" onclick="toggleSnd()">🔊 Sonido</button>
+    <button class="cred-btn" id="themeBtn" onclick="toggleTheme()">🌙 Tema</button>
+    <button class="cred-btn" id="achBtn" onclick="toggleAchPanel()">🏅 Logros</button>
+    <button class="cred-btn" onclick="toggleLetra()">🔤 Letra</button>
+    <button class="cred-btn" onclick="resetXP()">🔄 Reiniciar XP</button>
+  </div>
+</footer>
+
+  <script src="../../js/html2canvas.min.js?v=462"></script>
+  <script src="../../js/metas-centro.js?v=575"></script>
+  <script src="../../js/motor-misiones.js?v=579"></script>
+  <!-- La misión son tres archivos. El motor compartido hace lo que toda
+       misión hace; contenido.js es lo que esta dice y pregunta (solo
+       datos); y figuras-retoricas-propio.js, lo que es solo suyo (su
+       laboratorio). En ese orden. La ficha imprimible tiene su bloque en
+       js/ficha.js, que esta página no carga. -->
+  <script src="../../js/motor-mision.js?v=594"></script>
+  <script src="js/contenido.js?v=594"></script>
+  <script src="js/figuras-retoricas-propio.js?v=594"></script>
+  <!-- Registro local de evidencia de aprendizaje (panel: registro.html) -->
+  <script src="../../js/metas-presentacion.js"></script>
+  <script src="../../js/metas-registro.js?v=571"></script>
+<script src="../../js/barra-secciones.js"></script>
+<script src="../../js/teclado-actividades.js"></script>
+</body>
+</html>

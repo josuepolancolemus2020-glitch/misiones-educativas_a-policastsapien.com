@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* ============================================================
-   M.E.T.A.S · Las seis fichas de Español de III Ciclo y su QR
+   M.E.T.A.S · Las fichas de Español de III Ciclo y de Media, y su QR
    ------------------------------------------------------------
    Las seis misiones de Español del primer parcial (N1 a N6) tienen
    cada una su ficha impresa, armada por el motor de fichas
@@ -35,7 +35,13 @@
       anuncia es la que el armador cuenta. La página no carga el
       bloque: el alumno no descarga la ficha para jugar.
 
-   4. EL ÍNDICE DE FICHAS las nombra a las seis.
+   4. EL ÍNDICE DE FICHAS las nombra a todas.
+
+   Desde el 2 de diciembre de 2026 vigila también la ficha de la primera
+   misión de Español de Educación Media (figuras retóricas en la poesía),
+   que nació con el mismo motor y el mismo patrón. Por eso ya no cuenta
+   «seis»: cuenta las carpetas de su lista. El archivo conserva su nombre
+   porque `npm test` y el plan de Español lo conocen así.
 
    La sonda se ensaya a sí misma al final: un QR cruzado, un dibujo
    con un módulo cambiado, un enlace fuera de Recursos y una ficha
@@ -59,8 +65,11 @@ const CARPETAS = [
   '3ciclo-n3-periodico',
   '3ciclo-n4-leer-para-investigar',
   '3ciclo-n5-escribir',
-  '3ciclo-n6-palabras'
+  '3ciclo-n6-palabras',
+  /* Educación Media: misma Ruta de la Palabra, mismo motor de fichas. */
+  'media-figuras-retoricas'
 ];
+const N = CARPETAS.length;
 
 let fallos = 0;
 const ok = (nombre, cond, detalle) => {
@@ -370,10 +379,10 @@ const datos = CARPETAS.map(carpeta => {
 });
 
 console.log('\n1) Cada misión tiene su ficha, y es la que arma el motor');
-ok('las seis están en el catálogo y tienen su página', datos.every(d => d.m && d.pagina), datos.filter(d => !d.m || !d.pagina).map(d => d.carpeta));
-ok('las seis tienen su bloque (misiones/<carpeta>/js/ficha.js)', datos.every(d => d.bloque), datos.filter(d => !d.bloque).map(d => d.carpeta));
+ok('las ' + N + ' están en el catálogo y tienen su página', datos.every(d => d.m && d.pagina), datos.filter(d => !d.m || !d.pagina).map(d => d.carpeta));
+ok('las ' + N + ' tienen su bloque (misiones/<carpeta>/js/ficha.js)', datos.every(d => d.bloque), datos.filter(d => !d.bloque).map(d => d.carpeta));
 const completas = datos.filter(d => d.m && d.pagina && d.bloque);
-ok('son seis fichas distintas, una por misión', completas.length === 6 && new Set(completas.map(d => d.bloque.archivo)).size === 6,
+ok('son ' + N + ' fichas distintas, una por misión', completas.length === N && new Set(completas.map(d => d.bloque.archivo)).size === N,
    completas.map(d => d.carpeta + ' → ' + d.bloque.archivo));
 completas.forEach(d => {
   const malas = revisarFicha(d.carpeta, d.ficha);
@@ -393,7 +402,7 @@ completas.filter(d => d.ficha).forEach(d => {
     if (d.bloque.qr !== r.qr) ok('   y es el que nombra su bloque', false, ['el bloque dice ' + d.bloque.qr + ' y la ficha pinta ' + r.qr]);
   }
 });
-ok('son seis códigos distintos y seis direcciones distintas', leidos.length === 6 && new Set(leidos.map(x => x.qr)).size === 6 && new Set(leidos.map(x => x.texto)).size === 6,
+ok('son ' + N + ' códigos distintos y ' + N + ' direcciones distintas', leidos.length === N && new Set(leidos.map(x => x.qr)).size === N && new Set(leidos.map(x => x.texto)).size === N,
    leidos.map(x => x.qr + ' → ' + x.texto));
 
 console.log('\n3) Cada misión enlaza su ficha desde Recursos');
@@ -405,11 +414,11 @@ completas.forEach(d => {
 console.log('\n4) El índice de fichas');
 const indice = leerSi(path.join(RAIZ, 'fichas/index.html')) || '';
 const fuera = completas.filter(d => !new RegExp('<a\\b[^>]*\\bhref="' + d.bloque.archivo + '\\.html"').test(indice));
-ok('fichas/index.html nombra las seis', completas.length === 6 && fuera.length === 0, fuera.map(d => d.bloque.archivo));
+ok('fichas/index.html nombra las ' + N, completas.length === N && fuera.length === 0, fuera.map(d => d.bloque.archivo));
 
 /* ── ENSAYO: la sonda tiene que poder ponerse roja ───────────── */
 console.log('\n5) Ensayo: la sonda ve lo que vigila');
-if (completas.length === 6 && completas.every(d => d.ficha)) {
+if (completas.length === N && completas.every(d => d.ficha)) {
   const [n1, n2] = completas;
   /* Un QR con el nombre de siempre y el dibujo de la misión vecina. */
   const cruzado = revisarQr(n2.ficha, n2.m, () => pngDe(n1.bloque.qr));
@@ -434,8 +443,8 @@ if (completas.length === 6 && completas.every(d => d.ficha)) {
   /* Una ficha retocada a mano en fichas/. */
   ok('ve una ficha editada a mano', revisarFicha(n1.carpeta, n1.ficha.replace('Objetivos de Aprendizaje', 'Objetivos')).some(x => /no es la que sale de su bloque/.test(x)));
   ok('ve una ficha que falta', revisarFicha(n1.carpeta, null).some(x => /no existe/.test(x)));
-} else ok('el ensayo necesita las seis fichas', false);
+} else ok('el ensayo necesita las ' + N + ' fichas', false);
 
 console.log('\n' + '─'.repeat(50));
-if (fallos) { console.log('✖ ' + fallos + ' problema(s) en las fichas de Español de III Ciclo.'); process.exit(1); }
-console.log('✅ TODO EN VERDE: las seis fichas salen del motor, su QR lleva a su misión y cada misión las enlaza desde Recursos.');
+if (fallos) { console.log('✖ ' + fallos + ' problema(s) en las fichas de Español de III Ciclo y de Media.'); process.exit(1); }
+console.log('✅ TODO EN VERDE: las ' + N + ' fichas salen del motor, su QR lleva a su misión y cada misión las enlaza desde Recursos.');

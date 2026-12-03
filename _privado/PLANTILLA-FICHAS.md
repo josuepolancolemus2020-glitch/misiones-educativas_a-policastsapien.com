@@ -47,7 +47,7 @@ const FICHA = {
   archivo: 'ficha-<slug>',          // sin .html. No se cambia: hay QR impresos con esa dirección
   mision: 'Los Tipos de Textos',    // como sale en el título y en el pie
   asignatura: 'Español',            // decide la paleta (lista en PALETAS, arma-ficha.js)
-  nivel: 'Educación Básica',
+  nivel: 'Educación Básica',        // opcional: sin él, la portada no dice nivel (así va Figuras retóricas, que no muestra grado ni nivel)
   tema: '…',
   qr: 'qr-mision-<slug>.png',       // en img/. Se genera con _dev/genera-qr-mision.py
 

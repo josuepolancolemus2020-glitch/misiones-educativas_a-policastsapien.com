@@ -131,14 +131,24 @@ function catalogo() {
   });
 
   console.log('\n5) Lo que afirma es verdad');
-  const conMapa = M.filter(m => DM[m.id]).map(m => m.subject);
   const CUATRO = ['español', 'matemáticas', 'naturales', 'sociales'];
   CUATRO.forEach(mat => {
-    const total = M.filter(m => m.subject === mat).length;
-    const mapeadas = conMapa.filter(s => s === mat).length;
-    /* Español tiene una de Bachillerato, que el mapa del DCNB de Básica no
-       cubre a propósito: por eso se admite que falte una. */
-    ok(`las de ${mat} llevan su bloque del DCNB (${mapeadas}/${total})`, total - mapeadas <= 1);
+    /* Las de Bachillerato no se cuentan: el mapa es del DCNB de Básica (4.º
+       a 9.º) y no las cubre a propósito; su currículo es el CNB de Media y
+       va en las tarjetas del docente de cada misión. Antes se admitía «que
+       falte una» porque Español tenía una sola de Bachillerato; el 2 de
+       diciembre de 2026 entró la segunda (Figuras retóricas) y esa cuenta a
+       ojo se puso roja sin que la portada dijera nada falso. De las de
+       Básica se sigue admitiendo que falte una, como hasta hoy. */
+    const deBasica = M.filter(m => m.subject === mat && m.cycle !== 'bach');
+    const deBach = M.filter(m => m.subject === mat && m.cycle === 'bach');
+    const total = deBasica.length;
+    const mapeadas = deBasica.filter(m => DM[m.id]).length;
+    ok(`las de ${mat} llevan su bloque del DCNB (${mapeadas}/${total}` +
+       (deBach.length ? `, sin contar ${deBach.length} de Bachillerato` : '') + ')', total > 0 && total - mapeadas <= 1);
+    /* Y al revés: una de Bachillerato metida en el mapa de Básica saldría
+       rotulada con un grado de 4.º a 9.º en la pantalla del alumno. */
+    if (deBach.length) ok(`ninguna de Bachillerato de ${mat} está en el mapa de Básica`, deBach.every(m => !DM[m.id]), deBach.filter(m => DM[m.id]).map(m => m.id));
   });
   let sinFicha = 0;
   M.forEach(m => {

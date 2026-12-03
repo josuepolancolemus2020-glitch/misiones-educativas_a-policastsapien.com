@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* ============================================================
-   M.E.T.A.S · Ninguna marca de grado a la vista en N1 a N6
+   M.E.T.A.S · Ninguna marca de grado a la vista en Español (N1 a N6 y Media)
    ------------------------------------------------------------
    Regla de Josué del 2 de diciembre de 2026: en las seis misiones de
    Español del primer parcial de III Ciclo y en sus fichas impresas
@@ -11,13 +11,22 @@
    para ti» o «esto es de los grandes». Que la misión diga «III Ciclo»
    sí vale: es el ciclo, no un grado.
 
+   Desde ese mismo día la regla cubre también la primera misión de
+   Español de Educación Media, «Figuras retóricas en la poesía», y su
+   ficha. Ahí es más estricta, y la sonda no necesita nada nuevo para
+   verlo: «Media», «Para Media», «Bachillerato», «BCH» y «BTP» ya son
+   marcas, así que esa misión no puede decir ni su nivel. Todo lo
+   curricular (qué grado y qué bachillerato la usan, y las páginas del
+   programa) va en sus tarjetas «docente-» de Recursos, y que ESO no se
+   pierda lo vigila verifica-figuras-retoricas.js.
+
    Por qué otra sonda, si ya está verifica-secuencia-espanol-iii.js:
    aquella solo buscaba «7.º», «8.º» y «9.º», y solo en el texto de
    la página fuera de Recursos. No veía «Para Media», «10.º y 11.º»,
    el «Bachillerato» de la portada de la ficha, ni nada de la ficha
    impresa (la nota del docente incluida, que va en el papel).
 
-   Dónde mira, en cada una de las seis:
+   Dónde mira, en cada una:
 
    1. LA PÁGINA DE LA MISIÓN. Todo el texto que se lee y los
       atributos que se leen o se oyen (title, alt, aria-label,
@@ -55,7 +64,9 @@ const MISIONES = [
   ['3ciclo-n3-periodico', 'n3-periodico'],
   ['3ciclo-n4-leer-para-investigar', 'n4-leer-para-investigar'],
   ['3ciclo-n5-escribir', 'n5-escribir'],
-  ['3ciclo-n6-palabras', 'n6-palabras']
+  ['3ciclo-n6-palabras', 'n6-palabras'],
+  /* Educación Media. Aquí ni el nivel se dice: ver la cabecera. */
+  ['media-figuras-retoricas', 'figuras-retoricas']
 ];
 
 /* Las marcas. Cada una con su nombre, para que el rojo diga qué vio.
@@ -249,8 +260,25 @@ console.log('\nEnsayo: la sonda ve lo que vigila');
   ok('la ficha: ve «Bachillerato» en la portada', fichaRota !== ficha && revisaFicha(fichaRota).length > 0);
   const notaRota = ficha.replace(/(<strong>Nota para el docente:<\/strong>)/, '$1 de 7.º a 9.º');
   ok('la ficha: ve un grado en la nota del docente (también va al papel)', notaRota !== ficha && revisaFicha(notaRota).length > 0);
+
+  /* La de Media: el nivel mismo es la marca. */
+  const [carpetaM, baseM] = MISIONES[MISIONES.length - 1];
+  const m = archivos(carpetaM, baseM);
+  const pagM = leer(m.pagina);
+  ['Para Media', 'Educación Media', 'Bachillerato', '10.º BCH', 'BTP', 'décimo grado'].forEach(marca => {
+    const roto = pagM.replace('<div class="badge">', '<div class="badge">' + marca + ' · ');
+    ok('la de Media: ve «' + marca + '» en la insignia', roto !== pagM && revisaPagina(roto).length > 0);
+  });
+  const sinTarjetas = pagM.replace(/id="docente-/g, 'id="maestro-');
+  ok('la de Media: sin el id «docente-», sus tarjetas curriculares la ponen en rojo', sinTarjetas !== pagM && revisaPagina(sinTarjetas).length > 0);
+  const fichaM = leer(m.ficha);
+  const conNivel = fichaM.replace(/(<b>Asignatura:<\/b> Español)/, '$1 &nbsp;·&nbsp; <b>Nivel:</b> Educación Media');
+  ok('la de Media: ve el nivel puesto en la portada de la ficha', conNivel !== fichaM && revisaFicha(conNivel).length > 0);
+  const contM = leer(m.contenido);
+  const fuenteRota = contM.replace(/fuente\s*:\s*'/, "fuente:'Para 10.º: ");
+  ok('la de Media: ve un grado en la «fuente» de una pregunta (esa sí se pinta)', fuenteRota !== contM && revisaContenido(fuenteRota).malas.length > 0);
 }
 
 console.log('\n' + '─'.repeat(50));
-if (fallos) { console.log('✖ ' + fallos + ' problema(s): hay marcas de grado a la vista en N1 a N6 o en sus fichas.'); process.exit(1); }
-console.log('✅ TODO EN VERDE: ni las seis misiones ni sus fichas le dicen un grado al alumno.');
+if (fallos) { console.log('✖ ' + fallos + ' problema(s): hay marcas de grado a la vista en las misiones de Español o en sus fichas.'); process.exit(1); }
+console.log('✅ TODO EN VERDE: ni las ' + MISIONES.length + ' misiones ni sus fichas le dicen un grado al alumno.');

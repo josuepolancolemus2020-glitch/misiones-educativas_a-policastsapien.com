@@ -125,7 +125,12 @@ function barajaB(n, semilla) {
    exista su QR (los QR se generan cuando la misión entra al catálogo). Solo
    se salta eso: todo lo demás se le exige igual. */
 function comprueba(B, carpeta, examen, sinQr) {
-  ['archivo', 'mision', 'asignatura', 'nivel', 'tema', 'qr'].forEach(c => exige(typeof B[c] === 'string' && B[c].trim(), 'falta «' + c + '» en el bloque'));
+  ['archivo', 'mision', 'asignatura', 'tema', 'qr'].forEach(c => exige(typeof B[c] === 'string' && B[c].trim(), 'falta «' + c + '» en el bloque'));
+  /* «nivel» puede faltar: la ficha de una misión que no debe decir a qué
+     grado o nivel va (regla de Josué del 2 de diciembre de 2026, que
+     estrenó la de figuras retóricas) no lo trae, y entonces el encabezado
+     no imprime «Nivel:». Si viene, no viene vacío. */
+  exige(B.nivel === undefined || (typeof B.nivel === 'string' && B.nivel.trim()), '«nivel», si va en el bloque, no va vacío');
   exige(/^ficha-[a-z0-9-]+$/.test(B.archivo), '«archivo» tiene que ser ficha-<slug>, sin .html');
   exige(PALETAS[B.asignatura], 'no hay paleta para la asignatura «' + B.asignatura + '». Las que hay: ' + Object.keys(PALETAS).join(', '));
   exige(/^qr-mision-[a-z0-9-]+\.png$/.test(B.qr), '«qr» tiene que ser qr-mision-<slug>.png');
@@ -263,7 +268,7 @@ function pinta(B) {
 
   const cabeza = '    <div class="idline"><span>Nombre:</span><span class="raya"></span><span>N.º-Lista:</span><span class="raya corta"></span></div>\n\n'
     + '    <div class="fh">\n      <div class="fh-txt">\n        <div class="f-badge">📄 Ficha Didáctica: Misión ' + B.mision + '</div>\n'
-    + '        <div class="f-meta"><b>Asignatura:</b> ' + B.asignatura + ' &nbsp;·&nbsp; <b>Nivel:</b> ' + B.nivel + '</div>\n'
+    + '        <div class="f-meta"><b>Asignatura:</b> ' + B.asignatura + (B.nivel ? ' &nbsp;·&nbsp; <b>Nivel:</b> ' + B.nivel : '') + '</div>\n'
     + '        <div class="f-meta"><b>Tema:</b> ' + B.tema + '</div>\n      </div>\n      <div class="fh-qr">\n'
     + '        <img src="../img/' + B.qr + '" alt="QR de la misión">\n        <span>📷 Juega la misión en tu teléfono</span>\n      </div>\n    </div>\n\n';
 
