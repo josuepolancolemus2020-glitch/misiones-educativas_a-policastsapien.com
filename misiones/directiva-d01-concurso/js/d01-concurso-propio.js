@@ -90,7 +90,7 @@ function ddPintaLab(){
   const caso=casos[ddCaso];
   ddVacia(raiz);
 
-  // Los ocho casos, a un toque: cada botón dice su número y si ya se resolvió.
+  // Todos los casos, a un toque: cada botón dice su número y si ya se resolvió.
   const tira=ddNodo('div','dd-tira');
   tira.setAttribute('role','group');
   tira.setAttribute('aria-label','Casos del laboratorio');

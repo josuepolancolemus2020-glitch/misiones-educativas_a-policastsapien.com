@@ -622,6 +622,14 @@ body.letra-grande .lt-hoja .lt-fila{font-size:1.2rem;}
 .dd-res{margin-top:0.6rem;}
 .dd-norma{font-weight:700;font-size:0.95rem;color:var(--pri);margin:0.4rem 0;}
 .dd-nav{display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:0.9rem;}
+/* Los botones del diagnóstico no van en «eval-controls»: el motor achica a
+   32 px los botones de esa caja, pensada para el examen, y aquí se tocan. */
+.dg-acciones{display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:1rem;}
+.dg-acciones .btn{min-height:44px;}
+/* En el teléfono, las fichas de la guía van una debajo de otra: en dos
+   columnas, «Junta Departamental de Selección» no cabía en la suya y la
+   tarjeta le recortaba 14 px a 360 de ancho. */
+@media (max-width:420px){.type-grid{grid-template-columns:1fr;}}
 .dd-nav .btn,.dd-estudiar{min-height:44px;}
 .dd-nav .btn:disabled{opacity:0.45;cursor:not-allowed;}
 .dd-estudiar{margin:0.3rem 0 0.2rem;}

@@ -508,7 +508,7 @@ const critEffectBank=[
 // diagnóstico y dice el panel de «qué falta» de qué tema es cada fallo.
 // `seccion` es la tarjeta de la guía donde se estudia.
 const temasDirectiva=[
-  {id:'juntas',nombre:'Quién hace el concurso',emoji:'👥',seccion:'Guía (Aprende): Quién hace el concurso',normas:'Reglamento, arts. 63 y 66 a 70; Estatuto, arts. 64 a 67'},
+  {id:'juntas',nombre:'Quién hace el concurso',emoji:'👥',seccion:'Guía (Aprende): Quién hace el concurso',normas:'Reglamento, arts. 63 y 66 a 70; Estatuto, arts. 64 y 65'},
   {id:'clases',nombre:'Concurso general y concurso específico',emoji:'📅',seccion:'Guía (Aprende): Dos clases de concurso',normas:'Reglamento, arts. 71 a 76, 84, 85 y 88; Estatuto, art. 18'},
   {id:'partes',nombre:'Qué comprende y con cuánto se aprueba',emoji:'🧩',seccion:'Guía (Aprende): Qué comprende el concurso',normas:'Reglamento, arts. 77 a 82'},
   {id:'adjudicacion',nombre:'Resultados y adjudicación',emoji:'🥇',seccion:'Guía (Aprende): La adjudicación',normas:'Reglamento, arts. 83, 86 y 89 a 93; Estatuto, arts. 19, 23 y 24'}
@@ -638,6 +638,14 @@ const laboratorioDirector={
        {t:'Atiendo el día a día y espero a que me pidan algo.',ok:false,porque:'La ley ya le pide algo: un proyecto de mejoras de calidad de los servicios, dentro de sus funciones legales.'},
        {t:'Formulo mi proyecto de mejoras de calidad y pido la asistencia que la ley me da.',ok:true,porque:'En su formulación y ejecución lo asisten la Dirección General de Evaluación de la Calidad de la Educación y la Dirección Departamental. Si no alcanza los estándares, se replantea.'},
        {t:'Copio el plan del director anterior.',ok:false,porque:'El proyecto es del docente seleccionado y se evalúa contra estándares: si no los alcanza, tendrá que replantearlo.'}
-     ],norma:'Estatuto, art. 23'}
+     ],norma:'Estatuto, art. 23'},
+    {k:'lab-que-junta',tema:'juntas',titulo:'¿Con qué junta es?',
+     situacion:'Usted quiere concursar para director de un centro de su departamento. Un colega le asegura que eso «se arregla en la capital, con la Junta Nacional», y otro le dice que espere a que la junta de su distrito llame por su cuenta.',
+     pregunta:'¿Qué hace usted?',
+     opciones:[
+       {t:'Busco el aviso de la Junta Departamental de Selección de mi departamento.',ok:true,porque:'Los concursos para Directiva Docente corresponden, en cada departamento, a la Junta Departamental de Selección, y es la junta la que le da publicidad al concurso.'},
+       {t:'Viajo a inscribirme con la Junta Nacional de Selección.',ok:false,porque:'A la Junta Nacional le corresponden los concursos para la Directiva Central y la Directiva Departamental, no los de la Directiva Docente de un centro.'},
+       {t:'Espero a que la junta de mi distrito llame por su cuenta.',ok:false,porque:'La Junta Distrital solo es competente cuando, a criterio de la Junta Departamental, hace falta un concurso distrital: no llama por su cuenta.'}
+     ],norma:'Reglamento, arts. 68, 69, 70 y 71'}
   ]
 };

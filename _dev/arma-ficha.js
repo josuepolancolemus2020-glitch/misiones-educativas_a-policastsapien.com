@@ -225,6 +225,15 @@ function tabla(t) {
 
 function titulosPractica(B) {
   const P = B.practica, valor = n => { const v = 100 / n; return Number.isInteger(v) ? ' <span class="val">(Valor: ' + v + ' puntos c/u)</span>' : ''; };
+  /* A un docente se le habla de usted. Los títulos siguen empezando con la
+     palabra por la que el lector de las sondas (`_dev/lib-ficha.js`)
+     reconoce cada sección: «Complet…», «Verdadero», «Selecci…», «Pareados». */
+  if (B.maestro) return {
+    completar: 'I. Complete los espacios' + valor(P.completar.length),
+    vf: 'II. Verdadero o Falso' + valor(P.vf.length),
+    seleccion: 'III. Selección múltiple' + valor(P.seleccion.length) + '. Rellene el círculo de la letra de la respuesta correcta.',
+    pareados: 'IV. Pareados' + valor(P.pareados.pares.length) + '. Escriba en la línea la letra de la Columna B que corresponde.'
+  };
   return {
     completar: 'I. Completa los espacios' + valor(P.completar.length),
     vf: 'II. Verdadero o Falso' + valor(P.vf.length),
