@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Misión El concurso de Directiva Docente | policastsapien.com</title>
+<meta name="description" content="Misión del maestro D01: cómo es el concurso de Directiva Docente y cómo se gana. Quién lo hace, concurso general y específico, qué comprende, el 75 %, los resultados y la adjudicación, con la norma y el artículo de cada dato. PolicastSapien.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Misión El concurso de Directiva Docente">
+<meta property="og:description" content="Misión del maestro: cómo es el concurso de Directiva Docente y cómo se gana. PolicastSapien.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Misiones PolicastSapien">
+<meta property="og:url" content="https://metas.policastsapien.com/misiones/directiva-d01-concurso/d01-concurso.html">
+<!-- Es una Misión del maestro: solo la ve quien tiene cuenta de maestro en
+     este teléfono. El candado va PRIMERO y sin defer, para decidir antes
+     del primer pintado. Lo vigila _dev/verifica-solo-docente.js. -->
+<script src="../../js/solo-docente.js?v=531"></script>
+<link rel="stylesheet" href="../../css/vendor/fuentes/fuentes.css">
+<link rel="stylesheet" href="css/d01-concurso.css">
+<!-- La barra de secciones, arriba y siempre a la vista. Va DESPUÉS del CSS
+     de la misión a propósito: de ahí saca su color, y así sobrescribe su
+     position:static sin un solo !important. -->
+<link rel="stylesheet" href="../../css/barra-secciones.css">
+<!-- El acierto y el error NO se dicen solo con color. Va DESPUÉS del CSS
+     de la misión, que es lo que le deja pisar sus reglas. -->
+<link rel="stylesheet" href="../../css/senal-no-color.css">
+<link rel="stylesheet" href="../../css/lab-legible.css">
+<!-- Que las actividades se puedan hacer sin el dedo: el foco visible.
+     Va con js/teclado-actividades.js. -->
+<link rel="stylesheet" href="../../css/teclado-actividades.css">
+<!-- La estrella se gana: antes del primer toque no se marca ninguna
+     sección y el XP no se vuelve a ganar recargando. VA EN EL <head> a
+     propósito: así envuelve fin() antes de que el arranque lo llame. -->
+<script src="../../js/estrella-ganada.js"></script>
+</head>
+<body>
+
+<div class="xp-bar" role="status" aria-label="Barra de progreso XP">
+  <a href="../../index.html" class="xp-back-btn" title="Volver a Misiones del maestro">
+    <svg class="xp-back-arrow" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M12 5l-7 7 7 7"/></svg>
+    <img src="../../img/logo.png" alt="Logo" class="xp-back-logo">
+  </a>
+  <span class="xp-lbl">🎮 XP</span>
+  <div class="xp-track" aria-hidden="true"><div class="xp-fill" id="xpFill"></div></div>
+  <span class="xp-pts" id="xpPts">⭐ 0</span>
+  <span class="xp-lvl" id="xpLvl">Aspirante 🌱</span>
+</div>
+
+<header class="hero" role="banner">
+  <div class="hero-inner">
+    <div class="hero-mascot" aria-hidden="true">🏛️</div>
+    <div class="hero-text">
+      <h1>Misión <span>El concurso de Directiva Docente</span></h1>
+      <p class="sub">Cómo es el concurso y cómo se gana: quién lo hace, qué comprende, con cuánto se aprueba y cómo se adjudica el puesto. Cada dato, con su norma y su artículo. 📜</p>
+      <div class="badge">🎓 Misiones del maestro · Concurso de Directiva Docente · D01</div>
+    </div>
+  </div>
+</header>
+
+<main class="main" id="main-content">
+
+<!-- ===== APRENDE ===== -->
+<!-- Toda afirmación legal de esta misión lleva su norma y su artículo, y
+     las dos normas están en _dev/leyes/ (el Reglamento, Acuerdo
+     0760-SE-99, y el Estatuto, Decreto 136-97). Lo que no está en esos
+     PDF se dice como pendiente y no se presenta como oficial. Los casos
+     son inventados. Lo comprueba _dev/verifica-directiva-d01.js. -->
+<div class="sec active" id="s-aprende" role="tabpanel">
+  <div class="card ac-amber" data-situacion>
+    <h2>🏛️ «¿Y cómo es ese concurso?»</h2>
+    <p>Usted quiere dirigir un centro. Le han dicho que «hay que concursar», que «se pasa con 70» y que «al final nombran a quien quieren».
+    De esas tres cosas, la norma solo confirma la primera. (La escena es inventada.)</p>
+    <div class="tip"><span class="ti">📜</span><div>Esta misión le enseña <strong>cómo es el concurso según la norma</strong>, artículo por artículo, y qué hace falta para <strong>ganarlo</strong>.
+    Se apoya en dos textos: el <strong>Reglamento General del Estatuto del Docente Hondureño</strong> (Acuerdo Ejecutivo 0760-SE-99), que aquí llamamos «Reglamento»,
+    y el <strong>Estatuto del Docente Hondureño</strong> (Decreto 136-97), que aquí llamamos «Estatuto».</div></div>
+    <div class="tip" id="invita-diagnostico"><span class="ti">🩺</span><div><strong>Empiece por el diagnóstico.</strong> Son 40 preguntas y le dice, tema por tema, qué le falta.
+    <button class="btn btn-pri" style="margin-top:0.5rem;" onclick="go('s-diagnostico')">🩺 Hacer el diagnóstico de entrada</button></div></div>
+    <p style="font-size:0.85rem;color:var(--gray);">Lo que la norma no dice (el temario y la fecha de 2027, cuánto pesa cada parte, la tabla de méritos) no se inventa aquí: está en la lista de pendientes, en Recursos.</p>
+  </div>
+
+  <div class="card ac-teal">
+    <h2>🏛️ Qué es la Directiva Docente</h2>
+    <p>Es quien participa en las funciones de <strong>dirección, administración y supervisión</strong> del proceso de enseñanza y aprendizaje en un centro educativo (Reglamento, art. 2, numeral 22).</p>
+    <div class="type-grid">
+      <div class="type-chip tc-teal"><div class="t-art">🧑‍💼 Director</div><div class="t-info">Reglamento, art. 63</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">🧑‍💼 Subdirector</div><div class="t-info">Reglamento, art. 63</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">🗂️ Secretario</div><div class="t-info">Reglamento, art. 63</div></div>
+    </div>
+    <p>El Estatuto clasifica las funciones docentes en <strong>cinco</strong>: docente en servicio estricto, Directiva Docente, Técnica Docente, Directiva Departamental y Directiva Central (Estatuto, art. 16).
+    El docente en servicio estricto es el que sirve clase frente al alumno (Reglamento, art. 62).</p>
+    <div class="tip"><span class="ti">⚠️</span><div>En ningún caso un docente extranjero puede ejercer cargos de Directiva Central, Departamental o Docente (Reglamento, art. 6).</div></div>
+  </div>
+
+  <div class="card ac-gold">
+    <h2>👥 Quién hace el concurso</h2>
+    <p>El <strong>reclutamiento</strong> cumple la identificación, la inscripción, la clasificación y la proposición de aspirantes para ocupar puestos docentes vacantes, y se realiza mediante concursos (Reglamento, art. 66).
+    Las encargadas son las <strong>Juntas de Selección</strong> (Reglamento, art. 67).</p>
+    <div class="type-grid">
+      <div class="type-chip tc-teal"><div class="t-art">Junta Nacional de Selección</div><div class="t-info">Concursos para la Directiva Central y la Directiva Departamental. Reglamento, art. 68</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">Junta Departamental de Selección</div><div class="t-info">Concursos para docente en servicio estricto, Técnica Docente y <strong>Directiva Docente</strong>, en cada departamento. Reglamento, art. 69</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">Junta Distrital de Selección</div><div class="t-info">Concursos distritales, cuando la Junta Departamental lo cree necesario. Reglamento, art. 70</div></div>
+    </div>
+    <p>Las juntas forman el Sistema Nacional de Selección y se relacionan entre sí por <strong>coordinación y no por subordinación</strong>. La Junta Nacional tiene seis representantes de la Secretaría de Educación y seis de las organizaciones magisteriales:
+    la preside el Subgerente o la Subgerente de Recursos Humanos y la Secretaría la ejerce uno de los representantes magisteriales (Estatuto, art. 64). Sus miembros ejercen por un período de <strong>dos años</strong> (Estatuto, art. 65).</p>
+    <p>Las juntas identifican y designan al docente que ocupará cada posición vacante (Estatuto, art. 22), responden por el inventario de recursos docentes (Estatuto, art. 21)
+    y enmarcan su actuación en los <strong>manuales de selección</strong> que aprueba la Junta Nacional de Dirección Docente (Reglamento, art. 215).</p>
+    <div class="tip"><span class="ti">⚖️</span><div>Los representantes de las organizaciones magisteriales en una junta no pasan a ser empleados del nivel central ni de las direcciones departamentales mientras lo sean (Reglamento, art. 87).</div></div>
+  </div>
+
+  <div class="card ac-jade">
+    <h2>📅 Dos clases de concurso</h2>
+    <p>Los concursos pueden ser <strong>generales</strong> y <strong>específicos</strong> (Reglamento, art. 66). El específico se rige, en todo lo aplicable, por las mismas normas del general (Reglamento, art. 75).</p>
+    <div class="vs-grid">
+      <div class="vs-box vs-a">
+        <h4>📅 Concurso general</h4>
+        <p>Se efectúa <strong>cada año</strong> (Estatuto, art. 18), <strong>del 20 al 30 de enero</strong>, en el lugar que designe la junta (Reglamento, art. 73).</p>
+        <p>Se llama con <strong>15 días hábiles de antelación</strong> (Reglamento, art. 76).</p>
+        <p>Su listado vale por un período <strong>no mayor de un año</strong> (Estatuto, art. 19).</p>
+      </div>
+      <div class="vs-box vs-b">
+        <h4>🎯 Concurso específico</h4>
+        <p>Solo en tres casos (Reglamento, art. 75): una vacante en la Directiva Central, Departamental, <strong>Directiva Docente</strong> o Técnica Docente;
+        cuando ya se nombró a todos los que aprobaron el general del departamento y surge una vacante sin docente con derecho a ella; y las plazas nuevas con requerimientos especiales.</p>
+        <p>Se practica <strong>dentro de los 15 días hábiles siguientes</strong> a la vacante, con publicidad radial y escrita en ese término (Reglamento, art. 76).</p>
+      </div>
+    </div>
+    <div class="type-grid">
+      <div class="type-chip tc-teal"><div class="t-art">🙋 Lo puede exigir cualquiera</div><div class="t-info">El concurso de un puesto vacante puede ser exigido de oficio por los órganos contralores, o por cualquier persona. Estatuto, art. 18</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">🎓 Aprobó en su especialidad</div><div class="t-info">Quien aprobó el concurso general en su especialidad no requiere concurso específico para optar a un cargo dentro de ella. Reglamento, art. 84</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">⬆️ Ascensos</div><div class="t-info">Todo movimiento de personal por ascenso se hace por concurso, atendiendo el orden del listado de la junta. Reglamento, art. 102</div></div>
+      <div class="type-chip tc-purple"><div class="t-art">🚫 Dirigir sin nombramiento</div><div class="t-info">Ejercer un cargo en forma ad honorem o funcionalmente no da derecho a ser nombrado, ni interinamente ni en forma permanente. Reglamento, art. 60</div></div>
+    </div>
+  </div>
+
+  <div class="card ac-purple">
+    <h2>📻 El aviso y la inscripción</h2>
+    <p>Antes del concurso, la Secretaría de Educación da a conocer a las juntas el <strong>listado de plazas vacantes</strong>. Los nombramientos que se hagan al margen de lo establecido en la Ley son <strong>nulos</strong> (Reglamento, art. 72; Estatuto, art. 22).</p>
+    <p>Las juntas le dan publicidad al concurso por medios de comunicación <strong>radiales y escritos</strong>, e indican (Reglamento, art. 71):</p>
+    <div class="type-grid">
+      <div class="type-chip tc-teal"><div class="t-art">1. Fechas y lugares de inscripción</div><div class="t-info">Dónde y hasta cuándo se inscribe</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">2. El día de la práctica</div><div class="t-info">Cuándo se hacen las pruebas</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">3. Los requisitos de cada cargo</div><div class="t-info">Lo que hay que reunir para optar</div></div>
+    </div>
+    <p>Para participar hay que <strong>reunir los requisitos del puesto</strong> por el que se concursa. En su <strong>ficha de inscripción</strong>, el concursante dice si está dispuesto a cubrir <strong>interinatos</strong> mientras llega su turno de ocupar el puesto en propiedad (Reglamento, art. 74).</p>
+    <div class="tip"><span class="ti">📌</span><div>La norma dice que los requisitos van en el aviso. <strong>No dice aquí cuáles son</strong> para cada cargo: eso se lee en la convocatoria y en el manual de puestos, que todavía no están entre nuestras fuentes.</div></div>
+  </div>
+
+  <div class="card ac-teal">
+    <h2>🧩 Qué comprende el concurso</h2>
+    <p>El concurso comprende <strong>al menos</strong> (Reglamento, art. 77):</p>
+    <div class="type-grid">
+      <div class="type-chip tc-teal"><div class="t-art">🧠 Prueba de aptitud y conocimiento</div><div class="t-info">Las de conocimiento se califican de 1 a 100 %. Reglamento, art. 78</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">📊 Calificación de méritos</div><div class="t-info">La hace la Subgerencia de Recursos Humanos Docentes con la Tabla de Ponderación de Méritos. Reglamento, art. 81</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">🧪 Prueba psicométrica</div><div class="t-info">Y la investigación de antecedentes, si es el caso. Puede auxiliar un psicólogo o un psiquiatra. Reglamento, arts. 77 y 79</div></div>
+      <div class="type-chip tc-purple"><div class="t-art">🎓 Calificación de títulos y de créditos</div><div class="t-info">Los que pide el puesto. Reglamento, art. 77</div></div>
+    </div>
+    <p>A quien opta a un cargo de <strong>Directiva Docente</strong> se le mide, <strong>adicionalmente</strong>, la capacidad <strong>técnica, administrativa y de dirección</strong> (Reglamento, art. 80).</p>
+    <div class="type-grid">
+      <div class="type-chip tc-teal"><div class="t-art">✍️ Quién elabora las pruebas</div><div class="t-info">Una comisión del seno de la junta, nombrada para ese fin. Reglamento, art. 78</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">🔎 Quién califica y fiscaliza</div><div class="t-info">Comisiones de calificación y de fiscalización que la junta nombra de su seno. Reglamento, art. 79</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">📐 Pruebas estandarizadas</div><div class="t-info">Las de conocimiento, aptitudes y capacidad técnica, administrativa y de dirección pueden serlo. Reglamento, art. 82</div></div>
+    </div>
+    <div class="tip"><span class="ti">⏳</span><div><strong>Pendiente.</strong> La norma nombra la Tabla de Ponderación de Méritos, pero no la trae. Cuántos puntos vale cada mérito, y cuánto pesa cada parte en el promedio, no está en los textos que tenemos. No se lo decimos porque no lo podemos acreditar.</div></div>
+  </div>
+
+  <div class="card ac-amber">
+    <h2>🚦 El 75 %, dos veces</h2>
+    <p>El Reglamento pone el 75 % en dos lugares, y no son el mismo listón:</p>
+    <div class="vs-grid">
+      <div class="vs-box vs-a">
+        <h4>1. Para continuar</h4>
+        <p>En las <strong>pruebas de conocimiento</strong>, que se califican de 1 a 100 %, hace falta una <strong>nota promedio de 75 %</strong> para continuar en el concurso (Reglamento, art. 78).</p>
+      </div>
+      <div class="vs-box vs-b">
+        <h4>2. Para aprobar</h4>
+        <p>Los resultados de todas las partes <strong>se suman</strong> para establecer el promedio de la <strong>calificación final</strong>, que no debe ser menor a <strong>75 %</strong> (Reglamento, art. 77).</p>
+      </div>
+    </div>
+    <div class="tip"><span class="ti">🎯</span><div><strong>El 75 % es el piso, no la meta.</strong> Aprobar no es ganar: los puestos se adjudican siguiendo el listado <strong>en orden descendente</strong> (Reglamento, art. 89). Por eso esta misión le dice, cada vez que califica, <strong>qué le falta para llegar al 100 %</strong>.</div></div>
+  </div>
+
+  <div class="card ac-gold">
+    <h2>📢 Los resultados</h2>
+    <p>Las juntas publican los resultados en un plazo <strong>no mayor de 20 días hábiles</strong> después de la práctica (Reglamento, art. 83).</p>
+    <div class="type-grid">
+      <div class="type-chip tc-teal"><div class="t-art">📋 El listado</div><div class="t-info">Del concurso general sale un listado en que la propiedad se establece solo por el orden descendente de los puntajes, y vale hasta un año. Estatuto, art. 19</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">📨 A la autoridad</div><div class="t-info">Las juntas elaboran los listados de participantes y de exonerados y los entregan a la autoridad competente, para su estricto cumplimiento al nombrar. Reglamento, art. 86</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">🔁 Concurso fracasado</div><div class="t-info">Se realiza de nuevo en un plazo no menor de treinta días. Reglamento, art. 85</div></div>
+      <div class="type-chip tc-purple"><div class="t-art">🫥 Específico desierto</div><div class="t-info">La autoridad competente selecciona cotejando el currículum vitae de los interesados. Reglamento, art. 88</div></div>
+    </div>
+    <div class="tip"><span class="ti">✋</span><div>El docente tiene derecho a hacer sus <strong>reclamos</strong>, en forma individual o gremial, dentro del marco legal y ante las instancias correspondientes (Reglamento, art. 61).</div></div>
+  </div>
+
+  <div class="card ac-jade">
+    <h2>🥇 La adjudicación</h2>
+    <p>Los puestos de Directiva Docente los adjudica el <strong>Director Departamental de Educación</strong> dentro de su jurisdicción, a través de la Subgerencia de Recursos Humanos Docentes, y en este orden (Reglamento, art. 89):</p>
+    <div class="type-grid">
+      <div class="type-chip tc-teal"><div class="t-art">1. Solicitudes de traslado</div><div class="t-info">Van primero</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">2. Exonerados de concurso</div><div class="t-info">La lista de exonerados del departamento</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">3. El listado del concurso</div><div class="t-info">General o específico, <strong>en orden descendente</strong>, so pena de incurrir en responsabilidad</div></div>
+    </div>
+    <div class="type-grid">
+      <div class="type-chip tc-teal"><div class="t-art">🏫 Escoger el centro</div><div class="t-info">Quien tiene derecho por el concurso general puede escoger el establecimiento entre los que tuvieron vacantes, aunque sea de menor clase, salvo que el puesto pida conocimientos especializados. Reglamento, art. 90</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">⏳ Tres días</div><div class="t-info">Si no acepta o no se presenta dentro de los tres días siguientes a la notificación por escrito, el puesto se adjudica a quien ocupa el lugar inmediato inferior. Reglamento, art. 91</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">✍️ Rehusar por escrito</div><div class="t-info">Quien rehúsa por escrito vuelve al listado, con preferencia sobre los de lugar inferior. A la tercera propuesta rehusada, de puestos diferentes, se elimina la candidatura. Reglamento, art. 92</div></div>
+      <div class="type-chip tc-purple"><div class="t-art">⚖️ Si hay discrepancia</div><div class="t-info">El nombramiento se hace conforme a la selección de la junta. Las discrepancias las resuelve la Junta Nacional de Dirección Docente, con carácter definitivo. Estatuto, art. 24</div></div>
+    </div>
+    <div class="tip"><span class="ti">📌</span><div>Quien ingresó legalmente a un puesto y lo ocupó seis meses consecutivos como mínimo tiene derecho a ocupar en propiedad uno de igual nivel sin cumplir otra vez los requisitos de selección (Estatuto, art. 20).</div></div>
+  </div>
+
+  <div class="card ac-purple">
+    <h2>🌱 Después de ganar</h2>
+    <div class="type-grid">
+      <div class="type-chip tc-teal"><div class="t-art">📌 Nombramiento permanente</div><div class="t-info">El nombramiento para Directiva Docente tiene vigencia permanente. Estatuto, art. 23</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">🚫 Ni otro cargo ni traslado</div><div class="t-info">Quien lo acepta no puede ser nombrado en otro cargo en la misma jornada, ni trasladado durante el mismo año lectivo, salvo un cargo obtenido legalmente por concurso o una sanción disciplinaria. Reglamento, art. 93</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">📈 Proyecto de mejoras</div><div class="t-info">Debe formular un proyecto de mejoras de calidad de los servicios. Lo asisten la Dirección General de Evaluación de la Calidad de la Educación y la Dirección Departamental. Si no alcanza los estándares, se replantea. Estatuto, art. 23</div></div>
+      <div class="type-chip tc-purple"><div class="t-art">🕐 Vacantes y ascensos interinos</div><div class="t-info">Está prohibido llenar en forma permanente las vacantes interinas. Quien asciende como interino tiene los derechos del titular, menos la propiedad en el cargo. Reglamento, art. 103</div></div>
+    </div>
+  </div>
+
+  <div class="card ac-amber" id="como-se-gana">
+    <h2>🏆 Cómo se gana</h2>
+    <p>La norma no da trucos. Da reglas, y de ellas sale un plan. Lo que sigue es <strong>consejo nuestro</strong>, apoyado en los artículos que se citan:</p>
+    <div class="type-grid">
+      <div class="type-chip tc-teal"><div class="t-art">1. Apunte al 100 %</div><div class="t-info">El 75 % solo evita quedar fuera (Reglamento, arts. 77 y 78). El puesto se lo lleva quien va antes en el listado (art. 89)</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">2. Cuide todas las partes</div><div class="t-info">Se suman todas: prueba, méritos, psicométrica, títulos y créditos (Reglamento, art. 77). Ordene sus papeles con tiempo</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">3. Prepárese para dirigir</div><div class="t-info">A la Directiva Docente se le mide la capacidad técnica, administrativa y de dirección (Reglamento, art. 80). De eso tratan las próximas misiones</div></div>
+      <div class="type-chip tc-purple"><div class="t-art">4. Esté atento al aviso</div><div class="t-info">Sale por radio y por escrito, con fechas, día de la práctica y requisitos (Reglamento, art. 71)</div></div>
+      <div class="type-chip tc-amber"><div class="t-art">5. Todo por escrito</div><div class="t-info">La propuesta llega por escrito y hay tres días (Reglamento, art. 91). Si rehúsa, que sea por escrito (art. 92). Si reclama, también (art. 61)</div></div>
+    </div>
+  </div>
+
+  <div class="card ac-teal" id="no-esta-en-la-norma">
+    <h2>⏳ Lo que no está en la norma</h2>
+    <p>Esto <strong>no</strong> está en los dos textos que usamos. Por eso aquí no se afirma ni se pregunta:</p>
+    <ul style="font-size:0.92rem;padding-left:1.2rem;">
+      <li>El <strong>temario</strong> y la <strong>fecha</strong> del concurso de 2027. No hay temario oficial publicado entre nuestras fuentes.</li>
+      <li>Que la prueba se haga en un <strong>lector electrónico</strong>: es un dato de prensa, no de una norma.</li>
+      <li>Cuánto <strong>pesa cada parte</strong> en el promedio final y cuántos puntos da cada mérito.</li>
+      <li>Los <strong>requisitos</strong> de cada cargo.</li>
+    </ul>
+    <p style="font-size:0.85rem;color:var(--gray);">La lista completa de fuentes pendientes está en Recursos. Cuando salga la convocatoria oficial, créale a ella.</p>
+  </div>
+
+  <button class="next-sec-btn" aria-label="Ir a la siguiente sección" onclick="go('s-estructura')">
+    <span class="nsb-icon">🧭</span>
+    <span class="nsb-arrow">→</span>
+  </button>
+</div>
+
+<!-- ===== EL CAMINO DEL CONCURSO ===== -->
+<div class="sec" id="s-estructura" role="tabpanel">
+  <div class="card ac-gold">
+    <h2>🧭 El camino del concurso, de la inscripción a la adjudicación</h2>
+    <p>Diez pasos, cada uno con el artículo que lo manda. Los plazos son los de la norma; donde no dice plazo, aquí tampoco se pone.</p>
+    <ol class="camino" id="camino-concurso">
+      <li><strong>Las plazas.</strong> La Secretaría de Educación da a conocer a las juntas el listado de plazas vacantes. <span class="norma">Reglamento, art. 72</span></li>
+      <li><strong>El aviso.</strong> La junta le da publicidad al concurso por medios radiales y escritos: fechas y lugares de inscripción, día de la práctica y requisitos de cada cargo. El general se llama con 15 días hábiles de antelación; el específico se avisa y se practica dentro de los 15 días hábiles siguientes a la vacante. <span class="norma">Reglamento, arts. 71 y 76</span></li>
+      <li><strong>La inscripción.</strong> Usted comprueba que reúne los requisitos del puesto y llena su ficha. Ahí dice si acepta cubrir interinatos. <span class="norma">Reglamento, art. 74</span></li>
+      <li><strong>Las pruebas.</strong> Prueba de aptitud y conocimiento, prueba psicométrica y, para la Directiva Docente, la medición de la capacidad técnica, administrativa y de dirección. El concurso general es del 20 al 30 de enero. <span class="norma">Reglamento, arts. 73, 77 y 80</span></li>
+      <li><strong>El primer listón.</strong> Las pruebas de conocimiento se califican de 1 a 100 %. Con una nota promedio de 75 % se continúa. <span class="norma">Reglamento, art. 78</span></li>
+      <li><strong>Méritos, títulos y créditos.</strong> Se califican los títulos y los créditos para el puesto, y la Subgerencia de Recursos Humanos Docentes califica los méritos con la Tabla de Ponderación de Méritos. <span class="norma">Reglamento, arts. 77 y 81</span></li>
+      <li><strong>El segundo listón.</strong> Se suman los resultados de todas las partes. El promedio de la calificación final no debe ser menor a 75 %. <span class="norma">Reglamento, art. 77</span></li>
+      <li><strong>Los resultados.</strong> La junta los publica en un plazo no mayor de 20 días hábiles después de la práctica, y entrega los listados a la autoridad competente. <span class="norma">Reglamento, arts. 83 y 86</span></li>
+      <li><strong>La adjudicación.</strong> El Director Departamental de Educación adjudica: primero traslados, después exonerados y al final el listado del concurso, en orden descendente. <span class="norma">Reglamento, art. 89</span></li>
+      <li><strong>La propuesta.</strong> Le notifican por escrito. Tiene tres días para presentarse. Si rehúsa por escrito, vuelve al listado con preferencia sobre los de lugar inferior. Si acepta, su nombramiento es permanente y le toca formular su proyecto de mejoras. <span class="norma">Reglamento, arts. 91 a 93; Estatuto, art. 23</span></li>
+    </ol>
+  </div>
+
+  <div class="card ac-teal">
+    <h2>⏱️ Los plazos, de un vistazo</h2>
+    <div class="type-grid">
+      <div class="type-chip tc-teal"><div class="t-art">20 al 30 de enero</div><div class="t-info">El concurso general. Reglamento, art. 73</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">15 días hábiles antes</div><div class="t-info">El llamamiento al concurso general. Reglamento, art. 76</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">15 días hábiles después</div><div class="t-info">El concurso específico, contados desde que surge la vacante. Reglamento, art. 76</div></div>
+      <div class="type-chip tc-purple"><div class="t-art">20 días hábiles</div><div class="t-info">Lo más que puede tardar la publicación de los resultados. Reglamento, art. 83</div></div>
+      <div class="type-chip tc-amber"><div class="t-art">Tres días</div><div class="t-info">Para presentarse después de la notificación por escrito. Reglamento, art. 91</div></div>
+      <div class="type-chip tc-teal"><div class="t-art">Treinta días</div><div class="t-info">Lo menos que debe pasar para repetir un concurso fracasado. Reglamento, art. 85</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">Un año</div><div class="t-info">Lo más que vale el listado del concurso general. Estatuto, art. 19</div></div>
+    </div>
+    <div class="tip"><span class="ti">⚠️</span><div>El artículo 92 del Reglamento pone otro plazo para contestar una propuesta, pero en el texto que tenemos el número está mal impreso. Por eso no se enseña ni se pregunta.</div></div>
+  </div>
+
+  <div class="card ac-jade">
+    <h2>🧾 Lo que le toca a usted y lo que les toca a otros</h2>
+    <div class="vs-grid">
+      <div class="vs-box vs-b">
+        <h4>✓ Le toca a usted</h4>
+        <p>Reunir los requisitos del puesto y llenar la ficha (Reglamento, art. 74).</p>
+        <p>Pasar los dos listones de 75 % (Reglamento, arts. 77 y 78).</p>
+        <p>Presentarse o contestar por escrito a tiempo (Reglamento, arts. 91 y 92).</p>
+        <p>Formular su proyecto de mejoras (Estatuto, art. 23).</p>
+      </div>
+      <div class="vs-box vs-a">
+        <h4>👥 Les toca a otros</h4>
+        <p>A la junta: avisar, elaborar y aplicar las pruebas, publicar los resultados (Reglamento, arts. 71, 78 y 83).</p>
+        <p>A la Subgerencia: calificar los méritos (Reglamento, art. 81).</p>
+        <p>Al Director Departamental: adjudicar en su orden (Reglamento, art. 89).</p>
+      </div>
+    </div>
+  </div>
+
+  <button class="next-sec-btn" aria-label="Ir a la siguiente sección" onclick="go('s-lab')">
+    <span class="nsb-icon">🧪</span>
+    <span class="nsb-arrow">→</span>
+  </button>
+</div>
+
+<!-- ===== DIAGNÓSTICO DE ENTRADA ===== -->
+<!-- Lo pinta js/d01-concurso-propio.js con `diagnosticoBanco` y
+     `temasDirectiva` (js/contenido.js). Cuarenta preguntas mixtas, diez
+     por tema. No da XP por acertar: sirve para saber qué falta. La
+     estrella de la sección se gana al calificarlo. -->
+<div class="sec" id="s-diagnostico" role="tabpanel">
+  <div class="card ac-purple">
+    <h2>🩺 Diagnóstico de entrada</h2>
+    <p>Son <strong>40 preguntas</strong> mixtas, diez por cada tema. Conteste sin mirar la guía: no es un examen, es un espejo. Al calificar verá, <strong>tema por tema</strong>, qué le falta y dónde está en la misión.</p>
+    <div id="diagResumen" class="diag-resumen" role="status" aria-live="polite"></div>
+    <div id="diagOut"></div>
+    <div class="eval-controls" style="margin-top:1rem;">
+      <button class="btn btn-g" id="diagCalificar" type="button">🧮 Calificar el diagnóstico</button>
+      <button class="btn btn-d" id="diagReiniciar" type="button">🔄 Empezar de nuevo</button>
+    </div>
+    <div id="diagResultado" class="diag-resultado" role="status" aria-live="polite"></div>
+  </div>
+  <button class="next-sec-btn" aria-label="Ir a la guía" onclick="go('s-aprende')">
+    <span class="nsb-icon">📖</span>
+    <span class="nsb-arrow">→</span>
+  </button>
+</div>
+
+<!-- ===== LAB ===== -->
+<!-- El laboratorio lo pinta js/d01-concurso-propio.js con los datos de
+     `laboratorioDirector` (js/contenido.js). No da XP, no se arrastra
+     nada y no se guarda ni se envía nada. -->
+<div class="sec" id="s-lab" role="tabpanel">
+  <div class="card ac-jade">
+    <h2>🧪 Laboratorio: el despacho del director</h2>
+    <p style="margin-bottom:0.8rem;">«¿Qué hace usted si…?» Aquí no se pregunta de memoria. Lea cada caso, decida y compare su decisión con lo que manda la norma. No hay puntos que ganar ni que perder. Todos los casos son inventados.</p>
+    <div id="labDirector"></div>
+  </div>
+  <button class="next-sec-btn" aria-label="Ir a la siguiente sección" onclick="go('s-flash')">
+    <span class="nsb-icon">🃏</span>
+    <span class="nsb-arrow">→</span>
+  </button>
+</div>
+
+<!-- ===== FLASHCARDS ===== -->
+<div class="sec" id="s-flash" role="tabpanel">
+  <div class="card ac-teal">
+    <h2>🃏 Tarjetas: toque para voltear</h2>
+    <div class="fc-wrap">
+      <div class="fc-inner" id="fcInner" onclick="flipCard()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();flipCard();}" tabindex="0" role="button" aria-label="Tarjeta de estudio. Presione Enter para voltear">
+        <div class="fc-front"><div class="fw" id="fcW"></div><div class="fhint">🃏 Toque · Enter para voltear</div></div>
+        <div class="fc-back"><div class="fca" id="fcA"></div></div>
+      </div>
+    </div>
+    <div class="fc-nav">
+      <button class="btn btn-d" onclick="prevFC()">◀ Anterior</button>
+      <span class="fc-ctr" id="fcCtr" aria-live="polite">1 / 14</span>
+      <button class="btn btn-pri" onclick="nextFC()">Siguiente ▶</button>
+    </div>
+    <div id="fbFlash" class="fb" role="alert"></div>
+  </div>
+  <button class="next-sec-btn" aria-label="Ir a la siguiente sección" onclick="go('s-quiz')">
+    <span class="nsb-icon">🧠</span>
+    <span class="nsb-arrow">→</span>
+  </button>
+</div>
+
+<!-- ===== QUIZ ===== -->
+<div class="sec" id="s-quiz" role="tabpanel">
+  <div class="card ac-gold">
+    <h2>🧠 Quiz de Comprensión</h2>
+    <p class="qz-prog" id="qzProg" aria-live="polite">Pregunta 1 de 9</p>
+    <div class="qz-q" id="qzQ" role="heading" aria-level="3"></div>
+    <div class="qz-opts" id="qzOpts" role="group" aria-label="Opciones"></div>
+    <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+      <button class="btn btn-g" onclick="checkQz()">✔ Verificar</button><button class="btn btn-pri" onclick="nextQz()">▶ Siguiente</button>
+      <button class="btn btn-d" onclick="resetQz()">🔄 Reiniciar Quiz</button>
+    </div>
+    <div id="fbQz" class="fb" role="alert"></div>
+  </div>
+  <button class="next-sec-btn" aria-label="Ir a la siguiente sección" onclick="go('s-clasifica')">
+    <span class="nsb-icon">🗂️</span>
+    <span class="nsb-arrow">→</span>
+  </button>
+</div>
+
+<!-- ===== CLASIFICA ===== -->
+<div class="sec" id="s-clasifica" role="tabpanel">
+  <div class="card ac-jade">
+    <h2>🗂️ Clasifica: ¿de qué lado va?</h2>
+    <p style="font-size:0.88rem;margin-bottom:0.5rem;">Seleccione una frase del banco y toque la columna donde va.</p>
+    <p style="font-size:0.82rem;color:var(--pri);font-weight:600;margin-bottom:1rem;">💡 Consejo: use el botón «Variar grupo». Hay cuatro grupos: concurso general y específico, lo que dice la norma y lo que está pendiente, el antes y el después de la prueba, y lo que le toca a la junta o a la autoridad.</p>
+    <div class="word-bank" id="clsBank" role="list"></div>
+    <div class="drop-cols">
+      <div class="drop-col" id="col-left" role="list" aria-label="Columna izquierda"><h4 id="col-left-head">Columna A</h4><div id="items-left"></div></div>
+      <div class="drop-col" id="col-right" role="list" aria-label="Columna derecha"><h4 id="col-right-head">Columna B</h4><div id="items-right"></div></div>
+    </div>
+    <div style="margin-top:0.8rem;display:flex;gap:0.6rem;flex-wrap:wrap;">
+      <button class="btn btn-g" onclick="checkClass()">✔ Verificar</button>
+      <button class="btn btn-pri" onclick="nextClassGroup()">🔄 Variar grupo</button>
+      <button class="btn btn-d" onclick="resetClass()">🔄 Reiniciar</button>
+    </div>
+    <div id="fbCls" class="fb" role="alert"></div>
+  </div>
+  <button class="next-sec-btn" aria-label="Ir a la siguiente sección" onclick="go('s-identifica')">
+    <span class="nsb-icon">🔍</span>
+    <span class="nsb-arrow">→</span>
+  </button>
+</div>
+
+<!-- ===== IDENTIFICA ===== -->
+<div class="sec" id="s-identifica" role="tabpanel">
+  <div class="card ac-purple">
+    <h2>🔍 Identifica: toque la palabra que se pide</h2>
+    <p class="id-prog" id="idProg" aria-live="polite">Oración 1 de 8</p>
+    <p style="font-size:0.85rem;margin-bottom:0.8rem;">Lea la oración y toque la palabra que se le pide:</p>
+    <div class="id-sent" id="idSent" role="group"></div>
+    <div class="id-info" id="idInfo" role="status" aria-live="polite" style="font-size:0.82rem;color:var(--gray);font-style:italic;margin-top:0.4rem;"></div>
+    <div style="margin-top:0.8rem;display:flex;gap:0.6rem;flex-wrap:wrap;">
+      <button class="btn btn-pri" onclick="nextId()">▶ Siguiente</button>
+      <button class="btn btn-d" onclick="resetId()">🔄 Reiniciar</button>
+    </div>
+    <div id="fbId" class="fb" role="alert"></div>
+  </div>
+  <button class="next-sec-btn" aria-label="Ir a la siguiente sección" onclick="go('s-completa')">
+    <span class="nsb-icon">✏️</span>
+    <span class="nsb-arrow">→</span>
+  </button>
+</div>
+
+<!-- ===== COMPLETA ===== -->
+<div class="sec" id="s-completa" role="tabpanel">
+  <div class="card ac-amber">
+    <h2>✏️ Completa la oración</h2>
+    <p style="font-family:'Fredoka',sans-serif;font-size:0.82rem;color:var(--gray);margin-bottom:0.6rem;" id="cmpProg" aria-live="polite">Oración 1 de 8</p>
+    <div class="cmp-sent" id="cmpSent"></div>
+    <div class="cmp-opts" id="cmpOpts" role="group"></div>
+    <button class="btn btn-g" onclick="checkCmp()">✔ Verificar</button><button class="btn btn-pri" onclick="nextCmp()">▶ Siguiente</button>
+    <div id="fbCmp" class="fb" role="alert"></div>
+  </div>
+  <button class="next-sec-btn" aria-label="Ir a la siguiente sección" onclick="go('s-widgets')">
+    <span class="nsb-icon">🧩</span>
+    <span class="nsb-arrow">→</span>
+  </button>
+</div>
+
+<!-- ===== WIDGETS ===== -->
+<!-- Los cuatro widgets llevan los ids por lo que hacen (describe, empareja,
+     situacion): son los que el motor busca primero. Sus datos, en
+     js/contenido.js, se llaman igual: ordenaData, describeData,
+     emparejaData y situacionData. -->
+<div class="sec" id="s-widgets" role="tabpanel">
+
+  <div class="card ac-teal">
+    <h2>🔀 Ponlo en orden</h2>
+    <p style="font-size:0.85rem;margin-bottom:0.8rem;">Use las flechas <strong>▲ ▼</strong> para poner en orden el camino del concurso, el orden para adjudicar y lo que pasa después de ganar.</p>
+    <div class="sort-list" id="routeList"></div>
+    <div style="display:flex;gap:0.6rem;margin-top:0.8rem;flex-wrap:wrap;">
+      <button class="btn btn-g" onclick="checkRoute()">✅ Verificar orden</button>
+      <button class="btn btn-pri" onclick="nextRoute()">🔄 Nueva secuencia</button>
+    </div>
+    <div id="fbRoute" class="fb" role="alert"></div>
+  </div>
+
+  <div class="card ac-gold">
+    <h2>🧭 ¿En qué parte del camino está?</h2>
+    <p class="id-prog" id="describeProg" aria-live="polite">Situación 1 de 8</p>
+    <p style="font-size:0.85rem;margin-bottom:0.6rem;">Lea la situación y elija en qué parte del concurso ocurre. Todas son inventadas:</p>
+    <div class="neuron-desc" id="describeDesc">Cargando...</div>
+    <div class="cmp-opts" id="describeOpts" role="group" style="margin-top:0.8rem;"></div>
+    <div id="fbDescribe" class="fb" role="alert"></div>
+    <div style="margin-top:0.8rem;display:flex;gap:0.6rem;flex-wrap:wrap;">
+      <button class="btn btn-pri" onclick="nextDescribe()">▶ Siguiente</button>
+      <button class="btn btn-d" onclick="resetDescribe()">🔄 Reiniciar</button>
+    </div>
+  </div>
+
+  <div class="card ac-jade">
+    <h2>⏱️ ¿Cuánto tiempo dice la norma?</h2>
+    <p class="id-prog" id="emparejaProg" aria-live="polite">1 de 5</p>
+    <p style="font-size:0.85rem;margin-bottom:0.6rem;">Lea el trámite y elija el plazo que le pone la norma:</p>
+    <div class="neuro-trans-display" id="emparejaTerm">Cargando...</div>
+    <div class="qz-opts" id="emparejaOpts" role="group" style="margin-top:0.8rem;"></div>
+    <div id="fbEmpareja" class="fb" role="alert"></div>
+    <div style="margin-top:0.8rem;">
+      <button class="btn btn-d" onclick="resetEmpareja()">🔄 Reiniciar</button>
+    </div>
+  </div>
+
+  <div class="card ac-purple">
+    <h2>👥 ¿Quién lo hace?</h2>
+    <p class="id-prog" id="situacionProg" aria-live="polite">1 de 6</p>
+    <p style="font-size:0.85rem;margin-bottom:0.6rem;">Lea la tarea y elija el órgano al que la norma se la encarga:</p>
+    <div class="neuro-trans-display" id="situacionTerm">Cargando...</div>
+    <div class="qz-opts" id="situacionOpts" role="group" style="margin-top:0.8rem;"></div>
+    <div id="fbSituacion" class="fb" role="alert"></div>
+    <div style="margin-top:0.8rem;">
+      <button class="btn btn-d" onclick="resetSituacion()">🔄 Reiniciar</button>
+    </div>
+  </div>
+
+  <button class="next-sec-btn" aria-label="Ir a la siguiente sección" onclick="go('s-reto')">
+    <span class="nsb-icon">🏆</span>
+    <span class="nsb-arrow">→</span>
+  </button>
+</div>
+
+<!-- ===== RETO ===== -->
+<div class="sec" id="s-reto" role="tabpanel">
+  <div class="card ac-teal">
+    <h2>🏆 Reto Final: ¡30 segundos!</h2>
+    <p style="font-size:0.88rem;margin-bottom:0.8rem;">Decida rápido de qué lado va cada frase.</p>
+    <p style="font-size:0.82rem;color:var(--pri);font-weight:600;margin-bottom:1rem;">💡 Consejo: al terminar, use «Variar pareja» para jugar con concurso general y específico, o con lo que pide y no pide la norma.</p>
+    <div class="game" aria-live="polite">
+      <div class="reto-timer" id="retoTimer">⏱ 30</div>
+      <div class="reto-word" id="retoWord" aria-live="assertive">¡Prepárese!</div>
+      <div class="reto-btns">
+        <button class="btn btn-pri" onclick="">✓ Alcanza el 75 %</button>
+        <button class="btn btn-sec" onclick="">✗ No alcanza</button>
+      </div>
+      <div class="reto-score" id="retoScore" aria-live="polite">✅ 0 correctas | ❌ 0 errores</div>
+    </div>
+    <div style="margin-top:1rem;display:flex;gap:0.6rem;justify-content:center;flex-wrap:wrap;">
+      <button class="btn btn-pri" onclick="startReto()">🚀 ¡Iniciar!</button>
+      <button class="btn btn-g" onclick="nextRetoPair()">🔄 Variar pareja</button>
+      <button class="btn btn-d" onclick="resetReto()">🔄 Reiniciar</button>
+    </div>
+    <div id="fbReto" class="fb" role="alert"></div>
+  </div>
+  <button class="next-sec-btn" aria-label="Ir a la siguiente sección" onclick="go('s-sopa')">
+    <span class="nsb-icon">🤍</span>
+    <span class="nsb-arrow">→</span>
+  </button>
+</div>
+
+<!-- ===== SOPA ===== -->
+<div class="sec" id="s-sopa" role="tabpanel">
+  <div class="card ac-teal">
+    <h2>🤍 Sopa de Letras</h2>
+    <div class="sopa-words" id="sopaWords"></div>
+    <p class="sopa-hint" id="sopaHint">👆 Toque la primera letra y luego la última (o deslice el dedo sobre la palabra)</p>
+    <div class="sopa-container">
+      <div class="sopa-grid" id="sopaGrid"></div>
+    </div>
+    <div style="margin-top:1rem;display:flex;gap:0.6rem;justify-content:center;flex-wrap:wrap;">
+      <button class="btn btn-pri" onclick="nextSopaSet()">🔄 Variar sopa</button>
+    </div>
+    <div id="fbSopa" class="fb" role="alert"></div>
+  </div>
+  <button class="next-sec-btn" aria-label="Ir a la siguiente sección" onclick="go('s-tareas')">
+    <span class="nsb-icon">📋</span>
+    <span class="nsb-arrow">→</span>
+  </button>
+</div>
+
+<!-- ===== TAREAS ===== -->
+<div class="sec" id="s-tareas" role="tabpanel">
+  <div class="card ac-gold">
+    <h2>📋 Generador de Tareas</h2>
+    <div class="tg-controls">
+      <select class="tg-sel" id="tgType" aria-label="Tipo de tarea">
+        <option value="identify">🔍 ¿General o específico?</option>
+        <option value="classify">🗂️ Analizar situaciones en una tabla</option>
+        <option value="complete">✏️ Completar oraciones</option>
+        <option value="explain">✒️ Explicar y planear</option>
+      </select>
+      <select class="tg-sel" id="tgCount" aria-label="Cantidad de tareas">
+        <option value="5">5 tareas</option>
+        <option value="8" selected>8 tareas</option>
+        <option value="10">10 tareas</option>
+        <option value="15">15 tareas</option>
+      </select>
+      <button class="btn btn-pri" onclick="genTask()">⚡ Generar</button>
+      <button class="btn btn-d" onclick="toggleAns()">👁 Respuestas</button>
+    </div>
+    <div id="tgOut"></div>
+  </div>
+  <div class="card ac-teal" id="tarea-expediente">
+    <h2>🗂️ Tarea: mi expediente para el concurso</h2>
+    <p>El concurso califica <strong>títulos, créditos y méritos</strong> (Reglamento, arts. 77 y 81). Ordene los suyos en su cuaderno antes de que salga el aviso:</p>
+    <div class="type-grid">
+      <div class="type-chip tc-teal"><div class="t-art">1. Mis títulos</div><div class="t-info">Anote cada título que tiene y dónde guarda el original</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">2. Mis créditos</div><div class="t-info">Anote lo que puede acreditar para el puesto y qué papel lo respalda</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">3. Mis méritos profesionales</div><div class="t-info">Haga la lista. Cuánto vale cada uno lo dirá la Tabla de Ponderación de Méritos, que todavía es fuente pendiente</div></div>
+      <div class="type-chip tc-amber"><div class="t-art">4. Lo que me falta</div><div class="t-info">Marque qué papel no tiene a mano y póngale fecha para conseguirlo</div></div>
+    </div>
+    <div class="tip"><span class="ti">📌</span><div>Los requisitos de cada cargo salen en el aviso del concurso (Reglamento, art. 71). Cuando salga, coteje esta lista con ellos.</div></div>
+  </div>
+  <div class="card ac-purple" id="tarea-calendario">
+    <h2>🗓️ Tarea: mi calendario del concurso</h2>
+    <p>Dibuje en su cuaderno una línea de tiempo con los plazos de la norma y complétela cuando salga la convocatoria oficial:</p>
+    <div class="type-grid">
+      <div class="type-chip tc-teal"><div class="t-art">1. El aviso</div><div class="t-info">15 días hábiles antes del concurso general (Reglamento, art. 76)</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">2. La práctica</div><div class="t-info">Del 20 al 30 de enero, si es el concurso general (Reglamento, art. 73)</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">3. Los resultados</div><div class="t-info">Hasta 20 días hábiles después de la práctica (Reglamento, art. 83)</div></div>
+      <div class="type-chip tc-amber"><div class="t-art">4. La propuesta</div><div class="t-info">Tres días para presentarse después de la notificación por escrito (Reglamento, art. 91)</div></div>
+    </div>
+    <p style="font-size:0.9rem;">La fecha del concurso de 2027 no está en la norma: déjela en blanco hasta que la diga la convocatoria.</p>
+  </div>
+  <button class="next-sec-btn" aria-label="Ir a la siguiente sección" onclick="go('s-evaluacion')">
+    <span class="nsb-icon">🎓</span>
+    <span class="nsb-arrow">→</span>
+  </button>
+</div>
+
+<!-- ===== EVALUACIÓN ===== -->
+<div class="sec" id="s-evaluacion" role="tabpanel">
+  <div class="eval-mode-toggle" role="tablist" aria-label="Tipo de evaluación">
+    <button class="eval-mode-btn active" id="evalModeBtnConcept" role="tab" aria-selected="true" onclick="evalSwitchMode('concept')">🎓 Evaluación Conceptual</button>
+    <button class="eval-mode-btn" id="evalModeBtnCrit" role="tab" aria-selected="false" onclick="evalSwitchMode('crit')">🧠 Pensamiento Crítico</button>
+  </div>
+  <div id="evalConceptWrap">
+  <div class="card ac-purple">
+    <div class="eval-print-header">
+      <h2>Evaluación Final · El concurso de Directiva Docente · Misiones del maestro</h2>
+      <div class="eval-ph-nombre"><strong>Nombre:</strong><span class="eval-ph-line-full">&nbsp;</span><strong>Fecha:</strong><span class="eval-ph-line-fecha">&nbsp;</span></div>
+      <div class="eval-ph-nombre"><strong>Centro Educativo:</strong><span class="eval-ph-line-full">&nbsp;</span></div>
+      <p style="font-size:0.72rem;margin-top:0.2rem;text-align:center;">Valor total: 100 puntos · Cada respuesta vale 5 puntos</p>
+    </div>
+    <h2 id="eval-screen-title">🎓 Evaluación Final · El concurso de Directiva Docente</h2>
+    <p class="eval-desc" style="font-size:0.9rem;margin-bottom:0.8rem;">Hay <strong>50 formas</strong> distintas. El listón de la norma es <strong>75 %</strong> (Reglamento, arts. 77 y 78), pero aquí la meta es <strong>100</strong>: al calificar, la misión le dice qué le faltó, de qué tema es y dónde se estudia.</p>
+    <div class="eval-controls">
+      <button class="btn btn-purple" onclick="genEval()">🔄 Nueva Evaluación</button>
+      <button class="btn btn-d" onclick="toggleEvalAns()">👁 Ver Pauta</button>
+      <button class="btn btn-g" onclick="gradeEval()">🧮 Calificar prueba</button>
+      <button class="btn btn-amber" onclick="printEval()">🖨️ Imprimir</button>
+    </div>
+    <div id="evalOut"></div>
+    <!-- El panel de «qué falta para el 100 %» lo llena
+         js/d01-concurso-propio.js después de cada calificación. -->
+    <div id="faltaPanel" class="falta-panel" role="status" aria-live="polite" hidden></div>
+  </div>
+  </div>
+  <div id="evalCritWrap" style="display:none;">
+  <div class="card ac-amber">
+    <div class="eval-print-header">
+      <h2>Evaluación Competencial · Pensamiento Crítico · El concurso de Directiva Docente · Misiones del maestro</h2>
+      <div class="eval-ph-nombre"><strong>Nombre:</strong><span class="eval-ph-line-full">&nbsp;</span><strong>Fecha:</strong><span class="eval-ph-line-fecha">&nbsp;</span></div>
+      <div class="eval-ph-nombre"><strong>Centro Educativo:</strong><span class="eval-ph-line-full">&nbsp;</span></div>
+      <p style="font-size:0.72rem;margin-top:0.2rem;text-align:center;">Valor total: 100 puntos · 5 secciones de 20 puntos</p>
+    </div>
+    <h2 id="evalcrit-screen-title">🧠 Prueba de Pensamiento Crítico · El concurso de Directiva Docente</h2>
+    <p class="eval-desc" style="font-size:0.9rem;margin-bottom:0.8rem;">Responda cada caso con sus propias palabras (en pantalla o en su cuaderno), compare con la <strong>Pauta</strong> y anótese el puntaje de cada sección. Al calcular el total verá qué secciones le faltan para el 100.</p>
+    <div class="eval-controls">
+      <button class="btn btn-purple" onclick="genEvalCrit()">🔄 Nueva Prueba</button>
+      <button class="btn btn-d" onclick="toggleEvalCritAns()">👁 Ver Pauta</button>
+      <button class="btn btn-g" onclick="calcCritTotal()">🧮 Calcular Total</button>
+      <button class="btn btn-amber" onclick="printEvalCrit()">🖨️ Imprimir</button>
+    </div>
+    <div id="evalCritOut"></div>
+    <div id="faltaCritPanel" class="falta-panel" role="status" aria-live="polite" hidden></div>
+  </div>
+  </div>
+  <div id="eval-pauta-sheet"></div>
+  <button class="next-sec-btn" onclick="openDiploma()" style="background:linear-gradient(135deg,var(--pri),var(--sec));">
+    <span class="nsb-icon">🏅</span>
+    <span class="nsb-label"><span class="nsb-hint">¡Misión completada!</span><span class="nsb-name">Ver mi Constancia</span></span>
+    <span class="nsb-arrow">🏛️</span>
+  </button>
+</div>
+
+<!-- ===== RECURSOS ===== -->
+<div class="sec" id="s-recursos" role="tabpanel">
+  <div class="card ac-blue">
+    <h2>📁 Recursos del Tema</h2>
+    <div style="border:1.5px solid var(--border,#e2e8f0);border-radius:12px;padding:1rem 1.2rem;margin-bottom:1.2rem;background:rgba(0,0,0,0.02);">
+      <p style="font-size:0.98rem;font-weight:800;margin-bottom:0.4rem;">📄 Ficha imprimible</p>
+      <p style="font-size:0.86rem;margin-bottom:0.85rem;">Guía de estudio para imprimir: la teoría con su artículo, el camino del concurso y una práctica de 40 preguntas con su pauta. Su código QR trae de vuelta a esta misión.</p>
+      <a href="../../fichas/ficha-directiva-d01-concurso.html" target="_blank" rel="noopener noreferrer" class="btn btn-pri" style="display:inline-flex;align-items:center;gap:0.5rem;text-decoration:none;font-size:1rem;padding:0.7rem 1.4rem;">📄 Abrir / Imprimir la ficha</a>
+    </div>
+    <p style="font-size:0.9rem;margin-bottom:0.4rem;"><strong>Para seguir</strong> con las Misiones del maestro que ya están publicadas:</p>
+    <p style="font-size:0.9rem;margin-bottom:0.4rem;">⚖️ Sus derechos y deberes según el Estatuto: <a href="../docente-estatuto-derechos/estatuto-derechos.html">El Estatuto del Docente y sus derechos</a>.</p>
+    <p style="font-size:0.9rem;margin-bottom:0.4rem;">📜 La ley marco de la educación: <a href="../docente-ley-fundamental-aula/ley-fundamental-aula.html">La Ley Fundamental de Educación en el aula</a>.</p>
+    <p style="font-size:0.9rem;margin-bottom:0;">Esta es la primera misión del Concurso de Directiva Docente. Las siguientes tratan lo que el artículo 80 del Reglamento manda medir: la capacidad técnica, administrativa y de dirección.</p>
+  </div>
+
+  <div class="card ac-purple" id="docente-referencia">
+    <h2>📚 Normas y artículos que usa esta misión</h2>
+    <p style="font-size:0.95rem;">Todo lo que la misión afirma sale de estos dos textos. Los dos PDF están entre las fuentes de la plataforma, y el PDF es el que acredita.</p>
+    <h3 style="font-size:1rem;margin:0.9rem 0 0.4rem;">Reglamento General del Estatuto del Docente Hondureño (Acuerdo Ejecutivo 0760-SE-99)</h3>
+    <ul style="font-size:0.9rem;padding-left:1.2rem;margin:0;" id="normas-reglamento">
+      <li><strong>Art. 2, numeral 22:</strong> qué es la Directiva Docente.</li>
+      <li><strong>Art. 6:</strong> el docente extranjero no ejerce cargos de Directiva.</li>
+      <li><strong>Arts. 60 y 61:</strong> el cargo ad honorem no da derecho; el derecho a reclamar.</li>
+      <li><strong>Arts. 62 y 63:</strong> el docente en servicio estricto; director, subdirector y secretario.</li>
+      <li><strong>Arts. 66 a 70:</strong> el reclutamiento, las dos clases de concurso y qué junta hace cada uno.</li>
+      <li><strong>Arts. 71 a 76:</strong> la publicidad, las plazas vacantes, las fechas, los requisitos, los casos del concurso específico y los plazos de llamamiento.</li>
+      <li><strong>Arts. 77 a 82:</strong> lo que comprende el concurso, el 75 %, las comisiones, la capacidad técnica, administrativa y de dirección, los méritos y las pruebas estandarizadas.</li>
+      <li><strong>Arts. 83 a 88:</strong> la publicación de resultados, el concurso fracasado, los listados y el concurso desierto.</li>
+      <li><strong>Arts. 89 a 93:</strong> la adjudicación, la propuesta, los tres días, rehusar por escrito y el nombramiento permanente.</li>
+      <li><strong>Arts. 102 y 103:</strong> los ascensos por concurso y las vacantes interinas.</li>
+      <li><strong>Art. 215:</strong> los manuales de selección.</li>
+    </ul>
+    <h3 style="font-size:1rem;margin:0.9rem 0 0.4rem;">Estatuto del Docente Hondureño (Decreto 136-97)</h3>
+    <ul style="font-size:0.9rem;padding-left:1.2rem;margin:0;" id="normas-estatuto">
+      <li><strong>Art. 16:</strong> las cinco funciones docentes.</li>
+      <li><strong>Arts. 18 y 19:</strong> el concurso general de cada año, el específico exigible por cualquier persona y el listado que vale hasta un año.</li>
+      <li><strong>Arts. 20 a 22:</strong> los seis meses en un puesto, el inventario de recursos docentes y los nombramientos nulos.</li>
+      <li><strong>Arts. 23 y 24:</strong> el nombramiento permanente, el proyecto de mejoras y quién resuelve las discrepancias.</li>
+      <li><strong>Arts. 64 y 65:</strong> el Sistema Nacional de Selección y el período de sus miembros.</li>
+    </ul>
+    <h3 style="font-size:1rem;margin:0.9rem 0 0.4rem;">Erratas del texto que tenemos</h3>
+    <ul style="font-size:0.9rem;padding-left:1.2rem;margin:0;" id="docente-erratas">
+      <li><strong>Reglamento, art. 78:</strong> la última frase dice «En ningún caso, las ternas examinadas podrán elaborar las pruebas a aplicar». Está así en el texto; no se pregunta.</li>
+      <li><strong>Reglamento, art. 80:</strong> dice «par optar» donde va «para optar».</li>
+      <li><strong>Reglamento, art. 89:</strong> dice «o pena de incurrir en responsabilidad» donde va «so pena».</li>
+      <li><strong>Reglamento, art. 92:</strong> dice «dentro de los res días hábiles». No se puede saber qué número es: ese plazo no se enseña ni se pregunta.</li>
+      <li><strong>Estatuto, art. 17:</strong> dice «prueba psicosométrica»; el Reglamento, art. 77, dice «psicométrica», que es la palabra que se usa aquí.</li>
+    </ul>
+    <h3 style="font-size:1rem;margin:0.9rem 0 0.4rem;">Fuentes pendientes</h3>
+    <p style="font-size:0.9rem;margin-bottom:0.4rem;">Nada de esto está entre las fuentes de la plataforma. Por eso la misión no lo cita, no lo afirma y no lo pregunta:</p>
+    <ul style="font-size:0.9rem;padding-left:1.2rem;margin:0;" id="docente-pendientes">
+      <li><strong>Acuerdo 0707-SE-2022</strong>, sobre las Juntas de Selección: no tenemos el texto. Si cambia algo de lo que dice el Reglamento de 1999, esta misión habrá que corregirla.</li>
+      <li><strong>Tabla de Ponderación de Méritos</strong> (Reglamento, art. 81): la norma la nombra y no la trae. No se sabe aquí cuántos puntos vale cada mérito.</li>
+      <li><strong>Manuales de selección</strong> (Reglamento, art. 215) y <strong>Manual de Clasificación de Puestos y Salarios</strong>: ahí están los requisitos de cada cargo.</li>
+      <li><strong>El peso de cada parte</strong> en el promedio de la calificación final: el artículo 77 dice que se suman, no cuánto vale cada una.</li>
+      <li><strong>La convocatoria, la fecha y el temario del concurso de 2027:</strong> no hay un temario oficial entre nuestras fuentes. No se inventa.</li>
+      <li><strong>El lector electrónico:</strong> que en el concurso se use un lector electrónico es un dato de prensa, no de una norma.</li>
+      <li><strong>Reformas posteriores a 1999:</strong> los dos textos son los publicados en su año. No se comprobó aquí si algún artículo fue reformado después.</li>
+    </ul>
+  </div>
+</div>
+
+</main>
+
+<!-- DIPLOMA -->
+<div class="diploma-overlay" id="diplomaOverlay" role="dialog" aria-modal="true">
+  <div class="diploma-card">
+    <div class="diploma-stars" id="diplStars">⭐⭐⭐</div>
+    <div class="diploma-title">CONSTANCIA DE LOGRO</div>
+    <div class="diploma-sub">Misión El concurso de Directiva Docente</div>
+    <div class="diploma-mascot" aria-hidden="true">🏛️</div>
+    <div class="diploma-name" id="diplName">Docente</div>
+    <div class="diploma-pct" id="diplPct" style="color:var(--jade)">0%</div>
+    <div class="diploma-bar-wrap"><div class="diploma-bar" id="diplBar" style="width:0%"></div></div>
+    <div class="diploma-msg" id="diplMsg">¡Siga adelante!</div>
+    <div class="diploma-date" id="diplDate"></div>
+    <div class="diploma-ach" id="diplAch"></div>
+    <div class="diploma-fam">🏠 Proyecto Educativo M.E.T.A.S</div>
+    <hr style="margin:0.8rem 0;border-color:var(--border);">
+    <input class="diploma-input" type="text" placeholder="Escriba su nombre aquí..." aria-label="Su nombre para la constancia" oninput="updateDiplomaName(this.value)">
+    <div class="diploma-actions">
+      <button class="btn btn-pri" onclick="captureDiploma()">📷 Guardar foto</button>
+      <button class="btn btn-d" onclick="closeDiploma()">✖ Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- LOGROS -->
+<div class="ach-panel" id="achPanel" role="region" aria-label="Logros desbloqueados">
+  <h4>🏅 Mis Logros</h4>
+  <div id="achList"></div>
+</div>
+
+<!-- NAV -->
+<nav class="nav" role="tablist" aria-label="Secciones de la misión">
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-diagnostico" data-s="s-diagnostico" onclick="go('s-diagnostico')"><span class="ico">🩺</span> Diagnóstico</button>
+  <button class="nav-t active" role="tab" aria-selected="true" aria-controls="s-aprende" data-s="s-aprende" onclick="go('s-aprende')"><span class="ico">📖</span> Aprende</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-estructura" data-s="s-estructura" onclick="go('s-estructura')"><span class="ico">🧭</span> El camino</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-lab" data-s="s-lab" onclick="go('s-lab')"><span class="ico">🧪</span> Lab</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-flash" data-s="s-flash" onclick="go('s-flash')"><span class="ico">🃏</span> Tarjetas</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-quiz" data-s="s-quiz" onclick="go('s-quiz')"><span class="ico">🧠</span> Quiz</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-clasifica" data-s="s-clasifica" onclick="go('s-clasifica')"><span class="ico">🗂️</span> Clasifica</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-identifica" data-s="s-identifica" onclick="go('s-identifica')"><span class="ico">🔍</span> Identifica</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-completa" data-s="s-completa" onclick="go('s-completa')"><span class="ico">✏️</span> Completa</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-widgets" data-s="s-widgets" onclick="go('s-widgets')"><span class="ico">🧩</span> Widgets</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-reto" data-s="s-reto" onclick="go('s-reto')"><span class="ico">🏆</span> Reto</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-sopa" data-s="s-sopa" onclick="go('s-sopa')"><span class="ico">🤍</span> Sopa</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-tareas" data-s="s-tareas" onclick="go('s-tareas')"><span class="ico">📋</span> Tareas</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-evaluacion" data-s="s-evaluacion" onclick="go('s-evaluacion')"><span class="ico">🎓</span> Evaluación</button>
+  <button class="nav-t" role="button" onclick="openDiploma()" style="border-color:var(--purple);" aria-haspopup="dialog"><span class="ico">🏅</span> Constancia</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-recursos" data-s="s-recursos" onclick="go('s-recursos')"><span class="ico">📁</span> Recursos</button>
+</nav>
+
+<footer class="credits">
+  <p class="fam">🏠 Proyecto Educativo M.E.T.A.S</p>
+  <p class="ppl">Desarrolladores: Josué E. Polanco_Evelyn Castellanos_Jael &amp; Angelly Polanco</p>
+  <div class="mot">Esta misión estudia la norma. No sustituye a la convocatoria oficial ni a la asesoría de la junta de selección de su departamento.</div>
+  <div class="cred-contact">
+    <span>💬 <a href="mailto:josuepolancolemus2020@gmail.com">📧 josuepolancolemus2020@gmail.com</a></span>
+    <span>🌐 <a href="https://policastsapien.com/" target="_blank" rel="noopener noreferrer">🔗 policastsapien.com</a></span>
+  </div>
+  <div class="cred-tools">
+    <button class="cred-btn" id="sndBtn" onclick="toggleSnd()">🔊 Sonido</button>
+    <button class="cred-btn" id="themeBtn" onclick="toggleTheme()">🌙 Tema</button>
+    <button class="cred-btn" id="achBtn" onclick="toggleAchPanel()">🏅 Logros</button>
+    <button class="cred-btn" onclick="toggleLetra()">🔤 Letra</button>
+    <button class="cred-btn" onclick="resetXP()">🔄 Reiniciar XP</button>
+  </div>
+</footer>
+
+  <script src="../../js/html2canvas.min.js?v=462"></script>
+  <script src="../../js/metas-centro.js?v=575"></script>
+  <script src="../../js/motor-misiones.js?v=579"></script>
+  <!-- La misión son tres archivos. El motor compartido hace lo que toda
+       misión hace; contenido.js es lo que esta dice y pregunta (solo
+       datos); y d01-concurso-propio.js, lo que es solo suyo (el
+       laboratorio, el diagnóstico y el panel de qué falta para el 100).
+       En ese orden. La ficha imprimible tiene su bloque en js/ficha.js,
+       que esta página no carga. No se carga js/metas-registro.js: es el
+       registro de evidencia del alumno, y esta misión es del maestro. -->
+  <script src="../../js/motor-mision.js?v=595"></script>
+  <script src="js/contenido.js?v=595"></script>
+  <script src="js/d01-concurso-propio.js?v=595"></script>
+  <script src="../../js/metas-presentacion.js"></script>
+<script src="../../js/barra-secciones.js"></script>
+<script src="../../js/teclado-actividades.js"></script>
+</body>
+</html>

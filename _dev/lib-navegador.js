@@ -57,7 +57,7 @@ function deReserva() {
    `nav.sinMaestro()`, que devuelve un contexto sin este arreglo.
    ============================================================ */
 function entraComoMaestro() {
-  if (!/\/(misiones\/docente-|fichas\/ficha-docente-)/.test(location.pathname)) return;
+  if (!/\/(misiones\/(docente|directiva)-|fichas\/ficha-(docente|directiva)-)/.test(location.pathname)) return;
   try {
     if (localStorage.getItem('METAS_DOCENTE_V1')) return;
     localStorage.setItem('METAS_DOCENTE_V1', JSON.stringify({ codigo: 'SONDA' }));

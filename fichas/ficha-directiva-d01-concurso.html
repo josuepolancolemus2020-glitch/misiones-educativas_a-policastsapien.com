@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ficha Didáctica · Misión El concurso de Directiva Docente</title>
+<meta name="robots" content="noindex">
+<!-- Solo para el maestro registrado: sin cuenta, la página se tapa. Va el
+     primero del <head> que corre, para decidir antes del primer pintado. -->
+<script src="../js/solo-docente.js?v=531"></script>
+<!-- ⚠️ ESTA FICHA NO SE EDITA A MANO. La arma `node _dev/arma-ficha.js directiva-d01-concurso` desde
+     misiones/directiva-d01-concurso/js/ficha.js y el CSS único de _dev/fichas-motor/ficha.css.
+     Una corrección hecha aquí se pierde en el siguiente armado. -->
+<style>
+  :root {
+    --materia: #6d28d9; --materia-osc: #4c1d95; --materia-claro: #f3eeff;
+    --tinta: #1a2733; --gris: #5b6773; --linea: #ddd3f3;
+    --fondo: #f4f1fa; --par: #f9f7fd; --papel: #fdfcff; --pauta: #f6f3fc; --sombra: rgba(109,40,217,.4);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 11pt; color: var(--tinta); background: var(--fondo); line-height: 1.42; }
+  .doc { max-width: 8.5in; margin: 0 auto; }
+
+  /* ─── PÁGINAS: bloques fijos con número, nada se corta ─── */
+  .pagina { background: #fff; padding: 0 0 34px; margin: 0 auto 14px; position: relative; min-height: 253mm; }
+  .pagina .contenido { padding: 26px 40px 0; }
+  .pag-pie {
+    position: absolute; bottom: 10px; left: 40px; right: 40px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 8.5pt; color: var(--gris); border-top: 1px solid var(--linea); padding-top: 5px;
+  }
+  .pag-pie b { color: var(--materia-osc); }
+
+  /* Línea de identificación a TODO lo ancho */
+  .idline { display: flex; align-items: flex-end; gap: 8px; font-size: 11pt; font-weight: 700; margin-bottom: 9px; }
+  .idline .raya { flex: 1; border-bottom: 1.3px solid var(--tinta); min-height: 1.15em; }
+  .idline .raya.corta { flex: 0 0 70px; }
+
+  /* Encabezado con QR */
+  .fh { display: flex; gap: 14px; border-left: 6px solid var(--materia); background: var(--materia-claro); border-radius: 8px; padding: 9px 14px; margin-bottom: 9px; align-items: center; }
+  .fh-txt { flex: 1; }
+  .fh .f-badge { font-size: 14pt; font-weight: 900; color: var(--materia-osc); }
+  .fh .f-meta { font-size: 9.5pt; margin-top: 3px; }
+  .fh .f-meta b { color: var(--materia-osc); }
+  .fh-qr { flex: 0 0 86px; text-align: center; }
+  .fh-qr img { width: 82px; height: 82px; background: #fff; border-radius: 8px; padding: 3px; border: 1px solid var(--linea); }
+  .fh-qr span { display: block; font-size: 6.8pt; color: var(--gris); line-height: 1.25; margin-top: 2px; }
+
+  h2 { font-size: 12pt; color: #fff; background: var(--materia); padding: 6px 12px; border-radius: 7px; margin: 8px 0 6px; }
+  h3 { font-size: 11pt; color: var(--materia-osc); margin: 9px 0 5px; }
+  p { font-size: 11pt; margin-bottom: 5px; text-align: justify; }
+  ul, ol { margin: 4px 0 6px 26px; font-size: 11pt; }
+  li { margin-bottom: 2px; }
+
+  /* Objetivos ENUMERADOS visibles */
+  ol.objetivos { list-style: decimal outside; margin-left: 26px; }
+  ol.objetivos li { margin-bottom: 3px; padding-left: 2px; }
+
+  .caja { border-radius: 8px; padding: 7px 12px; margin: 6px 0; font-size: 10.5pt; break-inside: avoid; }
+  .idea { background: #fff8e6; border: 1px solid #f0dca6; }
+  .idea b { color: #b07d00; }
+  .regla { background: var(--materia-claro); border: 1px solid var(--linea); }
+  .regla b { color: var(--materia-osc); }
+  .hn { background: #eef7ee; border: 1px solid #cfe6cf; }
+  .hn b { color: #1c7c43; }
+  .truco { background: #f3e8ff; border: 1px solid #ddc9f5; }
+  .truco b { color: #7c3aed; }
+
+  table { width: 100%; border-collapse: collapse; margin: 5px 0; font-size: 10pt; break-inside: avoid; }
+  th { background: var(--materia); color: #fff; text-align: left; padding: 3px 8px; font-size: 9.5pt; }
+  td { border: 1px solid var(--linea); padding: 2px 8px; vertical-align: top; }
+  tr:nth-child(even) td { background: var(--par); }
+  td.k { font-weight: 700; color: var(--materia-osc); white-space: nowrap; }
+
+  /* Ilustraciones (widgets de la misión) */
+  .ilus { border: 1.5px dashed var(--linea); border-radius: 9px; padding: 8px; margin: 7px 0; text-align: center; background: var(--papel); break-inside: avoid; }
+  .ilus-t { font-size: 9.5pt; font-weight: 700; color: var(--materia-osc); margin-bottom: 8px; }
+
+
+  /* Los 3 momentos de la estructura narrativa (chunking pedagógico) */
+  .pasos { display: flex; gap: 7px; margin: 9px 0; break-inside: avoid; }
+  .pasos > div { flex: 1; border: 1.5px solid var(--linea); border-radius: 9px; padding: 8px 9px; font-size: 9pt; background: var(--papel); text-align: center; }
+  .pasos .pn { display: inline-block; width: 22px; height: 22px; border-radius: 50%; background: var(--materia); color: #fff; font-weight: 900; line-height: 22px; font-size: 10.5pt; margin-bottom: 4px; }
+  .pasos b { display: block; color: var(--materia-osc); font-size: 9.5pt; margin-bottom: 2px; }
+
+  .tri { display: flex; gap: 7px; margin: 6px 0; break-inside: avoid; }
+  .tri > div { flex: 1; border-radius: 8px; padding: 7px 10px; font-size: 9.5pt; }
+  .tri b { display: block; font-size: 10pt; margin-bottom: 2px; }
+
+  /* Actividades */
+  .acts h3 { border-bottom: 2px solid var(--materia-claro); padding-bottom: 3px; }
+  .acts .val { font-size: 8.5pt; font-weight: 400; color: var(--gris); }
+  .acts ol { margin-left: 24px; }
+  .acts ol li { margin-bottom: 5px; padding-left: 3px; }
+  /* Números de ítem DIFERENCIADOS (paratexto): en negrita y del color de la materia */
+  .acts ol li::marker { font-weight: 800; color: var(--materia); }
+  .linea-resp { display: inline-block; min-width: 95px; border-bottom: 1px solid #9aa7b5; }
+
+  /* ─── Selección múltiple con jerarquía clara ───
+     número en cuadrito de color · pregunta en negrita · letras SIN círculo
+     impreso (el niño debe poder ENCERRARLAS y que su trazo se vea) */
+  .preg { padding: 4px 0; border-bottom: 1px dashed var(--linea); break-inside: avoid; }
+  .preg:last-child { border-bottom: none; }
+  .preg-q { font-weight: 700; color: var(--tinta); margin-bottom: 3px; display: flex; gap: 8px; align-items: baseline; }
+  .preg-n {
+    display: inline-block; flex: 0 0 22px; width: 22px; height: 22px;
+    background: var(--materia); color: #fff; border-radius: 6px;
+    text-align: center; line-height: 22px; font-size: 10.5pt; font-weight: 900;
+  }
+  .preg-ops { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 16px; padding-left: 30px; }
+  .preg-ops .op { font-size: 10pt; font-weight: 400; color: var(--tinta); display: flex; align-items: baseline; gap: 7px; }
+  .preg-ops .op i {
+    font-style: normal; flex: 0 0 auto;
+    font-size: 10.5pt; font-weight: 800; color: var(--materia-osc);
+  }
+  .preg-ops .op i::after { content: ')'; }
+  .preg-ops .op.full { grid-column: 1 / -1; }
+
+  .felic { background: linear-gradient(180deg, var(--materia-claro), #fff); border: 1px solid var(--linea); border-radius: 9px; padding: 9px 14px; margin: 8px 0; break-inside: avoid; font-size: 10.5pt; }
+  .felic b { color: var(--materia-osc); }
+
+  /* Rúbrica compacta */
+  table.rubrica td { padding: 3px 7px; font-size: 9.5pt; }
+  table.rubrica td.lg { white-space: nowrap; }
+
+  .pauta { background: var(--pauta); border: 1px solid var(--linea); border-radius: 9px; padding: 10px 15px; margin-top: 8px; font-size: 10.5pt; break-inside: avoid; }
+  .pauta .pt { font-weight: 800; color: var(--materia-osc); }
+  .pauta > div { margin-bottom: 4px; }
+  .nota-doc { font-size: 10pt; color: var(--gris); border-top: 1.5px solid var(--linea); margin-top: 11px; padding-top: 7px; text-align: justify; }
+
+  .imprimir-btn { position: fixed; right: 18px; bottom: 18px; z-index: 5; border: none; cursor: pointer; padding: 13px 20px; border-radius: 999px; font-size: 0.95rem; font-weight: 800; color: #fff; background: var(--materia); box-shadow: 0 6px 16px var(--sombra); font-family: Arial, sans-serif; }
+  .imprimir-btn:active { transform: scale(.97); }
+
+  @page { size: letter; margin: 11mm 11mm; }
+  @media print {
+    body { background: #fff; }
+    .doc { max-width: none; }
+    .pagina { margin: 0; page-break-after: always; min-height: 253mm; padding-bottom: 22px; }
+    .pagina:last-child { page-break-after: auto; }
+    .pagina .contenido { padding: 0 2px; }
+    .pag-pie { left: 2px; right: 2px; bottom: 0; }
+    .imprimir-btn { display: none; }
+    h2, th, .fh, .caja, .tri > div, .ilus, .felic, .pauta, .pasos > div, .pasos .pn
+      { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
+  /* ─── Lo propio de esta ficha ─── */
+  /* Dos textos, uno al lado del otro */
+  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; text-align: left; }
+  .dos > div { border-radius: 8px; padding: 6px 10px; font-size: 10pt; border: 1.5px solid var(--linea); background: #fff; }
+  .dos b { display: block; font-size: 10pt; margin-bottom: 2px; color: var(--materia-osc); }
+  /* El artículo que respalda cada dato: se lee, pero no le quita el sitio al dato */
+  .norma { font-size: 9pt; font-weight: 700; color: var(--materia-osc); white-space: nowrap; }
+  /* Los renglones donde se escribe: altos, para letra de mano */
+  .renglones { margin: 4px 0; }
+  .renglones div { display: flex; align-items: flex-end; gap: 6px; height: 9mm; font-size: 9.5pt; font-weight: 700; color: var(--gris); }
+  .renglones div::after { content: ''; flex: 1; border-bottom: 1.5px solid var(--gris); }
+  @media print { .dos > div { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+</style>
+</head>
+<body>
+<button class="imprimir-btn" onclick="window.print()">🖨️ Imprimir la ficha</button>
+
+<div class="doc">
+
+<!-- ═══════════ PÁGINA 1 ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <div class="idline"><span>Nombre:</span><span class="raya"></span><span>Fecha:</span><span class="raya corta"></span></div>
+
+    <div class="fh">
+      <div class="fh-txt">
+        <div class="f-badge">📄 Ficha Didáctica: Misión El concurso de Directiva Docente</div>
+        <div class="f-meta"><b>Misiones del maestro · Área:</b> Concurso de Directiva Docente</div>
+        <div class="f-meta"><b>Tema:</b> Cómo es el concurso y cómo se gana: quién lo hace, las dos clases de concurso, el aviso y la inscripción, las partes que se califican, el 75 % que aparece dos veces, los resultados, la adjudicación y lo que viene después. Con su expediente y su calendario</div>
+      </div>
+      <div class="fh-qr">
+        <img src="../img/qr-mision-directiva-d01-concurso.png" alt="QR de la misión">
+        <span>📷 Abra la misión en su teléfono</span>
+      </div>
+    </div>
+
+    <h2>🎯 Objetivos de Aprendizaje</h2>
+
+    <ol class="objetivos">
+      <li>Decir <strong>qué es la Directiva Docente</strong> y <strong>qué junta</strong> hace su concurso.</li>
+      <li>Distinguir el <strong>concurso general</strong> del <strong>específico</strong>: cuándo procede cada uno, sus fechas y sus plazos.</li>
+      <li>Nombrar las <strong>partes que se califican</strong> y explicar los <strong>dos 75 %</strong>: el que deja continuar y el que aprueba.</li>
+      <li>Seguir el <strong>orden de la adjudicación</strong> y lo que pasa si usted acepta, calla o rehúsa.</li>
+      <li>Citar cada dato con <strong>su norma y su artículo</strong>, y separar lo que dice la norma de lo que todavía es fuente pendiente.</li>
+    </ol>
+
+    <div class="caja idea">📜 <b>Dos textos, y solo dos.</b> Aquí «Reglamento» es el Reglamento General del Estatuto del Docente Hondureño (Acuerdo Ejecutivo 0760-SE-99) y «Estatuto» es el Estatuto del Docente Hondureño (Decreto 136-97). Cada dato lleva su artículo para que usted lo compruebe.</div>
+
+    <h2>🏛️ 1. Qué es la Directiva Docente</h2>
+
+    <p>Es quien participa en las funciones de <strong>dirección, administración y supervisión</strong> del proceso de enseñanza y aprendizaje en un centro educativo <span class="norma">(Reglamento, art. 2, numeral 22)</span>. En un centro la forman <strong>el director, el subdirector y el secretario</strong> <span class="norma">(Reglamento, art. 63)</span>.</p>
+
+    <p>El Estatuto reparte el trabajo docente en <strong>cinco funciones</strong>: docente en servicio estricto, Directiva Docente, Técnica Docente, Directiva Departamental y Directiva Central <span class="norma">(Estatuto, art. 16)</span>. El docente en servicio estricto es el que sirve clase frente al alumno <span class="norma">(Reglamento, art. 62)</span>.</p>
+
+    <h2>👥 2. Quién hace el concurso</h2>
+
+    <p>El <strong>reclutamiento</strong> cumple la identificación, la inscripción, la clasificación y la proposición de aspirantes para los puestos vacantes, y se realiza <strong>mediante concursos</strong> <span class="norma">(Reglamento, art. 66)</span>. Las encargadas son las <strong>Juntas de Selección</strong> <span class="norma">(Reglamento, art. 67)</span>.</p>
+
+    <table>
+      <tr><th>Junta</th><th>Qué concursos hace</th><th>Artículo</th></tr>
+      <tr><td class="k" style="white-space:normal;">Junta Nacional de Selección</td><td>Los de la Directiva Central y la Directiva Departamental.</td><td>Reglamento, art. 68</td></tr>
+      <tr><td class="k" style="white-space:normal;">Junta Departamental de Selección</td><td>Los de docente en servicio estricto, Técnica Docente y DIRECTIVA DOCENTE, en cada departamento.</td><td>Reglamento, art. 69</td></tr>
+      <tr><td class="k" style="white-space:normal;">Junta Distrital de Selección</td><td>Los distritales, cuando la Junta Departamental lo cree necesario.</td><td>Reglamento, art. 70</td></tr>
+    </table>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · El concurso de Directiva Docente</span><span>Página 1</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 2 ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <div class="caja regla">⚡ <b>La junta es la que designa.</b> Las Juntas de Selección identifican y designan al docente que ocupará cada posición vacante. Un nombramiento hecho al margen de la Ley es nulo <span class="norma">(Estatuto, art. 22; Reglamento, art. 72)</span>.</div>
+
+    <h2>📅 3. Dos clases de concurso</h2>
+
+    <p>Los concursos pueden ser <strong>generales</strong> y <strong>específicos</strong> <span class="norma">(Reglamento, art. 66)</span>. El específico se rige, en todo lo aplicable, por las mismas normas del general <span class="norma">(Reglamento, art. 75)</span>.</p>
+
+    <table>
+      <tr><th></th><th>📅 Concurso general</th><th>🎯 Concurso específico</th></tr>
+      <tr><td class="k" style="white-space:normal;">Cuándo</td><td>Cada año (Estatuto, art. 18), del 20 al 30 de enero, en el lugar que designe la junta (Reglamento, art. 73).</td><td>Dentro de los 15 días hábiles siguientes a la vacante (Reglamento, art. 76).</td></tr>
+      <tr><td class="k" style="white-space:normal;">El aviso</td><td>Se llama con 15 días hábiles de antelación (Reglamento, art. 76).</td><td>Publicidad radial y escrita dentro de ese mismo término (Reglamento, art. 76).</td></tr>
+      <tr><td class="k" style="white-space:normal;">Cuándo procede</td><td>Siempre: es el de cada año.</td><td>Solo en TRES CASOS (Reglamento, art. 75): una vacante en la Directiva Central, Departamental, Directiva Docente o Técnica Docente; cuando ya se nombró a todos los aprobados del general del departamento y surge una vacante sin docente con derecho a ella; y las plazas nuevas con requerimientos especiales.</td></tr>
+      <tr><td class="k" style="white-space:normal;">Su listado</td><td>Vale por un período no mayor de un año (Estatuto, art. 19).</td><td>Si se declara desierto, la autoridad competente selecciona cotejando el currículum vitae de los interesados (Reglamento, art. 88).</td></tr>
+    </table>
+
+    <div class="dos">
+        <div><b>🙋 Lo puede exigir cualquiera</b>El concurso de un puesto vacante puede ser exigido de oficio por los órganos contralores, o por cualquier persona (Estatuto, art. 18).</div>
+        <div><b>🚫 Dirigir sin nombramiento</b>Ejercer un cargo ad honorem o funcionalmente no da derecho a ser nombrado, ni interinamente ni en forma permanente (Reglamento, art. 60).</div>
+      </div>
+
+    <div class="caja truco">🧠 <b>Si ya aprobó en lo suyo:</b> quien aprobó el concurso general en su especialidad no requiere concurso específico para optar a un cargo dentro de ella <span class="norma">(Reglamento, art. 84)</span>. Y todo ascenso se hace por concurso, atendiendo el orden del listado de la junta <span class="norma">(Reglamento, art. 102)</span>.</div>
+
+    <h2>📻 4. El aviso y la inscripción</h2>
+
+    <p>Antes del concurso, la Secretaría de Educación da a conocer a las juntas el <strong>listado de plazas vacantes</strong> <span class="norma">(Reglamento, art. 72)</span>. Las juntas le dan publicidad al concurso por <strong>medios radiales y escritos</strong>, e indican tres cosas: las fechas y los lugares de inscripción, el día de la práctica y los requisitos de cada cargo <span class="norma">(Reglamento, art. 71)</span>.</p>
+
+    <p>Para participar hay que <strong>reunir los requisitos del puesto</strong>. En su ficha de inscripción, usted dice si está dispuesto a cubrir <strong>interinatos</strong> mientras llega su turno de ocupar el puesto en propiedad <span class="norma">(Reglamento, art. 74)</span>.</p>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · El concurso de Directiva Docente</span><span>Página 2</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 3 ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <h2 style="margin-top:0;">🧩 5. Qué comprende el concurso</h2>
+
+    <p>El concurso comprende <strong>al menos</strong> estas partes <span class="norma">(Reglamento, art. 77)</span>:</p>
+
+    <table>
+      <tr><th>Parte</th><th>Lo que dice la norma</th><th>Artículo</th></tr>
+      <tr><td class="k" style="white-space:normal;">🧠 Prueba de aptitud y conocimiento</td><td>Las de conocimiento se califican con una escala de 1 a 100 %. Las elabora una comisión del seno de la junta.</td><td>Reglamento, arts. 77 y 78</td></tr>
+      <tr><td class="k" style="white-space:normal;">📊 Calificación de méritos</td><td>La hace la Subgerencia de Recursos Humanos Docentes, con base en la Tabla de Ponderación de Méritos.</td><td>Reglamento, art. 81</td></tr>
+      <tr><td class="k" style="white-space:normal;">🧪 Prueba psicométrica</td><td>Y la investigación de antecedentes, si es el caso. Quienes califican pueden auxiliarse de un psicólogo o de un psiquiatra.</td><td>Reglamento, arts. 77 y 79</td></tr>
+      <tr><td class="k" style="white-space:normal;">🎓 Títulos y créditos</td><td>Se califican los que pide el puesto.</td><td>Reglamento, art. 77</td></tr>
+      <tr><td class="k" style="white-space:normal;">🧭 Solo para la Directiva</td><td>Se mide ADICIONALMENTE la capacidad técnica, administrativa y de dirección.</td><td>Reglamento, art. 80</td></tr>
+    </table>
+
+    <p>La junta nombra de su seno comisiones de <strong>calificación</strong> y de <strong>fiscalización</strong> <span class="norma">(Reglamento, art. 79)</span>. Las pruebas de conocimiento, de aptitudes y de capacidad técnica, administrativa y de dirección <strong>pueden ser estandarizadas</strong> <span class="norma">(Reglamento, art. 82)</span>.</p>
+
+    <h2>🚦 6. El 75 %, dos veces</h2>
+
+    <div class="dos">
+        <div><b>1. Para continuar</b>En las pruebas de conocimiento hace falta una nota promedio de 75 % para seguir en el concurso (Reglamento, art. 78).</div>
+        <div><b>2. Para aprobar</b>Los resultados de todas las partes se suman, y el promedio de la calificación final no debe ser menor a 75 % (Reglamento, art. 77).</div>
+      </div>
+
+    <div class="caja regla">🎯 <b>El 75 % es el piso, no la meta.</b> Aprobar no es ganar: los puestos se adjudican siguiendo el listado en orden descendente <span class="norma">(Reglamento, art. 89)</span>. Por eso la misión le dice, cada vez que califica, qué le falta para llegar al 100 %.</div>
+
+    <div class="caja truco">⏳ <b>Pendiente de fuente.</b> La norma nombra la Tabla de Ponderación de Méritos, pero no la trae. Cuántos puntos da cada mérito y cuánto pesa cada parte en el promedio no está en los dos textos: aquí no se afirma.</div>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · El concurso de Directiva Docente</span><span>Página 3</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 4 ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <h2 style="margin-top:0;">📢 7. Los resultados</h2>
+
+    <p>Las juntas publican los resultados en un plazo <strong>no mayor de 20 días hábiles</strong> después de la práctica <span class="norma">(Reglamento, art. 83)</span>. Elaboran los listados de participantes y de exonerados y los entregan a la autoridad competente, para su estricto cumplimiento al nombrar <span class="norma">(Reglamento, art. 86)</span>. Un concurso <strong>fracasado</strong> se realiza de nuevo en un plazo no menor de treinta días <span class="norma">(Reglamento, art. 85)</span>.</p>
+
+    <h2>🥇 8. La adjudicación</h2>
+
+    <p>Los puestos de Directiva Docente los adjudica el <strong>Director Departamental de Educación</strong> dentro de su jurisdicción, a través de la Subgerencia de Recursos Humanos Docentes, y <strong>en este orden</strong> <span class="norma">(Reglamento, art. 89)</span>:</p>
+
+    <table>
+      <tr><th>Orden</th><th>A quién se atiende</th></tr>
+      <tr><td class="k">1.º</td><td>Las SOLICITUDES DE TRASLADO.</td></tr>
+      <tr><td class="k">2.º</td><td>La lista de EXONERADOS de concurso del departamento.</td></tr>
+      <tr><td class="k">3.º</td><td>EL LISTADO DEL CONCURSO, general o específico, en orden descendente de puntaje.</td></tr>
+    </table>
+
+    <table>
+      <tr><th>Si usted…</th><th>Qué pasa</th><th>Artículo</th></tr>
+      <tr><td class="k" style="white-space:normal;">tiene derecho por el concurso general</td><td>Puede escoger el establecimiento entre los que tuvieron vacantes, aunque sea de menor clase, salvo que el puesto pida conocimientos especializados.</td><td>Reglamento, art. 90</td></tr>
+      <tr><td class="k" style="white-space:normal;">no acepta o no se presenta</td><td>Tiene tres días desde la notificación por escrito. Pasado ese plazo, el puesto se adjudica a quien ocupa el lugar inmediato inferior.</td><td>Reglamento, art. 91</td></tr>
+      <tr><td class="k" style="white-space:normal;">rehúsa por escrito</td><td>Vuelve al listado, con preferencia sobre los de lugar inferior. A la tercera propuesta rehusada, de puestos diferentes, se elimina su candidatura.</td><td>Reglamento, art. 92</td></tr>
+      <tr><td class="k" style="white-space:normal;">ve una discrepancia</td><td>El nombramiento se hace conforme a la selección de la junta. Las discrepancias las resuelve la Junta Nacional de Dirección Docente, con carácter definitivo.</td><td>Estatuto, art. 24</td></tr>
+    </table>
+
+    <h2>🌱 9. Después de ganar</h2>
+
+    <table>
+      <tr><th></th><th>Lo que dice la norma</th><th>Artículo</th></tr>
+      <tr><td class="k" style="white-space:normal;">📌 Permanente</td><td>El nombramiento para Directiva Docente tiene vigencia permanente.</td><td>Estatuto, art. 23</td></tr>
+      <tr><td class="k" style="white-space:normal;">🚫 Ni otro cargo ni traslado</td><td>Quien lo acepta no puede ser nombrado en otro cargo en la misma jornada, ni trasladado durante el mismo año lectivo, salvo un cargo legalmente obtenido por concurso o una sanción disciplinaria.</td><td>Reglamento, art. 93</td></tr>
+      <tr><td class="k" style="white-space:normal;">📈 Proyecto de mejoras</td><td>Debe formular un proyecto de mejoras de calidad de los servicios. Si no alcanza los estándares, se replantea.</td><td>Estatuto, art. 23</td></tr>
+      <tr><td class="k" style="white-space:normal;">🕐 Interinos</td><td>Está prohibido llenar en forma permanente las vacantes interinas. Quien asciende como interino tiene los derechos del titular, menos la propiedad en el cargo.</td><td>Reglamento, art. 103</td></tr>
+    </table>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · El concurso de Directiva Docente</span><span>Página 4</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 5 ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <h2 style="margin-top:0;">🧭 10. El camino del concurso, de la inscripción a la adjudicación</h2>
+
+    <table>
+      <tr><th>Paso</th><th>Qué pasa</th><th>Artículo</th></tr>
+      <tr><td class="k" style="white-space:normal;">1. Las plazas</td><td>La Secretaría de Educación da a conocer a las juntas las plazas vacantes.</td><td>Reglamento, art. 72</td></tr>
+      <tr><td class="k" style="white-space:normal;">2. El aviso</td><td>Por radio y por escrito: inscripción, día de la práctica y requisitos.</td><td>Reglamento, arts. 71 y 76</td></tr>
+      <tr><td class="k" style="white-space:normal;">3. La inscripción</td><td>Usted reúne los requisitos y llena su ficha. Dice si acepta interinatos.</td><td>Reglamento, art. 74</td></tr>
+      <tr><td class="k" style="white-space:normal;">4. Las pruebas</td><td>Aptitud y conocimiento, psicométrica y capacidad de dirección.</td><td>Reglamento, arts. 77 y 80</td></tr>
+      <tr><td class="k" style="white-space:normal;">5. El primer listón</td><td>Nota promedio de 75 % en conocimiento para continuar.</td><td>Reglamento, art. 78</td></tr>
+      <tr><td class="k" style="white-space:normal;">6. Méritos y títulos</td><td>Se califican los títulos, los créditos y los méritos.</td><td>Reglamento, arts. 77 y 81</td></tr>
+      <tr><td class="k" style="white-space:normal;">7. El segundo listón</td><td>Se suma todo: el promedio final no baja de 75 %.</td><td>Reglamento, art. 77</td></tr>
+      <tr><td class="k" style="white-space:normal;">8. Los resultados</td><td>Hasta 20 días hábiles después de la práctica.</td><td>Reglamento, art. 83</td></tr>
+      <tr><td class="k" style="white-space:normal;">9. La adjudicación</td><td>Traslados, exonerados y el listado en orden descendente.</td><td>Reglamento, art. 89</td></tr>
+      <tr><td class="k" style="white-space:normal;">10. La propuesta</td><td>Por escrito. Tres días para presentarse.</td><td>Reglamento, art. 91</td></tr>
+    </table>
+
+    <h2>🏆 11. Cómo se gana</h2>
+
+    <p>La norma no da trucos: da reglas. Lo que sigue es <strong>consejo nuestro</strong>, apoyado en los artículos que se citan.</p>
+
+    <table>
+      <tr><th></th><th>Por qué</th></tr>
+      <tr><td class="k">1. Apunte al 100 %</td><td>El 75 % solo evita quedar fuera (Reglamento, arts. 77 y 78). El puesto es de quien va antes en el listado (art. 89).</td></tr>
+      <tr><td class="k">2. Cuide todas las partes</td><td>Se suman todas: prueba, méritos, psicométrica, títulos y créditos (Reglamento, art. 77).</td></tr>
+      <tr><td class="k">3. Prepárese para dirigir</td><td>A la Directiva se le mide la capacidad técnica, administrativa y de dirección (Reglamento, art. 80).</td></tr>
+      <tr><td class="k">4. Esté atento al aviso</td><td>Sale por radio y por escrito, con fechas y requisitos (Reglamento, art. 71).</td></tr>
+      <tr><td class="k">5. Todo por escrito</td><td>La propuesta llega por escrito (art. 91); si rehúsa, por escrito (art. 92); si reclama, dentro del marco legal (art. 61).</td></tr>
+    </table>
+
+    <h2>⏳ 12. Lo que la norma no dice</h2>
+
+    <div class="caja truco">📌 <b>Fuentes pendientes: aquí no se afirman ni se preguntan.</b> El temario y la fecha del concurso de 2027 (no hay temario oficial entre nuestras fuentes) · que la prueba se haga en un lector electrónico (es un dato de prensa, no de una norma) · la Tabla de Ponderación de Méritos y cuánto pesa cada parte · los requisitos de cada cargo y los manuales de selección · el Acuerdo 0707-SE-2022 sobre las Juntas de Selección, que todavía no tenemos · las reformas posteriores a 1999. Cuando salga la convocatoria oficial, créale a ella.</div>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · El concurso de Directiva Docente</span><span>Página 5</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 6 ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <h2 style="margin-top:0;">🗂️ 13. Taller: mi expediente para el concurso</h2>
+
+    <p>El concurso califica títulos, créditos y méritos <span class="norma">(Reglamento, arts. 77 y 81)</span>. Ordene los suyos antes de que salga el aviso. Cuánto vale cada mérito lo dirá la Tabla de Ponderación de Méritos, que todavía es fuente pendiente.</p>
+
+    <div class="renglones"><div>Mis títulos:</div><div>Dónde guardo los originales:</div><div>Mis créditos y el papel que los respalda:</div><div>Mis méritos profesionales:</div><div>El papel que me falta:</div><div>Fecha en que lo voy a conseguir:</div></div>
+
+    <h2>🗓️ 14. Taller: mi calendario del concurso</h2>
+
+    <p>Estos son los plazos de la norma. La fecha del concurso de 2027 <strong>no está en ella</strong>: déjela en blanco hasta que la diga la convocatoria oficial.</p>
+
+    <table>
+      <tr><th>Momento</th><th>El plazo de la norma</th><th>La fecha, cuando salga la convocatoria</th></tr>
+      <tr><td class="k" style="white-space:normal;">El aviso</td><td>15 días hábiles antes del concurso general (Reglamento, art. 76).</td><td>&nbsp;</td></tr>
+      <tr><td class="k" style="white-space:normal;">La práctica</td><td>Del 20 al 30 de enero, si es el concurso general (Reglamento, art. 73).</td><td>&nbsp;</td></tr>
+      <tr><td class="k" style="white-space:normal;">Los resultados</td><td>Hasta 20 días hábiles después de la práctica (Reglamento, art. 83).</td><td>&nbsp;</td></tr>
+      <tr><td class="k" style="white-space:normal;">La propuesta</td><td>Tres días para presentarse, desde la notificación por escrito (Reglamento, art. 91).</td><td>&nbsp;</td></tr>
+    </table>
+
+    <div class="caja idea">✋ <b>Si algo no cuadra:</b> el docente tiene derecho a hacer sus reclamos, en forma individual o gremial, dentro del marco legal y ante las instancias correspondientes <span class="norma">(Reglamento, art. 61)</span>. Guarde copia de todo lo que entregue y de todo lo que le notifiquen.</div>
+
+    <h2>📈 15. Mi camino al 100 %</h2>
+
+    <p>Aprobar es llegar a 75 %. Ganar el puesto es ir antes en el listado. Anote aquí cada intento y lo que le quedó pendiente.</p>
+
+    <table>
+      <tr><th>Intento</th><th>Diagnóstico (de 40)</th><th>Esta práctica (de 40)</th><th>Evaluación de la misión (%)</th><th>El tema que me falta</th></tr>
+      <tr><td>1</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>2</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>3</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+    </table>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · El concurso de Directiva Docente</span><span>Página 6</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 7 ═══════════ -->
+<section class="pagina">
+  <div class="contenido acts">
+
+    <h2>✍️ 16. Póngase a prueba</h2>
+
+    <h3>I. Completa los espacios <span class="val">(Valor: 10 puntos c/u)</span></h3>
+
+    <ol>
+      <li>Doña Elena sacó 91 % y don Raúl, 88 %. Al adjudicar por el listado va primero ella, porque se sigue de mayor a menor puntaje: en orden <span class="linea-resp"></span>.</li>
+      <li>Don Raúl pregunta cuántos puntos le da su maestría. Eso lo dice la tabla con que se califican los méritos: la Tabla de <span class="linea-resp"></span> de Méritos.</li>
+      <li>Al inscribirse, doña Elena marca que sí acepta cubrir puestos que no son en propiedad mientras llega su turno. Esos puestos temporales son los <span class="linea-resp"></span>.</li>
+      <li>El aviso de un concurso general salió con diez días hábiles de antelación. Le faltaron cinco: la norma pide <span class="linea-resp"></span> días hábiles.</li>
+      <li>La directora entra a las aulas, mira cómo se enseña y orienta a sus docentes. De las tres funciones de la Directiva Docente, esa es la de <span class="linea-resp"></span>.</li>
+      <li>A un colega le dieron la dirección de un centro sin concurso y sin que una junta lo seleccionara. Ese nombramiento, hecho al margen de la Ley, no vale: es <span class="linea-resp"></span>.</li>
+      <li>Recién nombrada, doña Elena escribe qué va a cambiar para subir la calidad de los servicios de su centro. Es su proyecto de <span class="linea-resp"></span>.</li>
+      <li>El reclutamiento tiene cuatro momentos. Después de identificar, inscribir y clasificar a los aspirantes viene el último: la <span class="linea-resp"></span>.</li>
+      <li>Una prueba de conocimiento contestada sin un solo error recibe la nota más alta de la escala: <span class="linea-resp"></span> %.</li>
+      <li>En el instituto, doña Elena dirige y don Raúl es el subdirector. Para completar la Directiva Docente del centro falta nombrar al <span class="linea-resp"></span>.</li>
+    </ol>
+
+    <h3>II. Verdadero o Falso <span class="val">(Valor: 10 puntos c/u)</span></h3>
+
+    <ol>
+      <li>____ Ejercer un cargo sin nombramiento ni sueldo no da derecho a ser nombrado en él.</li>
+      <li>____ Quien deja la dirección de un centro escoge al docente que ocupará su puesto.</li>
+      <li>____ La norma prohíbe usar pruebas estandarizadas para medir la capacidad de dirección.</li>
+      <li>____ La comisión que califica la prueba psicométrica debe hacerlo sola: no puede pedir apoyo a ningún especialista.</li>
+      <li>____ Al adjudicar por el listado, quien obtuvo el puntaje más alto va antes que los demás.</li>
+      <li>____ Quien aceptó un nombramiento permanente y quiere otro cargo en su misma jornada tiene un camino abierto: obtenerlo legalmente por concurso.</li>
+      <li>____ El concurso específico tiene sus propias normas, distintas en todo de las del concurso general.</li>
+      <li>____ Los méritos profesionales de un concursante los califica una oficina, no el propio concursante.</li>
+      <li>____ Cada concursante escoge el lugar donde quiere rendir las pruebas del concurso general.</li>
+      <li>____ Para participar en un concurso hay que reunir lo que pide el puesto por el que se concursa.</li>
+    </ol>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · El concurso de Directiva Docente</span><span>Página 7</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 8 ═══════════ -->
+<section class="pagina">
+  <div class="contenido acts">
+
+    <h3>III. Selección múltiple <span class="val">(Valor: 10 puntos c/u)</span>. Rellena el círculo de la letra de la respuesta correcta.</h3>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">1</span>¿Cuál de estos concursos NO le corresponde a la junta de su departamento?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> el de docente en servicio estricto</span>
+        <span class="op"><i>b</i> el de Técnica Docente</span>
+        <span class="op"><i>c</i> el de Directiva Docente</span>
+        <span class="op"><i>d</i> el de Directiva Departamental</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">2</span>Es 5 de febrero y un colega le asegura que el concurso general de este año «es la otra semana». Con la norma en la mano, ¿qué le contesta?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> que es cierto: se efectúa en febrero</span>
+        <span class="op"><i>b</i> que ya pasó: se efectúa a finales de enero</span>
+        <span class="op"><i>c</i> que se efectúa al cerrar el año lectivo</span>
+        <span class="op"><i>d</i> que no tiene fechas fijas</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">3</span>Tres colegas comparan su nota promedio en las pruebas de conocimiento: Ana tiene 74 %, Luis tiene 75 % y Rosa tiene 90 %. ¿Quiénes continúan en el concurso?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> solo Rosa</span>
+        <span class="op"><i>b</i> Ana y Luis</span>
+        <span class="op"><i>c</i> Luis y Rosa</span>
+        <span class="op"><i>d</i> los tres</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">4</span>Para un mismo puesto hay tres interesados: don Raúl pidió traslado, doña Elena está en la lista de exonerados y don Mario quedó primero en el concurso. ¿En qué orden se les atiende?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> Raúl, Elena, Mario</span>
+        <span class="op"><i>b</i> Mario, Elena, Raúl</span>
+        <span class="op"><i>c</i> Elena, Raúl, Mario</span>
+        <span class="op"><i>d</i> Raúl, Mario, Elena</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">5</span>Le notifican por escrito que el puesto es suyo. ¿Qué le conviene hacer para no perderlo?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> esperar a que lo llamen por teléfono</span>
+        <span class="op"><i>b</i> presentarse cuando termine el mes</span>
+        <span class="op"><i>c</i> pedir un mes de prórroga</span>
+        <span class="op"><i>d</i> presentarse a ocuparlo dentro de los tres días siguientes</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">6</span>Doña Elena concursa para directora y su hermana, para maestra de grado. ¿Qué parte del concurso le toca a doña Elena y no a su hermana?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> la prueba de conocimiento</span>
+        <span class="op"><i>b</i> la medición de la capacidad técnica, administrativa y de dirección</span>
+        <span class="op"><i>c</i> la calificación de títulos</span>
+        <span class="op"><i>d</i> la prueba psicométrica</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">7</span>La práctica del concurso fue hace 25 días hábiles y los resultados todavía no se publican. ¿Qué puede decirse?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> que ya se pasó el plazo que da la norma</span>
+        <span class="op"><i>b</i> que se está en tiempo: el plazo es de 30 días hábiles</span>
+        <span class="op"><i>c</i> que se está en tiempo: el plazo es de 60 días hábiles</span>
+        <span class="op"><i>d</i> que la norma no pone plazo para publicar</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">8</span>Se llamó a concurso específico para subdirector de un instituto y quedó desierto. ¿Quién selecciona entonces, comparando las hojas de vida de los interesados?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> la sociedad de padres de familia</span>
+        <span class="op"><i>b</i> el director que deja el puesto</span>
+        <span class="op"><i>c</i> la autoridad competente</span>
+        <span class="op"><i>d</i> el consejo de maestros</span>
+      </div>
+    </div>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · El concurso de Directiva Docente</span><span>Página 8</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 9 ═══════════ -->
+<section class="pagina">
+  <div class="contenido acts">
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">9</span>Don Raúl va de tercero en el listado. Le proponen un puesto lejos de su casa y lo rehúsa por escrito. En la próxima propuesta, ¿quién va antes: él o quien va de cuarto?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> quien va de cuarto, porque don Raúl ya tuvo su turno</span>
+        <span class="op"><i>b</i> don Raúl, que vuelve al listado con preferencia sobre los de lugar inferior</span>
+        <span class="op"><i>c</i> ninguno: se llama a otro concurso</span>
+        <span class="op"><i>d</i> quien viva más cerca del centro</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">10</span>¿En cuál de estos casos NO procede un concurso específico?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> surge una vacante de subdirector</span>
+        <span class="op"><i>b</i> se crea una plaza con requerimientos especiales</span>
+        <span class="op"><i>c</i> un docente quiere subir la nota que ya obtuvo</span>
+        <span class="op"><i>d</i> ya no queda en el listado nadie con derecho y surge una vacante</span>
+      </div>
+    </div>
+
+    <h3>IV. Relaciona (Pareados) <span class="val">(Valor: 10 puntos c/u)</span>. Escribe en la línea la letra de la Columna B que corresponde.</h3>
+
+    <p>Una cada término con lo que diría alguien en esa situación. Las frases son nuestras, no de la norma.</p>
+
+    <table>
+      <tr><th style="width:34%;">Columna A · El término</th><th>Columna B · Lo que alguien dice</th></tr>
+      <tr><td>1. ____ Junta Nacional de Selección</td><td>A. «Traiga sus diplomas y constancias: aquí se les pone puntaje con la tabla.»</td></tr>
+      <tr><td>2. ____ Junta Distrital de Selección</td><td>B. «Ya recibí el listado. Me toca adjudicar los puestos de mi jurisdicción y tramitar los nombramientos.»</td></tr>
+      <tr><td>3. ____ Subgerencia de Recursos Humanos Docentes</td><td>C. «La junta seleccionó a una persona y quieren nombrar a otra. Lo que resolvamos aquí es definitivo.»</td></tr>
+      <tr><td>4. ____ Director Departamental de Educación</td><td>D. «Señores de la junta: estas son las plazas vacantes. Con ellas pueden llamar a concurso.»</td></tr>
+      <tr><td>5. ____ Secretaría de Educación</td><td>E. «Su solicitud es para un cargo de la Directiva Central: ese concurso lo hacemos nosotros.»</td></tr>
+      <tr><td>6. ____ Junta Nacional de Dirección Docente</td><td>F. «Vengo por mi organización. Mientras esté aquí, no puedo pasar a ser empleado de la Departamental.»</td></tr>
+      <tr><td>7. ____ Representante magisterial en una junta</td><td>G. «La junta del departamento creyó necesario un concurso solo para esta zona, y aquí lo hacemos.»</td></tr>
+      <tr><td>8. ____ Concurso fracasado</td><td>H. «Ya aprobé en enero, en lo mío. Para este cargo de mi misma área no me pueden pedir otro concurso.»</td></tr>
+      <tr><td>9. ____ Concurso general aprobado en la propia especialidad</td><td>I. «Crearon un puesto que pide algo fuera de lo común: va a concurso específico.»</td></tr>
+      <tr><td>10. ____ Requerimientos especiales de una plaza nueva</td><td>J. «Hay que hacerlo otra vez. Nos vemos de aquí a un mes, por lo menos.»</td></tr>
+    </table>
+
+    <div class="felic">
+      🏅 <b>Ya conoce el camino del concurso, artículo por artículo.</b> Sabe quién lo hace, cuándo procede cada clase de concurso, qué se califica, por qué el 75 % aparece dos veces y en qué orden se adjudica. Lo que sigue es prepararse para lo que el concurso mide: de eso tratan las próximas misiones del área.
+    </div>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · El concurso de Directiva Docente</span><span>Página 9</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 10 · HOJA SUELTA DEL DOCENTE ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <h2>✅ Pauta de Respuestas</h2>
+
+    <p style="font-size:10pt;color:var(--gris);">Esta hoja se imprime <strong>suelta</strong>: conteste primero y compare después. Mirarla antes le quita el diagnóstico de lo que le falta.</p>
+
+    <div class="pauta">
+      <div><span class="pt">I. Completar:</span> 1. descendente &nbsp; 2. Ponderación &nbsp; 3. interinatos &nbsp; 4. 15 &nbsp; 5. supervisión &nbsp; 6. nulo &nbsp; 7. mejoras &nbsp; 8. proposición &nbsp; 9. 100 &nbsp; 10. secretario</div>
+      <div><span class="pt">II. Verdadero o Falso:</span> 1V, 2F, 3F, 4F, 5V, 6V, 7F, 8V, 9F, 10V</div>
+      <div><span class="pt">III. Selección múltiple:</span> 1d, 2b, 3c, 4a, 5d, 6b, 7a, 8c, 9b, 10c</div>
+      <div><span class="pt">IV. Pareados:</span> 1E, 2G, 3A, 4B, 5D, 6C, 7F, 8J, 9H, 10I</div>
+    </div>
+
+    <div class="nota-doc">
+      <strong>Nota:</strong> esta ficha acompaña a la misión «El concurso de Directiva Docente», de las Misiones del maestro de M.E.T.A.S, y solo la ve el maestro registrado. Todo lo que afirma sale de dos textos, leídos en diciembre de 2026: el Reglamento General del Estatuto del Docente Hondureño (Acuerdo Ejecutivo 0760-SE-99) y el Estatuto del Docente Hondureño (Decreto 136-97). No sustituye a la convocatoria oficial ni a una asesoría legal: si la convocatoria dice otra cosa, vale la convocatoria. Las fuentes pendientes están en la sección 12 y, con más detalle, en la pestaña Recursos de la misión. En la misión, el diagnóstico de 40 preguntas y la evaluación le dicen, tema por tema, qué le falta para llegar al 100 %.
+    </div>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · El concurso de Directiva Docente · Pauta</span><span>Página 10</span></div>
+</section>
+
+</div>
+</body>
+</html>
