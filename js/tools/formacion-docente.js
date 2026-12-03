@@ -112,6 +112,9 @@ const MF_AREAS = [
       { t: 'D01 · Cómo es el concurso de Directiva Docente y cómo se gana',
         s: 'Quién hace el concurso, las dos clases de concurso, qué se califica, el 75 % que aparece dos veces y el orden en que se adjudica. Con diagnóstico de 40 preguntas, casos de director, evaluación en 50 formas, prueba de pensamiento crítico y ficha imprimible.',
         url: 'misiones/directiva-d01-concurso/d01-concurso.html' },
+      { t: 'D08 · PEC, PCC, POA y planificación estratégica',
+        s: 'Las herramientas de planificación del centro: qué debe especificar el PEC, quién lo elabora y con quién, qué es el POA y quién aprueba el plan y presupuesto de quién. Con diagnóstico de 40 preguntas, un laboratorio para armar el PEC de un centro, evaluación en 50 formas, prueba de pensamiento crítico y ficha imprimible.',
+        url: 'misiones/directiva-d08-pec-poa-pcc/d08-pec-poa-pcc.html' },
     ],
   },
   /* Va entre las leyes y las estrategias a propósito, y ese orden es el

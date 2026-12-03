@@ -85,8 +85,10 @@ Las páginas son las del PDF de la Gaceta, contando desde 1.
       (`reglamento-centros-educativos-acuerdo-1361-se-2014.pdf`), páginas 218 a
       226, 76 artículos.
 
-Con el 1358, el 1370 y el 1361 se escribió la misión D08 del concurso, «PEC,
-PCC, POA y planificación estratégica».
+Con los cuatro se escribió la misión D08 del concurso, «PEC, PCC, POA y
+planificación estratégica». El 1369 no estaba en el encargo: entró a la misión
+porque es el que define el plan operativo anual (art. 6) y el orden en que se
+aprueban los planes y presupuestos (arts. 25 a 28).
 
 **Documentos enteros:**
 

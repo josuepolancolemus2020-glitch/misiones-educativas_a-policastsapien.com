@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Misión PEC, PCC, POA y planificación estratégica | policastsapien.com</title>
+<meta name="description" content="Misión del maestro D08: PEC, PCC, POA y planificación estratégica. Las herramientas de planificación del centro, qué debe especificar el PEC, quién lo elabora y quién aprueba el plan del año, con la norma y el artículo de cada dato. PolicastSapien.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Misión PEC, PCC, POA y planificación estratégica">
+<meta property="og:description" content="Misión del maestro: las herramientas de planificación del centro, con su norma y su artículo. PolicastSapien.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Misiones PolicastSapien">
+<meta property="og:url" content="https://metas.policastsapien.com/misiones/directiva-d08-pec-poa-pcc/d08-pec-poa-pcc.html">
+<!-- Es una Misión del maestro: solo la ve quien tiene cuenta de maestro en
+     este teléfono. El candado va PRIMERO y sin defer, para decidir antes
+     del primer pintado. Lo vigila _dev/verifica-solo-docente.js. -->
+<script src="../../js/solo-docente.js?v=531"></script>
+<link rel="stylesheet" href="../../css/vendor/fuentes/fuentes.css">
+<link rel="stylesheet" href="css/d08-pec-poa-pcc.css">
+<!-- La barra de secciones, arriba y siempre a la vista. Va DESPUÉS del CSS
+     de la misión a propósito: de ahí saca su color, y así sobrescribe su
+     position:static sin un solo !important. -->
+<link rel="stylesheet" href="../../css/barra-secciones.css">
+<!-- El acierto y el error NO se dicen solo con color. Va DESPUÉS del CSS
+     de la misión, que es lo que le deja pisar sus reglas. -->
+<link rel="stylesheet" href="../../css/senal-no-color.css">
+<link rel="stylesheet" href="../../css/lab-legible.css">
+<!-- Que las actividades se puedan hacer sin el dedo: el foco visible.
+     Va con js/teclado-actividades.js. -->
+<link rel="stylesheet" href="../../css/teclado-actividades.css">
+<!-- La estrella se gana: antes del primer toque no se marca ninguna
+     sección y el XP no se vuelve a ganar recargando. VA EN EL <head> a
+     propósito: así envuelve fin() antes de que el arranque lo llame. -->
+<script src="../../js/estrella-ganada.js"></script>
+</head>
+<body>
+
+<div class="xp-bar" role="status" aria-label="Barra de progreso XP">
+  <a href="../../index.html" class="xp-back-btn" title="Volver a Misiones del maestro">
+    <svg class="xp-back-arrow" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M12 5l-7 7 7 7"/></svg>
+    <img src="../../img/logo.png" alt="Logo" class="xp-back-logo">
+  </a>
+  <span class="xp-lbl">🎮 XP</span>
+  <div class="xp-track" aria-hidden="true"><div class="xp-fill" id="xpFill"></div></div>
+  <span class="xp-pts" id="xpPts">⭐ 0</span>
+  <span class="xp-lvl" id="xpLvl">Aspirante 🌱</span>
+</div>
+
+<header class="hero" role="banner">
+  <div class="hero-inner">
+    <div class="hero-mascot" aria-hidden="true">🗂️</div>
+    <div class="hero-text">
+      <h1>Misión <span>PEC, PCC, POA y planificación estratégica</span></h1>
+      <p class="sub">Las herramientas con que un centro planifica: qué nombra cada norma, qué debe especificar el PEC, quién lo elabora y quién aprueba el plan del año. Cada dato, con su norma y su artículo. 📜</p>
+      <div class="badge">🎓 Misiones del maestro · Concurso de Directiva Docente · D08</div>
+    </div>
+  </div>
+</header>
+
+<main class="main" id="main-content">
+
+<!-- ===== APRENDE ===== -->
+<!-- Toda afirmación legal de esta misión lleva su norma y su artículo, y
+     las cuatro normas están en _dev/leyes/: el Reglamento de la Gestión
+     de la Educación (Acuerdo 1370-SE-2014), el Reglamento General de la
+     Ley Fundamental de Educación (Acuerdo 1358-SE-2014), el Reglamento
+     de Centros Educativos (Acuerdo 1361-SE-2014) y el Reglamento de
+     Financiamiento de la Educación Pública (Acuerdo 1369-SE-2014). Cada
+     artículo se cita con SUS palabras: donde dice «Plan Anual de
+     Trabajo» no se escribe POA, y donde dice «Plan Educativo de Centro»
+     no se escribe Proyecto. Lo que no está en esos PDF (las partes
+     internas del PEC, del POA y del PCC, las guías) se dice como
+     pendiente. Los casos son inventados. Lo comprueba
+     _dev/verifica-directiva-d08.js. -->
+<div class="sec active" id="s-aprende" role="tabpanel">
+  <div class="card ac-amber" data-situacion>
+    <h2>🗂️ «¿Y el PEC de este centro?»</h2>
+    <p>Usted llega a dirigir un centro. En la gaveta hay una carpeta que dice «PEC», con hojas de hace años. Un colega le dice que «eso es puro requisito» y otro que «el POA y el PEC son lo mismo».
+    Ninguna de las dos cosas la dice la norma. (La escena es inventada.)</p>
+    <div class="tip"><span class="ti">📜</span><div>Esta misión le enseña <strong>qué dice la norma</strong> de las herramientas con que un centro planifica. Se apoya en cuatro reglamentos, todos publicados en La Gaceta del 17 de septiembre de 2014:
+    el <strong>Reglamento de la Gestión de la Educación</strong> (Acuerdo Ejecutivo 1370-SE-2014), que aquí llamamos «Reglamento de Gestión»;
+    el <strong>Reglamento General de la Ley Fundamental de Educación</strong> (Acuerdo Ejecutivo 1358-SE-2014), «Reglamento General»;
+    el <strong>Reglamento de Centros Educativos</strong> (Acuerdo Ejecutivo 1361-SE-2014), «Reglamento de Centros»;
+    y el <strong>Reglamento de Financiamiento de la Educación Pública</strong> (Acuerdo Ejecutivo 1369-SE-2014), «Reglamento de Financiamiento».</div></div>
+    <div class="tip" id="invita-diagnostico"><span class="ti">🩺</span><div><strong>Empiece por el diagnóstico.</strong> Son 40 preguntas y le dice, tema por tema, qué le falta.
+    <button class="btn btn-pri" style="margin-top:0.5rem;" onclick="go('s-diagnostico')">🩺 Hacer el diagnóstico de entrada</button></div></div>
+    <p style="font-size:0.85rem;color:var(--gray);">Lo que la norma no dice (los pasos para armar el PEC, las partes del POA del centro, qué lleva el PCC) no se inventa aquí: está en la lista de pendientes, en Recursos.</p>
+  </div>
+
+  <div class="card ac-teal">
+    <h2>🧰 Las herramientas del centro</h2>
+    <p>El Reglamento de Gestión se propone «implementar una gestión integral efectiva» usando como <strong>herramientas de planificación</strong> el PEC, el POA y <strong>proyectos específicos con énfasis en el PCC</strong>, además de «otras herramientas acordes con las tendencias de la gestión educativa contemporánea» (Reglamento de Gestión, art. 3, literal g).</p>
+    <div class="type-grid">
+      <div class="type-chip tc-teal"><div class="t-art">PEC</div><div class="t-info">Proyecto Educativo de Centro</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">POA</div><div class="t-info">Plan Operativo Anual</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">PCC</div><div class="t-info">Proyecto Curricular de Centro</div></div>
+    </div>
+    <p>El centro educativo es la <strong>primera y principal instancia de gestión</strong> del Sistema Nacional de Educación. En sus herramientas de gestión se deben incorporar cinco procesos: <strong>planificación, organización, dirección, ejecución y control</strong>.
+    Esas herramientas son el PEC, el POA, el PCC, el <strong>Reglamento Interno del Centro</strong> «y otros que posteriormente se definan» (Reglamento de Gestión, art. 26, literal a).</p>
+    <p>En el centro se toman decisiones orientadas a <strong>mejorar el aprendizaje de los educandos</strong>, siguiendo la política educativa nacional, en cumplimiento con los indicadores educativos y aplicando estas herramientas de gestión:
+    el Diseño Curricular Nacional Básico (DCNB), los currículos de Prebásica, Básica y Media, los estándares educativos, el PEC, el Proyecto Educativo de Redes (PER), el POA y el PCC (Reglamento de Gestión, art. 39).</p>
+    <div class="tip"><span class="ti">📌</span><div><strong>Del PCC, la norma solo da el nombre.</strong> Lo pone entre las herramientas del centro y dice que los proyectos específicos llevan énfasis en él. Qué partes lleva y cómo se elabora no está en ninguno de los cuatro reglamentos: es fuente pendiente.</div></div>
+  </div>
+
+  <div class="card ac-gold">
+    <h2>📋 Los ocho instrumentos de gestión</h2>
+    <p>El Reglamento General da otra lista. Dice que los <strong>instrumentos de gestión</strong> que orientan las actividades educativas de los centros a corto, mediano y largo plazo son ocho (Reglamento General, art. 97):</p>
+    <div class="type-grid">
+      <div class="type-chip tc-teal"><div class="t-art">a) Plan de gestión por resultados plurianual</div><div class="t-info">El de varios años</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">b) Presupuesto por resultados Anual</div><div class="t-info">El dinero del año</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">c) Plan Anual de Trabajo</div><div class="t-info">Así lo llama este artículo: no escribe «POA»</div></div>
+      <div class="type-chip tc-purple"><div class="t-art">d) Proyecto educativo del centro (PEC)</div><div class="t-info">Con la sigla</div></div>
+      <div class="type-chip tc-amber"><div class="t-art">e) Reglamento Interno</div><div class="t-info">Las reglas de casa</div></div>
+      <div class="type-chip tc-teal"><div class="t-art">f) Proyecto Curricular de Centro</div><div class="t-info">Aquí va sin sigla</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">g) Cuadro de distribución de horas y de secciones</div><div class="t-info">Solo lo nombra</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">h) Informe Anual de Gestión por Resultados</div><div class="t-info">Cierra la lista</div></div>
+    </div>
+    <p>Estos instrumentos <strong>guardan coherencia entre ellos</strong> y se formulan, ejecutan y evalúan, según el caso, con la participación del Consejo de Desarrollo Escolar, del Consejo Distrital de Desarrollo Educativo y del Consejo Municipal de Desarrollo Educativo (COMDE) (Reglamento General, art. 97).</p>
+    <div class="tip"><span class="ti">⚠️</span><div>El artículo 97 nombra los ocho, pero <strong>no dice qué lleva cada uno</strong>. Solo del PEC se dice qué debe especificar, en el artículo que sigue.</div></div>
+  </div>
+
+  <div class="card ac-purple">
+    <h2>🔤 Cada norma lo nombra a su manera</h2>
+    <p>Los cuatro reglamentos no usan siempre las mismas palabras. En una prueba, conteste con la palabra del artículo por el que le preguntan:</p>
+    <div class="type-grid">
+      <div class="type-chip tc-teal"><div class="t-art">«Proyecto Educativo de Centro (PEC)»</div><div class="t-info">Reglamento de Gestión, arts. 3, 26 y 39. Reglamento General, art. 98</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">«Proyecto educativo del centro (PEC)»</div><div class="t-info">Reglamento General, art. 97, literal d</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">«Plan Educativo de Centro»</div><div class="t-info">Reglamento de Centros, art. 65, literal b. Dice «Plan», no «Proyecto», y no pone sigla</div></div>
+      <div class="type-chip tc-purple"><div class="t-art">«Proyecto Educativo Institucional»</div><div class="t-info">Reglamento General, art. 140, literal c: el que el docente lleva a la práctica</div></div>
+      <div class="type-chip tc-amber"><div class="t-art">«Plan Operativo Anual (POA)»</div><div class="t-info">Reglamento de Gestión, arts. 3, 26 y 39. Reglamento de Financiamiento, art. 6</div></div>
+      <div class="type-chip tc-teal"><div class="t-art">«Plan Anual de Trabajo»</div><div class="t-info">Reglamento General, art. 97, literal c</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">«el plan anual»</div><div class="t-info">Reglamento General, art. 114</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">«Plan Operativo y Presupuesto Anual»</div><div class="t-info">Reglamento de Financiamiento, art. 28</div></div>
+    </div>
+    <div class="tip"><span class="ti">🔎</span><div>Ningún artículo de estos dice que «Plan Anual de Trabajo» y «Plan Operativo Anual» sean el mismo documento, ni que «Plan Educativo de Centro» sea otro nombre del PEC. Por eso aquí <strong>no se juntan</strong>: cada cita lleva las palabras de su artículo.</div></div>
+  </div>
+
+  <div class="card ac-jade">
+    <h2>📘 Qué es el PEC y qué debe especificar</h2>
+    <p>Con el fin de lograr la <strong>formación integral del educando</strong>, cada establecimiento educativo <strong>debe elaborar y poner en práctica</strong> un Proyecto Educativo de Centro. En él se especifican, «entre otros aspectos» (Reglamento General, art. 98):</p>
+    <div class="type-grid">
+      <div class="type-chip tc-teal"><div class="t-art">1. Los principios y fines</div><div class="t-info">Del establecimiento</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">2. Los recursos docentes y didácticos</div><div class="t-info">Los disponibles y los necesarios</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">3. La estrategia pedagógica</div><div class="t-info">Cómo se va a enseñar</div></div>
+      <div class="type-chip tc-purple"><div class="t-art">4. El reglamento</div><div class="t-info">Para docentes y estudiantes</div></div>
+      <div class="type-chip tc-amber"><div class="t-art">5. El sistema de gestión</div><div class="t-info">Cómo se conduce el centro</div></div>
+    </div>
+    <p>Todo ello va encaminado a cumplir con la Ley Fundamental de Educación y sus reglamentos. El PEC <strong>responde a situaciones y necesidades</strong> de los educandos, de la comunidad local, de la región y del país, y es <strong>concreto, factible y evaluable</strong> (Reglamento General, art. 98).</p>
+    <div class="vs-grid">
+      <div class="vs-box vs-b">
+        <h4>✓ Lo que sí dice</h4>
+        <p>Que es obligatorio: «debe elaborar y poner en práctica».</p>
+        <p>Cinco aspectos que especifica, «entre otros».</p>
+        <p>A quién responde y cómo debe ser.</p>
+      </div>
+      <div class="vs-box vs-a">
+        <h4>⏳ Lo que no dice</h4>
+        <p>Cuáles son los «otros aspectos».</p>
+        <p>En qué orden se arma ni qué formato lleva.</p>
+        <p>Cada cuánto se renueva.</p>
+      </div>
+    </div>
+    <div class="tip"><span class="ti">🏅</span><div>El mismo artículo prevé estímulos e incentivos para la investigación y las innovaciones educativas, y nombra a los centros cuyo PEC haya sido <strong>valorado como excelente</strong> según los criterios del Sistema Nacional de Evaluación. Dice que esos estímulos se canalizarán a la atención de poblaciones en condiciones de pobreza (Reglamento General, art. 98).</div></div>
+  </div>
+
+  <div class="card ac-amber">
+    <h2>🧩 Lo que otras normas mandan llevar al PEC</h2>
+    <p>El artículo 98 no es el único que habla del PEC. Otros artículos mandan que algo quede escrito en él, o lo toman como base:</p>
+    <div class="type-grid">
+      <div class="type-chip tc-teal"><div class="t-art">🔁 El reforzamiento</div><div class="t-info">Ningún educando continúa al siguiente ciclo sin lograr las competencias y los estándares del anterior. Quien está en esa situación tiene un período de reforzamiento, y el PEC debe contemplar el procedimiento para desarrollarlo. Reglamento General, art. 49</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">🕐 Las acciones aprobadas</div><div class="t-info">Las metodologías, los sistemas de evaluación, las formas de gestión, la organización escolar y los horarios diferenciados que se aprueben según el medio y la población atendida deben reflejarse en el PEC. Reglamento General, art. 54</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">💰 Los ingresos propios</div><div class="t-info">Los que genera un centro oficial se destinan, preferentemente, a proyectos de inversión específicos o a actividades de desarrollo educativo consideradas en su PEC. Son independientes del presupuesto que se le asigna, y se informa regularmente sobre su ejecución. Reglamento General, art. 111</div></div>
+      <div class="type-chip tc-purple"><div class="t-art">🏗️ La infraestructura</div><div class="t-info">El presupuesto anual de infraestructura se determina tomando en cuenta las necesidades plasmadas en el PEC de cada centro. Reglamento de Financiamiento, art. 16</div></div>
+      <div class="type-chip tc-amber"><div class="t-art">🧒 Los educandos</div><div class="t-info">El reglamento de los educandos busca que se incorporen de manera responsable y democrática al proceso educativo contenido en el PEC. Reglamento General, art. 148</div></div>
+      <div class="type-chip tc-teal"><div class="t-art">🕸️ Las redes</div><div class="t-info">Para las redes educativas se aplica una guía metodológica del PEC, como instrumento para elaborar el PEC y el Proyecto Educativo de Red (PER). Reglamento de Centros, art. 61</div></div>
+    </div>
+    <div class="tip"><span class="ti">📌</span><div>Usar bien los recursos implica <strong>elaborar, ejecutar y evaluar</strong> el PEC, el plan anual y el presupuesto funcional (Reglamento General, art. 114). El PEC no se hace para guardarlo.</div></div>
+  </div>
+
+  <div class="card ac-teal">
+    <h2>✍️ Quién elabora el PEC</h2>
+    <p>Entre las funciones del personal en función de <strong>Dirección Docente</strong> está «elaborar el <strong>Plan Educativo de Centro</strong> con la participación de la Comunidad Educativa y darle seguimiento a su ejecución» (Reglamento de Centros, art. 65, literal b).</p>
+    <p>La Comunidad Educativa participa de manera organizada <strong>en la formulación y en la ejecución</strong> del PEC, con acciones de concertación y vigilancia del proceso educativo. Lo hace por medio de representantes elegidos y a través del Consejo Escolar de Desarrollo del Centro Educativo (CED), de los Consejos Distritales de Desarrollo Educativo (CODDE) y del Consejo Municipal de Desarrollo Educativo (COMDE) (Reglamento General, art. 145).</p>
+    <div class="type-grid">
+      <div class="type-chip tc-teal"><div class="t-art">👥 Quiénes son la Comunidad Educativa</div><div class="t-info">Educandos, padres de familia, ex alumnos, organizaciones de la comunidad local y personal directivo, administrativo y docente del centro. Reglamento General, art. 147</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">🏫 Lo que se organiza en cada centro</div><div class="t-info">La Asociación de Padres de Familia y el Consejo Escolar de Desarrollo. Reglamento de Centros, art. 72</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">🧑‍🏫 El docente</div><div class="t-info">Lleva a la práctica el «Proyecto Educativo Institucional» y aporta ideas a través del Consejo de Maestros y de los consejos. Reglamento General, art. 140</div></div>
+    </div>
+    <div class="tip"><span class="ti">🔎</span><div>Fíjese en la palabra: el artículo 65 dice <strong>«Plan»</strong> y los demás dicen <strong>«Proyecto»</strong>. Aquí se cita cada uno como está escrito.</div></div>
+  </div>
+
+  <div class="card ac-gold">
+    <h2>📅 El POA y el plan de cada año</h2>
+    <p>El <strong>Plan Operativo Anual</strong> es la expresión, para un <strong>ejercicio fiscal</strong>, de la planificación estratégica de las entidades públicas: lleva objetivos específicos, actividades y proyectos, en relación con metas y resultados, e incluye la <strong>estimación de los recursos requeridos</strong> (Reglamento de Financiamiento, art. 6, literal c).</p>
+    <p>La planificación operativa anual de todos los niveles de la Secretaría <strong>se fundamenta en la planificación y presupuestación del centro educativo, a partir del PEC</strong>. Para elaborar el Plan Operativo y Presupuesto Anual se aplican el Instructivo de Planificación y Presupuesto, la Matriz de Planificación, el presupuesto asignado y los lineamientos vigentes (Reglamento de Financiamiento, art. 28).</p>
+    <p>Los planes operativos y presupuestos anuales se aprueban en este orden jerárquico (Reglamento de Financiamiento, art. 28):</p>
+    <div class="type-grid">
+      <div class="type-chip tc-teal"><div class="t-art">a) El del centro educativo</div><div class="t-info">Lo revisa y aprueba la Dirección Distrital o Municipal que corresponda</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">b) El de la Dirección Distrital o Municipal</div><div class="t-info">Lo revisa y aprueba la Dirección Departamental de Educación</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">c) El de la Dirección Departamental</div><div class="t-info">Lo revisa y aprueba la Secretaría de Educación, a través de sus dependencias</div></div>
+      <div class="type-chip tc-purple"><div class="t-art">d) El de la Secretaría</div><div class="t-info">Se carga en el Sistema Integrado de Administración Financiera (SIAFI). La Secretaría de Finanzas (SEFIN) lo revisa y lo somete al Congreso Nacional</div></div>
+    </div>
+    <div class="tip"><span class="ti">⏳</span><div><strong>Pendiente.</strong> El Instructivo de Planificación y Presupuesto y la Matriz de Planificación no están entre nuestras fuentes. La norma tampoco dice qué partes lleva el POA de un centro ni en qué fecha se entrega: aquí no se inventa.</div></div>
+  </div>
+
+  <div class="card ac-purple">
+    <h2>🧭 La planificación estratégica</h2>
+    <p>El <strong>Plan Estratégico Institucional (PEI)</strong> es el documento que concibe la planificación de las acciones estratégicas a desarrollar en el <strong>período de Gobierno</strong>, en coherencia con resultados, objetivos, metas e indicadores institucionales. Es el <strong>marco de referencia para formular el POA</strong> de cada ejercicio fiscal (Reglamento de Financiamiento, art. 6, literal a).
+    Se enmarca en la Visión de País y Plan de Nación y en el Plan de Gobierno vigente (Reglamento de Financiamiento, art. 26).</p>
+    <p>La planificación tiene cuatro niveles, cada uno con su responsable y sus estructuras de apoyo (Reglamento de Financiamiento, art. 25):</p>
+    <div class="type-grid">
+      <div class="type-chip tc-teal"><div class="t-art">1. Centro Educativo</div><div class="t-info">Responsable: el Director del Centro Educativo. Apoyo: el Consejo Escolar de Desarrollo (CED)</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">2. Distrito o Municipio</div><div class="t-info">Responsables: el Director Distrital y el Director Municipal. Apoyo: el COMDE y los CODDE</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">3. Departamental</div><div class="t-info">Responsable: el Director Departamental de Educación. Apoyo: la UPEG y la Dirección General Administrativa y Financiera del Nivel Central</div></div>
+      <div class="type-chip tc-purple"><div class="t-art">4. Central</div><div class="t-info">Responsable: el Secretario de Estado en el Despacho de Educación. Apoyo: la Subsecretaría Administrativa Financiera y la Subsecretaría Técnico Pedagógica</div></div>
+    </div>
+    <p>Cada nivel planifica con las herramientas de gestión que aprueba la Secretaría. Para el centro educativo, el cuadro de la norma pone la «Guía para la Elaboración del Proyecto Educativo de Centro (PEC)» y el «Proyecto Educativo de la Red (PER)»; para el distrito, el municipio y el departamento, la «Guía Paso a Paso para la Planificación Estratégica y Operativa»; para el nivel central, los lineamientos de la Secretaría de Finanzas (Reglamento de Financiamiento, art. 27).</p>
+    <div class="type-grid">
+      <div class="type-chip tc-teal"><div class="t-art">Dirección Distrital y Municipal</div><div class="t-info">Sus herramientas de gestión: Plan Estratégico, Plan Operativo Anual y Reglamento Interno. Reglamento de Gestión, art. 26, literal b</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">Dirección Departamental</div><div class="t-info">Plan Estratégico, Plan Operativo Anual y sus reglamentos. Reglamento de Gestión, art. 26, literal c</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">Nivel Central</div><div class="t-info">Cada dependencia elabora su planificación estratégica y anual. Reglamento de Gestión, art. 26, literal d</div></div>
+    </div>
+    <div class="tip"><span class="ti">🔎</span><div>En estas normas, el <strong>plan estratégico</strong> es herramienta de las direcciones distritales, municipales y departamentales y de la Secretaría. Para el centro, la herramienta que se nombra es el <strong>PEC</strong>. La Secretaría consolida los planes y presupuestos de corto, mediano y largo plazo que se generan desde los centros, y define un modelo unificado de planificación con manuales de procedimientos (Reglamento de Gestión, arts. 11 y 12).</div></div>
+  </div>
+
+  <div class="card ac-jade">
+    <h2>📈 La gestión por resultados y la rendición de cuentas</h2>
+    <p>La <strong>gestión por resultados</strong> es el enfoque centrado en generar cambios y resultados <strong>observables y medibles</strong> en los educandos (Reglamento de Gestión, art. 9). El Reglamento General la llama «gestión con base en los resultados»: depende de definir con claridad las responsabilidades y exige seguimiento, autoevaluación y documentación sistemáticos de los progresos. El presupuesto es parte de ella (Reglamento General, art. 102).</p>
+    <div class="type-grid">
+      <div class="type-chip tc-teal"><div class="t-art">🖥️ Para monitorear y evaluar</div><div class="t-info">Se aplica el Sistema Nacional de Información Educativa. Reglamento de Gestión, art. 10</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">📊 El sistema de monitoreo</div><div class="t-info">La Secretaría debe contar con un Sistema de Monitoreo y Evaluación de la Gestión por Resultados. Reglamento de Gestión, art. 13</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">🧮 La UPEG</div><div class="t-info">La Unidad de Planificación y Evaluación de la Gestión responde por el diseño, el desarrollo y la aplicación de ese sistema, que abarca el seguimiento de la Planificación Estratégica, del POA y de los presupuestos. Reglamento de Gestión, art. 14</div></div>
+      <div class="type-chip tc-purple"><div class="t-art">🗣️ Rendir cuentas</div><div class="t-info">Cada instancia responde por lo que sucede en su ámbito. La Secretaría, en todas sus instancias, rinde cuentas a la comunidad educativa y a la Nación. Reglamento de Gestión, arts. 21 y 22</div></div>
+    </div>
+    <div class="tip"><span class="ti">⚖️</span><div>Para la transparencia y la rendición de cuentas, la norma nombra tres instancias externas: el Tribunal Superior de Cuentas (TSC), el Instituto de Acceso a la Información Pública (IAIP) y el Consejo Nacional Anticorrupción (CNA) (Reglamento de Gestión, art. 19).</div></div>
+  </div>
+
+  <div class="card ac-amber">
+    <h2>🏫 El centro educativo y los procesos de gestión</h2>
+    <p>La <strong>gestión de la educación</strong> es un conjunto de procesos, en el marco de las políticas públicas, para universalizar el derecho a la educación, mejorar la calidad de los procesos de aprendizaje y lograr que sus resultados respondan a las necesidades y aspiraciones de la comunidad educativa (Reglamento de Gestión, art. 2).
+    El proceso de gestión <strong>se inicia en el centro educativo y finaliza en la Secretaría</strong> (Reglamento General, art. 100). La función fundamental del centro es el logro de aprendizajes relevantes y la formación integral de los educandos (Reglamento General, art. 93).</p>
+    <p>La gestión educativa tiene ocho características (Reglamento de Gestión, art. 4):</p>
+    <div class="type-grid">
+      <div class="type-chip tc-teal"><div class="t-art">Descentralizada</div><div class="t-info">Para hacer más eficiente la prestación del servicio</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">Simplificada</div><div class="t-info">Reducir, agilizar y dar transparencia a los procesos</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">Eficiente</div><div class="t-info">Relación entre los objetivos esperados y los aprendizajes logrados, con uso óptimo de los recursos</div></div>
+      <div class="type-chip tc-purple"><div class="t-art">Eficaz</div><div class="t-info">La medida en que se alcanzan las metas y los objetivos planificados</div></div>
+      <div class="type-chip tc-amber"><div class="t-art">Participativa</div><div class="t-info">La sociedad se involucra en el diagnóstico, la organización, la planificación, la ejecución, el monitoreo, el seguimiento y la evaluación</div></div>
+      <div class="type-chip tc-teal"><div class="t-art">Flexible</div><div class="t-info">Diversidad de medios, apoyos y tiempos</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">Libre de injerencias</div><div class="t-info">Políticas partidarias y gremiales</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">Pertinente</div><div class="t-info">Se apropia de la idiosincrasia y de los avances científicos y tecnológicos</div></div>
+    </div>
+    <p>Y hace referencia a cuatro procesos (Reglamento de Gestión, art. 23):</p>
+    <div class="type-grid">
+      <div class="type-chip tc-teal"><div class="t-art">a) Pedagógico</div><div class="t-info">Las acciones para alcanzar resultados en beneficio de los educandos. Sus campos son la gestión e implementación curricular, la capacitación (SINAFOD), la supervisión (SINASE) y la evaluación. Reglamento de Gestión, art. 25</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">b) Administrativo</div><div class="t-info">La planificación, la organización, la dirección, la ejecución y el control</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">c) Económico-financiero</div><div class="t-info">La asignación, la utilización y el control de los recursos financieros</div></div>
+      <div class="type-chip tc-purple"><div class="t-art">d) Comunitario</div><div class="t-info">La Comunidad Educativa se constituye como veedora de la calidad de la educación</div></div>
+    </div>
+    <div class="tip"><span class="ti">🤝</span><div>En cada centro se deberá organizar el Consejo Escolar de Desarrollo (CED), y se podrá organizar la Sociedad de Padres y Madres de Familia (Reglamento de Gestión, art. 15). El centro es responsable de promover la organización y el funcionamiento de las estructuras de participación comunitaria (Reglamento de Gestión, art. 40).</div></div>
+  </div>
+
+  <div class="card ac-teal">
+    <h2>🧑‍💼 Las funciones de la Dirección Docente</h2>
+    <p>El personal en función de Dirección Docente tiene, además de las que le dan otras normas, trece funciones (Reglamento de Centros, art. 65). Aquí van agrupadas para estudiarlas; la letra es la del artículo:</p>
+    <div class="type-grid">
+      <div class="type-chip tc-teal"><div class="t-art">🗂️ Planificar y conducir</div><div class="t-info">a) Desarrollar la gestión del centro aplicando los reglamentos, los manuales y la normativa de la Dirección Departamental. b) Elaborar el Plan Educativo de Centro con la Comunidad Educativa y darle seguimiento</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">👩‍🏫 Su personal</div><div class="t-info">c) Orientar el trabajo del personal docente. d) Distribuir el recurso humano según las necesidades del centro. e) Organizar las jornadas laborales. g) Dar acompañamiento a la labor docente. m) Participar en la evaluación del desempeño docente</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">🤝 La comunidad</div><div class="t-info">f) Mantener y fomentar las buenas relaciones entre docentes, padres de familia, autoridades y comunidad. h) Procurar la proyección social de la institución</div></div>
+      <div class="type-chip tc-purple"><div class="t-art">📚 Los educandos y los registros</div><div class="t-info">i) Coordinar la evaluación permanente de los educandos. j) Alimentar la información electrónica del centro. k) Llevar los libros de registro. l) Mantener actualizado el inventario y responder por los bienes</div></div>
+    </div>
+    <p>Las direcciones de los centros responden, en su jurisdicción, por la ejecución, la utilización y el control de los recursos financieros para la compra y el suministro de bienes y servicios, con el apoyo de las instancias de participación comunitaria (Reglamento de Gestión, art. 35).
+    Y deben mantener una relación técnico-normativa y técnico-pedagógica con el nivel central de la Secretaría (Reglamento de Gestión, art. 6).</p>
+    <div class="tip"><span class="ti">🏫</span><div>En cada centro debe organizarse, por cada nivel y ciclo que atienda, el Gobierno Escolar (Reglamento de Centros, art. 75).</div></div>
+  </div>
+
+  <div class="card ac-amber" id="como-se-gana">
+    <h2>🏆 Cómo se prepara este tema</h2>
+    <p>La norma no da trucos. Lo que sigue es <strong>consejo nuestro</strong>, apoyado en los artículos que se citan:</p>
+    <div class="type-grid">
+      <div class="type-chip tc-teal"><div class="t-art">1. Aprenda las dos listas</div><div class="t-info">Las herramientas del centro (Reglamento de Gestión, art. 26) y los ocho instrumentos (Reglamento General, art. 97). No son iguales</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">2. Sepa el artículo 98 de memoria</div><div class="t-info">Los cinco aspectos, a quién responde el PEC y las tres palabras: concreto, factible y evaluable (Reglamento General, art. 98)</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">3. Cuide las palabras</div><div class="t-info">«Plan Educativo de Centro» (Reglamento de Centros, art. 65) y «Plan Anual de Trabajo» (Reglamento General, art. 97) no llevan las siglas</div></div>
+      <div class="type-chip tc-purple"><div class="t-art">4. Siga el camino del plan</div><div class="t-info">Del centro a la Distrital o Municipal, de ahí a la Departamental y de ahí a la Secretaría (Reglamento de Financiamiento, art. 28)</div></div>
+      <div class="type-chip tc-amber"><div class="t-art">5. Apunte al 100 %</div><div class="t-info">Cada vez que califique, la misión le dice qué falló, de qué tema es y dónde se estudia</div></div>
+    </div>
+  </div>
+
+  <div class="card ac-teal" id="no-esta-en-la-norma">
+    <h2>⏳ Lo que no está en la norma</h2>
+    <p>Esto <strong>no</strong> está en los cuatro reglamentos que usamos. Por eso aquí no se afirma ni se pregunta:</p>
+    <ul style="font-size:0.92rem;padding-left:1.2rem;">
+      <li>Las <strong>partes internas del PEC</strong> más allá de los cinco aspectos del artículo 98. Ninguno de los cuatro reglamentos dice que el PEC lleve FODA, misión, visión o indicadores propios.</li>
+      <li>Los <strong>pasos</strong> para elaborar el PEC y cada cuánto se renueva: eso estaría en la guía del PEC, que no tenemos.</li>
+      <li>Las <strong>partes y el formato del POA</strong> de un centro, y la fecha en que se entrega.</li>
+      <li>Qué lleva el <strong>PCC</strong> y cómo se elabora.</li>
+      <li>El <strong>temario</strong> del concurso de 2027.</li>
+    </ul>
+    <p style="font-size:0.85rem;color:var(--gray);">La lista completa de fuentes pendientes está en Recursos. Si su departamento le entrega una guía oficial, créale a ella.</p>
+  </div>
+
+  <button class="next-sec-btn" aria-label="Ir a la siguiente sección" onclick="go('s-estructura')">
+    <span class="nsb-icon">🧭</span>
+    <span class="nsb-arrow">→</span>
+  </button>
+</div>
+
+<!-- ===== EL CAMINO DEL PEC ===== -->
+<div class="sec" id="s-estructura" role="tabpanel">
+  <div class="card ac-gold">
+    <h2>🧭 El camino del PEC, del centro al plan del año</h2>
+    <p>Diez pasos, cada uno con el artículo que lo respalda. <strong>El orden es nuestro, para estudiar:</strong> la norma no trae un procedimiento por pasos, y el oficial estaría en la guía del PEC, que es fuente pendiente.</p>
+    <ol class="camino" id="camino-pec">
+      <li><strong>El punto de partida.</strong> El centro educativo es la primera y principal instancia de gestión. Ahí empieza la planificación. <span class="norma">Reglamento de Gestión, arts. 26 y 39; Reglamento General, art. 93</span></li>
+      <li><strong>Convocar.</strong> La Dirección Docente elabora el Plan Educativo de Centro con la participación de la Comunidad Educativa, que participa en la formulación del PEC por medio de sus representantes. <span class="norma">Reglamento de Centros, art. 65; Reglamento General, art. 145</span></li>
+      <li><strong>Mirar a quién responde.</strong> El PEC responde a situaciones y necesidades de los educandos, de la comunidad local, de la región y del país. <span class="norma">Reglamento General, art. 98</span></li>
+      <li><strong>Escribir los cinco aspectos.</strong> Principios y fines, recursos docentes y didácticos disponibles y necesarios, estrategia pedagógica, reglamento para docentes y estudiantes y sistema de gestión. <span class="norma">Reglamento General, art. 98</span></li>
+      <li><strong>Sumar lo que mandan otros artículos.</strong> El procedimiento de reforzamiento, las acciones aprobadas para su medio y su población, y las necesidades de infraestructura. <span class="norma">Reglamento General, arts. 49 y 54; Reglamento de Financiamiento, art. 16</span></li>
+      <li><strong>Revisar.</strong> Que sea concreto, factible y evaluable, y que guarde coherencia con los demás instrumentos de gestión del centro. <span class="norma">Reglamento General, arts. 97 y 98</span></li>
+      <li><strong>Del PEC al plan del año.</strong> La planificación operativa anual se fundamenta en la planificación y presupuestación del centro, a partir del PEC. <span class="norma">Reglamento de Financiamiento, art. 28</span></li>
+      <li><strong>La aprobación.</strong> El plan y presupuesto del centro lo revisa y aprueba la Dirección Distrital o Municipal que corresponda. <span class="norma">Reglamento de Financiamiento, art. 28</span></li>
+      <li><strong>Poner en práctica y dar seguimiento.</strong> El PEC se elabora y se pone en práctica, y la Dirección Docente le da seguimiento a su ejecución. <span class="norma">Reglamento General, art. 98; Reglamento de Centros, art. 65</span></li>
+      <li><strong>Evaluar y rendir cuentas.</strong> El PEC se elabora, se ejecuta y se evalúa. El último instrumento de la lista es el Informe Anual de Gestión por Resultados, y se rinde cuentas a la comunidad educativa. <span class="norma">Reglamento General, arts. 97 y 114; Reglamento de Gestión, art. 22</span></li>
+    </ol>
+  </div>
+
+  <div class="card ac-teal">
+    <h2>🪜 Quién aprueba el plan y presupuesto de quién</h2>
+    <div class="type-grid">
+      <div class="type-chip tc-teal"><div class="t-art">El del centro educativo</div><div class="t-info">La Dirección Distrital o Municipal. Reglamento de Financiamiento, art. 28</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">El de la Distrital o Municipal</div><div class="t-info">La Dirección Departamental de Educación. Reglamento de Financiamiento, art. 28</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">El de la Departamental</div><div class="t-info">La Secretaría de Educación. Reglamento de Financiamiento, art. 28</div></div>
+      <div class="type-chip tc-purple"><div class="t-art">El de la Secretaría</div><div class="t-info">Va al SIAFI; la SEFIN lo somete al Congreso Nacional. Reglamento de Financiamiento, art. 28</div></div>
+    </div>
+    <div class="tip"><span class="ti">⚠️</span><div>La norma dice quién aprueba, pero <strong>no pone fechas ni plazos</strong> para entregar el plan del centro. Aquí tampoco se ponen.</div></div>
+  </div>
+
+  <div class="card ac-jade">
+    <h2>🧾 Lo que le toca a usted y lo que les toca a otros</h2>
+    <div class="vs-grid">
+      <div class="vs-box vs-b">
+        <h4>✓ Le toca a la dirección del centro</h4>
+        <p>Elaborar el Plan Educativo de Centro con la Comunidad Educativa y darle seguimiento (Reglamento de Centros, art. 65).</p>
+        <p>Responder por los recursos financieros de su centro (Reglamento de Gestión, art. 35).</p>
+        <p>Promover las estructuras de participación comunitaria (Reglamento de Gestión, art. 40).</p>
+      </div>
+      <div class="vs-box vs-a">
+        <h4>👥 Les toca a otros</h4>
+        <p>A la Dirección Distrital o Municipal: revisar y aprobar el plan y presupuesto del centro (Reglamento de Financiamiento, art. 28).</p>
+        <p>A la Secretaría: definir el modelo unificado de planificación (Reglamento de Gestión, art. 12).</p>
+        <p>A la UPEG: el sistema de monitoreo y evaluación (Reglamento de Gestión, art. 14).</p>
+      </div>
+    </div>
+  </div>
+
+  <button class="next-sec-btn" aria-label="Ir a la siguiente sección" onclick="go('s-lab')">
+    <span class="nsb-icon">🧪</span>
+    <span class="nsb-arrow">→</span>
+  </button>
+</div>
+
+<!-- ===== DIAGNÓSTICO DE ENTRADA ===== -->
+<!-- Lo pinta js/d08-pec-poa-pcc-propio.js con `diagnosticoBanco` y
+     `temasDirectiva` (js/contenido.js). Cuarenta preguntas mixtas, diez
+     por tema. No da XP por acertar: sirve para saber qué falta. La
+     estrella de la sección se gana al calificarlo. -->
+<div class="sec" id="s-diagnostico" role="tabpanel">
+  <div class="card ac-purple">
+    <h2>🩺 Diagnóstico de entrada</h2>
+    <p>Son <strong>40 preguntas</strong> mixtas, diez por cada tema. Conteste sin mirar la guía: no es un examen, es un espejo. Al calificar verá, <strong>tema por tema</strong>, qué le falta y dónde está en la misión.</p>
+    <div id="diagResumen" class="diag-resumen" role="status" aria-live="polite"></div>
+    <div id="diagOut"></div>
+    <div class="dg-acciones">
+      <button class="btn btn-g" id="diagCalificar" type="button">🧮 Calificar el diagnóstico</button>
+      <button class="btn btn-d" id="diagReiniciar" type="button">🔄 Empezar de nuevo</button>
+    </div>
+    <div id="diagResultado" class="diag-resultado" role="status" aria-live="polite"></div>
+  </div>
+  <button class="next-sec-btn" aria-label="Ir a la guía" onclick="go('s-aprende')">
+    <span class="nsb-icon">📖</span>
+    <span class="nsb-arrow">→</span>
+  </button>
+</div>
+
+<!-- ===== LAB ===== -->
+<!-- El laboratorio lo pinta js/d08-pec-poa-pcc-propio.js con los datos de
+     `laboratorioDirector` (js/contenido.js). Es un caso guiado: armar el
+     PEC de un centro inventado, solo con lo que la norma nombra. No da
+     XP, no se arrastra nada y no se guarda ni se envía nada. -->
+<div class="sec" id="s-lab" role="tabpanel">
+  <div class="card ac-jade">
+    <h2>🧪 Laboratorio: arme el PEC de un centro</h2>
+    <p style="margin-bottom:0.8rem;">«¿Qué hace usted si…?» Usted acaba de asumir la dirección de un centro inventado, el «Centro Las Lomas», que no tiene PEC. Lea cada caso, decida y compare su decisión con lo que manda la norma. No hay puntos que ganar ni que perder.</p>
+    <div id="labDirector"></div>
+  </div>
+  <button class="next-sec-btn" aria-label="Ir a la siguiente sección" onclick="go('s-flash')">
+    <span class="nsb-icon">🃏</span>
+    <span class="nsb-arrow">→</span>
+  </button>
+</div>
+
+<!-- ===== FLASHCARDS ===== -->
+<div class="sec" id="s-flash" role="tabpanel">
+  <div class="card ac-teal">
+    <h2>🃏 Tarjetas: toque para voltear</h2>
+    <div class="fc-wrap">
+      <div class="fc-inner" id="fcInner" onclick="flipCard()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();flipCard();}" tabindex="0" role="button" aria-label="Tarjeta de estudio. Presione Enter para voltear">
+        <div class="fc-front"><div class="fw" id="fcW"></div><div class="fhint">🃏 Toque · Enter para voltear</div></div>
+        <div class="fc-back"><div class="fca" id="fcA"></div></div>
+      </div>
+    </div>
+    <div class="fc-nav">
+      <button class="btn btn-d" onclick="prevFC()">◀ Anterior</button>
+      <span class="fc-ctr" id="fcCtr" aria-live="polite">1 / 14</span>
+      <button class="btn btn-pri" onclick="nextFC()">Siguiente ▶</button>
+    </div>
+    <div id="fbFlash" class="fb" role="alert"></div>
+  </div>
+  <button class="next-sec-btn" aria-label="Ir a la siguiente sección" onclick="go('s-quiz')">
+    <span class="nsb-icon">🧠</span>
+    <span class="nsb-arrow">→</span>
+  </button>
+</div>
+
+<!-- ===== QUIZ ===== -->
+<div class="sec" id="s-quiz" role="tabpanel">
+  <div class="card ac-gold">
+    <h2>🧠 Quiz de Comprensión</h2>
+    <p class="qz-prog" id="qzProg" aria-live="polite">Pregunta 1 de 9</p>
+    <div class="qz-q" id="qzQ" role="heading" aria-level="3"></div>
+    <div class="qz-opts" id="qzOpts" role="group" aria-label="Opciones"></div>
+    <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+      <button class="btn btn-g" onclick="checkQz()">✔ Verificar</button><button class="btn btn-pri" onclick="nextQz()">▶ Siguiente</button>
+      <button class="btn btn-d" onclick="resetQz()">🔄 Reiniciar Quiz</button>
+    </div>
+    <div id="fbQz" class="fb" role="alert"></div>
+  </div>
+  <button class="next-sec-btn" aria-label="Ir a la siguiente sección" onclick="go('s-clasifica')">
+    <span class="nsb-icon">🗂️</span>
+    <span class="nsb-arrow">→</span>
+  </button>
+</div>
+
+<!-- ===== CLASIFICA ===== -->
+<div class="sec" id="s-clasifica" role="tabpanel">
+  <div class="card ac-jade">
+    <h2>🗂️ Clasifica: ¿de qué lado va?</h2>
+    <p style="font-size:0.88rem;margin-bottom:0.5rem;">Seleccione una frase del banco y toque la columna donde va.</p>
+    <p style="font-size:0.82rem;color:var(--pri);font-weight:600;margin-bottom:1rem;">💡 Consejo: use el botón «Variar grupo». Hay cuatro grupos: lo que dice la norma y lo que está pendiente, el centro y los otros niveles, el PEC y el POA, y lo que le toca al centro o a la Secretaría.</p>
+    <div class="word-bank" id="clsBank" role="list"></div>
+    <div class="drop-cols">
+      <div class="drop-col" id="col-left" role="list" aria-label="Columna izquierda"><h4 id="col-left-head">Columna A</h4><div id="items-left"></div></div>
+      <div class="drop-col" id="col-right" role="list" aria-label="Columna derecha"><h4 id="col-right-head">Columna B</h4><div id="items-right"></div></div>
+    </div>
+    <div style="margin-top:0.8rem;display:flex;gap:0.6rem;flex-wrap:wrap;">
+      <button class="btn btn-g" onclick="checkClass()">✔ Verificar</button>
+      <button class="btn btn-pri" onclick="nextClassGroup()">🔄 Variar grupo</button>
+      <button class="btn btn-d" onclick="resetClass()">🔄 Reiniciar</button>
+    </div>
+    <div id="fbCls" class="fb" role="alert"></div>
+  </div>
+  <button class="next-sec-btn" aria-label="Ir a la siguiente sección" onclick="go('s-identifica')">
+    <span class="nsb-icon">🔍</span>
+    <span class="nsb-arrow">→</span>
+  </button>
+</div>
+
+<!-- ===== IDENTIFICA ===== -->
+<div class="sec" id="s-identifica" role="tabpanel">
+  <div class="card ac-purple">
+    <h2>🔍 Identifica: toque la palabra que se pide</h2>
+    <p class="id-prog" id="idProg" aria-live="polite">Oración 1 de 8</p>
+    <p style="font-size:0.85rem;margin-bottom:0.8rem;">Lea la oración y toque la palabra que se le pide:</p>
+    <div class="id-sent" id="idSent" role="group"></div>
+    <div class="id-info" id="idInfo" role="status" aria-live="polite" style="font-size:0.82rem;color:var(--gray);font-style:italic;margin-top:0.4rem;"></div>
+    <div style="margin-top:0.8rem;display:flex;gap:0.6rem;flex-wrap:wrap;">
+      <button class="btn btn-pri" onclick="nextId()">▶ Siguiente</button>
+      <button class="btn btn-d" onclick="resetId()">🔄 Reiniciar</button>
+    </div>
+    <div id="fbId" class="fb" role="alert"></div>
+  </div>
+  <button class="next-sec-btn" aria-label="Ir a la siguiente sección" onclick="go('s-completa')">
+    <span class="nsb-icon">✏️</span>
+    <span class="nsb-arrow">→</span>
+  </button>
+</div>
+
+<!-- ===== COMPLETA ===== -->
+<div class="sec" id="s-completa" role="tabpanel">
+  <div class="card ac-amber">
+    <h2>✏️ Complete la oración</h2>
+    <p style="font-family:'Fredoka',sans-serif;font-size:0.82rem;color:var(--gray);margin-bottom:0.6rem;" id="cmpProg" aria-live="polite">Oración 1 de 8</p>
+    <div class="cmp-sent" id="cmpSent"></div>
+    <div class="cmp-opts" id="cmpOpts" role="group"></div>
+    <button class="btn btn-g" onclick="checkCmp()">✔ Verificar</button><button class="btn btn-pri" onclick="nextCmp()">▶ Siguiente</button>
+    <div id="fbCmp" class="fb" role="alert"></div>
+  </div>
+  <button class="next-sec-btn" aria-label="Ir a la siguiente sección" onclick="go('s-widgets')">
+    <span class="nsb-icon">🧩</span>
+    <span class="nsb-arrow">→</span>
+  </button>
+</div>
+
+<!-- ===== WIDGETS ===== -->
+<!-- Los cuatro widgets llevan los ids por lo que hacen (describe, empareja,
+     situacion): son los que el motor busca primero. Sus datos, en
+     js/contenido.js, se llaman igual: ordenaData, describeData,
+     emparejaData y situacionData. -->
+<div class="sec" id="s-widgets" role="tabpanel">
+
+  <div class="card ac-teal">
+    <h2>🔀 Ponlo en orden</h2>
+    <p style="font-size:0.85rem;margin-bottom:0.8rem;">Use las flechas <strong>▲ ▼</strong> para poner en orden quién aprueba el plan de quién, los cinco procesos de la gestión y lo que se hace con el PEC.</p>
+    <div class="sort-list" id="routeList"></div>
+    <div style="display:flex;gap:0.6rem;margin-top:0.8rem;flex-wrap:wrap;">
+      <button class="btn btn-g" onclick="checkRoute()">✅ Verificar orden</button>
+      <button class="btn btn-pri" onclick="nextRoute()">🔄 Nueva secuencia</button>
+    </div>
+    <div id="fbRoute" class="fb" role="alert"></div>
+  </div>
+
+  <div class="card ac-gold">
+    <h2>🧰 ¿De qué herramienta se habla?</h2>
+    <p class="id-prog" id="describeProg" aria-live="polite">Situación 1 de 8</p>
+    <p style="font-size:0.85rem;margin-bottom:0.6rem;">Lea lo que la norma dice y elija de cuál herramienta lo dice:</p>
+    <div class="neuron-desc" id="describeDesc">Cargando...</div>
+    <div class="cmp-opts" id="describeOpts" role="group" style="margin-top:0.8rem;"></div>
+    <div id="fbDescribe" class="fb" role="alert"></div>
+    <div style="margin-top:0.8rem;display:flex;gap:0.6rem;flex-wrap:wrap;">
+      <button class="btn btn-pri" onclick="nextDescribe()">▶ Siguiente</button>
+      <button class="btn btn-d" onclick="resetDescribe()">🔄 Reiniciar</button>
+    </div>
+  </div>
+
+  <div class="card ac-jade">
+    <h2>🪜 ¿Quién lo revisa y aprueba?</h2>
+    <p class="id-prog" id="emparejaProg" aria-live="polite">1 de 5</p>
+    <p style="font-size:0.85rem;margin-bottom:0.6rem;">Lea de quién es el plan y presupuesto y elija quién sigue en el orden jerárquico:</p>
+    <div class="neuro-trans-display" id="emparejaTerm">Cargando...</div>
+    <div class="qz-opts" id="emparejaOpts" role="group" style="margin-top:0.8rem;"></div>
+    <div id="fbEmpareja" class="fb" role="alert"></div>
+    <div style="margin-top:0.8rem;">
+      <button class="btn btn-d" onclick="resetEmpareja()">🔄 Reiniciar</button>
+    </div>
+  </div>
+
+  <div class="card ac-purple">
+    <h2>📜 ¿Qué artículo lo dice?</h2>
+    <p class="id-prog" id="situacionProg" aria-live="polite">1 de 6</p>
+    <p style="font-size:0.85rem;margin-bottom:0.6rem;">Lea las palabras de la norma y elija el artículo donde están escritas así:</p>
+    <div class="neuro-trans-display" id="situacionTerm">Cargando...</div>
+    <div class="qz-opts" id="situacionOpts" role="group" style="margin-top:0.8rem;"></div>
+    <div id="fbSituacion" class="fb" role="alert"></div>
+    <div style="margin-top:0.8rem;">
+      <button class="btn btn-d" onclick="resetSituacion()">🔄 Reiniciar</button>
+    </div>
+  </div>
+
+  <button class="next-sec-btn" aria-label="Ir a la siguiente sección" onclick="go('s-reto')">
+    <span class="nsb-icon">🏆</span>
+    <span class="nsb-arrow">→</span>
+  </button>
+</div>
+
+<!-- ===== RETO ===== -->
+<div class="sec" id="s-reto" role="tabpanel">
+  <div class="card ac-teal">
+    <h2>🏆 Reto Final: ¡30 segundos!</h2>
+    <p style="font-size:0.88rem;margin-bottom:0.8rem;">Decida rápido de qué lado va cada frase.</p>
+    <p style="font-size:0.82rem;color:var(--pri);font-weight:600;margin-bottom:1rem;">💡 Consejo: al terminar, use «Variar pareja» para jugar con los procesos y las características de la gestión, o con las funciones de la Dirección Docente.</p>
+    <div class="game" aria-live="polite">
+      <div class="reto-timer" id="retoTimer">⏱ 30</div>
+      <div class="reto-word" id="retoWord" aria-live="assertive">¡Prepárese!</div>
+      <div class="reto-btns">
+        <button class="btn btn-pri" onclick="">✓ Lo nombra el artículo 98</button>
+        <button class="btn btn-sec" onclick="">✗ No lo nombra</button>
+      </div>
+      <div class="reto-score" id="retoScore" aria-live="polite">✅ 0 correctas | ❌ 0 errores</div>
+    </div>
+    <div style="margin-top:1rem;display:flex;gap:0.6rem;justify-content:center;flex-wrap:wrap;">
+      <button class="btn btn-pri" onclick="startReto()">🚀 ¡Iniciar!</button>
+      <button class="btn btn-g" onclick="nextRetoPair()">🔄 Variar pareja</button>
+      <button class="btn btn-d" onclick="resetReto()">🔄 Reiniciar</button>
+    </div>
+    <div id="fbReto" class="fb" role="alert"></div>
+    <p style="font-size:0.8rem;color:var(--gray);margin-top:0.8rem;">Que el artículo 98 no nombre algo no quiere decir que una guía oficial no lo pida. La guía del PEC es fuente pendiente.</p>
+  </div>
+  <button class="next-sec-btn" aria-label="Ir a la siguiente sección" onclick="go('s-sopa')">
+    <span class="nsb-icon">🤍</span>
+    <span class="nsb-arrow">→</span>
+  </button>
+</div>
+
+<!-- ===== SOPA ===== -->
+<div class="sec" id="s-sopa" role="tabpanel">
+  <div class="card ac-teal">
+    <h2>🤍 Sopa de Letras</h2>
+    <div class="sopa-words" id="sopaWords"></div>
+    <p class="sopa-hint" id="sopaHint">👆 Toque la primera letra y luego la última (o deslice el dedo sobre la palabra)</p>
+    <div class="sopa-container">
+      <div class="sopa-grid" id="sopaGrid"></div>
+    </div>
+    <div style="margin-top:1rem;display:flex;gap:0.6rem;justify-content:center;flex-wrap:wrap;">
+      <button class="btn btn-pri" onclick="nextSopaSet()">🔄 Variar sopa</button>
+    </div>
+    <div id="fbSopa" class="fb" role="alert"></div>
+  </div>
+  <button class="next-sec-btn" aria-label="Ir a la siguiente sección" onclick="go('s-tareas')">
+    <span class="nsb-icon">📋</span>
+    <span class="nsb-arrow">→</span>
+  </button>
+</div>
+
+<!-- ===== TAREAS ===== -->
+<div class="sec" id="s-tareas" role="tabpanel">
+  <div class="card ac-gold">
+    <h2>📋 Generador de Tareas</h2>
+    <div class="tg-controls">
+      <select class="tg-sel" id="tgType" aria-label="Tipo de tarea">
+        <option value="identify">🔍 ¿Qué artículo lo resuelve?</option>
+        <option value="classify">🗂️ Analizar situaciones en una tabla</option>
+        <option value="complete">✏️ Completar oraciones</option>
+        <option value="explain">✒️ Explicar y planear</option>
+      </select>
+      <select class="tg-sel" id="tgCount" aria-label="Cantidad de tareas">
+        <option value="5">5 tareas</option>
+        <option value="8" selected>8 tareas</option>
+        <option value="10">10 tareas</option>
+        <option value="15">15 tareas</option>
+      </select>
+      <button class="btn btn-pri" onclick="genTask()">⚡ Generar</button>
+      <button class="btn btn-d" onclick="toggleAns()">👁 Respuestas</button>
+    </div>
+    <div id="tgOut"></div>
+  </div>
+  <div class="card ac-teal" id="tarea-pec">
+    <h2>🗂️ Tarea: la lista de cotejo de mi PEC</h2>
+    <p>Tome el PEC de su centro, o el de un centro que conozca, y coteje en su cuaderno si trae lo que la norma nombra. Anote en qué página está cada cosa o escriba «falta»:</p>
+    <div class="type-grid">
+      <div class="type-chip tc-teal"><div class="t-art">1. Los cinco aspectos</div><div class="t-info">Principios y fines, recursos docentes y didácticos, estrategia pedagógica, reglamento para docentes y estudiantes, sistema de gestión (Reglamento General, art. 98)</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">2. El reforzamiento</div><div class="t-info">El procedimiento para el período de reforzamiento (Reglamento General, art. 49)</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">3. Las acciones aprobadas</div><div class="t-info">Los horarios diferenciados u otras acciones aprobadas para su medio y su población (Reglamento General, art. 54)</div></div>
+      <div class="type-chip tc-amber"><div class="t-art">4. Quién participó</div><div class="t-info">Si se elaboró con la participación de la Comunidad Educativa (Reglamento de Centros, art. 65)</div></div>
+    </div>
+    <div class="tip"><span class="ti">📌</span><div>Esta lista solo trae lo que nombran los reglamentos. Si en su departamento hay una guía oficial del PEC, coteje también con ella.</div></div>
+  </div>
+  <div class="card ac-purple" id="tarea-instrumentos">
+    <h2>📋 Tarea: los ocho instrumentos de mi centro</h2>
+    <p>Dibuje en su cuaderno una tabla con los ocho instrumentos de gestión (Reglamento General, art. 97) y llénela con lo que hay en su centro:</p>
+    <div class="type-grid">
+      <div class="type-chip tc-teal"><div class="t-art">1. ¿Existe?</div><div class="t-info">Escriba sí o no al lado de cada instrumento</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">2. ¿De qué año es?</div><div class="t-info">Anote la fecha que lleva el documento</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">3. ¿Quién participó?</div><div class="t-info">El artículo pide la participación de los consejos, según el caso</div></div>
+      <div class="type-chip tc-amber"><div class="t-art">4. ¿Guardan coherencia?</div><div class="t-info">Marque dos instrumentos que digan cosas distintas sobre lo mismo y escriba cómo los pondría de acuerdo</div></div>
+    </div>
+    <p style="font-size:0.9rem;">El artículo nombra los instrumentos, no su formato: no hay una plantilla oficial entre nuestras fuentes.</p>
+  </div>
+  <button class="next-sec-btn" aria-label="Ir a la siguiente sección" onclick="go('s-evaluacion')">
+    <span class="nsb-icon">🎓</span>
+    <span class="nsb-arrow">→</span>
+  </button>
+</div>
+
+<!-- ===== EVALUACIÓN ===== -->
+<div class="sec" id="s-evaluacion" role="tabpanel">
+  <div class="eval-mode-toggle" role="tablist" aria-label="Tipo de evaluación">
+    <button class="eval-mode-btn active" id="evalModeBtnConcept" role="tab" aria-selected="true" onclick="evalSwitchMode('concept')">🎓 Evaluación Conceptual</button>
+    <button class="eval-mode-btn" id="evalModeBtnCrit" role="tab" aria-selected="false" onclick="evalSwitchMode('crit')">🧠 Pensamiento Crítico</button>
+  </div>
+  <div id="evalConceptWrap">
+  <div class="card ac-purple">
+    <div class="eval-print-header">
+      <h2>Evaluación Final · PEC, PCC, POA y planificación estratégica · Directiva Docente · Misiones del maestro</h2>
+      <div class="eval-ph-nombre"><strong>Nombre:</strong><span class="eval-ph-line-full">&nbsp;</span><strong>Fecha:</strong><span class="eval-ph-line-fecha">&nbsp;</span></div>
+      <div class="eval-ph-nombre"><strong>Centro Educativo:</strong><span class="eval-ph-line-full">&nbsp;</span></div>
+      <p style="font-size:0.72rem;margin-top:0.2rem;text-align:center;">Valor total: 100 puntos · Cada respuesta vale 5 puntos</p>
+    </div>
+    <h2 id="eval-screen-title">🎓 Evaluación Final · PEC, PCC, POA y planificación estratégica</h2>
+    <p class="eval-desc" style="font-size:0.9rem;margin-bottom:0.8rem;">Hay <strong>50 formas</strong> distintas. Aquí la meta es <strong>100</strong>: al calificar, la misión le dice qué le faltó, de qué tema es y dónde se estudia.</p>
+    <div class="eval-controls">
+      <button class="btn btn-purple" onclick="genEval()">🔄 Nueva Evaluación</button>
+      <button class="btn btn-d" onclick="toggleEvalAns()">👁 Ver Pauta</button>
+      <button class="btn btn-g" onclick="gradeEval()">🧮 Calificar prueba</button>
+      <button class="btn btn-amber" onclick="printEval()">🖨️ Imprimir</button>
+    </div>
+    <div id="evalOut"></div>
+    <!-- El panel de «qué falta para el 100 %» lo llena
+         js/d08-pec-poa-pcc-propio.js después de cada calificación. -->
+    <div id="faltaPanel" class="falta-panel" role="status" aria-live="polite" hidden></div>
+  </div>
+  </div>
+  <div id="evalCritWrap" style="display:none;">
+  <div class="card ac-amber">
+    <div class="eval-print-header">
+      <h2>Evaluación Competencial · Pensamiento Crítico · PEC, PCC, POA y planificación estratégica · Misiones del maestro</h2>
+      <div class="eval-ph-nombre"><strong>Nombre:</strong><span class="eval-ph-line-full">&nbsp;</span><strong>Fecha:</strong><span class="eval-ph-line-fecha">&nbsp;</span></div>
+      <div class="eval-ph-nombre"><strong>Centro Educativo:</strong><span class="eval-ph-line-full">&nbsp;</span></div>
+      <p style="font-size:0.72rem;margin-top:0.2rem;text-align:center;">Valor total: 100 puntos · 5 secciones de 20 puntos</p>
+    </div>
+    <h2 id="evalcrit-screen-title">🧠 Prueba de Pensamiento Crítico · PEC, PCC, POA y planificación estratégica</h2>
+    <p class="eval-desc" style="font-size:0.9rem;margin-bottom:0.8rem;">Responda cada caso con sus propias palabras (en pantalla o en su cuaderno), compare con la <strong>Pauta</strong> y anótese el puntaje de cada sección. Al calcular el total verá qué secciones le faltan para el 100.</p>
+    <div class="eval-controls">
+      <button class="btn btn-purple" onclick="genEvalCrit()">🔄 Nueva Prueba</button>
+      <button class="btn btn-d" onclick="toggleEvalCritAns()">👁 Ver Pauta</button>
+      <button class="btn btn-g" onclick="calcCritTotal()">🧮 Calcular Total</button>
+      <button class="btn btn-amber" onclick="printEvalCrit()">🖨️ Imprimir</button>
+    </div>
+    <div id="evalCritOut"></div>
+    <div id="faltaCritPanel" class="falta-panel" role="status" aria-live="polite" hidden></div>
+  </div>
+  </div>
+  <div id="eval-pauta-sheet"></div>
+  <button class="next-sec-btn" onclick="openDiploma()" style="background:linear-gradient(135deg,var(--pri),var(--sec));">
+    <span class="nsb-icon">🏅</span>
+    <span class="nsb-label"><span class="nsb-hint">¡Misión completada!</span><span class="nsb-name">Ver mi Constancia</span></span>
+    <span class="nsb-arrow">🗂️</span>
+  </button>
+</div>
+
+<!-- ===== RECURSOS ===== -->
+<div class="sec" id="s-recursos" role="tabpanel">
+  <div class="card ac-blue">
+    <h2>📁 Recursos del Tema</h2>
+    <div style="border:1.5px solid var(--border,#e2e8f0);border-radius:12px;padding:1rem 1.2rem;margin-bottom:1.2rem;background:rgba(0,0,0,0.02);">
+      <p style="font-size:0.98rem;font-weight:800;margin-bottom:0.4rem;">📄 Ficha imprimible</p>
+      <p style="font-size:0.86rem;margin-bottom:0.85rem;">Guía de estudio para imprimir: la teoría con su artículo, el camino del PEC y una práctica de 40 preguntas con su pauta. Su código QR trae de vuelta a esta misión.</p>
+      <a href="../../fichas/ficha-directiva-d08-pec-poa-pcc.html" target="_blank" rel="noopener noreferrer" class="btn btn-pri" style="display:inline-flex;align-items:center;gap:0.5rem;text-decoration:none;font-size:1rem;padding:0.7rem 1.4rem;">📄 Abrir / Imprimir la ficha</a>
+    </div>
+    <p style="font-size:0.9rem;margin-bottom:0.4rem;"><strong>Para seguir</strong> con las Misiones del maestro que ya están publicadas:</p>
+    <p style="font-size:0.9rem;margin-bottom:0.4rem;">🏛️ La primera misión del concurso: <a href="../directiva-d01-concurso/d01-concurso.html">Cómo es el concurso de Directiva Docente y cómo se gana</a>.</p>
+    <p style="font-size:0.9rem;margin-bottom:0;">📜 La ley marco de la educación: <a href="../docente-ley-fundamental-aula/ley-fundamental-aula.html">La Ley Fundamental de Educación en el aula</a>.</p>
+  </div>
+
+  <div class="card ac-purple" id="docente-referencia">
+    <h2>📚 Normas y artículos que usa esta misión</h2>
+    <p style="font-size:0.95rem;">Todo lo que la misión afirma sale de estos cuatro reglamentos, publicados en La Gaceta número 33,533 del 17 de septiembre de 2014. Los cuatro PDF están entre las fuentes de la plataforma, y el PDF es el que acredita.</p>
+    <h3 style="font-size:1rem;margin:0.9rem 0 0.4rem;">Reglamento de la Gestión de la Educación (Acuerdo Ejecutivo 1370-SE-2014)</h3>
+    <ul style="font-size:0.9rem;padding-left:1.2rem;margin:0;" id="normas-gestion">
+      <li><strong>Arts. 1 y 2:</strong> a quién se aplica y qué es la gestión de la educación.</li>
+      <li><strong>Art. 3:</strong> los objetivos; en el literal g, las herramientas de planificación: PEC, POA y proyectos específicos con énfasis en el PCC.</li>
+      <li><strong>Art. 4:</strong> las ocho características de la gestión educativa.</li>
+      <li><strong>Arts. 6 a 8:</strong> la relación con el nivel central y la gestión descentralizada.</li>
+      <li><strong>Arts. 9 a 14:</strong> la gestión por resultados, el sistema de información, el modelo unificado de planificación, el sistema de monitoreo y la UPEG.</li>
+      <li><strong>Art. 15:</strong> el Consejo Escolar de Desarrollo y la Sociedad de Padres y Madres de Familia.</li>
+      <li><strong>Arts. 19, 21 y 22:</strong> la transparencia y la rendición de cuentas.</li>
+      <li><strong>Arts. 23 y 25:</strong> los cuatro procesos de gestión y los campos del proceso pedagógico.</li>
+      <li><strong>Art. 26:</strong> las herramientas de gestión de cada instancia; en el literal a, las del centro: PEC, POA, PCC y Reglamento Interno.</li>
+      <li><strong>Art. 35:</strong> los recursos financieros a cargo de las direcciones.</li>
+      <li><strong>Arts. 39 a 41:</strong> la gestión del centro educativo, la participación comunitaria y las redes.</li>
+    </ul>
+    <h3 style="font-size:1rem;margin:0.9rem 0 0.4rem;">Reglamento General de la Ley Fundamental de Educación (Acuerdo Ejecutivo 1358-SE-2014)</h3>
+    <ul style="font-size:0.9rem;padding-left:1.2rem;margin:0;" id="normas-general">
+      <li><strong>Art. 49:</strong> el período de reforzamiento y su procedimiento en el PEC.</li>
+      <li><strong>Art. 54:</strong> las acciones aprobadas que deben reflejarse en el PEC.</li>
+      <li><strong>Arts. 93 y 94:</strong> el centro educativo como primera y principal instancia de gestión.</li>
+      <li><strong>Art. 97:</strong> los ocho instrumentos de gestión del centro. Dice «Plan Anual de Trabajo».</li>
+      <li><strong>Art. 98:</strong> qué es el PEC, qué debe especificar y cómo debe ser.</li>
+      <li><strong>Arts. 100 y 102:</strong> dónde se inicia la gestión y qué es la gestión con base en los resultados.</li>
+      <li><strong>Art. 111:</strong> los ingresos propios de los centros oficiales.</li>
+      <li><strong>Art. 114:</strong> elaborar, ejecutar y evaluar el PEC.</li>
+      <li><strong>Art. 140:</strong> el docente y el «Proyecto Educativo Institucional».</li>
+      <li><strong>Arts. 145, 147 y 148:</strong> la participación de la Comunidad Educativa, quiénes la forman y los educandos.</li>
+    </ul>
+    <h3 style="font-size:1rem;margin:0.9rem 0 0.4rem;">Reglamento de Centros Educativos (Acuerdo Ejecutivo 1361-SE-2014)</h3>
+    <ul style="font-size:0.9rem;padding-left:1.2rem;margin:0;" id="normas-centros">
+      <li><strong>Art. 61:</strong> la guía metodológica del PEC y el Proyecto Educativo de Red.</li>
+      <li><strong>Art. 65:</strong> las funciones de la Dirección Docente. En el literal b dice «Plan Educativo de Centro».</li>
+      <li><strong>Arts. 72 y 75:</strong> la Asociación de Padres de Familia, el Consejo Escolar de Desarrollo y el Gobierno Escolar.</li>
+    </ul>
+    <h3 style="font-size:1rem;margin:0.9rem 0 0.4rem;">Reglamento de Financiamiento de la Educación Pública (Acuerdo Ejecutivo 1369-SE-2014)</h3>
+    <ul style="font-size:0.9rem;padding-left:1.2rem;margin:0;" id="normas-financiamiento">
+      <li><strong>Art. 6:</strong> las definiciones: Plan Estratégico Institucional, resultados, Plan Operativo Anual y presupuestos.</li>
+      <li><strong>Art. 16:</strong> las necesidades de infraestructura plasmadas en el PEC.</li>
+      <li><strong>Arts. 25 a 27:</strong> los niveles de planificación, sus responsables y sus herramientas.</li>
+      <li><strong>Art. 28:</strong> el Plan Operativo y Presupuesto Anual: parte del PEC y se aprueba en orden jerárquico.</li>
+    </ul>
+    <h3 style="font-size:1rem;margin:0.9rem 0 0.4rem;">Erratas del texto que tenemos</h3>
+    <ul style="font-size:0.9rem;padding-left:1.2rem;margin:0;" id="docente-erratas">
+      <li><strong>Reglamento General, art. 97:</strong> escribe «Consejo de Desarrollo Escolar, (CDE)» y «Consejo Distrital de Desarrollo Educativo (CDDE)». Otros artículos escriben «Consejo Escolar de Desarrollo (CED)» y «CODDE». Aquí se copian sin sigla y no se preguntan esas siglas.</li>
+      <li><strong>Reglamento de Gestión, art. 16:</strong> escribe «(CCDE)» donde el artículo 1 del mismo reglamento escribe «(CODDE)».</li>
+      <li><strong>Reglamento de Gestión, art. 19:</strong> escribe «Concejo Nacional Anticorrupción».</li>
+      <li><strong>Reglamento de Gestión, art. 39:</strong> escribe «en el se toman decisiones» y «Proyecto Educativos de Redes (PER)».</li>
+      <li><strong>Reglamento de Centros, art. 61:</strong> el número del acuerdo que aprobó la guía metodológica del PEC está impreso como «70350SE-2011». No se puede saber si está completo: no se enseña ni se pregunta.</li>
+      <li><strong>Reglamento de Financiamiento, art. 25:</strong> los cuadros de los artículos 25 y 27 están impresos como imagen. Se leyeron de la página; el cuadro del 25 escribe «Unidad de Planeación y Evaluación de la Gestión», y el Reglamento de Gestión, art. 14, «Unidad de Planificación». Aquí se usa la sigla UPEG.</li>
+    </ul>
+    <h3 style="font-size:1rem;margin:0.9rem 0 0.4rem;">Fuentes pendientes</h3>
+    <p style="font-size:0.9rem;margin-bottom:0.4rem;">Nada de esto está entre las fuentes de la plataforma. Por eso la misión no lo cita como fuente, no lo afirma y no lo pregunta:</p>
+    <ul style="font-size:0.9rem;padding-left:1.2rem;margin:0;" id="docente-pendientes">
+      <li><strong>La Guía para la Elaboración del PEC</strong> y la guía metodológica del PEC que nombran los reglamentos: no tenemos el texto. Ahí estarían los pasos y las partes internas del PEC.</li>
+      <li><strong>Las partes internas del PEC, del POA y del PCC:</strong> FODA, misión, visión, indicadores, formatos y matrices no están en ninguno de los cuatro reglamentos.</li>
+      <li><strong>La Guía Paso a Paso para la Planificación Estratégica y Operativa</strong> y el <strong>Manual de Redes Educativas:</strong> la norma los nombra y no los trae.</li>
+      <li><strong>El Instructivo de Planificación y Presupuesto y la Matriz de Planificación:</strong> la norma los nombra y no los trae.</li>
+      <li><strong>Las fechas y los plazos</strong> para entregar el PEC y el plan del año: los reglamentos no los fijan.</li>
+      <li><strong>La Ley Fundamental de Educación (Decreto 262-2011):</strong> el PDF que tenemos es una imagen sin texto. No se cita ningún artículo suyo hasta leerlo con cuidado.</li>
+      <li><strong>Reformas posteriores a 2014:</strong> los cuatro textos son los publicados en su año. No se comprobó aquí si algún artículo fue reformado después.</li>
+      <li><strong>La convocatoria y el temario del concurso de 2027:</strong> no hay un temario oficial entre nuestras fuentes. No se inventa.</li>
+    </ul>
+  </div>
+</div>
+
+</main>
+
+<!-- DIPLOMA -->
+<div class="diploma-overlay" id="diplomaOverlay" role="dialog" aria-modal="true">
+  <div class="diploma-card">
+    <div class="diploma-stars" id="diplStars">⭐⭐⭐</div>
+    <div class="diploma-title">CONSTANCIA DE LOGRO</div>
+    <div class="diploma-sub">Misión PEC, PCC, POA y planificación estratégica</div>
+    <div class="diploma-mascot" aria-hidden="true">🗂️</div>
+    <div class="diploma-name" id="diplName">Docente</div>
+    <div class="diploma-pct" id="diplPct" style="color:var(--jade)">0%</div>
+    <div class="diploma-bar-wrap"><div class="diploma-bar" id="diplBar" style="width:0%"></div></div>
+    <div class="diploma-msg" id="diplMsg">¡Siga adelante!</div>
+    <div class="diploma-date" id="diplDate"></div>
+    <div class="diploma-ach" id="diplAch"></div>
+    <div class="diploma-fam">🏠 Proyecto Educativo M.E.T.A.S</div>
+    <hr style="margin:0.8rem 0;border-color:var(--border);">
+    <input class="diploma-input" type="text" placeholder="Escriba su nombre aquí..." aria-label="Su nombre para la constancia" oninput="updateDiplomaName(this.value)">
+    <div class="diploma-actions">
+      <button class="btn btn-pri" onclick="captureDiploma()">📷 Guardar foto</button>
+      <button class="btn btn-d" onclick="closeDiploma()">✖ Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- LOGROS -->
+<div class="ach-panel" id="achPanel" role="region" aria-label="Logros desbloqueados">
+  <h4>🏅 Mis Logros</h4>
+  <div id="achList"></div>
+</div>
+
+<!-- NAV -->
+<nav class="nav" role="tablist" aria-label="Secciones de la misión">
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-diagnostico" data-s="s-diagnostico" onclick="go('s-diagnostico')"><span class="ico">🩺</span> Diagnóstico</button>
+  <button class="nav-t active" role="tab" aria-selected="true" aria-controls="s-aprende" data-s="s-aprende" onclick="go('s-aprende')"><span class="ico">📖</span> Aprende</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-estructura" data-s="s-estructura" onclick="go('s-estructura')"><span class="ico">🧭</span> El camino</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-lab" data-s="s-lab" onclick="go('s-lab')"><span class="ico">🧪</span> Lab</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-flash" data-s="s-flash" onclick="go('s-flash')"><span class="ico">🃏</span> Tarjetas</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-quiz" data-s="s-quiz" onclick="go('s-quiz')"><span class="ico">🧠</span> Quiz</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-clasifica" data-s="s-clasifica" onclick="go('s-clasifica')"><span class="ico">🗂️</span> Clasifica</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-identifica" data-s="s-identifica" onclick="go('s-identifica')"><span class="ico">🔍</span> Identifica</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-completa" data-s="s-completa" onclick="go('s-completa')"><span class="ico">✏️</span> Completar</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-widgets" data-s="s-widgets" onclick="go('s-widgets')"><span class="ico">🧩</span> Widgets</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-reto" data-s="s-reto" onclick="go('s-reto')"><span class="ico">🏆</span> Reto</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-sopa" data-s="s-sopa" onclick="go('s-sopa')"><span class="ico">🤍</span> Sopa</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-tareas" data-s="s-tareas" onclick="go('s-tareas')"><span class="ico">📋</span> Tareas</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-evaluacion" data-s="s-evaluacion" onclick="go('s-evaluacion')"><span class="ico">🎓</span> Evaluación</button>
+  <button class="nav-t" role="button" onclick="openDiploma()" style="border-color:var(--purple);" aria-haspopup="dialog"><span class="ico">🏅</span> Constancia</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-recursos" data-s="s-recursos" onclick="go('s-recursos')"><span class="ico">📁</span> Recursos</button>
+</nav>
+
+<footer class="credits">
+  <p class="fam">🏠 Proyecto Educativo M.E.T.A.S</p>
+  <p class="ppl">Desarrolladores: Josué E. Polanco_Evelyn Castellanos_Jael &amp; Angelly Polanco</p>
+  <div class="mot">Esta misión estudia la norma. No sustituye a la convocatoria oficial ni a las guías que entregue la Secretaría de Educación.</div>
+  <div class="cred-contact">
+    <span>💬 <a href="mailto:josuepolancolemus2020@gmail.com">📧 josuepolancolemus2020@gmail.com</a></span>
+    <span>🌐 <a href="https://policastsapien.com/" target="_blank" rel="noopener noreferrer">🔗 policastsapien.com</a></span>
+  </div>
+  <div class="cred-tools">
+    <button class="cred-btn" id="sndBtn" onclick="toggleSnd()">🔊 Sonido</button>
+    <button class="cred-btn" id="themeBtn" onclick="toggleTheme()">🌙 Tema</button>
+    <button class="cred-btn" id="achBtn" onclick="toggleAchPanel()">🏅 Logros</button>
+    <button class="cred-btn" onclick="toggleLetra()">🔤 Letra</button>
+    <button class="cred-btn" onclick="resetXP()">🔄 Reiniciar XP</button>
+  </div>
+</footer>
+
+  <script src="../../js/html2canvas.min.js?v=462"></script>
+  <script src="../../js/metas-centro.js?v=575"></script>
+  <script src="../../js/motor-misiones.js?v=579"></script>
+  <!-- La misión son tres archivos. El motor compartido hace lo que toda
+       misión hace; contenido.js es lo que esta dice y pregunta (solo
+       datos); y d08-pec-poa-pcc-propio.js, lo que es solo suyo (el
+       laboratorio, el diagnóstico y el panel de qué falta para el 100).
+       En ese orden. La ficha imprimible tiene su bloque en js/ficha.js,
+       que esta página no carga. No se carga js/metas-registro.js: es el
+       registro de evidencia del alumno, y esta misión es del maestro. -->
+  <script src="../../js/motor-mision.js?v=596"></script>
+  <script src="js/contenido.js?v=596"></script>
+  <script src="js/d08-pec-poa-pcc-propio.js?v=596"></script>
+  <script src="../../js/metas-presentacion.js"></script>
+<script src="../../js/barra-secciones.js"></script>
+<script src="../../js/teclado-actividades.js"></script>
+</body>
+</html>
