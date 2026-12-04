@@ -76,6 +76,20 @@ reglamento-general-lfe-acuerdo-1358-se-2014.pdf
       certeza de que un botón siga llamándose igual. La misión lo dice en cada
       sitio donde nombra una pantalla, y le recuerda al maestro la línea de
       soporte del SACE: **104**.
+- [x] **Dos manuales más del SACE**, llegados en diciembre de 2026 para la
+      misión D10 del concurso (SACE). Esa misión todavía no se escribe. El
+      aviso de fecha de arriba es solo de los manuales de 2017 y de 2019.
+
+      **Manual de Usuario del SACE**, Unidad de Métodos y Procesos, elaborado
+      por Lic. Nancy Melania Meza, creado el 1 de febrero de 2013
+      (`manual-de-usuario-sace-2013.pdf`), 57 páginas.
+
+      **Manual de usuario administrador de centro educativo (director)**,
+      Unidad del Sistema Nacional de Información Educativa de Honduras, creado
+      el 8 de marzo de 2022
+      (`manual-usuario-administrador-centro-educativo-director-2022.pdf`),
+      212 páginas. Es una edición más nueva que
+      `sace_manual_de_usuario_director.pdf` (2017).
 
 ### Para el Concurso de Directiva Docente (entraron en diciembre de 2026)
 
