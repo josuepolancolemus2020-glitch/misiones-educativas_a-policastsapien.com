@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ficha Didáctica · Misión Funciones y competencias del director; documentación y archivo escolar</title>
+<meta name="robots" content="noindex">
+<!-- Solo para el maestro registrado: sin cuenta, la página se tapa. Va el
+     primero del <head> que corre, para decidir antes del primer pintado. -->
+<script src="../js/solo-docente.js?v=531"></script>
+<!-- ⚠️ ESTA FICHA NO SE EDITA A MANO. La arma `node _dev/arma-ficha.js directiva-d09-funciones-archivo` desde
+     misiones/directiva-d09-funciones-archivo/js/ficha.js y el CSS único de _dev/fichas-motor/ficha.css.
+     Una corrección hecha aquí se pierde en el siguiente armado. -->
+<style>
+  :root {
+    --materia: #6d28d9; --materia-osc: #4c1d95; --materia-claro: #f3eeff;
+    --tinta: #1a2733; --gris: #5b6773; --linea: #ddd3f3;
+    --fondo: #f4f1fa; --par: #f9f7fd; --papel: #fdfcff; --pauta: #f6f3fc; --sombra: rgba(109,40,217,.4);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 11pt; color: var(--tinta); background: var(--fondo); line-height: 1.42; }
+  .doc { max-width: 8.5in; margin: 0 auto; }
+
+  /* ─── PÁGINAS: bloques fijos con número, nada se corta ─── */
+  .pagina { background: #fff; padding: 0 0 34px; margin: 0 auto 14px; position: relative; min-height: 253mm; }
+  .pagina .contenido { padding: 26px 40px 0; }
+  .pag-pie {
+    position: absolute; bottom: 10px; left: 40px; right: 40px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 8.5pt; color: var(--gris); border-top: 1px solid var(--linea); padding-top: 5px;
+  }
+  .pag-pie b { color: var(--materia-osc); }
+
+  /* Línea de identificación a TODO lo ancho */
+  .idline { display: flex; align-items: flex-end; gap: 8px; font-size: 11pt; font-weight: 700; margin-bottom: 9px; }
+  .idline .raya { flex: 1; border-bottom: 1.3px solid var(--tinta); min-height: 1.15em; }
+  .idline .raya.corta { flex: 0 0 70px; }
+
+  /* Encabezado con QR */
+  .fh { display: flex; gap: 14px; border-left: 6px solid var(--materia); background: var(--materia-claro); border-radius: 8px; padding: 9px 14px; margin-bottom: 9px; align-items: center; }
+  .fh-txt { flex: 1; }
+  .fh .f-badge { font-size: 14pt; font-weight: 900; color: var(--materia-osc); }
+  .fh .f-meta { font-size: 9.5pt; margin-top: 3px; }
+  .fh .f-meta b { color: var(--materia-osc); }
+  .fh-qr { flex: 0 0 86px; text-align: center; }
+  .fh-qr img { width: 82px; height: 82px; background: #fff; border-radius: 8px; padding: 3px; border: 1px solid var(--linea); }
+  .fh-qr span { display: block; font-size: 6.8pt; color: var(--gris); line-height: 1.25; margin-top: 2px; }
+
+  h2 { font-size: 12pt; color: #fff; background: var(--materia); padding: 6px 12px; border-radius: 7px; margin: 8px 0 6px; }
+  h3 { font-size: 11pt; color: var(--materia-osc); margin: 9px 0 5px; }
+  p { font-size: 11pt; margin-bottom: 5px; text-align: justify; }
+  ul, ol { margin: 4px 0 6px 26px; font-size: 11pt; }
+  li { margin-bottom: 2px; }
+
+  /* Objetivos ENUMERADOS visibles */
+  ol.objetivos { list-style: decimal outside; margin-left: 26px; }
+  ol.objetivos li { margin-bottom: 3px; padding-left: 2px; }
+
+  .caja { border-radius: 8px; padding: 7px 12px; margin: 6px 0; font-size: 10.5pt; break-inside: avoid; }
+  .idea { background: #fff8e6; border: 1px solid #f0dca6; }
+  .idea b { color: #b07d00; }
+  .regla { background: var(--materia-claro); border: 1px solid var(--linea); }
+  .regla b { color: var(--materia-osc); }
+  .hn { background: #eef7ee; border: 1px solid #cfe6cf; }
+  .hn b { color: #1c7c43; }
+  .truco { background: #f3e8ff; border: 1px solid #ddc9f5; }
+  .truco b { color: #7c3aed; }
+
+  table { width: 100%; border-collapse: collapse; margin: 5px 0; font-size: 10pt; break-inside: avoid; }
+  th { background: var(--materia); color: #fff; text-align: left; padding: 3px 8px; font-size: 9.5pt; }
+  td { border: 1px solid var(--linea); padding: 2px 8px; vertical-align: top; }
+  tr:nth-child(even) td { background: var(--par); }
+  td.k { font-weight: 700; color: var(--materia-osc); white-space: nowrap; }
+
+  /* Ilustraciones (widgets de la misión) */
+  .ilus { border: 1.5px dashed var(--linea); border-radius: 9px; padding: 8px; margin: 7px 0; text-align: center; background: var(--papel); break-inside: avoid; }
+  .ilus-t { font-size: 9.5pt; font-weight: 700; color: var(--materia-osc); margin-bottom: 8px; }
+
+
+  /* Los 3 momentos de la estructura narrativa (chunking pedagógico) */
+  .pasos { display: flex; gap: 7px; margin: 9px 0; break-inside: avoid; }
+  .pasos > div { flex: 1; border: 1.5px solid var(--linea); border-radius: 9px; padding: 8px 9px; font-size: 9pt; background: var(--papel); text-align: center; }
+  .pasos .pn { display: inline-block; width: 22px; height: 22px; border-radius: 50%; background: var(--materia); color: #fff; font-weight: 900; line-height: 22px; font-size: 10.5pt; margin-bottom: 4px; }
+  .pasos b { display: block; color: var(--materia-osc); font-size: 9.5pt; margin-bottom: 2px; }
+
+  .tri { display: flex; gap: 7px; margin: 6px 0; break-inside: avoid; }
+  .tri > div { flex: 1; border-radius: 8px; padding: 7px 10px; font-size: 9.5pt; }
+  .tri b { display: block; font-size: 10pt; margin-bottom: 2px; }
+
+  /* Actividades */
+  .acts h3 { border-bottom: 2px solid var(--materia-claro); padding-bottom: 3px; }
+  .acts .val { font-size: 8.5pt; font-weight: 400; color: var(--gris); }
+  .acts ol { margin-left: 24px; }
+  .acts ol li { margin-bottom: 5px; padding-left: 3px; }
+  /* Números de ítem DIFERENCIADOS (paratexto): en negrita y del color de la materia */
+  .acts ol li::marker { font-weight: 800; color: var(--materia); }
+  .linea-resp { display: inline-block; min-width: 95px; border-bottom: 1px solid #9aa7b5; }
+
+  /* ─── Selección múltiple con jerarquía clara ───
+     número en cuadrito de color · pregunta en negrita · letras SIN círculo
+     impreso (el niño debe poder ENCERRARLAS y que su trazo se vea) */
+  .preg { padding: 4px 0; border-bottom: 1px dashed var(--linea); break-inside: avoid; }
+  .preg:last-child { border-bottom: none; }
+  .preg-q { font-weight: 700; color: var(--tinta); margin-bottom: 3px; display: flex; gap: 8px; align-items: baseline; }
+  .preg-n {
+    display: inline-block; flex: 0 0 22px; width: 22px; height: 22px;
+    background: var(--materia); color: #fff; border-radius: 6px;
+    text-align: center; line-height: 22px; font-size: 10.5pt; font-weight: 900;
+  }
+  .preg-ops { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 16px; padding-left: 30px; }
+  .preg-ops .op { font-size: 10pt; font-weight: 400; color: var(--tinta); display: flex; align-items: baseline; gap: 7px; }
+  .preg-ops .op i {
+    font-style: normal; flex: 0 0 auto;
+    font-size: 10.5pt; font-weight: 800; color: var(--materia-osc);
+  }
+  .preg-ops .op i::after { content: ')'; }
+  .preg-ops .op.full { grid-column: 1 / -1; }
+
+  .felic { background: linear-gradient(180deg, var(--materia-claro), #fff); border: 1px solid var(--linea); border-radius: 9px; padding: 9px 14px; margin: 8px 0; break-inside: avoid; font-size: 10.5pt; }
+  .felic b { color: var(--materia-osc); }
+
+  /* Rúbrica compacta */
+  table.rubrica td { padding: 3px 7px; font-size: 9.5pt; }
+  table.rubrica td.lg { white-space: nowrap; }
+
+  .pauta { background: var(--pauta); border: 1px solid var(--linea); border-radius: 9px; padding: 10px 15px; margin-top: 8px; font-size: 10.5pt; break-inside: avoid; }
+  .pauta .pt { font-weight: 800; color: var(--materia-osc); }
+  .pauta > div { margin-bottom: 4px; }
+  .nota-doc { font-size: 10pt; color: var(--gris); border-top: 1.5px solid var(--linea); margin-top: 11px; padding-top: 7px; text-align: justify; }
+
+  .imprimir-btn { position: fixed; right: 18px; bottom: 18px; z-index: 5; border: none; cursor: pointer; padding: 13px 20px; border-radius: 999px; font-size: 0.95rem; font-weight: 800; color: #fff; background: var(--materia); box-shadow: 0 6px 16px var(--sombra); font-family: Arial, sans-serif; }
+  .imprimir-btn:active { transform: scale(.97); }
+
+  @page { size: letter; margin: 11mm 11mm; }
+  @media print {
+    body { background: #fff; }
+    .doc { max-width: none; }
+    .pagina { margin: 0; page-break-after: always; min-height: 253mm; padding-bottom: 22px; }
+    .pagina:last-child { page-break-after: auto; }
+    .pagina .contenido { padding: 0 2px; }
+    .pag-pie { left: 2px; right: 2px; bottom: 0; }
+    .imprimir-btn { display: none; }
+    h2, th, .fh, .caja, .tri > div, .ilus, .felic, .pauta, .pasos > div, .pasos .pn
+      { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
+  /* ─── Lo propio de esta ficha ─── */
+  /* El artículo y la página que respaldan cada dato: se leen, pero no le quitan el sitio al dato */
+  .norma { font-size: 9pt; font-weight: 700; color: var(--materia-osc); }
+  /* Las palabras del Reglamento, tal como están impresas */
+  .cita { margin: 4px 0; padding: 6px 10px; border-left: 4px solid var(--materia); background: #fff; font-size: 10pt; border-radius: 0 8px 8px 0; }
+  /* Listas que se leen de corrido, sin el aire de una lista de objetivos */
+  .lista { margin: 3px 0 3px 22px; padding: 0; font-size: 10.5pt; }
+  .lista li { margin: 2px 0; }
+  /* Los renglones donde se escribe: altos, para letra de mano */
+  .renglones { margin: 4px 0; }
+  .renglones div { display: flex; align-items: flex-end; gap: 6px; height: 9mm; font-size: 9.5pt; font-weight: 700; color: var(--gris); }
+  .renglones div::after { content: ''; flex: 1; border-bottom: 1.5px solid var(--gris); }
+  @media print { .cita { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+</style>
+</head>
+<body>
+<button class="imprimir-btn" onclick="window.print()">🖨️ Imprimir la ficha</button>
+
+<div class="doc">
+
+<!-- ═══════════ PÁGINA 1 ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <div class="idline"><span>Nombre:</span><span class="raya"></span><span>Fecha:</span><span class="raya corta"></span></div>
+
+    <div class="fh">
+      <div class="fh-txt">
+        <div class="f-badge">📄 Ficha Didáctica: Misión Funciones y competencias del director; documentación y archivo escolar</div>
+        <div class="f-meta"><b>Misiones del maestro · Área:</b> Concurso de Directiva Docente</div>
+        <div class="f-meta"><b>Tema:</b> D09. Las trece funciones que el artículo 65 del Reglamento de Centros Educativos da al personal en función de Dirección Docente, y lo que dice de los libros de registro, la documentación oficial, el inventario y la información electrónica. Con un taller para mirar su centro y una práctica de 40 preguntas.</div>
+      </div>
+      <div class="fh-qr">
+        <img src="../img/qr-mision-directiva-d09-funciones-archivo.png" alt="QR de la misión">
+        <span>📷 Abra la misión en su teléfono</span>
+      </div>
+    </div>
+
+    <h2>🎯 Objetivos de Aprendizaje</h2>
+
+    <ol class="objetivos">
+      <li>Citar el artículo 65 <strong>con las palabras del impreso</strong>: a quién le habla y en qué página está.</li>
+      <li>Decir las <strong>trece funciones</strong>, cada una con su letra y con el verbo con que empieza.</li>
+      <li>Explicar qué dice el artículo sobre <strong>los libros de registro, la documentación oficial, el inventario y la información electrónica</strong>, y qué no dice.</li>
+      <li>Distinguir las funciones <strong>comunes</strong> del artículo 64 de las del artículo 65.</li>
+      <li>Reconocer lo que el Reglamento <strong>deja para otro documento</strong>, sin inventarlo.</li>
+    </ol>
+
+    <h2>📜 1. La fuente: el Reglamento de Centros Educativos</h2>
+
+    <table>
+      <tr><th>Qué</th><th>Lo que dice el impreso</th><th>Dónde</th></tr>
+      <tr><td class="k" style="white-space:normal;">Qué es</td><td>Reglamento de Centros Educativos. Secretaría de Educación, Acuerdo Ejecutivo No. 1361-SE-2014.</td><td>Reglamento, encabezado, pág. 1</td></tr>
+      <tr><td class="k" style="white-space:normal;">Dónde se publicó</td><td>La Gaceta No. 33,533, del 17 de septiembre de 2014, Sección A.</td><td>Reglamento, encabezado, pág. 1</td></tr>
+      <tr><td class="k" style="white-space:normal;">De qué trata</td><td>Regula la Sección Quinta del Capítulo I y el Título III de la Ley Fundamental de Educación, referida a los Centros Educativos. Norma el funcionamiento administrativo y técnico-pedagógico de los centros educativos oficiales en los niveles pre básico, básico y medio.</td><td>Reglamento, art. 1, pág. 1</td></tr>
+      <tr><td class="k" style="white-space:normal;">A quiénes no alcanza</td><td>Los centros educativos no gubernamentales y los del nivel superior no universitario «serán regulados por su respectivo reglamento».</td><td>Reglamento, art. 2, pág. 1</td></tr>
+      <tr><td class="k" style="white-space:normal;">Desde cuándo rige</td><td>«A partir de la fecha de publicación en el Diario Oficial “La Gaceta”.» Tiene 76 artículos.</td><td>Reglamento, art. 76, pág. 9</td></tr>
+      <tr><td class="k" style="white-space:normal;">Dónde se dio</td><td>En la ciudad de Choluteca, a los veintiún (21) días del mes de agosto de 2013. Firman el Presidente Constitucional de la República y el Secretario de Estado en el Despacho de Educación.</td><td>Reglamento, firmas, pág. 9</td></tr>
+    </table>
+
+    <p>Las páginas que citamos son las <strong>hojas del PDF</strong> que guarda la plataforma, de la 1 a la 9. El pie impreso de La Gaceta va de A. 174 a A. 182. Cada hoja está a <strong>dos columnas</strong>: se lee primero la izquierda entera y después la derecha.</p>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Funciones y competencias del director; documentación y archivo escolar</span><span>Página 1</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 2 ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <h2 style="margin-top:0;">🪑 2. A quién le habla el artículo 65</h2>
+
+    <div class="cita">«Artículo 65. <b>El personal en función de Dirección Docente</b>, tendrá además de las responsabilidades establecidas en el Reglamento de Carrera Docente y los reglamentos específicos de cada nivel las siguientes funciones:» <span class="norma">(Reglamento, art. 65, pág. 8, columna derecha; pie impreso A. 181)</span></div>
+
+    <div class="caja truco">✍️ <b>Dice «El personal en función de Dirección Docente». No dice «el director».</b> El título de este tema dice director; el artículo, no. Cuando lo cite, cítelo con sus palabras. Las funciones del artículo se suman a las de otros reglamentos, que no están entre nuestras fuentes.</div>
+
+    <h2>🔤 3. Las trece funciones, copiadas del impreso</h2>
+
+    <p>Van de la a) a la m). No les arreglamos nada <span class="norma">(Reglamento, art. 65, incisos a) a m), pág. 8)</span>:</p>
+
+    <ol class="lista" type="a">
+        <li>«<b>Desarrollar</b> la gestión del centro educativo en aplicación a los reglamentos y manuales y la normativa que apruebe la Dirección Departamental de Educación;»</li>
+        <li>«<b>Elaborar</b> el Plan Educativo de Centro con la participación de la Comunidad Educativa y darle seguimiento a su ejecución;»</li>
+        <li>«<b>Orientar</b> el trabajo del personal docente y estimular el constante perfeccionamiento de recurso humano bajo su responsabilidad;»</li>
+        <li>«<b>Distribuir</b> el recurso humano en función docente de acuerdos a las necesidades técnico pedagógico del centro educativo a y centros educativos en redes;»</li>
+        <li>«<b>Organizar</b> las jornadas laborales del centro educativo y centros educativos en redes, asignando los docentes que habrán de atenderlas;»</li>
+        <li>«<b>Mantener y fomentar</b> las buenas relaciones entre los docentes, padres de familia, autoridades superiores y la comunidad en general;»</li>
+        <li>«<b>Dar</b> acompañamiento a la labor docente y conducirla hacia el cumplimiento de los objetivos establecidos en los planes y programas de estudio;»</li>
+        <li>«<b>Procurar</b> la proyección social de la institución hacia la comunidad;»</li>
+        <li>«<b>Coordinar</b> el proceso de evaluación permanente de los educandos;»</li>
+        <li>«<b>Alimentar</b> la información electrónica del centro de conformidad a lo dispuesto en el Sistema Nacional de Información Educativa;»</li>
+        <li>«<b>Llevar</b> los libros de registro y demás documentación oficial del establecimiento y responsabilizarse por su uso;»</li>
+        <li>«<b>Mantener</b> actualizado el inventario y responder por los bienes del establecimiento; y,»</li>
+        <li>«<b>Participar</b> en la evaluación del desempeño docente en aplicación al Reglamento de Evaluación Docente y el Manual de Evaluación del Desempeño Docente.»</li>
+      </ol>
+
+    <div class="caja idea">🧠 <b>Para recordarlas</b> (el orden es del impreso; la agrupación es nuestra): de la a) a la e), <b>gestión, plan y personal</b>; de la f) a la i), <b>relaciones, acompañamiento y evaluación de los educandos</b>; j), k) y l), <b>datos, papeles y bienes</b>; y la m), <b>el desempeño docente</b>.</div>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Funciones y competencias del director; documentación y archivo escolar</span><span>Página 2</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 3 ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <h2 style="margin-top:0;">🏫 4. Gestión, plan y personal: incisos a) a e)</h2>
+
+    <table>
+      <tr><th>Inciso</th><th>Lo que manda</th><th>Fíjese en</th></tr>
+      <tr><td class="k" style="white-space:normal;">a)</td><td>Desarrollar la gestión del centro educativo.</td><td>No es a criterio propio: es «en aplicación a los reglamentos y manuales y la normativa que apruebe la Dirección Departamental de Educación».</td></tr>
+      <tr><td class="k" style="white-space:normal;">b)</td><td>Elaborar el Plan Educativo de Centro.</td><td>Dos partes: se elabora «con la participación de la Comunidad Educativa» y después hay que «darle seguimiento a su ejecución». No usa ninguna sigla.</td></tr>
+      <tr><td class="k" style="white-space:normal;">c)</td><td>Orientar el trabajo del personal docente.</td><td>Y estimular «el constante perfeccionamiento de recurso humano bajo su responsabilidad».</td></tr>
+      <tr><td class="k" style="white-space:normal;">d)</td><td>Distribuir el recurso humano en función docente.</td><td>El criterio son las necesidades técnico pedagógicas del centro y de los centros en redes.</td></tr>
+      <tr><td class="k" style="white-space:normal;">e)</td><td>Organizar las jornadas laborales.</td><td>Del centro y de los centros en redes, «asignando los docentes que habrán de atenderlas».</td></tr>
+    </table>
+
+    <p><span class="norma">(Reglamento, art. 65, incisos a) a e), pág. 8)</span></p>
+
+    <h2>🧭 5. Relaciones, acompañamiento y evaluación: incisos f) a i) y m)</h2>
+
+    <table>
+      <tr><th>Inciso</th><th>Lo que manda</th><th>Fíjese en</th></tr>
+      <tr><td class="k" style="white-space:normal;">f)</td><td>Mantener y fomentar las buenas relaciones.</td><td>Nombra cuatro grupos: los docentes, los padres de familia, las autoridades superiores y la comunidad en general.</td></tr>
+      <tr><td class="k" style="white-space:normal;">g)</td><td>Dar acompañamiento a la labor docente.</td><td>Y conducirla «hacia el cumplimiento de los objetivos establecidos en los planes y programas de estudio».</td></tr>
+      <tr><td class="k" style="white-space:normal;">h)</td><td>Procurar la proyección social.</td><td>De «la institución» hacia la comunidad.</td></tr>
+      <tr><td class="k" style="white-space:normal;">i)</td><td>Coordinar el proceso de evaluación de los educandos.</td><td>La palabra es «permanente»: no es de una sola vez.</td></tr>
+      <tr><td class="k" style="white-space:normal;">m)</td><td>Participar en la evaluación del desempeño docente.</td><td>El verbo es participar, no dirigir. Es «en aplicación al Reglamento de Evaluación Docente y el Manual de Evaluación del Desempeño Docente», que no están entre nuestras fuentes.</td></tr>
+    </table>
+
+    <p><span class="norma">(Reglamento, art. 65, incisos f) a i) y m), pág. 8)</span></p>
+
+    <div class="caja truco">🔎 <b>Dos evaluaciones, dos verbos.</b> La de los educandos se <b>coordina</b> (inciso i). En la del desempeño docente se <b>participa</b> (inciso m).</div>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Funciones y competencias del director; documentación y archivo escolar</span><span>Página 3</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 4 ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <h2 style="margin-top:0;">🗄️ 6. Datos, papeles y bienes: incisos j), k) y l)</h2>
+
+    <p>Estos tres incisos son lo que el título del tema llama «documentación y archivo escolar». Lea las dos columnas: lo que el impreso dice y lo que no dice.</p>
+
+    <table>
+      <tr><th>Inciso</th><th>Lo que dice</th><th>Lo que no dice</th></tr>
+      <tr><td class="k" style="white-space:normal;">j) Datos</td><td>«Alimentar la información electrónica del centro de conformidad a lo dispuesto en el Sistema Nacional de Información Educativa».</td><td>No escribe la sigla de ninguna plataforma. No dice cada cuánto ni con qué pasos.</td></tr>
+      <tr><td class="k" style="white-space:normal;">k) Papeles</td><td>«Llevar los libros de registro y demás documentación oficial del establecimiento y responsabilizarse por su uso».</td><td>No enumera los libros. No usa la palabra «archivo». No dice quién los revisa ni por cuántos años se guardan.</td></tr>
+      <tr><td class="k" style="white-space:normal;">l) Bienes</td><td>«Mantener actualizado el inventario y responder por los bienes del establecimiento».</td><td>No dice cada cuánto se actualiza ni en qué formato.</td></tr>
+    </table>
+
+    <p><span class="norma">(Reglamento, art. 65, incisos j), k) y l), pág. 8)</span></p>
+
+    <div class="caja regla">📌 <b>Cada inciso manda dos cosas.</b> El k): <b>llevar</b> los libros y la documentación, y <b>responsabilizarse</b> por su uso. El l): <b>mantener actualizado</b> el inventario, y <b>responder</b> por los bienes. No basta con tenerlos.</div>
+
+    <div class="caja truco">⏳ <b>Fuentes pendientes.</b> La lista concreta de los libros de registro y el perfil de quien dirige no están en este Reglamento. El artículo 71 deja «el perfil, los requisitos y las funciones específicas de cada puesto docente y administrativo» y el régimen salarial para el Manual de Clasificación de Puestos y Salarios Docentes y Administrativos <span class="norma">(Reglamento, art. 71, pág. 9)</span>, que no está entre nuestras fuentes. Por eso esta ficha no trae una lista de libros ni una lista de competencias: serían inventadas.</div>
+
+    <h2>✍️ 7. Así está impreso</h2>
+
+    <table>
+      <tr><th>Dónde</th><th>Lo que imprime</th><th>Lo que uno esperaría</th></tr>
+      <tr><td class="k" style="white-space:normal;">Inciso b)</td><td>«Plan Educativo de Centro»</td><td>«Proyecto». El artículo 61 sí escribe «Proyecto Educativo de Centro (PEC)» (págs. 7 y 8). No decimos si son lo mismo.</td></tr>
+      <tr><td class="k" style="white-space:normal;">Inciso c)</td><td>«perfeccionamiento de recurso humano»</td><td>«del recurso humano»</td></tr>
+      <tr><td class="k" style="white-space:normal;">Inciso d)</td><td>«de acuerdos a las necesidades técnico pedagógico»</td><td>«de acuerdo», sin «s»</td></tr>
+      <tr><td class="k" style="white-space:normal;">Inciso d)</td><td>«del centro educativo a y centros educativos en redes»</td><td>sin la «a» que sobra</td></tr>
+      <tr><td class="k" style="white-space:normal;">Incisos h), k) y l)</td><td>«la institución» y «el establecimiento»</td><td>«el centro educativo», como en los demás</td></tr>
+    </table>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Funciones y competencias del director; documentación y archivo escolar</span><span>Página 4</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 5 ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <h2 style="margin-top:0;">🇭🇳 8. Las funciones comunes del artículo 64</h2>
+
+    <p>Está en la misma página, en la columna izquierda. <strong>No es solo de la dirección:</strong> le habla al «personal en función docente, dirección docente, y orientación pedagógica». Además de las funciones «comunes a todos» que están en otros documentos, les da <strong>ocho funciones específicas</strong> <span class="norma">(Reglamento, art. 64, pág. 8)</span>:</p>
+
+    <ol class="lista" type="a">
+        <li>«Inculcar en los educandos y los miembros de la comunidad, sentimientos de respeto, honra y amor a la patria y sus símbolos;»</li>
+        <li>«Desarrollar sentimientos positivos para la defensa y conservación de la integridad territorial;»</li>
+        <li>«Desarrollar conocimiento de la historia nacional y de las relaciones del país con los países con quien tiene frontera;»</li>
+        <li>«Enseñar con toda dedicación la letra, música y significación patriótica del Himno Nacional;»</li>
+        <li>«Identificar a los educandos con el resto del país mediante el estudio de sus condiciones económicas, sociales, históricas, culturales y ambientales;»</li>
+        <li>«Fomentar el rescate del patrimonio cultural como parte de la adecuación curricular;»</li>
+        <li>«Lograr que los educandos y la comunidad local, conozcan los principios que orientan la Constitución de la República, la integración de los poderes del Estado y las declaraciones de garantías y derechos; y,»</li>
+        <li>«Organizar comités cívicos permanentes con participación de los educandos y miembros de la comunidad.»</li>
+      </ol>
+
+    <table>
+      <tr><th>Qué</th><th>Artículo 64</th><th>Artículo 65</th></tr>
+      <tr><td class="k" style="white-space:normal;">A quién le habla</td><td>Al personal en función docente, dirección docente, y orientación pedagógica.</td><td>Al personal en función de Dirección Docente.</td></tr>
+      <tr><td class="k" style="white-space:normal;">Cuántas funciones</td><td>Ocho, de la a) a la h).</td><td>Trece, de la a) a la m).</td></tr>
+      <tr><td class="k" style="white-space:normal;">De qué tratan</td><td>De la patria, la historia, el Himno Nacional, el patrimonio, la Constitución y los comités cívicos.</td><td>De la gestión, el personal, las relaciones, la evaluación, los datos, los papeles y los bienes.</td></tr>
+    </table>
+
+    <h2>📎 9. Lo que el Reglamento deja para otro documento</h2>
+
+    <table>
+      <tr><th>Artículo</th><th>Qué deja</th><th>Para qué documento</th></tr>
+      <tr><td class="k" style="white-space:normal;">Art. 70, pág. 9</td><td>Los deberes, derechos y prohibiciones del personal en función docente.</td><td>El Reglamento de Carrera Docente y el Estatuto del Docente Hondureño y su Reglamento General.</td></tr>
+      <tr><td class="k" style="white-space:normal;">Art. 71, pág. 9</td><td>El perfil, los requisitos, las funciones específicas de cada puesto y el régimen salarial.</td><td>El Manual de Clasificación de Puestos y Salarios Docentes y Administrativos.</td></tr>
+      <tr><td class="k" style="white-space:normal;">Art. 75, pág. 9</td><td>El Gobierno Escolar, que debe organizarse por cada nivel y ciclo.</td><td>El Reglamento de los Educandos.</td></tr>
+    </table>
+
+    <h2>🏘️ 10. Tres artículos vecinos</h2>
+
+    <p>Después del artículo 65 empieza el Título IV, «Disposiciones Generales». El <strong>artículo 66</strong> habla de administrar el desarrollo curricular y nombra, entre otras instancias, a las Direcciones de los centros educativos <span class="norma">(págs. 8 y 9)</span>. El <strong>artículo 72</strong> manda que en cada centro se organicen la Asociación de Padres de Familia y el Consejo Escolar de Desarrollo <span class="norma">(pág. 9)</span>. El <strong>artículo 75</strong> manda organizar el Gobierno Escolar <span class="norma">(pág. 9)</span>. Ninguno de los tres dice quién lo organiza, y esta ficha no le añade un responsable.</p>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Funciones y competencias del director; documentación y archivo escolar</span><span>Página 5</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 6 ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <h2 style="margin-top:0;">🗂️ 11. Taller: mire su centro con el artículo en la mano</h2>
+
+    <p>Escriba lo que encuentra hoy en el centro donde trabaja y el inciso con que lo compararía. Es su punto de partida, no un informe. No escriba nombres de colegas ni de alumnos.</p>
+
+    <div class="renglones"><div>Quién alimenta hoy la información electrónica de mi centro (inciso j):</div><div>Los libros de registro que he visto en mi centro (el inciso k no los enumera):</div><div>Dónde están esos libros y quién los usa:</div><div>Cuándo se actualizó por última vez el inventario (inciso l):</div><div>Un bien del centro que no está anotado:</div><div>Cómo se decide hoy quién atiende cada jornada (inciso e):</div><div>La última vez que alguien acompañó mi clase (inciso g):</div><div>Una duda que el artículo 65 no resuelve y dónde la buscaría:</div></div>
+
+    <h2>📝 12. De memoria</h2>
+
+    <p>Sin mirar la hoja 2, escriba el verbo con que empieza cada inciso. Después compare.</p>
+
+    <div class="renglones"><div>a) &nbsp; b) &nbsp; c) &nbsp; d):</div><div>e) &nbsp; f) &nbsp; g) &nbsp; h):</div><div>i) &nbsp; j) &nbsp; k) &nbsp; l) &nbsp; m):</div></div>
+
+    <h2>📈 13. Mi camino al 100 %</h2>
+
+    <p>La meta no es pasar: es que no le falte nada. Anote aquí cada intento y lo que le quedó pendiente.</p>
+
+    <table>
+      <tr><th>Intento</th><th>Diagnóstico (de 40)</th><th>Esta práctica (de 40)</th><th>Evaluación de la misión (%)</th><th>El tema que me falta</th></tr>
+      <tr><td>1</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>2</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>3</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+    </table>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Funciones y competencias del director; documentación y archivo escolar</span><span>Página 6</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 7 ═══════════ -->
+<section class="pagina">
+  <div class="contenido acts">
+
+    <h2 style="margin-top:0;">✍️ 14. Póngase a prueba</h2>
+
+    <p>El centro «Río de Letras», la profesora Irma y el profesor Daniel son inventados.</p>
+
+    <h3>I. Complete los espacios <span class="val">(Valor: 10 puntos c/u)</span></h3>
+
+    <ol>
+      <li>Usted busca el reglamento en una lista de acuerdos ejecutivos del año 2014. Lo reconoce por su número: <span class="linea-resp"></span>-SE-2014.</li>
+      <li>Lo que manda elaborar el inciso b) quedó listo en febrero. En junio, quien dirige revisa cómo va su ejecución: el inciso llama a eso darle <span class="linea-resp"></span>.</li>
+      <li>El profesor Daniel se inscribe en un curso para enseñar mejor y quien dirige lo anima. El artículo 65 tiene una palabra para ese mejorar constante: <span class="linea-resp"></span>.</li>
+      <li>Río de Letras organiza una feria de lectura abierta al barrio. Con eso procura lo que el inciso h) llama <span class="linea-resp"></span> social.</li>
+      <li>El artículo 65 no deja los datos electrónicos al gusto de cada quien: manda seguir lo dispuesto en el «<span class="linea-resp"></span> Nacional de Información Educativa».</li>
+      <li>Un libro de registro apareció rayado. Quien dirige no puede decir «no es asunto mío»: el inciso k) le manda <span class="linea-resp"></span> por su uso.</li>
+      <li>Si se cuentan las letras de los incisos del artículo 65, de la a) a la m), salen <span class="linea-resp"></span>.</li>
+      <li>Un compañero copia el inciso b) como «Proyecto Educativo de Centro». Usted lo corrige con la palabra del impreso: «<span class="linea-resp"></span> Educativo de Centro».</li>
+      <li>La hoja del PDF donde están los artículos 64 y 65 lleva impreso al pie «A. <span class="linea-resp"></span>».</li>
+      <li>La profesora Irma lleva a sus clases las leyendas del pueblo. Con eso rescata el patrimonio cultural, que el artículo 64 pone como parte de la adecuación <span class="linea-resp"></span>.</li>
+    </ol>
+
+    <h3>II. Verdadero o Falso <span class="val">(Valor: 10 puntos c/u)</span></h3>
+
+    <ol>
+      <li>____ Las funciones del artículo 64 también las cumple una docente de aula, no solo quien dirige.</li>
+      <li>____ El reglamento empezó a regir un año después de publicarse en La Gaceta.</li>
+      <li>____ Lo que manda elaborar el inciso b) puede hacerlo quien dirige a solas: el inciso no pide la participación de nadie.</li>
+      <li>____ En el inciso d), el impreso dice «de acuerdo a las necesidades», sin ninguna errata.</li>
+      <li>____ Al hablar de las buenas relaciones, el artículo 65 deja fuera a las autoridades superiores: solo nombra a docentes y padres de familia.</li>
+      <li>____ El artículo 65 no escribe la sigla de ninguna plataforma.</li>
+    </ol>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Funciones y competencias del director; documentación y archivo escolar</span><span>Página 7</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 8 ═══════════ -->
+<section class="pagina">
+  <div class="contenido acts">
+
+    <ol start="7">
+      <li>____ El inciso k) nombra los libros de registro en general, sin decir cuáles son.</li>
+      <li>____ La palabra «archivo» está en el título de este tema, pero no en el artículo 65.</li>
+      <li>____ La sigla «PEC» aparece en el artículo 61, no en el inciso b) del artículo 65.</li>
+      <li>____ El artículo 65 está en la columna izquierda de la página 9 del PDF.</li>
+    </ol>
+
+    <h3>III. Selección múltiple <span class="val">(Valor: 10 puntos c/u)</span>. Rellene el círculo de la letra de la respuesta correcta.</h3>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">1</span>En una hoja de estudio se lee: «Artículo 65. El director tendrá las siguientes funciones». ¿Qué hay que corregir?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> nada: así está impreso</span>
+        <span class="op"><i>b</i> el número del artículo</span>
+        <span class="op"><i>c</i> «el director»: el impreso dice «El personal en función de Dirección Docente»</span>
+        <span class="op"><i>d</i> «funciones»: el impreso dice «atribuciones»</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">2</span>Llega al centro una normativa nueva para la gestión. Según el artículo 65, ¿quién tuvo que aprobarla?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> la Dirección Departamental de Educación</span>
+        <span class="op"><i>b</i> la asamblea de docentes</span>
+        <span class="op"><i>c</i> el Gobierno Escolar</span>
+        <span class="op"><i>d</i> la alcaldía</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">3</span>Río de Letras abre una jornada por la tarde. Además de organizarla, ¿qué manda el artículo 65?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> pedir permiso a los padres de familia</span>
+        <span class="op"><i>b</i> asignar los docentes que habrán de atenderla</span>
+        <span class="op"><i>c</i> cerrar la jornada de la mañana</span>
+        <span class="op"><i>d</i> contratar personal por cuenta propia</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">4</span>Quien dirige acompaña la clase del profesor Daniel. Según el inciso g), ¿hacia qué debe conducir esa labor?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> hacia un mejor salario</span>
+        <span class="op"><i>b</i> hacia el orden del aula</span>
+        <span class="op"><i>c</i> hacia la fama del centro</span>
+        <span class="op"><i>d</i> hacia el cumplimiento de los objetivos establecidos</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">5</span>Toca evaluar el desempeño de los docentes. Según el inciso m), ¿qué papel tiene quien dirige?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> participa en la evaluación</span>
+        <span class="op"><i>b</i> la hace a solas</span>
+        <span class="op"><i>c</i> no interviene</span>
+        <span class="op"><i>d</i> solo firma el resultado</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">6</span>Un colega busca en el Reglamento de Centros Educativos el perfil del puesto al que aspira y no lo encuentra. ¿Por qué?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> porque esa página falta en el PDF</span>
+        <span class="op"><i>b</i> porque el artículo 71 lo deja para un Manual</span>
+        <span class="op"><i>c</i> porque está en el artículo 64</span>
+        <span class="op"><i>d</i> porque ningún documento lo trae</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">7</span>La profesora Irma dice que lo de enseñar historia patria y organizar comités cívicos son «tareas generales de cualquier docente». Usted busca en el impreso el adjetivo que les pone el Reglamento. ¿Cuál encuentra?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> «generales»</span>
+        <span class="op"><i>b</i> «básicas»</span>
+        <span class="op"><i>c</i> «transitorias»</span>
+        <span class="op"><i>d</i> «específicas»</span>
+      </div>
+    </div>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Funciones y competencias del director; documentación y archivo escolar</span><span>Página 8</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 9 ═══════════ -->
+<section class="pagina">
+  <div class="contenido acts">
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">8</span>En un acto cívico, la profesora Irma enseña «con toda dedicación» una letra y una música, como pide el artículo 64. ¿De qué son?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> de una canción de moda</span>
+        <span class="op"><i>b</i> de una ronda infantil</span>
+        <span class="op"><i>c</i> del himno de Honduras</span>
+        <span class="op"><i>d</i> de la marcha del centro</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">9</span>Un docente propone evaluar a los educandos solo al final del año. ¿Qué palabra del inciso i) lo contradice?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> «voluntaria»</span>
+        <span class="op"><i>b</i> «permanente»</span>
+        <span class="op"><i>c</i> «anual»</span>
+        <span class="op"><i>d</i> «escrita»</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">10</span>¿De qué recurso humano habla el artículo 65 cuando manda estimular que mejore?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> del que está bajo la responsabilidad de quien dirige</span>
+        <span class="op"><i>b</i> del de todo el departamento</span>
+        <span class="op"><i>c</i> del de los centros no gubernamentales</span>
+        <span class="op"><i>d</i> del que ya se jubiló</span>
+      </div>
+    </div>
+
+    <h3>IV. Pareados <span class="val">(Valor: 10 puntos c/u)</span>. Escriba en la línea la letra de la Columna B que corresponde.</h3>
+
+    <p>Una cada inciso o artículo con lo que diría alguien que lo está cumpliendo o leyendo. Las frases son nuestras, no del Reglamento.</p>
+
+    <table>
+      <tr><th style="width:34%;">Columna A · El inciso o el artículo</th><th>Columna B · Lo que alguien dice</th></tr>
+      <tr><td>1. ____ Inciso a)</td><td>A. «Además de estas funciones, me tocan las del reglamento de mi nivel.»</td></tr>
+      <tr><td>2. ____ Inciso c)</td><td>B. «Ya está decidido quiénes dan clases en la tarde.»</td></tr>
+      <tr><td>3. ____ Inciso e)</td><td>C. «Aquí dice para qué centros es: los oficiales de pre básica, básica y media.»</td></tr>
+      <tr><td>4. ____ Inciso f)</td><td>D. «Hoy cargo los datos del centro en la computadora.»</td></tr>
+      <tr><td>5. ____ Inciso j)</td><td>E. «Mis deberes, mis derechos y lo que tengo prohibido están en otros textos, no aquí.»</td></tr>
+      <tr><td>6. ____ Inciso l)</td><td>F. «Este centro se maneja aplicando los reglamentos, no a mi gusto.»</td></tr>
+      <tr><td>7. ____ El artículo 64</td><td>G. «Siéntense los dos: de aquí nadie se va peleado.»</td></tr>
+      <tr><td>8. ____ El artículo 70</td><td>H. «Anoté las sillas que llegaron ayer.»</td></tr>
+      <tr><td>9. ____ El artículo 1</td><td>I. «Niños, de pie: a los símbolos de la patria se les honra.»</td></tr>
+      <tr><td>10. ____ El primer párrafo del artículo 65</td><td>J. «Vengo a orientar su trabajo, profesora, no a regañarla.»</td></tr>
+    </table>
+
+    <div class="felic">
+      🏅 <b>Ya conoce el artículo 65, inciso por inciso y con las palabras del impreso.</b> Sabe a quién le habla, qué manda sobre los libros, la documentación, el inventario y la información electrónica, y qué no dice.
+    </div>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Funciones y competencias del director; documentación y archivo escolar</span><span>Página 9</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 10 · HOJA SUELTA DEL DOCENTE ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <h2>✅ Pauta de Respuestas</h2>
+
+    <p style="font-size:10pt;color:var(--gris);">Esta hoja se imprime <strong>suelta</strong>: conteste primero y compare después. Mirarla antes le quita el diagnóstico de lo que le falta.</p>
+
+    <div class="pauta">
+      <div><span class="pt">I. Completar:</span> 1. 1361 &nbsp; 2. seguimiento &nbsp; 3. perfeccionamiento &nbsp; 4. proyección &nbsp; 5. Sistema &nbsp; 6. responsabilizarse &nbsp; 7. trece &nbsp; 8. Plan &nbsp; 9. 181 &nbsp; 10. curricular</div>
+      <div><span class="pt">II. Verdadero o Falso:</span> 1V, 2F, 3F, 4F, 5F, 6V, 7V, 8V, 9V, 10F</div>
+      <div><span class="pt">III. Selección múltiple:</span> 1c, 2a, 3b, 4d, 5a, 6b, 7d, 8c, 9b, 10a</div>
+      <div><span class="pt">IV. Pareados:</span> 1F, 2J, 3B, 4G, 5D, 6H, 7I, 8E, 9C, 10A</div>
+    </div>
+
+    <div class="nota-doc">
+      <strong>Nota:</strong> esta ficha acompaña a la misión «Funciones y competencias del director; documentación y archivo escolar», de las Misiones del maestro de M.E.T.A.S, y solo la ve el maestro registrado. Todo lo que afirma sale de una fuente, leída página por página en diciembre de 2026: el Reglamento de Centros Educativos (Acuerdo Ejecutivo No. 1361-SE-2014, publicado en La Gaceta No. 33,533 del 17 de septiembre de 2014). Las páginas que se citan son las hojas del PDF que guarda la plataforma, no el pie de La Gaceta. Las palabras del impreso que parecen error se copiaron como están. El artículo 65 no escribe «el director»: le habla al personal en función de Dirección Docente. Esta ficha no trae una lista de libros de registro ni un perfil de competencias, porque el Reglamento no los imprime, y no dice si el Reglamento tuvo reformas después. No sustituye a la convocatoria oficial del concurso. El centro y las personas de la práctica son inventados.
+    </div>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Funciones y competencias del director; documentación y archivo escolar · Pauta</span><span>Página 10</span></div>
+</section>
+
+</div>
+</body>
+</html>
