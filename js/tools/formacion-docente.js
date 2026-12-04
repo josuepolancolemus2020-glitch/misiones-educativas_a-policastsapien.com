@@ -126,6 +126,15 @@ const MF_AREAS = [
       { t: 'D14 · Evaluación de los aprendizajes y Acuerdo 0158-SE-2025',
         s: 'Cómo se evalúa y cómo se pondera en Prebásica, Básica y Media según el acuerdo publicado en La Gaceta: las tres funciones de la evaluación, la escala de Prebásica, las tablas de puntos por ciclo y por formación, la nota mínima, la recuperación, la materia retrasada, el último año de bachillerato, los requisitos de egreso y los niveles de desempeño. Cada dato, con su numeral y su página. Con diagnóstico de 40 preguntas, casos de director, evaluación en 50 formas, prueba de pensamiento crítico y ficha imprimible.',
         url: 'misiones/directiva-d14-evaluacion-0158/d14-evaluacion-0158.html' },
+      /* D03 sale de DOS textos: la Ley (Decreto 136-97) y su Reglamento
+         (Acuerdo 0760-SE-99). No es el tema «Estatuto del Docente: sus
+         derechos», que está en el área de las leyes: aquel mira el
+         Estatuto desde el docente; este, desde quien va a dirigir. Los
+         artículos de permisos y sanciones no escriben «el director del
+         centro», y la misión no lo pone en su lugar. */
+      { t: 'D03 · El Estatuto del Docente visto desde la dirección',
+        s: 'El Estatuto del Docente y su Reglamento, leídos desde la silla de quien dirige: ingreso y concurso, quiénes son la Directiva Docente del centro, lo que se prohíbe a las autoridades, la tabla de permisos y su tope de 30 días, ascensos, permutas y traslados, las dos partes de la evaluación, las faltas, las sanciones y la audiencia de descargos. Cada dato dice si es de la Ley o del Reglamento, su artículo y su página. Con diagnóstico de 40 preguntas, laboratorio de casos de director y examen en 50 formas.',
+        url: 'misiones/directiva-d03-estatuto/d03-estatuto.html' },
     ],
   },
   /* Va entre las leyes y las estrategias a propósito, y ese orden es el
