@@ -254,6 +254,17 @@ const ERRATAS = [
   [/\s[<>=]\s*,?\s*ó\s+[<>=]/u, 'la «o» entre signos o cifras ya no lleva tilde (Ortografía 2010)'],
 ];
 
+/* 4-bis · UNA cita literal de la ley. El artículo 45 de la Ley Fundamental
+   de Educación imprime «…la elaboración del presupuesto anual en base a las
+   necesidades del centro escolar». La misión D04 lo copia como está: la cita
+   de una norma no se corrige, porque quien concursa tiene que reconocer el
+   texto que le van a poner delante. Se deja pasar SOLO en esa misión y su
+   ficha, y SOLO dentro de esas palabras: un «en base a» nuestro, ahí mismo,
+   sigue siendo un fallo. */
+const CITA_LEY_45 = /directiva-d04-ley-fundamental/;
+const PALABRAS_LEY_45 = /presupuesto anual en base a las necesidades del centro escolar/g;
+const sinCitaLey45 = (f, s) => CITA_LEY_45.test(f) ? s.replace(PALABRAS_LEY_45, 'presupuesto anual') : s;
+
 /* 5 · Formas unificadas el 27 de septiembre de 2026. Van aparte de las
    erratas porque dependen del contexto: por eso se miran solo en texto
    español (no en los `-en.js`) y con la puntuación que las rodea. */
@@ -284,7 +295,7 @@ function revisa(f, textos) {
       if (!(leccion && ES_DIALOGO.test(s))) falla('raya', f, t);
     }
     if (t.tipo !== 'regex' && LETRA_DOBLE.test(s)) falla('letra', f, t);
-    if (t.tipo !== 'regex') for (const [re, motivo] of ERRATAS) if (re.test(s)) falla('errata', f, t, motivo);
+    if (t.tipo !== 'regex') for (const [re, motivo] of ERRATAS) if (re.test(sinCitaLey45(f, s))) falla('errata', f, t, motivo);
     if (t.tipo !== 'regex' && !ES_INGLES.test(f)) for (const [re, motivo] of FORMAS) if (re.test(s)) falla('forma', f, t, motivo);
   }
 }
