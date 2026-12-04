@@ -135,6 +135,15 @@ const MF_AREAS = [
       { t: 'D03 · El Estatuto del Docente visto desde la dirección',
         s: 'El Estatuto del Docente y su Reglamento, leídos desde la silla de quien dirige: ingreso y concurso, quiénes son la Directiva Docente del centro, lo que se prohíbe a las autoridades, la tabla de permisos y su tope de 30 días, ascensos, permutas y traslados, las dos partes de la evaluación, las faltas, las sanciones y la audiencia de descargos. Cada dato dice si es de la Ley o del Reglamento, su artículo y su página. Con diagnóstico de 40 preguntas, laboratorio de casos de director y examen en 50 formas.',
         url: 'misiones/directiva-d03-estatuto/d03-estatuto.html' },
+      /* D09 sale de UN texto: el Reglamento de Centros Educativos
+         (Acuerdo 1361-SE-2014), sobre todo su artículo 65. El título
+         dice «director» porque así se llama el tema; el artículo le
+         habla a «El personal en función de Dirección Docente», y la
+         misión lo cita así. No trae lista de libros ni perfil de
+         competencias: el artículo no los imprime. */
+      { t: 'D09 · Funciones y competencias del director; documentación y archivo escolar',
+        s: 'El artículo 65 del Reglamento de Centros Educativos, inciso por inciso: las trece funciones del personal en función de Dirección Docente, y lo que dice de los libros de registro, la documentación oficial, el inventario y la información electrónica. Con diagnóstico de 40 preguntas, casos de director, evaluación en 50 formas y ficha imprimible.',
+        url: 'misiones/directiva-d09-funciones-archivo/d09-funciones-archivo.html' },
     ],
   },
   /* Va entre las leyes y las estrategias a propósito, y ese orden es el

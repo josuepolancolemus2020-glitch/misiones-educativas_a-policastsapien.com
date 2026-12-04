@@ -101,6 +101,19 @@ Las páginas son las del PDF de la Gaceta, contando desde 1.
 - [x] **Reglamento de Centros Educativos**, Acuerdo Ejecutivo 1361-SE-2014
       (`reglamento-centros-educativos-acuerdo-1361-se-2014.pdf`), páginas 218 a
       226, 76 artículos.
+      Es también la única fuente de la misión D09 del concurso, «Funciones y
+      competencias del director; documentación y archivo escolar». Cómo se
+      lee: el recorte tiene 9 hojas a dos columnas y el pie impreso va de
+      A. 174 a A. 182; el texto extraído mezcla las columnas, así que cada
+      dato se mira en la imagen (`pdftoppm -r 150 -png`). El artículo 65 está
+      en la hoja 8, columna derecha, pie A. 181. Dice «El personal en función
+      de Dirección Docente», no «el director», y trae trece incisos, de la a)
+      a la m). Se copian con sus erratas: el b) dice «Plan Educativo de
+      Centro» (el art. 61 dice «Proyecto»), el d) dice «de acuerdos a las
+      necesidades» y «del centro educativo a y centros educativos en redes».
+      El inciso k) no enumera los libros de registro y el art. 71 (hoja 9)
+      deja el perfil de cada puesto para el Manual de Clasificación de
+      Puestos y Salarios Docentes y Administrativos, que no está aquí.
 
 Con los cuatro se escribió la misión D08 del concurso, «PEC, PCC, POA y
 planificación estratégica». El 1369 no estaba en el encargo: entró a la misión
@@ -210,6 +223,16 @@ por buenos, y destapó un error ya publicado en la primera misión.
 Para cerrar la vigencia de hoy (régimen económico y carrera docente):
 
 - [ ] Acuerdos de 2014 y de 2022 sobre carrera docente.
+
+Para la misión D09 del concurso (funciones de la Dirección Docente):
+
+- [ ] **Manual de Clasificación de Puestos y Salarios Docentes y
+      Administrativos.** El artículo 71 del Reglamento de Centros Educativos
+      le deja el perfil, los requisitos y las funciones específicas de cada
+      puesto. Sin él, la misión no enseña ninguna lista de competencias.
+- [ ] **El documento oficial que enumere los libros de registro** y la
+      documentación que lleva un centro. El inciso k) del artículo 65 los
+      nombra sin decir cuáles son, y la misión tampoco los dice.
 
 Y para el área «Dominar M.E.T.A.S», ahora que los manuales del SACE ya están:
 
