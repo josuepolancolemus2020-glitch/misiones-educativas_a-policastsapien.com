@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ficha Didáctica · Misión Ley Fundamental de Educación, su Reglamento General y el Reglamento de Centros Educativos</title>
+<meta name="robots" content="noindex">
+<!-- Solo para el maestro registrado: sin cuenta, la página se tapa. Va el
+     primero del <head> que corre, para decidir antes del primer pintado. -->
+<script src="../js/solo-docente.js?v=531"></script>
+<!-- ⚠️ ESTA FICHA NO SE EDITA A MANO. La arma `node _dev/arma-ficha.js directiva-d04-ley-fundamental` desde
+     misiones/directiva-d04-ley-fundamental/js/ficha.js y el CSS único de _dev/fichas-motor/ficha.css.
+     Una corrección hecha aquí se pierde en el siguiente armado. -->
+<style>
+  :root {
+    --materia: #6d28d9; --materia-osc: #4c1d95; --materia-claro: #f3eeff;
+    --tinta: #1a2733; --gris: #5b6773; --linea: #ddd3f3;
+    --fondo: #f4f1fa; --par: #f9f7fd; --papel: #fdfcff; --pauta: #f6f3fc; --sombra: rgba(109,40,217,.4);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 11pt; color: var(--tinta); background: var(--fondo); line-height: 1.42; }
+  .doc { max-width: 8.5in; margin: 0 auto; }
+
+  /* ─── PÁGINAS: bloques fijos con número, nada se corta ─── */
+  .pagina { background: #fff; padding: 0 0 34px; margin: 0 auto 14px; position: relative; min-height: 253mm; }
+  .pagina .contenido { padding: 26px 40px 0; }
+  .pag-pie {
+    position: absolute; bottom: 10px; left: 40px; right: 40px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 8.5pt; color: var(--gris); border-top: 1px solid var(--linea); padding-top: 5px;
+  }
+  .pag-pie b { color: var(--materia-osc); }
+
+  /* Línea de identificación a TODO lo ancho */
+  .idline { display: flex; align-items: flex-end; gap: 8px; font-size: 11pt; font-weight: 700; margin-bottom: 9px; }
+  .idline .raya { flex: 1; border-bottom: 1.3px solid var(--tinta); min-height: 1.15em; }
+  .idline .raya.corta { flex: 0 0 70px; }
+
+  /* Encabezado con QR */
+  .fh { display: flex; gap: 14px; border-left: 6px solid var(--materia); background: var(--materia-claro); border-radius: 8px; padding: 9px 14px; margin-bottom: 9px; align-items: center; }
+  .fh-txt { flex: 1; }
+  .fh .f-badge { font-size: 14pt; font-weight: 900; color: var(--materia-osc); }
+  .fh .f-meta { font-size: 9.5pt; margin-top: 3px; }
+  .fh .f-meta b { color: var(--materia-osc); }
+  .fh-qr { flex: 0 0 86px; text-align: center; }
+  .fh-qr img { width: 82px; height: 82px; background: #fff; border-radius: 8px; padding: 3px; border: 1px solid var(--linea); }
+  .fh-qr span { display: block; font-size: 6.8pt; color: var(--gris); line-height: 1.25; margin-top: 2px; }
+
+  h2 { font-size: 12pt; color: #fff; background: var(--materia); padding: 6px 12px; border-radius: 7px; margin: 8px 0 6px; }
+  h3 { font-size: 11pt; color: var(--materia-osc); margin: 9px 0 5px; }
+  p { font-size: 11pt; margin-bottom: 5px; text-align: justify; }
+  ul, ol { margin: 4px 0 6px 26px; font-size: 11pt; }
+  li { margin-bottom: 2px; }
+
+  /* Objetivos ENUMERADOS visibles */
+  ol.objetivos { list-style: decimal outside; margin-left: 26px; }
+  ol.objetivos li { margin-bottom: 3px; padding-left: 2px; }
+
+  .caja { border-radius: 8px; padding: 7px 12px; margin: 6px 0; font-size: 10.5pt; break-inside: avoid; }
+  .idea { background: #fff8e6; border: 1px solid #f0dca6; }
+  .idea b { color: #b07d00; }
+  .regla { background: var(--materia-claro); border: 1px solid var(--linea); }
+  .regla b { color: var(--materia-osc); }
+  .hn { background: #eef7ee; border: 1px solid #cfe6cf; }
+  .hn b { color: #1c7c43; }
+  .truco { background: #f3e8ff; border: 1px solid #ddc9f5; }
+  .truco b { color: #7c3aed; }
+
+  table { width: 100%; border-collapse: collapse; margin: 5px 0; font-size: 10pt; break-inside: avoid; }
+  th { background: var(--materia); color: #fff; text-align: left; padding: 3px 8px; font-size: 9.5pt; }
+  td { border: 1px solid var(--linea); padding: 2px 8px; vertical-align: top; }
+  tr:nth-child(even) td { background: var(--par); }
+  td.k { font-weight: 700; color: var(--materia-osc); white-space: nowrap; }
+
+  /* Ilustraciones (widgets de la misión) */
+  .ilus { border: 1.5px dashed var(--linea); border-radius: 9px; padding: 8px; margin: 7px 0; text-align: center; background: var(--papel); break-inside: avoid; }
+  .ilus-t { font-size: 9.5pt; font-weight: 700; color: var(--materia-osc); margin-bottom: 8px; }
+
+
+  /* Los 3 momentos de la estructura narrativa (chunking pedagógico) */
+  .pasos { display: flex; gap: 7px; margin: 9px 0; break-inside: avoid; }
+  .pasos > div { flex: 1; border: 1.5px solid var(--linea); border-radius: 9px; padding: 8px 9px; font-size: 9pt; background: var(--papel); text-align: center; }
+  .pasos .pn { display: inline-block; width: 22px; height: 22px; border-radius: 50%; background: var(--materia); color: #fff; font-weight: 900; line-height: 22px; font-size: 10.5pt; margin-bottom: 4px; }
+  .pasos b { display: block; color: var(--materia-osc); font-size: 9.5pt; margin-bottom: 2px; }
+
+  .tri { display: flex; gap: 7px; margin: 6px 0; break-inside: avoid; }
+  .tri > div { flex: 1; border-radius: 8px; padding: 7px 10px; font-size: 9.5pt; }
+  .tri b { display: block; font-size: 10pt; margin-bottom: 2px; }
+
+  /* Actividades */
+  .acts h3 { border-bottom: 2px solid var(--materia-claro); padding-bottom: 3px; }
+  .acts .val { font-size: 8.5pt; font-weight: 400; color: var(--gris); }
+  .acts ol { margin-left: 24px; }
+  .acts ol li { margin-bottom: 5px; padding-left: 3px; }
+  /* Números de ítem DIFERENCIADOS (paratexto): en negrita y del color de la materia */
+  .acts ol li::marker { font-weight: 800; color: var(--materia); }
+  .linea-resp { display: inline-block; min-width: 95px; border-bottom: 1px solid #9aa7b5; }
+
+  /* ─── Selección múltiple con jerarquía clara ───
+     número en cuadrito de color · pregunta en negrita · letras SIN círculo
+     impreso (el niño debe poder ENCERRARLAS y que su trazo se vea) */
+  .preg { padding: 4px 0; border-bottom: 1px dashed var(--linea); break-inside: avoid; }
+  .preg:last-child { border-bottom: none; }
+  .preg-q { font-weight: 700; color: var(--tinta); margin-bottom: 3px; display: flex; gap: 8px; align-items: baseline; }
+  .preg-n {
+    display: inline-block; flex: 0 0 22px; width: 22px; height: 22px;
+    background: var(--materia); color: #fff; border-radius: 6px;
+    text-align: center; line-height: 22px; font-size: 10.5pt; font-weight: 900;
+  }
+  .preg-ops { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 16px; padding-left: 30px; }
+  .preg-ops .op { font-size: 10pt; font-weight: 400; color: var(--tinta); display: flex; align-items: baseline; gap: 7px; }
+  .preg-ops .op i {
+    font-style: normal; flex: 0 0 auto;
+    font-size: 10.5pt; font-weight: 800; color: var(--materia-osc);
+  }
+  .preg-ops .op i::after { content: ')'; }
+  .preg-ops .op.full { grid-column: 1 / -1; }
+
+  .felic { background: linear-gradient(180deg, var(--materia-claro), #fff); border: 1px solid var(--linea); border-radius: 9px; padding: 9px 14px; margin: 8px 0; break-inside: avoid; font-size: 10.5pt; }
+  .felic b { color: var(--materia-osc); }
+
+  /* Rúbrica compacta */
+  table.rubrica td { padding: 3px 7px; font-size: 9.5pt; }
+  table.rubrica td.lg { white-space: nowrap; }
+
+  .pauta { background: var(--pauta); border: 1px solid var(--linea); border-radius: 9px; padding: 10px 15px; margin-top: 8px; font-size: 10.5pt; break-inside: avoid; }
+  .pauta .pt { font-weight: 800; color: var(--materia-osc); }
+  .pauta > div { margin-bottom: 4px; }
+  .nota-doc { font-size: 10pt; color: var(--gris); border-top: 1.5px solid var(--linea); margin-top: 11px; padding-top: 7px; text-align: justify; }
+
+  .imprimir-btn { position: fixed; right: 18px; bottom: 18px; z-index: 5; border: none; cursor: pointer; padding: 13px 20px; border-radius: 999px; font-size: 0.95rem; font-weight: 800; color: #fff; background: var(--materia); box-shadow: 0 6px 16px var(--sombra); font-family: Arial, sans-serif; }
+  .imprimir-btn:active { transform: scale(.97); }
+
+  @page { size: letter; margin: 11mm 11mm; }
+  @media print {
+    body { background: #fff; }
+    .doc { max-width: none; }
+    .pagina { margin: 0; page-break-after: always; min-height: 253mm; padding-bottom: 22px; }
+    .pagina:last-child { page-break-after: auto; }
+    .pagina .contenido { padding: 0 2px; }
+    .pag-pie { left: 2px; right: 2px; bottom: 0; }
+    .imprimir-btn { display: none; }
+    h2, th, .fh, .caja, .tri > div, .ilus, .felic, .pauta, .pasos > div, .pasos .pn
+      { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
+  /* ─── Lo propio de esta ficha ─── */
+  /* La norma, el artículo y la página que respaldan cada dato: se leen, pero no le quitan el sitio al dato */
+  .norma { font-size: 9pt; font-weight: 700; color: var(--materia-osc); }
+  /* Las palabras de la norma, tal como están impresas */
+  .cita { margin: 4px 0; padding: 6px 10px; border-left: 4px solid var(--materia); background: #fff; font-size: 10pt; border-radius: 0 8px 8px 0; }
+  /* Listas que se leen de corrido, sin el aire de una lista de objetivos */
+  .lista { margin: 3px 0 3px 22px; padding: 0; font-size: 10.5pt; }
+  .lista li { margin: 2px 0; }
+  /* Los renglones donde se escribe: altos, para letra de mano */
+  .renglones { margin: 4px 0; }
+  .renglones div { display: flex; align-items: flex-end; gap: 6px; height: 9mm; font-size: 9.5pt; font-weight: 700; color: var(--gris); }
+  .renglones div::after { content: ''; flex: 1; border-bottom: 1.5px solid var(--gris); }
+  @media print { .cita { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+</style>
+</head>
+<body>
+<button class="imprimir-btn" onclick="window.print()">🖨️ Imprimir la ficha</button>
+
+<div class="doc">
+
+<!-- ═══════════ PÁGINA 1 ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <div class="idline"><span>Nombre:</span><span class="raya"></span><span>Fecha:</span><span class="raya corta"></span></div>
+
+    <div class="fh">
+      <div class="fh-txt">
+        <div class="f-badge">📄 Ficha Didáctica: Misión Ley Fundamental de Educación, su Reglamento General y el Reglamento de Centros Educativos</div>
+        <div class="f-meta"><b>Misiones del maestro · Área:</b> Concurso de Directiva Docente</div>
+        <div class="f-meta"><b>Tema:</b> D04. La estructura del Sistema Nacional de Educación, los tipos de centro educativo, el gobierno del centro, la gratuidad y los doscientos días de clase, según la Ley Fundamental de Educación, su Reglamento General y el Reglamento de Centros Educativos. Con un taller para mirar su centro y una práctica de 40 preguntas.</div>
+      </div>
+      <div class="fh-qr">
+        <img src="../img/qr-mision-directiva-d04-ley-fundamental.png" alt="QR de la misión">
+        <span>📷 Abra la misión en su teléfono</span>
+      </div>
+    </div>
+
+    <h2>🎯 Objetivos de Aprendizaje</h2>
+
+    <ol class="objetivos">
+      <li>Decir cómo se organiza el <strong>Sistema Nacional de Educación</strong>: tres componentes, cuatro niveles y las modalidades.</li>
+      <li>Clasificar un centro con los <strong>siete criterios del artículo 7</strong> del Reglamento de Centros, con las palabras del impreso.</li>
+      <li>Explicar <strong>quién gobierna el centro</strong> según cada norma, y lo que cada una deja para otro reglamento.</li>
+      <li>Citar las <strong>dos frases de la gratuidad</strong>, cada una en su norma, sin que una borre a la otra.</li>
+      <li>Aplicar la regla de los <strong>doscientos días</strong>: cuántos son, cuándo termina el año y quién informa.</li>
+    </ol>
+
+    <h2>📜 1. Las tres normas de esta ficha</h2>
+
+    <table>
+      <tr><th>Cómo la llamamos</th><th>Qué es</th><th>Dónde se publicó</th><th>El PDF</th></tr>
+      <tr><td class="k" style="white-space:normal;">La Ley</td><td>Ley Fundamental de Educación. Decreto No. 262-2011, del Poder Legislativo.</td><td>La Gaceta No. 32,754, del 22 de febrero de 2012.</td><td>15 páginas. Es un escaneo.</td></tr>
+      <tr><td class="k" style="white-space:normal;">El Reglamento General</td><td>Reglamento General de la Ley Fundamental de Educación. Acuerdo Ejecutivo No. 1358-SE-2014.</td><td>La Gaceta No. 33,533, del 17 de septiembre de 2014.</td><td>19 páginas, a dos columnas.</td></tr>
+      <tr><td class="k" style="white-space:normal;">El Reglamento de Centros</td><td>Reglamento de Centros Educativos. Acuerdo Ejecutivo No. 1361-SE-2014.</td><td>La misma Gaceta No. 33,533, del 17 de septiembre de 2014.</td><td>9 páginas, a dos columnas. Pie impreso de A. 174 a A. 182.</td></tr>
+    </table>
+
+    <p><span class="norma">(Ley, encabezado, pág. 1; Reglamento General, encabezado, pág. 1; Reglamento de Centros, encabezado, pág. 1)</span></p>
+
+    <p>Una cita completa lleva tres cosas: <strong>norma, artículo y página</strong>. Las páginas que citamos son las <strong>hojas del PDF</strong> que guarda la plataforma, no el pie de La Gaceta. En los dos reglamentos se lee primero la columna izquierda entera y después la derecha.</p>
+
+    <div class="caja truco">⚠️ <b>Primero la norma, después el número.</b> Un mismo número de artículo dice cosas distintas en cada una: el artículo 7 de la Ley es la gratuidad; el artículo 7 del Reglamento de Centros es la clasificación de los centros.</div>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Ley Fundamental de Educación, su Reglamento General y el Reglamento de Centros Educativos</span><span>Página 1</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 2 ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <h2 style="margin-top:0;">🧩 2. El sistema: tres componentes</h2>
+
+    <div class="cita">«ARTÍCULO 15.- El Sistema Nacional de Educación está conformado por los componentes siguientes: 1) Educación Formal; 2) Educación No Formal; y, 3) Educación Informal.» «Los tres (3) componentes son <b>interdependientes</b> y ofrecen opciones formativas diferentes y complementarias». <span class="norma">(Ley, art. 15, pág. 5)</span></div>
+
+    <table>
+      <tr><th>Componente</th><th>Lo que dice la Ley</th><th>Dónde</th></tr>
+      <tr><td class="k" style="white-space:normal;">Educación Formal</td><td>«se organiza en una secuencia regular de niveles con sujeción a pautas curriculares progresivas, conducentes a grados y títulos».</td><td>Ley, art. 16, pág. 5</td></tr>
+      <tr><td class="k" style="white-space:normal;">Educación No Formal</td><td>«se orienta a satisfacer necesidades educativas específicas o diferentes a las que atiende la Educación Formal». Comprende: educación inicial; formación técnico profesional; educación vocacional; y educación para la satisfacción de las necesidades básicas.</td><td>Ley, art. 17, pág. 5; art. 25, pág. 6</td></tr>
+      <tr><td class="k" style="white-space:normal;">Educación Informal</td><td>«es todo conocimiento libre y espontáneamente adquirido, proveniente de la familia, personas, entidades, medios masivos de comunicación» y otros no estructurados.</td><td>Ley, art. 19, pág. 5</td></tr>
+    </table>
+
+    <h2>🪜 3. Los cuatro niveles de la Educación Formal</h2>
+
+    <table>
+      <tr><th>Nivel</th><th>Lo que dice la Ley</th><th>Edades de referencia</th><th>Dónde</th></tr>
+      <tr><td class="k" style="white-space:normal;">Educación Pre-básica</td><td>«es gratuita y obligatoria». Para ingresar a la básica se requiere, «donde existen condiciones de cobertura», al menos un año de pre-básica.</td><td>Cuatro, cinco y seis años</td><td>Ley, art. 21, pág. 6</td></tr>
+      <tr><td class="k" style="white-space:normal;">Educación Básica</td><td>«es gratuita y obligatoria. Consta de nueve (9) años». Tres ciclos secuenciales y continuos de tres años cada uno. Cada ciclo «será evaluado como un todo».</td><td>De seis a catorce años</td><td>Ley, art. 22, pág. 6</td></tr>
+      <tr><td class="k" style="white-space:normal;">Educación Media</td><td>Para «incorporarse al mundo del trabajo y/o proseguir estudios en el nivel superior». «es gratuita y obligatoria».</td><td>De quince a diecisiete años</td><td>Ley, art. 23, pág. 6</td></tr>
+      <tr><td class="k" style="white-space:normal;">Educación Superior</td><td>Se accede después de aprobar la Educación Media. «es objeto de una ley especial».</td><td>La Ley no las da</td><td>Ley, art. 24, pág. 6</td></tr>
+    </table>
+
+    <p>Los cuatro niveles están enumerados en el <strong>artículo 20</strong> <span class="norma">(Ley, art. 20, pág. 6)</span>. La obligación del Estado va «al menos desde un (1) año de educación pre-básica hasta el nivel medio» <span class="norma">(Ley, art. 8, pág. 2)</span>.</p>
+
+    <h2>🗂️ 4. Las tres palabras juntas: el Reglamento General</h2>
+
+    <div class="cita">«Artículo 23. El Sistema Nacional de Educación se organiza en: a. Componentes: Educación Formal, Educación No Formal y Educación Informal; b. Niveles: Pre básica, básica, media y superior; y, c. Modalidades: Como opciones curriculares para dar respuesta a requerimientos específicos de formación.» <span class="norma">(Reglamento General, art. 23, pág. 5)</span></div>
+
+    <p>El artículo 22 dice que el sistema «es integrador, flexible, articulado y permite a los educandos organizar su trayectoria educativa» <span class="norma">(Reglamento General, art. 22, pág. 5)</span>. Aquí las modalidades solo se ubican: cuáles son es otro tema del concurso.</p>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Ley Fundamental de Educación, su Reglamento General y el Reglamento de Centros Educativos</span><span>Página 2</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 3 ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <h2 style="margin-top:0;">🏫 5. El centro educativo, base del sistema</h2>
+
+    <div class="cita">«ARTÍCULO 44.- Los Centros Educativos constituyen la base del Sistema Nacional de Educación, con la participación del personal directivo, docente, educandos, padres de familia y la comunidad en su área de influencia.» <span class="norma">(Ley, art. 44, pág. 10)</span></div>
+
+    <p>El Reglamento de Centros dice a qué centros alcanza: establece las normas de «los centros educativos oficiales en los niveles pre básico, básico y medio» <span class="norma">(Reglamento de Centros, art. 1, pág. 1)</span>. Los no gubernamentales y los del nivel superior no universitario «serán regulados por su respectivo reglamento» <span class="norma">(Reglamento de Centros, art. 2, pág. 1)</span>.</p>
+
+    <h2>🔢 6. El artículo 7, copiado del impreso</h2>
+
+    <div class="cita">«Artículo 7. Los Centros educativos<b>,</b> se clasifican:» <span class="norma">(Reglamento de Centros, art. 7, pág. 2)</span></div>
+
+    <ol class="lista">
+        <li><b>«Por su Administración en:»</b> a) Oficiales; y, b) No gubernamentales.</li>
+        <li><b>«Por su ubicación en:»</b> a) Urbanos; b) Urbanos en zonas vulnerables; c) Rurales en zonas con facilidades de comunicación; d) Rurales en zonas aisladas; y, e) Fronterizos</li>
+        <li><b>«Por el nivel que atienden en:»</b> a) Pre básicos; b) Básicos; y, c) Medios.</li>
+        <li><b>«Por su Modalidad en:»</b> a) Pre básicos con dos o tres grados; b) Pre básicos con grado obligatorio; c) Básicos con primer ciclo; d) Básicos con primero y segundo ciclo; e) Básicos con primero, segundo y tercer ciclo; f) Medios en Ciencias y Humanidades con una o más Especialidades; g) Medios Técnicos Profesionales con una o más Especialidades</li>
+        <li><b>«Por la Jornada de Trabajo en:»</b> a) Matutino; b) Vespertino; c) Nocturno; d) Mixto; y, e) Jornada doble.</li>
+        <li><b>«Por los educandos que atiende en:»</b> a) Masculino; b) Femenino; y, c) Mixto.</li>
+        <li><b>«Por la forma de entrega en:»</b> a) Presencial; b) A distancia; c) En Casa; d) Virtual; y, e) Mixta.</li>
+      </ol>
+
+    <div class="caja truco">✍️ <b>Así está impreso.</b> Hay una <b>coma</b> después de «Los Centros educativos». Y «Fronterizos» (numeral 2) y «Especialidades» (final del numeral 4) van <b>sin punto y coma</b>. No se añade ni se quita ningún signo.</div>
+
+    <div class="caja idea">🧠 <b>Los siete, en su orden</b> (el orden es del impreso; el resumen es nuestro): quién lo administra, dónde está, qué nivel atiende, qué modalidad tiene, en qué jornada trabaja, a qué educandos atiende y cómo entrega el servicio.</div>
+
+    <h2>🏛️ 7. Oficiales y no gubernamentales</h2>
+
+    <div class="cita">«Artículo 8. Son centros oficiales los sostenidos con fondos provenientes del sistema tributario nacional, en los que la educación que se imparte es gratuita. La condición de centro oficial no excluye las aportaciones financieras provenientes de las municipalidades, padres de familia, instituciones y comunidad educativa en general.»</div>
+
+    <div class="cita">«Son centros no gubernamentales los fundados y administrados por una persona natural o jurídica a quien el Estado ha conferido autorización de funcionamiento de conformidad a lo dispuesto en la Ley Fundamental de Educación, su Reglamento General y el Reglamento de Instituciones Educativas No Gubernamentales.» <span class="norma">(Reglamento de Centros, art. 8, pág. 2)</span></div>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Ley Fundamental de Educación, su Reglamento General y el Reglamento de Centros Educativos</span><span>Página 3</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 4 ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <h2 style="margin-top:0;">📍 8. Por su ubicación: lo que pide cada clase</h2>
+
+    <table>
+      <tr><th>Clase</th><th>Lo que dice el impreso</th><th>Dónde</th></tr>
+      <tr><td class="k" style="white-space:normal;">Urbano</td><td>En poblaciones con clasificación de ciudad, o que «Aún sin tener el título de ciudad» albergan «una población permanente mayor de veinte mil (20.000) habitantes».</td><td>Art. 9, pág. 2</td></tr>
+      <tr><td class="k" style="white-space:normal;">Urbano en zona vulnerable</td><td>En la zona urbana, con pobladores en condiciones de pobreza y alto riesgo de seguridad ciudadana, que además carecen «de tres o más» de los componentes que el artículo enumera.</td><td>Art. 10, págs. 2 y 3</td></tr>
+      <tr><td class="k" style="white-space:normal;">Rural con facilidades de comunicación</td><td>Se accede «por carretera pavimentada o de terracería transitable en todo tiempo».</td><td>Art. 11, pág. 3</td></tr>
+      <tr><td class="k" style="white-space:normal;">Rural en zona aislada</td><td>Se accede «por caminos de terracería transitables solamente en temporada seca o por caminos de herradura».</td><td>Art. 12, pág. 3</td></tr>
+      <tr><td class="k" style="white-space:normal;">En Zona Fronteriza</td><td>«a una distancia máxima de diez (10) kilómetros, medidos en línea recta, de la línea fronteriza oficial».</td><td>Art. 13, pág. 3</td></tr>
+    </table>
+
+    <p><span class="norma">(Reglamento de Centros, arts. 9 a 13, págs. 2 y 3)</span> El artículo 7 dice «Rurales»; los artículos 11 y 12 empiezan «Centro educativo urbano en Zona Rural». Se copia cada uno como está.</p>
+
+    <h2>⏰ 9. Jornada, educandos y forma de entrega</h2>
+
+    <table>
+      <tr><th>Asunto</th><th>Lo que dice el impreso</th><th>Dónde</th></tr>
+      <tr><td class="k" style="white-space:normal;">Las jornadas</td><td>Matutina: de las seis de la mañana a las doce del medio día. Vespertina: de las doce a las seis de la tarde. Nocturna: de las cinco de la tarde a las diez de la noche. Mixta: combina horarios.</td><td>Art. 15, pág. 3</td></tr>
+      <tr><td class="k" style="white-space:normal;">La extendida</td><td>«los mismos educandos asisten al centro educativo en horarios de la jornada matutina y vespertina». La lista del artículo 7 dice «Jornada doble»; este artículo, «jornada doble o extendida».</td><td>Art. 15, pág. 3</td></tr>
+      <tr><td class="k" style="white-space:normal;">Quién la aprueba</td><td>«Las Direcciones Departamentales de Educación, aprobarán para cada centro educativo la jornada que deberá aplicar», con la propuesta de la Dirección Municipal o Distrital.</td><td>Art. 15, pág. 3</td></tr>
+      <tr><td class="k" style="white-space:normal;">Los educandos</td><td>Masculino y femenino: «la unicidad del sexo de los educandos que atiende». Mixtos: «educandos de ambos sexos».</td><td>Art. 16, pág. 3</td></tr>
+      <tr><td class="k" style="white-space:normal;">La forma de entrega</td><td>Presencial: ante la presencia de un docente. A distancia: con materiales de estudio, y asistiendo determinados días. En casa: en el hogar, con tutoría. Virtual: «mediante sistemas o formatos digitales».</td><td>Arts. 17 a 20, pág. 3</td></tr>
+    </table>
+
+    <p><span class="norma">(Reglamento de Centros, arts. 15 a 20, pág. 3)</span></p>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Ley Fundamental de Educación, su Reglamento General y el Reglamento de Centros Educativos</span><span>Página 4</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 5 ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <h2 style="margin-top:0;">🪑 10. Quién gobierna el centro</h2>
+
+    <div class="cita">«ARTÍCULO 45.- <b>La Dirección del centro educativo</b> es responsable de la gestión pedagógica y de los resultados de calidad de la acción educativa. Atiende acciones administrativas pertinentes así como la elaboración del presupuesto anual en base a las necesidades del centro escolar.» <span class="norma">(Ley, art. 45, pág. 10)</span></div>
+
+    <div class="caja truco">✍️ <b>Dice «La Dirección del centro educativo». No dice «el director».</b> Cuando lo cite, cítelo con sus palabras. Las trece funciones del artículo 65 del Reglamento de Centros tienen su propia ficha (D09).</div>
+
+    <table>
+      <tr><th>Quién</th><th>Lo que dice el impreso</th><th>Lo que no dice</th><th>Dónde</th></tr>
+      <tr><td class="k" style="white-space:normal;">Asociación de Padres de Familia y Consejo Escolar de Desarrollo</td><td>En cada centro educativo «deberá organizarse».</td><td>Cómo se integran ni cómo participan: lo deja para el Reglamento de Participación de la Comunidad Educativa.</td><td>Reglamento de Centros, art. 72, pág. 9</td></tr>
+      <tr><td class="k" style="white-space:normal;">Consejo de Maestros</td><td>Es una vía para «el aporte de ideas y sugerencias» del docente.</td><td>Quiénes lo integran, cada cuánto se reúne ni qué funciones tiene.</td><td>Reglamento General, art. 140, inciso c), pág. 17</td></tr>
+      <tr><td class="k" style="white-space:normal;">La Comunidad Educativa</td><td>Participa «mediante sus representantes elegidos» en la formulación y ejecución del Proyecto Educativo de Centro (PEC), con acciones de concertación y vigilancia.</td><td>Los pasos para formular el proyecto.</td><td>Reglamento General, art. 145, pág. 17</td></tr>
+      <tr><td class="k" style="white-space:normal;">El Gobierno Escolar</td><td>«deberá organizarse por cada nivel y ciclo que atienda» el centro.</td><td>Cómo se forma ni qué hace: lo deja para el Reglamento de los Educandos.</td><td>Reglamento de Centros, art. 75, pág. 9</td></tr>
+    </table>
+
+    <p>Tres siglas del Reglamento General: <strong>CED</strong>, Consejo Escolar de Desarrollo del Centro Educativo; <strong>CODDE</strong>, Consejos Distritales de Desarrollo Educativo; <strong>COMDE</strong>, Consejo Municipal de Desarrollo Educativo <span class="norma">(Reglamento General, art. 145, pág. 17)</span>.</p>
+
+    <h2>✍️ 11. Así está impreso</h2>
+
+    <table>
+      <tr><th>Dónde</th><th>Lo que imprime</th><th>Fíjese en</th></tr>
+      <tr><td class="k" style="white-space:normal;">Reglamento de Centros, art. 72, pág. 9</td><td>«Consejo Escolar de Desarrollo»</td><td>No añade «del Centro Educativo».</td></tr>
+      <tr><td class="k" style="white-space:normal;">Ley, art. 16, pág. 5</td><td>«Consejos de Desarrollo del Centro Educativo»</td><td>No lleva «Escolar». Los impresos usan formas distintas.</td></tr>
+      <tr><td class="k" style="white-space:normal;">Reglamento General, arts. 140 y 145, pág. 17</td><td>«Consejo Escolar de Desarrollo del Centro Educativo (CED)»</td><td>Es la forma con sigla.</td></tr>
+      <tr><td class="k" style="white-space:normal;">Reglamento General, art. 140, inciso c), pág. 17</td><td>«Proyecto Educativo Institucional»</td><td>El artículo 145 dice «Proyecto Educativo de Centro (PEC)». No decimos si son lo mismo.</td></tr>
+      <tr><td class="k" style="white-space:normal;">Reglamento de Centros, art. 75, pág. 9</td><td>El artículo termina en una coma.</td><td>No tiene punto final.</td></tr>
+    </table>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Ley Fundamental de Educación, su Reglamento General y el Reglamento de Centros Educativos</span><span>Página 5</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 6 ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <h2 style="margin-top:0;">💰 12. La gratuidad: dos artículos, dos frases</h2>
+
+    <div class="cita">«ARTÍCULO 7.- DE LA GRATUIDAD DE LA EDUCACIÓN. La educación ofrecida en los establecimientos oficiales es gratuita, el Estado garantiza su financiamiento. <b>Queda prohibida cualquier exigencia de contribuciones económicas o en especie por parte de los docentes o autoridades educativas.</b> La contravención a esta norma, será sancionada de acuerdo al Reglamento respectivo.» <span class="norma">(Ley, art. 7, pág. 2)</span></div>
+
+    <div class="cita">«Son centros oficiales los sostenidos con fondos provenientes del sistema tributario nacional, en los que la educación que se imparte es gratuita. <b>La condición de centro oficial no excluye las aportaciones financieras provenientes de las municipalidades, padres de familia, instituciones y comunidad educativa en general.</b>» <span class="norma">(Reglamento de Centros, art. 8, pág. 2)</span></div>
+
+    <div class="caja regla">⚖️ <b>Una frase no borra la otra.</b> La <b>prohibición</b> está en el artículo 7 de la Ley: nadie, ni docentes ni autoridades educativas, puede <b>exigir</b>. La segunda frase del artículo 8 del Reglamento de Centros dice que ser oficial <b>«no excluye»</b> que otros <b>aporten</b>. El artículo 8 no repite la prohibición y tampoco la quita.</div>
+
+    <p>La Ley dice que la contravención se sanciona «de acuerdo al Reglamento respectivo», pero no dice cuál es. Es una <strong>fuente pendiente</strong>.</p>
+
+    <h2>📅 13. Los doscientos días</h2>
+
+    <div class="cita">«El año lectivo consta de, al menos, doscientos (200) días de clase u otra unidad de medida equivalente. El año lectivo no podrá darse por concluido, sino hasta completar el número de días establecidos.»</div>
+
+    <div class="cita">«Las Direcciones Municipales o Distritales de Educación, en conjunto con los Consejos de Desarrollo del Centro Educativo, están obligadas a informar mensualmente sobre la cantidad de días trabajados en su respectivo Centro Educativo, a efecto que se apliquen los correctivos y, en su caso, las sanciones correspondientes conforme al Estatuto del Docente Hondureño. Cuando las autoridades educativas, <b>omitan</b> cumplir con esta disposición incurren, en responsabilidad administrativa y civil.» <span class="norma">(Ley, art. 16, pág. 5)</span></div>
+
+    <table>
+      <tr><th>Pregunta</th><th>Respuesta de la Ley</th></tr>
+      <tr><td class="k" style="white-space:normal;">¿Cuántos días?</td><td>Al menos doscientos (200) días de clase, u otra unidad de medida equivalente.</td></tr>
+      <tr><td class="k" style="white-space:normal;">¿Cuándo termina el año?</td><td>No antes de completar el número de días establecidos.</td></tr>
+      <tr><td class="k" style="white-space:normal;">¿Quién informa y cada cuánto?</td><td>Las Direcciones Municipales o Distritales de Educación, en conjunto con los consejos de cada centro. Mensualmente.</td></tr>
+      <tr><td class="k" style="white-space:normal;">¿Y si no se informa?</td><td>Las autoridades educativas incurren en responsabilidad administrativa y civil.</td></tr>
+    </table>
+
+    <div class="caja truco">✍️ <b>Dice «omitan», con «o»:</b> dejar de hacer. No dice «emitan».</div>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Ley Fundamental de Educación, su Reglamento General y el Reglamento de Centros Educativos</span><span>Página 6</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 7 ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <h2 style="margin-top:0;">🗂️ 14. Taller: mire su centro con las normas en la mano</h2>
+
+    <p>Escriba lo que encuentra hoy en el centro donde trabaja. Es su punto de partida, no un informe. No escriba nombres de colegas ni de alumnos.</p>
+
+    <div class="renglones"><div>Mi centro, por su administración y por su ubicación (art. 7, numerales 1 y 2):</div><div>Por el nivel que atiende y por su modalidad (numerales 3 y 4):</div><div>Por su jornada, sus educandos y su forma de entrega (numerales 5, 6 y 7):</div><div>Por qué clase de camino se llega a mi centro (arts. 11 y 12):</div><div>Lo que hoy se le pide a una familia, y si se le exige o se le invita (Ley, art. 7):</div><div>Cuántos días de clase lleva mi centro este año (Ley, art. 16):</div><div>Si hay Asociación de Padres de Familia, consejo escolar y Gobierno Escolar (arts. 72 y 75):</div></div>
+
+    <h2>📝 15. De memoria</h2>
+
+    <p>Sin mirar las hojas 2 y 3, escriba lo que se pide. Después compare.</p>
+
+    <div class="renglones"><div>Los tres componentes:</div><div>Los cuatro niveles:</div><div>Los siete criterios del artículo 7, en su orden:</div><div>&nbsp;</div></div>
+
+    <h2>⏳ 16. Fuentes pendientes</h2>
+
+    <p>Estas tres normas nombran otros documentos que no están entre las fuentes de la plataforma: el <strong>Reglamento de Participación de la Comunidad Educativa</strong> y la <strong>Ley de Fortalecimiento a la Educación Pública y Participación Comunitaria</strong> (Reglamento de Centros, art. 72, pág. 9); el <strong>Reglamento de los Educandos</strong> (art. 75, pág. 9); y el <strong>Reglamento de Instituciones Educativas No Gubernamentales</strong> (art. 8, pág. 2). Por eso esta ficha no dice cómo se integra cada órgano.</p>
+
+    <h2>📈 17. Mi camino al 100 %</h2>
+
+    <p>La meta no es pasar: es que no le falte nada. Anote aquí cada intento y lo que le quedó pendiente.</p>
+
+    <table>
+      <tr><th>Intento</th><th>Diagnóstico (de 40)</th><th>Esta práctica (de 40)</th><th>Evaluación de la misión (%)</th><th>El tema que me falta</th></tr>
+      <tr><td>1</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>2</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>3</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+    </table>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Ley Fundamental de Educación, su Reglamento General y el Reglamento de Centros Educativos</span><span>Página 7</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 8 ═══════════ -->
+<section class="pagina">
+  <div class="contenido acts">
+
+    <h2 style="margin-top:0;">✍️ 18. Póngase a prueba</h2>
+
+    <p>El centro «Cerro de Tinta», la profesora Delia y el profesor Rubén son inventados.</p>
+
+    <h3>I. Complete los espacios <span class="val">(Valor: 10 puntos c/u)</span></h3>
+
+    <ol>
+      <li>Un abuelo le enseña a su nieta a sembrar maíz, sin horario ni programa. La Ley llama a ese conocimiento libre y espontáneo Educación <span class="linea-resp"></span>.</li>
+      <li>Si usted clasifica su centro con todos los numerales del artículo 7 del Reglamento de Centros, escribe <span class="linea-resp"></span> datos.</li>
+      <li>En octubre, quien dirige Cerro de Tinta reúne las necesidades del centro y prepara el <span class="linea-resp"></span> anual, como dice el artículo 45 de la Ley.</li>
+      <li>La Ley deja contar el año lectivo en días de clase o en otra <span class="linea-resp"></span> de medida equivalente.</li>
+      <li>Cerro de Tinta lleva 190 días de clase. Para llegar al mínimo que pide la Ley le faltan <span class="linea-resp"></span> días.</li>
+      <li>El Reglamento General da una sigla de tres letras al consejo escolar de cada centro educativo: <span class="linea-resp"></span>.</li>
+      <li>La prohibición del artículo 7 de la Ley les habla a dos: a los docentes y a las <span class="linea-resp"></span> educativas.</li>
+      <li>Las edades de referencia del nivel que sigue a la Básica van de los quince a los <span class="linea-resp"></span> años.</li>
+      <li>En el impreso, entre «Los Centros educativos» y «se clasifican:» hay un signo que uno no esperaría: una <span class="linea-resp"></span>.</li>
+      <li>El profesor Rubén pregunta qué más, aparte del consejo escolar, debe organizarse en cada centro. Usted le responde: la <span class="linea-resp"></span> de Padres de Familia.</li>
+    </ol>
+
+    <h3>II. Verdadero o Falso <span class="val">(Valor: 10 puntos c/u)</span></h3>
+
+    <ol>
+      <li>____ El número 262-2011 es el del decreto de la Ley, no el de ninguno de los dos reglamentos.</li>
+      <li>____ El Reglamento General y el Reglamento de Centros Educativos llevan el mismo número de acuerdo.</li>
+      <li>____ Según la Ley, cada componente del sistema funciona por su lado, sin depender de los otros.</li>
+      <li>____ Un centro al que solo se llega por un camino de herradura está en zona rural con facilidades de comunicación.</li>
+      <li>____ Un centro que atiende solo a varones y otro que atiende solo a niñas tienen la misma característica: sus educandos son de un único sexo.</li>
+      <li>____ Según la Ley, la Dirección del centro educativo responde solo de lo administrativo; lo pedagógico es asunto de cada docente.</li>
+    </ol>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Ley Fundamental de Educación, su Reglamento General y el Reglamento de Centros Educativos</span><span>Página 8</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 9 ═══════════ -->
+<section class="pagina">
+  <div class="contenido acts">
+
+    <ol start="7">
+      <li>____ Los niveles de la Educación Formal están enumerados en el mismo artículo de la Ley que los componentes del sistema.</li>
+      <li>____ El COMDE es un consejo municipal, no un consejo de un solo centro.</li>
+      <li>____ Si quienes deben informar los días trabajados no lo hacen, la Ley no prevé ninguna consecuencia.</li>
+      <li>____ El Reglamento General describe el sistema como flexible: no lo describe como rígido.</li>
+    </ol>
+
+    <h3>III. Selección múltiple <span class="val">(Valor: 10 puntos c/u)</span>. Rellene el círculo de la letra de la respuesta correcta.</h3>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">1</span>La Dirección Municipal pide a Cerro de Tinta los días trabajados del mes. Según la Ley, ¿con quién informa en conjunto esa Dirección?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> con la gobernación</span>
+        <span class="op"><i>b</i> con los consejos de los centros</span>
+        <span class="op"><i>c</i> con el Gobierno Escolar</span>
+        <span class="op"><i>d</i> con la alcaldía</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">2</span>Una niña llega a matricularse en Básica sin haber cursado el nivel anterior, porque en su caserío no hay dónde. ¿Qué frase del artículo 21 de la Ley resuelve su caso?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> «es gratuita y obligatoria»</span>
+        <span class="op"><i>b</i> «a lo largo de la vida»</span>
+        <span class="op"><i>c</i> «donde existen condiciones de cobertura»</span>
+        <span class="op"><i>d</i> «como un todo»</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">3</span>Según el artículo 8 de la Ley, ¿hasta dónde llega la obligación del Estado de brindar la educación pública?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> hasta el nivel medio</span>
+        <span class="op"><i>b</i> hasta el primer ciclo</span>
+        <span class="op"><i>c</i> hasta el nivel universitario</span>
+        <span class="op"><i>d</i> hasta donde alcance el dinero</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">4</span>El dueño de un colegio no gubernamental busca en el Reglamento de Centros las normas de funcionamiento de su colegio. ¿Qué le dice el artículo 2?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> que se rige por el artículo 7</span>
+        <span class="op"><i>b</i> que no necesita normas</span>
+        <span class="op"><i>c</i> que lo regula la alcaldía</span>
+        <span class="op"><i>d</i> que se regula por su respectivo reglamento</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">5</span>Los educandos de un centro estudian con materiales impresos y grabaciones, y asisten ciertos días ante un docente que les despeja inquietudes. ¿Qué forma de entrega es?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> la presencial</span>
+        <span class="op"><i>b</i> la de en casa</span>
+        <span class="op"><i>c</i> la virtual</span>
+        <span class="op"><i>d</i> la de a distancia</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">6</span>La profesora Delia busca en el Reglamento General las funciones del Consejo de Maestros. ¿Qué encuentra?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> una lista de diez funciones</span>
+        <span class="op"><i>b</i> solo su nombre, como vía para aportar ideas y sugerencias</span>
+        <span class="op"><i>c</i> el día en que debe reunirse</span>
+        <span class="op"><i>d</i> quién lo preside</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">7</span>¿Cómo nombra el artículo 72 del Reglamento de Centros al consejo que manda organizar?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> «Consejo de Desarrollo del Centro Educativo»</span>
+        <span class="op"><i>b</i> «Consejo Escolar de Desarrollo del Centro Educativo»</span>
+        <span class="op"><i>c</i> «Consejo Escolar de Desarrollo»</span>
+        <span class="op"><i>d</i> «Consejo de Maestros»</span>
+      </div>
+    </div>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Ley Fundamental de Educación, su Reglamento General y el Reglamento de Centros Educativos</span><span>Página 9</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 10 ═══════════ -->
+<section class="pagina">
+  <div class="contenido acts">
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">8</span>La municipalidad ofrece pintar las aulas de Cerro de Tinta, que es un centro oficial. ¿Qué dice el artículo 8 del Reglamento de Centros?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> que esa condición no excluye las aportaciones</span>
+        <span class="op"><i>b</i> que no puede recibir nada</span>
+        <span class="op"><i>c</i> que debe devolverlas al terminar el año</span>
+        <span class="op"><i>d</i> que solo valen si son en dinero</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">9</span>Al final del artículo 16 de la Ley, ¿qué verbo trae el impreso?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> «emitan»</span>
+        <span class="op"><i>b</i> «omitan»</span>
+        <span class="op"><i>c</i> «admitan»</span>
+        <span class="op"><i>d</i> «remitan»</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">10</span>Un niño de cinco años, ¿en qué nivel está por su edad de referencia?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> en la educación inicial</span>
+        <span class="op"><i>b</i> en la Educación Superior</span>
+        <span class="op"><i>c</i> en la Educación Pre-básica</span>
+        <span class="op"><i>d</i> en ninguno</span>
+      </div>
+    </div>
+
+    <h3>IV. Pareados <span class="val">(Valor: 10 puntos c/u)</span>. Escriba en la línea la letra de la Columna B que corresponde.</h3>
+
+    <p>Una cada artículo con lo que diría alguien que lo está aplicando o leyendo. Las frases son nuestras, no de las normas.</p>
+
+    <table>
+      <tr><th style="width:40%;">Columna A · El artículo</th><th>Columna B · Lo que alguien dice</th></tr>
+      <tr><td>1. ____ Numeral 1 del artículo 7 del Reglamento de Centros</td><td>A. «Lo último que anoto: si mis educandos vienen al aula o estudian por pantalla.»</td></tr>
+      <tr><td>2. ____ Numeral 7 del artículo 7 del Reglamento de Centros</td><td>B. «Este colegio lo fundé yo, con autorización.»</td></tr>
+      <tr><td>3. ____ Artículo 11 del Reglamento de Centros</td><td>C. «Yo lo copio como está: aquí el proyecto se llama Institucional.»</td></tr>
+      <tr><td>4. ____ Inciso c) del artículo 140 del Reglamento General</td><td>D. «Otra vez fin de mes: toca decir cuánto se trabajó.»</td></tr>
+      <tr><td>5. ____ Artículo 7 de la Ley</td><td>E. «El horario de trabajo de mi centro no lo decidí yo: lo aprobó la Departamental.»</td></tr>
+      <tr><td>6. ____ Artículo 16 de la Ley</td><td>F. «A esta escuela la sostiene el Estado: eso está garantizado.»</td></tr>
+      <tr><td>7. ____ Artículo 23 de la Ley</td><td>G. «Me faltan dos años para terminar los nueve.»</td></tr>
+      <tr><td>8. ____ Artículo 8 del Reglamento de Centros</td><td>H. «Al graduarme podré trabajar o seguir estudiando.»</td></tr>
+      <tr><td>9. ____ Artículo 15 del Reglamento de Centros</td><td>I. «A mi aldea llega el bus todo el año: la carretera no se cierra con las lluvias.»</td></tr>
+      <tr><td>10. ____ Artículo 22 de la Ley</td><td>J. «Lo primero que anoto: quién administra el centro.»</td></tr>
+    </table>
+
+    <div class="felic">
+      🏅 <b>Ya conoce las tres normas con las palabras del impreso.</b> Sabe cómo se organiza el sistema, cómo se clasifica un centro, quién lo gobierna, qué dice la gratuidad y cuántos días tiene el año.
+    </div>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Ley Fundamental de Educación, su Reglamento General y el Reglamento de Centros Educativos</span><span>Página 10</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 11 · HOJA SUELTA DEL DOCENTE ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <h2>✅ Pauta de Respuestas</h2>
+
+    <p style="font-size:10pt;color:var(--gris);">Esta hoja se imprime <strong>suelta</strong>: conteste primero y compare después. Mirarla antes le quita el diagnóstico de lo que le falta.</p>
+
+    <div class="pauta">
+      <div><span class="pt">I. Completar:</span> 1. Informal &nbsp; 2. siete &nbsp; 3. presupuesto &nbsp; 4. unidad &nbsp; 5. diez &nbsp; 6. CED &nbsp; 7. autoridades &nbsp; 8. diecisiete &nbsp; 9. coma &nbsp; 10. Asociación</div>
+      <div><span class="pt">II. Verdadero o Falso:</span> 1V, 2F, 3F, 4F, 5V, 6F, 7F, 8V, 9F, 10V</div>
+      <div><span class="pt">III. Selección múltiple:</span> 1b, 2c, 3a, 4d, 5d, 6b, 7c, 8a, 9b, 10c</div>
+      <div><span class="pt">IV. Pareados:</span> 1J, 2A, 3I, 4C, 5F, 6D, 7H, 8B, 9E, 10G</div>
+    </div>
+
+    <div class="nota-doc">
+      <strong>Nota:</strong> esta ficha acompaña a la misión «Ley Fundamental de Educación, su Reglamento General y el Reglamento de Centros Educativos», de las Misiones del maestro de M.E.T.A.S, y solo la ve el maestro registrado. Todo lo que afirma sale de tres fuentes, leídas página por página en diciembre de 2026: la Ley Fundamental de Educación (Decreto No. 262-2011, publicado en La Gaceta No. 32,754 del 22 de febrero de 2012), su Reglamento General (Acuerdo Ejecutivo No. 1358-SE-2014) y el Reglamento de Centros Educativos (Acuerdo Ejecutivo No. 1361-SE-2014), los dos publicados en La Gaceta No. 33,533 del 17 de septiembre de 2014. Las páginas que se citan son las hojas del PDF que guarda la plataforma, no el pie de La Gaceta. Las diferencias de redacción entre los impresos se copiaron como están. La Ley no escribe «el director»: habla de la Dirección del centro educativo. Esta ficha no dice cómo se organiza el Consejo de Maestros ni cómo se forma el Gobierno Escolar, porque estas normas no lo imprimen, y no dice si tuvieron reformas después. No sustituye a la convocatoria oficial del concurso. El centro y las personas de la práctica son inventados.
+    </div>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Ley Fundamental de Educación, su Reglamento General y el Reglamento de Centros Educativos · Pauta</span><span>Página 11</span></div>
+</section>
+
+</div>
+</body>
+</html>
