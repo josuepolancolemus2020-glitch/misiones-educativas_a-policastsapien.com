@@ -53,7 +53,11 @@ jobs:
     # mano, o en un pull request, que es cuando conviene mirar
     # entero lo que se va a fusionar.
     if: github.event_name != 'push'
-    timeout-minutes: 60
+    # Con cada misión nueva del maestro entra otra sonda de
+    # navegador. Con D14 la batería ya tardaba 56 minutos y con
+    # D03 pasó de la hora: el tope la cancelaba sin decir si
+    # algo estaba roto. Se deja holgura para las que vienen.
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

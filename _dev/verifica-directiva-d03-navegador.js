@@ -1043,14 +1043,22 @@ const ENSAYOS = [
 
   console.log('\n── Ensayo: cada regla, rota de verdad en el navegador ──');
   let ciegos = 0, ciegosFicha = 0;
-  for (const [que, debe, archivo, rompe, parte, deFicha] of ENSAYOS) {
-    if (deFicha && !hayFicha) { ciegosFicha++; console.log('  ⏸ no se puede ensayar sin la ficha: ' + que); continue; }
+  /* Cada ensayo abre su propia página con un archivo roto y no comparte
+     nada con los demás, así que van de tres en tres. Uno tras otro eran
+     siete minutos, y la tarea de navegador del CI ya rozaba su tope de una
+     hora. El resultado se pinta en el orden de la lista, no en el que
+     terminan. */
+  const DE_A = 3;
+  async function ensaya([que, debe, archivo, rompe, parte, deFicha]) {
+    if (deFicha && !hayFicha) return { que, espera: true };
     const E = libreta();
     let nota = '';
+    const suyos = [];
     /* El navegador del ensayo sirve el archivo roto a quien lo pida. */
     const roto = Object.create(nav);
     const arma = hacer => async o => {
       const c = await hacer(o);
+      suyos.push(c);
       await c.route(u => u.pathname.endsWith(archivo), async ruta => {
         const r = await ruta.fetch();
         let cuerpo = await r.text();
@@ -1061,13 +1069,21 @@ const ENSAYOS = [
     };
     roto.newContext = arma(nav.newContext.bind(nav));
     roto.sinMaestro = arma(nav.sinMaestro.bind(nav));
-    const abiertos = nav.contexts().length;
     try { await parte(roto, E); } catch (e) { nota = nota || 'la corrida reventó: ' + String(e && e.message || e).split('\n')[0]; }
-    for (const c of nav.contexts().slice(abiertos)) await c.close().catch(() => {});
+    for (const c of suyos) await c.close().catch(() => {});
     const rojasE = E.filas.filter(f => !f.bien);
     const vio = !/no encontró qué romper/.test(nota) && rojasE.some(f => debe.test(f.txt));
-    if (!vio) ciegos++;
-    console.log((vio ? '  ✓ ' : '  ✘ ') + 'se pone roja si ' + que + (vio ? '' : '  → ' + (nota || 'salieron rojas: ' + JSON.stringify(rojasE.map(f => f.txt)))));
+    return { que, vio, nota, rojasE };
+  }
+  const salidas = new Array(ENSAYOS.length);
+  let turno = 0;
+  await Promise.all(Array.from({ length: DE_A }, async () => {
+    while (turno < ENSAYOS.length) { const i = turno++; salidas[i] = await ensaya(ENSAYOS[i]); }
+  }));
+  for (const s of salidas) {
+    if (s.espera) { ciegosFicha++; console.log('  ⏸ no se puede ensayar sin la ficha: ' + s.que); continue; }
+    if (!s.vio) ciegos++;
+    console.log((s.vio ? '  ✓ ' : '  ✘ ') + 'se pone roja si ' + s.que + (s.vio ? '' : '  → ' + (s.nota || 'salieron rojas: ' + JSON.stringify(s.rojasE.map(f => f.txt)))));
   }
 
   await nav.close();
