@@ -82,3 +82,39 @@ Currículo Nacional Básico (versión completa) de la Secretaría de Educación 
 Honduras, 2003. 69 páginas. Título interno «PORTADA CNB». Es la versión
 completa, distinta de `cnb-sintetizado.pdf` (Versión Sintetizada de 2004,
 15 páginas). Los dos archivos se quedan.
+
+### Cómo lo lee la misión D13 del concurso
+
+Para la misión D13 del concurso («Currículo Nacional Básico y estructura del
+sistema», `misiones/directiva-d13-cnb/`) se leyó este PDF, cada dato en la
+imagen de su página (`pdftoppm -r 150 -png`). Lo que hay que saber antes de
+citarlo, porque la misión lo copia como está y `_dev/verifica-directiva-d13.js`
+lo vigila:
+
+- **La hoja es el número impreso más uno**: la página que lleva impreso el 13
+  es la hoja 14 del PDF. Cada cita dice las dos: «CNB, 2.1, pág. 13 impresa,
+  hoja 14 del PDF». La portada interior es la hoja 2 y dice «Año 2003»; la hoja
+  de las referencias bibliográficas es la 68 y no lleva número impreso (la
+  anterior lleva el 66).
+- La misión usa las hojas 2, 14 a 23 (apartados 2.1 a 2.11), 24 a 29
+  (capítulo 3: niveles, áreas, ejes y estándares), 35 (esquema 5.1), 38
+  (5.6.1), 49 (6.6), 64 (capítulo 9) y 68. La tabla de qué apartado está en
+  qué página vive en la sonda (`TABLA`): un apartado que no está allí no se
+  leyó, y citarlo es un fallo.
+- El fundamento legal (2.2, inciso a) llama «vigente» a la Ley Orgánica de
+  Educación. Esa ley fue derogada por el artículo 90, numeral 1), de la Ley
+  Fundamental de Educación (`_dev/leyes/ley-fundamental-educacion-decreto-262-2011.pdf`,
+  hoja 15, pie A. 15, columna izquierda). La misión lo avisa siempre.
+- Lo impreso no se arregla: «Vygoysky» (2.2, inciso d), «Jackes Dellors»
+  (2.2, inciso e; las referencias dicen «Delors Jacques. (1996)»), «en base a
+  las normativas y regulaciones generales» (2.9.1), «Pre Básica» (capítulo 3),
+  «ciclos y/o modalidades» (2.1) y las dos cifras del I Ciclo de Prebásica:
+  «0 – 3 años» en el texto (3.1) y «1 a 3 Años de Edad» en el rótulo de la
+  tabla (3.1.1).
+- `cnb-sintetizado.pdf` solo se usa para avisar dónde cambia la redacción:
+  cuatro objetivos frente a once, cuatro principios definidos frente a doce,
+  cuatro políticas en lista frente a seis, «puedan» por «pueda», «cultural»
+  por «cultura» y «ciclos y modalidades» por «ciclos y/o modalidades».
+- Fuentes pendientes: el acuerdo que aprobó el CNB de 2003, si existe un CNB
+  posterior a la Ley Fundamental de Educación, el texto de la Constitución y
+  la vigencia de los documentos de Media de 2025.
