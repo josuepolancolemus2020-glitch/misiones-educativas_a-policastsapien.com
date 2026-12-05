@@ -15,7 +15,7 @@
 //    las etiquetas ?v=NN de las páginas (normativa de sellado del CLAUDE.md).
 //    CACHE_DATOS no se toca nunca: subirlo volvería a borrarle al alumno lo
 //    que tenía guardado, que es justo lo que este arreglo vino a evitar.
-const CACHE_NAME = 'meta-app-v602';
+const CACHE_NAME = 'meta-app-v603';
 const CACHE_APP = CACHE_NAME;
 const CACHE_DATOS = 'meta-datos-v1';
 
@@ -51,6 +51,8 @@ const ARMAZON = [
   './js/datos/claves-familia.js',
   './js/metas-centro.js',
   './js/tools/mi-aula.js',
+  // El nombre corto del pase de lista (primer nombre y primer apellido).
+  './js/tools/nombres-lista.js',
   './js/tools/mi-aula-papel.js',
   // La pantalla de antes (equipos, acumulativos…) armada desde las filas.
   './js/tools/mi-aula-puente.js',

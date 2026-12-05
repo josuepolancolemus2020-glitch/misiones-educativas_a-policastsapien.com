@@ -4924,6 +4924,7 @@ body.ad-gr-moviendo { cursor: grabbing; user-select: none; -webkit-user-select: 
   font-size: calc(11px * var(--metas-fz, 1)); font-weight: 700; opacity: .78; line-height: 1.1;
   max-width: 84px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
+.ad-fecha-hero { margin: 0 0 4px; font-size: calc(26px * var(--metas-fz, 1)); font-weight: 800; line-height: 1.15; text-transform: capitalize; }
 /* monto aportado por el alumno dentro del chip de una colecta */
 .ad-chip-monto { font-size: calc(10.5px * var(--metas-fz, 1)); font-weight: 900; line-height: 1; color: #15803d; }
 .ad-chip-monto-esp { color: #b45309; }   /* monto distinto al sugerido (hermanos, becados) */
@@ -6288,8 +6289,12 @@ body.ad-gr-moviendo { cursor: grabbing; user-select: none; -webkit-user-select: 
 .eq-chip-hoyno { border-style: dashed; }
 .eq-chip-hoyno:not(.eq-chip-coord) { opacity: .6; }
 .eq-chip-tag-hoy { color: var(--muted); }
-.eq-armar { width: 100%; min-height: 50px; margin-top: 6px; font-size: calc(15px * var(--metas-fz, 1)); }
+.eq-armar { width: 100%; min-height: 56px; margin-top: 6px; font-size: calc(18px * var(--metas-fz, 1)); }
 .eq-armar:disabled { opacity: .5; cursor: default; }
+.eq-coord-arreglar, .eq-arreglar { min-height: 44px; padding: 8px 14px; margin-top: 8px;
+  border: 1.5px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--brand);
+  font: inherit; font-weight: 800; font-size: calc(15px * var(--metas-fz, 1)); cursor: pointer; }
+.eq-coord-arreglar[hidden], .eq-arreglar[hidden] { display: none !important; }
 
 /* los equipos */
 .eq-cuando { font-size: calc(12px * var(--metas-fz, 1)); font-weight: 700; color: var(--muted); }
@@ -6324,7 +6329,8 @@ body.ad-gr-moviendo { cursor: grabbing; user-select: none; -webkit-user-select: 
 .eq-al-coord { border-color: #ca8a04; background: rgba(202,138,4,.1); }
 .eq-al-coord.eq-al-sel { border-color: var(--brand-mid); background: rgba(34,88,212,.1); }   /* elegido para cambiar: se ve elegido */
 .eq-tag-coord { color: #a16207; }
-.eq-eq-aviso { margin: -2px 4px 6px; font-size: calc(12px * var(--metas-fz, 1)); font-weight: 800; color: #a16207; }
+.eq-eq-aviso { margin: -2px 4px 6px; font-size: calc(12px * var(--metas-fz, 1)); font-weight: 800; color: #a16207;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .eq-vacio { font-size: calc(12.5px * var(--metas-fz, 1)); color: var(--muted); padding: 6px 4px; }
 .eq-pasar {
   display: block; width: 100%; min-height: 44px; margin-top: 8px; cursor: pointer; font-family: inherit;
@@ -7071,6 +7077,13 @@ body:has(.ad-sace-card) #metasInstallBtn { display: none !important; }
 }
 @media (hover: hover) { .est-alumno-btn:hover { border-color: var(--brand-light); } }
 .est-alumno-btn:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+.est-grupo { margin: 10px 0 12px; }
+.est-grupo-prom { margin: 0; font-size: calc(20px * var(--metas-fz, 1)); font-weight: 800; line-height: 1.25; }
+.est-grupo-riesgo { margin: 6px 0 0; font-size: calc(15px * var(--metas-fz, 1)); }
+.est-grupo-lista { margin: 6px 0 0; padding-left: 18px; font-size: calc(14px * var(--metas-fz, 1)); line-height: 1.4; }
+.lec-busca { margin-top: 8px; }
+.lec-busca-res { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.lec-busca-res .ad-herr { min-height: 44px; }
 .ad-herr.ad-herr-on { background: var(--brand-mid); color: #fff; border-color: var(--brand-mid); }
 
 /* ── 📅 Inasistencia oficial del SACE (v507) ─────────────────────────
@@ -7177,13 +7190,16 @@ body:has(.ad-sace-card) #metasInstallBtn { display: none !important; }
 .ac-vacia { color: var(--faint); }
 .ac-fila { width: 100%; }
 
-/* «Hay una versión nueva» (index.html): arriba, encima de todo, y el aviso
-   entero es el botón que recarga. 44 px de alto como cualquier toque. */
-.version-nueva { position: fixed; left: 50%; top: calc(env(safe-area-inset-top, 0px) + 10px); transform: translateX(-50%);
-  z-index: 10000; width: min(92vw, 420px); }
+/* «Hay una versión nueva» (index.html): una etiqueta chica, abajo, encima
+   de la barra de navegación. Antes iba arriba y en la tableta tapaba el
+   título. Se cierra, y sigue ofreciendo Recargar. */
+.version-nueva { position: fixed; left: 50%; bottom: calc(var(--nav-h) + 10px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%); z-index: 850; display: flex; align-items: center; gap: 6px;
+  max-width: min(92vw, 420px); padding: 4px 6px 4px 12px; border-radius: 999px;
+  background: #1e3a7c; color: #fff; box-shadow: 0 6px 20px rgba(15, 23, 42, .25); }
 .version-nueva[hidden] { display: none; }
-.version-nueva-btn { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 10px; width: 100%;
-  min-height: 44px; padding: 10px 16px; border: none; border-radius: 14px; background: #1e3a7c; color: #fff;
-  font: inherit; font-weight: 700; font-size: calc(15px * var(--metas-fz, 1)); cursor: pointer;
-  box-shadow: 0 6px 20px rgba(15, 23, 42, .25); }
-.version-nueva-accion { text-decoration: underline; font-weight: 600; }
+.version-nueva-txt { font-size: calc(13px * var(--metas-fz, 1)); font-weight: 700; line-height: 1.2; }
+.version-nueva-btn, .version-nueva-x { min-height: 44px; min-width: 44px; border: none; border-radius: 999px;
+  background: transparent; color: #fff; font: inherit; font-weight: 800; cursor: pointer; }
+.version-nueva-btn { padding: 0 12px; text-decoration: underline; font-size: calc(14px * var(--metas-fz, 1)); }
+.version-nueva-x { font-size: calc(16px * var(--metas-fz, 1)); }

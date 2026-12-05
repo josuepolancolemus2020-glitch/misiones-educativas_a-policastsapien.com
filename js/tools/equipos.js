@@ -739,9 +739,15 @@ function eqPintarComo(body, d) {
       <div class="ad-chips eq-coord-chips" role="group" aria-label="Coordinadores">
         ${(d.lista || []).map(a => eqChipCoord(a, coordSet.has(+a.num), motivo.get(+a.num) || '')).join('')}
       </div>
-    </details>`;
+    </details>
+    <button type="button" class="eq-coord-arreglar" id="eq-coord-arreglar" hidden>Poner coordinador</button>`;
 
   eqCoordEstado(body, d);
+  const arreglar = cont.querySelector('#eq-coord-arreglar');
+  if (arreglar) arreglar.addEventListener('click', () => {
+    eqCompletarCoords();
+    eqRefrescarTodo(body);
+  });
   const sexo = cont.querySelector('#eq-sexo');
   sexo.addEventListener('change', () => {
     eqGuardar(ee => { ee.conf = Object.assign({}, eqDatos(adLoad()).conf, { sexo: sexo.checked }); });
@@ -820,10 +826,66 @@ function eqCoordEstado(body, d) {
   el.textContent = t;
   el.hidden = !t;
   el.classList.toggle('eq-coord-ok', t.startsWith('✅'));
+  /* El botón va al lado del aviso, no dentro del texto: la sonda lee
+     el aviso tal cual, y un toque nombra a quien falta. */
+  const btn = body.querySelector('#eq-coord-arreglar');
+  if (btn) {
+    /* Solo cuando ya hay equipos y a alguno le falta. Antes de armar, el
+       aviso queda en el texto: un botón ahí se llevaba el toque de abrir
+       el cajón y nombraba coordinadores sin que el maestro los eligiera. */
+    const faltan = !!eqDatos(d).reparto && t.startsWith('⚠️') && c.n < c.k;
+    btn.hidden = !faltan;
+    btn.textContent = (c.k - c.n) <= 1 ? 'Poner coordinador' : 'Poner los que faltan';
+  }
   const num = body.querySelector('#eq-coord-n');
   if (num) num.textContent = c.total ? ' (' + c.total + ')' : '';
   const pista = body.querySelector('#eq-coord-pista');
   if (pista) pista.textContent = c.k >= 2 ? 'Hoy salen ' + c.k + ' equipos: lo ideal es tocar a ' + c.k + '.' : '';
+}
+
+/* Un toque nombra coordinador a alguien que ya está en el equipo que
+   se quedó sin uno: el de número más bajo que hoy sí entra. No rearma
+   el reparto ni mueve a nadie de equipo. */
+function eqPonerCoordEn(k) {
+  eqGuardar(ee => {
+    const dd = adLoad();
+    const x = eqDatos(dd);
+    const { grupos } = eqEquiposDeHoy(dd, x);
+    const g = grupos[k];
+    if (!g) return;
+    const s = new Set(eqCoordDe(ee));
+    const cand = g.filter(o => !o.por && !s.has(+o.a.num)).sort((a, b) => +a.a.num - +b.a.num)[0];
+    if (!cand) return;
+    s.add(+cand.a.num);
+    ee.coord = [...s].sort((a, b) => a - b);
+  });
+}
+/* El aviso de arriba: si ya hay equipos, completa los que están vacíos.
+   Si todavía no se arman, marca a los que entran hasta que alcance uno
+   por equipo. En los dos casos es un toque, y no borra a los que el
+   maestro ya eligió. */
+function eqCompletarCoords() {
+  eqGuardar(ee => {
+    const dd = adLoad();
+    const x = eqDatos(dd);
+    const s = new Set(eqCoordDe(ee));
+    if (x.reparto) {
+      const { grupos } = eqEquiposDeHoy(dd, x);
+      grupos.forEach(g => {
+        if (g.some(o => o.coord && !o.por)) return;
+        const cand = g.filter(o => !o.por && !s.has(+o.a.num)).sort((a, b) => +a.a.num - +b.a.num)[0];
+        if (cand) s.add(+cand.a.num);
+      });
+    } else {
+      const q = eqQuien(dd, x);
+      const vv = eqValor(x.conf, q.dentro.length);
+      const k = eqTamanos(q.dentro.length, vv.modo, vv.valor).length;
+      const ya = q.dentro.filter(a => s.has(+a.num)).length;
+      const libres = q.dentro.filter(a => !s.has(+a.num)).sort((a, b) => +a.num - +b.num);
+      for (let i = 0; i < libres.length && ya + i < k; i++) s.add(+libres[i].num);
+    }
+    ee.coord = [...s].sort((a, b) => a - b);
+  });
 }
 
 function eqPintarBoton(body, d) {
@@ -832,14 +894,22 @@ function eqPintarBoton(body, d) {
   const x = eqDatos(d);
   const n = eqQuien(d, x).dentro.length;
   b.disabled = n < 2;
-  b.textContent = x.reparto ? '🎲 Armar otros equipos' : '🎲 Armar los equipos';
+  /* Un solo botón, siempre el mismo. Si ya hay equipos, la pregunta va
+     antes de rehacerlos (eqArmarAhora): abrir la pestaña no arma nada. */
+  b.textContent = 'Armar equipos';
 }
 
-function eqArmarAhora(body) {
+async function eqArmarAhora(body) {
   const d = adLoad();
   const x = eqDatos(d);
   const q = eqQuien(d, x);
   if (q.dentro.length < 2) { toast('Hacen falta por lo menos dos alumnos'); return; }
+  if (x.reparto) {
+    const si = await metasConfirm(
+      'Ya hay equipos armados. Si armas de nuevo, estos quedan en «Los de antes».\n\n¿Armar equipos otra vez?',
+      { icono: '🤝', titulo: 'Armar equipos', okTxt: 'Sí, armar de nuevo', cancelTxt: 'Dejarlos' });
+    if (!si) return;
+  }
   const { modo, valor } = eqValor(x.conf, q.dentro.length);
   const tams = eqTamanos(q.dentro.length, modo, valor);
   const alumnos = eqAlumnosParaArmar(d, q.dentro);
@@ -930,11 +1000,12 @@ function eqPintarRes(body, d) {
   /* con más coordinadores que equipos, dos en uno es lo esperado y no se
      alarma; con menos o con los mismos, dos juntos es un reparto que se
      puede arreglar */
-  const avisoCoord = g => {
+  const avisoCoord = (g, k) => {
     const c = coordHoy(g);
     if (!totalCoord || c === 1) return '';
-    return `<p class="eq-eq-aviso">${!c ? '⭐ Sin coordinador'
-      : totalCoord > grupos.length ? '⭐ ' + c + ' coordinadores' : '⚠️ ' + c + ' coordinadores juntos'}</p>`;
+    if (!c) return `<p class="eq-eq-aviso"><span>⭐ Sin coordinador</span>
+      <button type="button" class="eq-arreglar" data-eqarreglar="${k}">Poner coordinador</button></p>`;
+    return `<p class="eq-eq-aviso">${totalCoord > grupos.length ? '⭐ ' + c + ' coordinadores' : '⚠️ ' + c + ' coordinadores juntos'}</p>`;
   };
 
   cont.innerHTML = `
@@ -947,7 +1018,7 @@ function eqPintarRes(body, d) {
         <section class="eq-eq eq-c${k % 10}" aria-label="Equipo ${k + 1}">
           <div class="eq-eq-h"><span class="eq-eq-t">Equipo ${k + 1}</span>
             <span class="eq-eq-n">${hoyCuenta(g) === g.length ? g.length : 'hoy ' + hoyCuenta(g) + ' de ' + g.length}</span></div>
-          ${avisoCoord(g)}
+          ${avisoCoord(g, k)}
           <div class="eq-eq-al">${g.length ? g.map(o => alumnoBtn(o, k)).join('') : '<p class="eq-vacio">Sin nadie</p>'}</div>
           ${pasar(k)}
         </section>`).join('')}
@@ -980,6 +1051,10 @@ function eqPintarRes(body, d) {
     eqPasar(n, k);
     _eqSel = null;
     eqRepintarRes(body, n);
+  }));
+  cont.querySelectorAll('[data-eqarreglar]').forEach(b => b.addEventListener('click', () => {
+    eqPonerCoordEn(+b.dataset.eqarreglar);
+    eqRefrescarTodo(body);
   }));
   cont.querySelector('#eq-copiar').addEventListener('click', () => {
     adCopiar(eqTexto(adLoad()), () => toast('📋 Copiado: pégalo en el grupo de WhatsApp'),

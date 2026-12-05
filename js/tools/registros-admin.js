@@ -702,6 +702,15 @@ function adFechaBonita(iso) {
   const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
   return m ? m[3] + '/' + m[2] + '/' + m[1] : String(iso || '');
 }
+/* La fecha del pase de lista, grande: «viernes 5 de diciembre». */
+function adFechaHero(iso) {
+  const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (!m) return String(iso || '');
+  const dt = new Date(+m[1], +m[2] - 1, +m[3]);
+  const dias = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+  const meses = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  return dias[dt.getDay()] + ' ' + (+m[3]) + ' de ' + meses[+m[2] - 1];
+}
 function adLps(n) {
   const v = Math.round((Number(n) || 0) * 100) / 100;
   return 'L ' + v.toLocaleString('es-HN');
@@ -7039,8 +7048,13 @@ function adRenderAsis(body, d) {
   const fechaSel = body.dataset.fecha || hoy;
   /* lo que se ve es lo que se cuenta: si la fecha quedó repetida, se
      enseña junta, igual que la suman el Cuadro final y el SACE */
+  const regReal = (d.asistencia || []).find(r => r && r.f === fechaSel);
+  /* Sin fila de ese día no se pasó lista. Una fila con aus vacío sí:
+     quedó «todos presentes» y no se borra, para que un respaldo viejo
+     no le vuelva a pegar las faltas. */
+  const pasoLista = !!regReal;
   const reg = (window.ResumenSace && window.ResumenSace.unirDias(d.asistencia.filter(r => r.f === fechaSel))[0]) ||
-    d.asistencia.find(r => r.f === fechaSel) || { f: fechaSel, aus: {} };
+    regReal || { f: fechaSel, aus: {} };
 
   /* resumen navegable por meses: los que tienen datos + el mes actual */
   const mesSel = body.dataset.mes || fechaSel.slice(0, 7);
@@ -7074,6 +7088,7 @@ function adRenderAsis(body, d) {
     <div class="pa-card">
       <div class="ad-tit-fila"><div class="pa-card-title">📋 Pase de lista</div>
         <button type="button" class="ad-sace-ayuda" id="ad-asis-ayuda">ⓘ ¿Cómo se pasa lista?</button></div>
+      <p class="ad-fecha-hero" id="ad-asis-fecha-txt">${adEsc(adFechaHero(fechaSel))}</p>
       <div class="pa-field"><label>Fecha</label>
         <input type="date" id="ad-asis-fecha" class="pa-inp-field" value="${fechaSel}" max="${hoy}"></div>
       <div class="ad-chips">
@@ -7088,7 +7103,9 @@ function adRenderAsis(body, d) {
         }).join('')}
       </div>
       <p class="ad-linea" id="ad-asis-cuenta">
-        ${Object.keys(reg.aus).length
+        ${!pasoLista
+          ? 'Sin pasar lista.'
+          : Object.keys(reg.aus).length
           ? '🚫 ' + Object.entries(reg.aus).filter(([, v]) => v === 'A').length + ' ausentes · 📝 ' +
             Object.entries(reg.aus).filter(([, v]) => v === 'E').length + ' con excusa'
           : '✅ Todos presentes este día.'}
@@ -9322,9 +9339,13 @@ function adElegirAlumnoVentana(lista, actual, titulo) {
       <div class="ad-gen-card" role="dialog" aria-modal="true" aria-labelledby="ad-elegir-tit">
         <div class="ad-gen-head"><div class="ad-gen-title" id="ad-elegir-tit">${adEsc(titulo || '🧑‍🎓 Elige al alumno')}</div>
           <button type="button" class="ad-gen-close" data-cerrar aria-label="Cerrar">✕</button></div>
-        <div class="ad-sace-vent-cuerpo"><div class="ad-sace-alumnos">
+        <div class="ad-sace-vent-cuerpo">
+          <label class="pa-field">Buscar
+            <input type="search" class="pa-inp-field" id="ad-elegir-busca" placeholder="Escribe un nombre" autocomplete="off" aria-label="Buscar alumno">
+          </label>
+          <div class="ad-sace-alumnos">
           ${lista.map(a => `<button type="button" class="ad-herr ad-sace-al${String(a.num) === String(actual) ? ' ad-herr-on' : ''}" data-elegir="${a.num}"
-            aria-pressed="${String(a.num) === String(actual)}">${(typeof adEsPrueba === 'function' && adEsPrueba(a)) ? '🧪 ' : ''}#${a.num} · ${adEsc(adPrimerNombre(a.nombre)) || 'Sin nombre'}</button>`).join('')}
+            aria-pressed="${String(a.num) === String(actual)}">${(typeof adEsPrueba === 'function' && adEsPrueba(a)) ? '🧪 ' : ''}#${a.num} · ${adEsc(a.nombre || adPrimerNombre(a.nombre) || 'Sin nombre')}</button>`).join('')}
         </div></div>
       </div>`;
     const fin = v => { ov.remove(); document.removeEventListener('keydown', esc); resolve(v); };
@@ -9334,9 +9355,17 @@ function adElegirAlumnoVentana(lista, actual, titulo) {
       if (b) fin(+b.dataset.elegir);
       else if (e.target === ov || e.target.closest('[data-cerrar]')) fin(null);
     });
+    const busca = ov.querySelector('#ad-elegir-busca');
+    if (busca) busca.addEventListener('input', () => {
+      const q = (typeof adClaveNombre === 'function' ? adClaveNombre : s => String(s || '').toLowerCase())(busca.value);
+      ov.querySelectorAll('[data-elegir]').forEach(b => {
+        b.hidden = !!(q && (typeof adClaveNombre === 'function' ? adClaveNombre(b.textContent) : b.textContent.toLowerCase()).indexOf(q) < 0);
+      });
+    });
     document.addEventListener('keydown', esc);
     document.body.appendChild(ov);
-    (ov.querySelector('.ad-herr-on') || ov.querySelector('[data-elegir]')).focus();
+    if (busca) busca.focus();
+    else (ov.querySelector('.ad-herr-on') || ov.querySelector('[data-elegir]')).focus();
   });
 }
 

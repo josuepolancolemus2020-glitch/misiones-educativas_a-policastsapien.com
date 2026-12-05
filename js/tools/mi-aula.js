@@ -83,6 +83,21 @@
   // se corrija ahí mismo, sin ir a buscarlo en la lista de 43.
   var sinSexoIds = null;
   var subComunicados = 'avisos';
+  // El aviso se escribe aquí y solo se publica al confirmar. Abrir la
+  // pestaña no crea filas.
+  var avisoDraft = { titulo: '', texto: '' };
+  var avisoConfirmar = false;
+  var ayudaAvisos = false;
+  var conductaQuien = '';
+  var conductaBusca = '';
+  var PLANTILLAS_AVISO = [
+    ['reunion', 'Reunión de padres', 'Reunión de padres',
+      'Les espero en el aula para conversar sobre el grupo. Llegue a la hora. Si no puede venir, avise.'],
+    ['notas', 'Entrega de notas', 'Entrega de notas',
+      'Ya puede ver las notas de este parcial. Revíselas con su hijo y, si tiene una duda, escríbame.'],
+    ['suspension', 'Suspensión de clases', 'Suspensión de clases',
+      'No hay clases este día. El aviso oficial lo da la dirección. Retomamos el día siguiente, a la hora de siempre.'],
+  ];
   var otroMonto = false;         // el próximo toque abre la cajita en vez de anotar el monto completo
   var hoja = null;               // la cajita de un pago: { alumno, colecta }
   var preguntaLocal = null;      // pregunta de dos botones de la pantalla (reabrir, quitar un pago…)
@@ -614,7 +629,7 @@
       + ' aria-label="' + esc('Número ' + num(o.alumno) + ', ' + o.alumno.nombre_completo + ': ' + o.dice) + '">'
       + '<span class="ma-ch-n">#' + esc(num(o.alumno)) + '</span>'
       + (o.ic ? '<span class="ma-ch-ic" aria-hidden="true">' + o.ic + '</span>' : '')
-      + '<span class="ma-ch-nom">' + esc(corto(o.alumno)) + '</span>'
+      + '<span class="ma-ch-nom">' + esc(o.nom != null ? o.nom : corto(o.alumno)) + '</span>'
       + (o.pie ? '<span class="ma-ch-pie">' + esc(o.pie) + '</span>' : '') + '</button>';
   }
 
@@ -1452,11 +1467,23 @@
     var f = vista.fecha && /^\d{4}-\d{2}-\d{2}$/.test(vista.fecha) ? vista.fecha : hoy();
     return f > hoy() ? hoy() : f;
   }
+  function fechaHero(f) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(f);
+    if (!m) return '';
+    var dt = new Date(+m[1], +m[2] - 1, +m[3]);
+    var dias = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+    return dias[dt.getDay()] + ' ' + fechaCorta(f);
+  }
+  function nombresLista(lista) {
+    if (typeof window.adNombresLista === 'function') return window.adNombresLista(lista.map(function (a) { return a.nombre_completo; }));
+    return lista.map(corto);
+  }
   function pintarAsistencia(aula) {
     var fecha = fechaAsis();
     var marcas = {};
     d.lista('asistencia', { aula_id: aula.id, fecha: fecha }).forEach(function (x) { marcas[x.alumno_id] = x; });
     var lista = enAula(aula);
+    var noms = nombresLista(lista);
     var aus = 0;
     var exc = 0;
     lista.forEach(function (a) {
@@ -1465,18 +1492,28 @@
       if (m && m.estado === 'excusa') exc++;
     });
     var hay = lista.some(function (a) { return marcas[a.id]; });
-    var h = '<div class="ma-card"><div class="ma-card-cab"><h2 class="ma-h">Pase de lista</h2>'
-      + '<label class="ma-fecha"><span>Día</span><input type="date" class="ma-inp" data-accion="fecha" value="' + esc(fecha)
-      + '" max="' + hoy() + '"></label></div>'
-      + '<p class="ma-cuenta" data-metas="asis-cuenta" aria-live="polite">' + (hay
+    // asistencia_dias es la fila de «se pasó lista». Sin ella, y sin
+    // marcas, todavía no se pasó: no es lo mismo que todos presentes.
+    var paso = hay || d.lista('asistencia_dias', { aula_id: aula.id, fecha: fecha }).length > 0;
+    var cuenta = !paso
+      ? 'Sin pasar lista'
+      : (aus || exc)
         ? '🚫 <b>' + aus + '</b> ' + (aus === 1 ? 'faltó' : 'faltaron') + ' · 📝 <b>' + exc + '</b> con excusa'
-        : '✅ Todos presentes este día.') + '</p>'
+        : '✅ Todos presentes este día.';
+    var h = '<div class="ma-card"><p class="ma-fecha-hero" data-metas="asis-fecha">' + esc(fechaHero(fecha)) + '</p>'
+      + '<div class="ma-fecha-nav">'
+      + '<button type="button" class="ma-btn" data-accion="fecha-paso" data-valor="-1" aria-label="Día anterior">‹</button>'
+      + '<label class="ma-fecha"><span class="ma-oculto">Otro día</span><input type="date" class="ma-inp" data-accion="fecha" value="' + esc(fecha)
+      + '" max="' + hoy() + '"></label>'
+      + '<button type="button" class="ma-btn" data-accion="fecha-paso" data-valor="1" aria-label="Día siguiente"'
+      + (fecha >= hoy() ? ' disabled' : '') + '>›</button></div>'
+      + '<p class="ma-cuenta" data-metas="asis-cuenta" aria-live="polite">' + cuenta + '</p>'
       + '<p class="ma-nota">Toca solo a los que faltaron. Otro toque: con excusa. Otro más: presente.</p>'
-      + '<div class="ma-cuadri" role="group" aria-label="Pase de lista del ' + esc(fechaCorta(fecha)) + '">' + lista.map(function (a) {
+      + '<div class="ma-cuadri ma-cuadri-nombres" role="group" aria-label="Pase de lista del ' + esc(fechaCorta(fecha)) + '">' + lista.map(function (a, i) {
         var m = marcas[a.id];
         var e = m ? m.estado : 'presente';
         var x = ASIS[e] || ASIS.presente;
-        return casilla({ metas: 'asistencia-alumno', accion: 'asis', alumno: a, estado: e, dice: x.dice, ic: x.ic, pie: x.pie });
+        return casilla({ metas: 'asistencia-alumno', accion: 'asis', alumno: a, estado: e, dice: x.dice, ic: x.ic, pie: x.pie, nom: noms[i] });
       }).join('') + '</div>'
       + (hay ? '<div class="ma-acciones"><button type="button" class="ma-btn" data-metas="todos-presentes" data-accion="todos-presentes">✓ Todos presentes este día</button></div>' : '')
       + '</div>';
@@ -1946,27 +1983,79 @@
       }).join('') + '</div>';
     return h + (subComunicados === 'conducta' ? pintarConducta(aula) : pintarAvisos(aula));
   }
+  function textoAvisoWhatsApp(titulo, texto, aula) {
+    var g = aula ? grupo(aula) : '';
+    return '📣 *' + String(titulo || '').trim() + '*' + (g ? ' · ' + g : '')
+      + (texto ? '\n\n' + String(texto).trim() : '') + '\n\nAviso del maestro';
+  }
+  function familiasConClave(aula) {
+    return d.lista('familias', { aula_id: aula.id }).filter(function (f) { return f && f.clave; }).length;
+  }
   function pintarAvisos(aula) {
     var lista = d.lista('avisos', { aula_id: aula.id }).sort(function (a, b) {
       return String(b.created_at || '9').localeCompare(String(a.created_at || '9'));
     });
-    return '<form class="ma-card ma-form" data-form="aviso" data-metas="pantalla-avisos"><h2 class="ma-h">Aviso para todas las familias</h2>'
-      + '<label class="ma-campo"><span>Título</span><input class="ma-inp" name="titulo" required maxlength="160" autocomplete="off"></label>'
-      + '<label class="ma-campo"><span>Detalle (si hace falta)</span><textarea class="ma-inp" name="texto" rows="3" maxlength="2000"></textarea></label>'
-      + '<div class="ma-acciones"><button class="ma-btn ma-btn-1" type="submit">Publicar el aviso</button></div></form>'
-      + (lista.length ? '<div class="ma-card"><h2 class="ma-h">Avisos publicados</h2><ul class="ma-filas">' + lista.map(function (x) {
-        return '<li class="ma-fila ma-fila-col"><b>' + esc(x.titulo) + '</b>' + (x.texto ? '<span class="ma-sub">' + esc(x.texto) + '</span>' : '') + '</li>';
-      }).join('') + '</ul></div>' : '');
+    var nFam = familiasConClave(aula);
+    var h = '<form class="ma-card ma-form" data-form="aviso" data-metas="pantalla-avisos">'
+      + '<div class="ma-card-cab"><h2 class="ma-h">Aviso para las familias</h2>'
+      + '<button type="button" class="ma-btn ma-btn-chico" data-accion="ayuda-avisos" aria-pressed="' + ayudaAvisos + '">ⓘ</button></div>';
+    if (ayudaAvisos) {
+      h += '<p class="ma-nota">Publicar guarda el aviso en el portal de las familias. Lo ven cuando entran con su clave. No se manda por WhatsApp: para eso está «Copiar para WhatsApp».</p>';
+    }
+    h += '<div class="ma-pastillas" role="group" aria-label="Plantillas">' + PLANTILLAS_AVISO.map(function (p) {
+      return '<button type="button" class="ma-pastilla" data-accion="plantilla-aviso" data-valor="' + p[0] + '">' + esc(p[1]) + '</button>';
+    }).join('') + '</div>'
+      + '<label class="ma-campo"><span>Título</span><input class="ma-inp" name="titulo" required maxlength="160" autocomplete="off" value="'
+      + esc(avisoDraft.titulo) + '"></label>'
+      + '<label class="ma-campo"><span>Detalle (si hace falta)</span><textarea class="ma-inp" name="texto" rows="3" maxlength="2000">'
+      + esc(avisoDraft.texto) + '</textarea></label>'
+      + '<div class="ma-acciones"><button class="ma-btn ma-btn-1" type="submit">Publicar el aviso</button>'
+      + '<button type="button" class="ma-btn" data-accion="aviso-copiar">Copiar para WhatsApp</button></div></form>';
+    if (avisoConfirmar) {
+      h += '<div class="ma-card" data-metas="aviso-preview"><h2 class="ma-h">Así lo verán</h2>'
+        + '<p class="ma-aviso-prev"><b>' + esc(avisoDraft.titulo) + '</b></p>'
+        + (avisoDraft.texto ? '<p class="ma-nota">' + esc(avisoDraft.texto) + '</p>' : '')
+        + '<p class="ma-cuenta">¿Publicar a ' + nFam + (nFam === 1 ? ' familia?' : ' familias?') + '</p>'
+        + (nFam ? '<p class="ma-nota">Lo ven en el portal, con su clave. No sale por WhatsApp.</p>'
+          : '<p class="ma-nota">Todavía ninguna familia tiene clave. El aviso se guarda y lo verán cuando entregue las claves.</p>')
+        + '<div class="ma-acciones"><button type="button" class="ma-btn ma-btn-1" data-accion="aviso-publicar" data-metas="aviso-publicar">Publicar</button>'
+        + '<button type="button" class="ma-btn" data-accion="aviso-volver">Volver a editar</button></div></div>';
+    }
+    h += '<div class="ma-card"><h2 class="ma-h">Avisos anteriores</h2>'
+      + (lista.length ? '<ul class="ma-filas">' + lista.map(function (x) {
+        var cuando = fechaCorta(String(x.created_at || '').slice(0, 10));
+        return '<li class="ma-fila ma-fila-col"><b>' + esc(x.titulo) + '</b>'
+          + (cuando ? '<span class="ma-sub">' + esc(cuando) + '</span>' : '')
+          + (x.texto ? '<span class="ma-sub">' + esc(x.texto) + '</span>' : '')
+          + '<button type="button" class="ma-btn ma-btn-chico" data-accion="aviso-copiar" data-valor="' + esc(x.id) + '">Copiar para WhatsApp</button></li>';
+      }).join('') + '</ul>' : '<p class="ma-nota">Todavía no hay avisos. Los que publiques quedan aquí, solo para leerlos.</p>')
+      + '</div>';
+    return h;
   }
   function pintarConducta(aula) {
     var lista = enAula(aula);
     var porId = {};
     alumnos(aula).forEach(function (a) { porId[a.id] = a; });
     var obs = d.lista('observaciones', { aula_id: aula.id }).sort(function (a, b) { return String(b.fecha).localeCompare(String(a.fecha)); });
+    var nomsC = nombresLista(lista);
+    var busca = String(conductaBusca || '').trim();
+    var qBusca = busca ? (typeof window.adClaveNombre === 'function' ? window.adClaveNombre(busca) : busca.toLowerCase()) : '';
+    var coinciden = !qBusca ? [] : lista.filter(function (a, i) {
+      var t = (typeof window.adClaveNombre === 'function' ? window.adClaveNombre : function (s) { return String(s || '').toLowerCase(); })(nomsC[i] + ' ' + a.nombre_completo);
+      return t.indexOf(qBusca) >= 0;
+    }).slice(0, 6);
+    var elegido = lista.filter(function (a) { return a.id === conductaQuien; })[0];
     return '<form class="ma-card ma-form" data-form="conducta" data-metas="pantalla-conducta"><h2 class="ma-h">Conducta</h2>'
-      + '<label class="ma-campo"><span>¿De quién?</span><select class="ma-inp" name="alumno" required><option value="">Elige al alumno</option>'
-      + lista.map(function (a) { return '<option value="' + esc(a.id) + '">#' + esc(num(a)) + ' ' + esc(a.nombre_completo) + '</option>'; }).join('')
-      + '</select></label><fieldset class="ma-radios"><legend>Tipo</legend>' + TIPOS_CONDUCTA.map(function (t, i) {
+      + '<label class="ma-campo"><span>¿De quién?</span>'
+      + '<input class="ma-inp" data-accion="busca-conducta" value="' + esc(conductaBusca) + '" placeholder="Escribe el nombre" autocomplete="off" aria-label="Buscar alumno"></label>'
+      + (coinciden.length ? '<div class="ma-pastillas">' + coinciden.map(function (a) {
+        var i = lista.indexOf(a);
+        return '<button type="button" class="ma-pastilla' + (a.id === conductaQuien ? ' ma-on' : '') + '" data-accion="conducta-quien" data-valor="'
+          + esc(a.id) + '">' + esc(nomsC[i] || corto(a)) + '</button>';
+      }).join('') + '</div>' : '')
+      + '<p class="ma-nota">' + (elegido ? 'Elegido: ' + esc(elegido.nombre_completo) : 'Escribe el nombre y tócalo.') + '</p>'
+      + '<input type="hidden" name="alumno" value="' + esc(conductaQuien) + '">'
+      + '<fieldset class="ma-radios"><legend>Tipo</legend>' + TIPOS_CONDUCTA.map(function (t, i) {
         return '<label class="ma-radio"><input type="radio" name="tipo" value="' + t[0] + '"' + (i === 0 ? ' checked' : '') + '> ' + esc(t[1]) + '</label>';
       }).join('') + '</fieldset>'
       + '<label class="ma-campo"><span>Qué pasó</span><textarea class="ma-inp" name="texto" rows="2" required maxlength="500"></textarea></label>'
@@ -2201,6 +2290,7 @@
       case 'clave-copiar': return compartirClave(b.getAttribute('data-alumno'), 'copiar');
       case 'clave-whatsapp': return compartirClave(b.getAttribute('data-alumno'), 'whatsapp');
       case 'asis': return tocarAsistencia(aula, b.getAttribute('data-alumno'));
+      case 'fecha-paso': return moverFecha(+v || 0);
       case 'todos-presentes': return todosPresentes(aula);
       case 'aprobar-excusa':
         return aprobarExcusa(aula, b.getAttribute('data-alumno'), b.getAttribute('data-fecha'), b.getAttribute('data-razon'));
@@ -2281,6 +2371,35 @@
         });
         return pintar();
       case 'sub-com': subComunicados = v; return pintar();
+      case 'ayuda-avisos': ayudaAvisos = !ayudaAvisos; return pintar();
+      case 'plantilla-aviso':
+        var plA = PLANTILLAS_AVISO.filter(function (p) { return p[0] === v; })[0];
+        if (!plA) return;
+        avisoDraft = { titulo: plA[2], texto: plA[3] };
+        avisoConfirmar = false;
+        return pintar();
+      case 'aviso-volver': avisoConfirmar = false; return pintar();
+      case 'aviso-publicar':
+        if (!avisoDraft.titulo) return;
+        var pub = avisoDraft;
+        if (intentar(function () {
+          d.crear('avisos', { aula_id: aula.id, tipo: 'aviso', titulo: pub.titulo, texto: pub.texto || null });
+        })) {
+          avisoDraft = { titulo: '', texto: '' };
+          avisoConfirmar = false;
+        }
+        return pintar();
+      case 'aviso-copiar':
+        if (v) {
+          var av = d.lista('avisos', { id: v })[0];
+          if (av) copiarAviso(aula, av.titulo, av.texto || '');
+        } else {
+          var formA = document.querySelector('#mi-aula [data-form="aviso"]');
+          if (formA) copiarAviso(aula, formA.titulo.value, formA.texto.value);
+          else copiarAviso(aula, avisoDraft.titulo, avisoDraft.texto);
+        }
+        return;
+      case 'conducta-quien': conductaQuien = v || ''; conductaBusca = ''; return pintar();
       case 'carga-guardar': return guardarCarga(aula);
       case 'carga-sexo':
         var fi = cargaFilas[+b.getAttribute('data-fila')];
@@ -2518,6 +2637,25 @@
     papel().imprimir(d, aula, que, alumnoId);
   }
 
+  function moverFecha(delta) {
+    var f = fechaAsis();
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(f);
+    if (!m) return;
+    var dt = new Date(+m[1], +m[2] - 1, +m[3]);
+    dt.setDate(dt.getDate() + delta);
+    var iso = dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
+    if (iso > hoy()) return;
+    vista.fecha = iso;
+    guardarPref();
+    pintar();
+  }
+  function copiarAviso(aula, titulo, texto) {
+    var t = textoAvisoWhatsApp(titulo, texto, aula);
+    if (typeof window.adCopiar === 'function') {
+      window.adCopiar(t, function () { if (typeof toast === 'function') toast('Listo para pegar en WhatsApp'); },
+        function () { if (typeof toast === 'function') toast('No se pudo copiar'); });
+    }
+  }
   function alCambiar(ev) {
     var el = ev.target;
     if (el.getAttribute && el.getAttribute('data-centro-logo')) return subirLogoCentro(el);
@@ -2575,6 +2713,24 @@
   // El color de la nota cambia mientras se escribe; se anota al soltar.
   function alEscribir(ev) {
     var el = ev.target;
+    if (el.closest && el.closest('[data-form="aviso"]')) {
+      var fa = el.closest('form');
+      avisoDraft = { titulo: fa.titulo.value, texto: fa.texto.value };
+      if (avisoConfirmar) {
+        avisoConfirmar = false;
+        var prev = document.querySelector('[data-metas="aviso-preview"]');
+        if (prev) prev.remove();
+      }
+      return;
+    }
+    if (el.getAttribute && el.getAttribute('data-accion') === 'busca-conducta') {
+      conductaBusca = el.value;
+      var pos = el.selectionStart;
+      pintar();
+      var otra = document.querySelector('#mi-aula [data-accion="busca-conducta"]');
+      if (otra) { otra.focus(); try { otra.setSelectionRange(pos, pos); } catch (e) { /* el navegador no deja */ } }
+      return;
+    }
     if (el.getAttribute && el.getAttribute('data-metas') === 'escribir-borrar') {
       var botonBorrar = document.querySelector('#mi-aula [data-metas="papelera-confirmar"]');
       if (botonBorrar) botonBorrar.disabled = el.value !== 'BORRAR';
@@ -2744,10 +2900,12 @@
         }, f);
         break;
       case 'aviso':
-        ok = intentar(function () {
-          d.crear('avisos', { aula_id: aula.id, tipo: 'aviso', titulo: datos.titulo, texto: datos.texto || null });
-        }, f);
-        break;
+        // El primer toque no publica: enseña el aviso y pregunta a cuántas
+        // familias les llega. Publicar es el botón de la vista previa.
+        avisoDraft = { titulo: String(datos.titulo || '').trim(), texto: String(datos.texto || '').trim() };
+        avisoConfirmar = !!avisoDraft.titulo;
+        pintar();
+        return;
       case 'conducta':
         if (!datos.alumno) { avisarEn(f, 'Elige de quién es.'); return; }
         ok = intentar(function () {
