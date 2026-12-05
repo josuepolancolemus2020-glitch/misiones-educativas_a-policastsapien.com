@@ -265,6 +265,16 @@ const CITA_LEY_45 = /directiva-d04-ley-fundamental/;
 const PALABRAS_LEY_45 = /presupuesto anual en base a las necesidades del centro escolar/g;
 const sinCitaLey45 = (f, s) => CITA_LEY_45.test(f) ? s.replace(PALABRAS_LEY_45, 'presupuesto anual') : s;
 
+/* 4-ter · OTRA cita literal, del Currículo Nacional Básico de 2003. Su
+   apartado 2.9.1 imprime «…en el marco general del CNB en base a las
+   normativas y regulaciones generales del Sistema Educativo Nacional». La
+   misión D13 lo copia como está, por la misma razón que la D04 copia el
+   artículo 45. Se deja pasar SOLO en esa misión y su ficha, y SOLO dentro de
+   esas palabras: un «en base a» nuestro, ahí mismo, sigue siendo un fallo. */
+const CITA_CNB_291 = /directiva-d13-cnb/;
+const PALABRAS_CNB_291 = /en base a las normativas y regulaciones generales/g;
+const sinCitaCnb291 = (f, s) => CITA_CNB_291.test(f) ? s.replace(PALABRAS_CNB_291, 'las normativas y regulaciones generales') : s;
+
 /* 5 · Formas unificadas el 27 de septiembre de 2026. Van aparte de las
    erratas porque dependen del contexto: por eso se miran solo en texto
    español (no en los `-en.js`) y con la puntuación que las rodea. */
@@ -295,7 +305,7 @@ function revisa(f, textos) {
       if (!(leccion && ES_DIALOGO.test(s))) falla('raya', f, t);
     }
     if (t.tipo !== 'regex' && LETRA_DOBLE.test(s)) falla('letra', f, t);
-    if (t.tipo !== 'regex') for (const [re, motivo] of ERRATAS) if (re.test(sinCitaLey45(f, s))) falla('errata', f, t, motivo);
+    if (t.tipo !== 'regex') for (const [re, motivo] of ERRATAS) if (re.test(sinCitaCnb291(f, sinCitaLey45(f, s)))) falla('errata', f, t, motivo);
     if (t.tipo !== 'regex' && !ES_INGLES.test(f)) for (const [re, motivo] of FORMAS) if (re.test(s)) falla('forma', f, t, motivo);
   }
 }

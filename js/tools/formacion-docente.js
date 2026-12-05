@@ -157,6 +157,19 @@ const MF_AREAS = [
       { t: 'D04 · Ley Fundamental de Educación, su Reglamento General y el Reglamento de Centros Educativos',
         s: 'Las tres normas, leídas desde la silla de quien dirige: los tres componentes y los cuatro niveles del sistema, las siete clasificaciones de los centros educativos, quién gobierna el centro, las dos frases de la gratuidad y los doscientos días de clase. Cada dato, con su norma, su artículo y su página. Con diagnóstico de 40 preguntas, casos de director, evaluación en 50 formas, prueba de pensamiento crítico y ficha imprimible.',
         url: 'misiones/directiva-d04-ley-fundamental/d04-ley-fundamental.html' },
+      /* D13 sale de UN documento: el Currículo Nacional Básico completo,
+         el de la portada que dice «Año 2003» (69 hojas). No es «CNB, DCNB
+         y programación», que está en el área del currículo y trabaja con
+         la Versión Sintetizada: aquella dice qué documento es cada uno;
+         esta lee el CNB entero desde quien va a dirigir, y cita apartado,
+         página impresa y hoja. Avisa que la Ley Orgánica de Educación que
+         el CNB llama vigente fue derogada (Ley Fundamental de Educación,
+         artículo 90). No repite los niveles según la Ley (eso es D04), ni
+         cómo se elabora el PEC (D08), ni las teorías del aprendizaje, ni
+         la Constitución: tienen o tendrán su propia misión. */
+      { t: 'D13 · Currículo Nacional Básico y estructura del sistema',
+        s: 'El Currículo Nacional Básico completo, leído desde la silla de quien dirige: qué es y con qué se opera, sus nueve fundamentos (con el aviso de la ley derogada), los cuatro fines, los once objetivos, los doce principios y las seis políticas, cómo se concreta y se adecua hasta llegar al centro, y sus niveles, áreas, ejes y estándares. Cada dato, con su apartado, su página impresa y su hoja. Con diagnóstico de 40 preguntas, casos de centro, evaluación en 50 formas, ficha imprimible y constancia.',
+        url: 'misiones/directiva-d13-cnb/d13-cnb.html' },
     ],
   },
   /* Va entre las leyes y las estrategias a propósito, y ese orden es el
