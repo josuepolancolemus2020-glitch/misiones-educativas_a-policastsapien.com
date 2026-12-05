@@ -15,7 +15,7 @@
 //    las etiquetas ?v=NN de las páginas (normativa de sellado del CLAUDE.md).
 //    CACHE_DATOS no se toca nunca: subirlo volvería a borrarle al alumno lo
 //    que tenía guardado, que es justo lo que este arreglo vino a evitar.
-const CACHE_NAME = 'meta-app-v604';
+const CACHE_NAME = 'meta-app-v605';
 const CACHE_APP = CACHE_NAME;
 const CACHE_DATOS = 'meta-datos-v1';
 
@@ -650,6 +650,12 @@ self.addEventListener('fetch', event => {
      guardarlo ni servirlo de otro lado; una copia vieja deja de funcionar
      sin avisar. Que lo atienda el navegador. */
   if (url.hostname === 'challenges.cloudflare.com') return;
+  /* La analítica de Cloudflare (cuenta visitas sin cookies ni datos
+     personales): su beacon.min.js y el aviso que manda a cloudflareinsights.com
+     van directo a la red. Si la rama de «otro dominio» de abajo lo guardara,
+     el teléfono se quedaría con un beacon viejo para siempre y, sin señal,
+     contaría visitas que nunca llegan. No se llama a respondWith. */
+  if (/(^|\.)cloudflareinsights\.com$/.test(url.hostname)) return;
   /* La base del maestro no se guarda ni se sirve de aquí. Desde el sello
      v548 esta rama de «otro dominio» respondía primero con lo guardado y
      luego metía el GET de rest/v1 en CACHE_DATOS. La cola releía esa fila

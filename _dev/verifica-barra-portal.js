@@ -21,7 +21,10 @@ const path = require('path');
 const vm = require('vm');
 
 const RAIZ = path.resolve(__dirname, '..');
-const HTML = fs.readFileSync(path.join(RAIZ, 'padres.html'), 'utf8');
+/* La etiqueta de la analítica va entre el guion de la página y </body>: se
+   quita antes de buscar el guion, que es lo que esta sonda prueba. */
+const { RE_ANALITICA } = require('./lib-analitica');
+const HTML = fs.readFileSync(path.join(RAIZ, 'padres.html'), 'utf8').replace(RE_ANALITICA, '');
 const NOTAS = fs.readFileSync(path.join(RAIZ, 'js/familia-notas.js'), 'utf8');
 const INLINE = (HTML.match(/<script>\n([\s\S]*?)\n<\/script>\s*<\/body>/) || [])[1];
 

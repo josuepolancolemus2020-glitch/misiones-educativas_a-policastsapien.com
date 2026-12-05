@@ -28,6 +28,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { ETIQUETA_ANALITICA } = require('./lib-analitica');
 const vm = require('vm');
 
 const RAIZ = path.resolve(__dirname, '..');
@@ -358,6 +359,7 @@ fs.writeFileSync(SALIDA, `<!DOCTYPE html>
 ${secs.join('\n\n')}
 
 </div>
+${ETIQUETA_ANALITICA}
 </body>
 </html>
 `);
