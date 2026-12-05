@@ -75,3 +75,10 @@ Nunca datos de alumnos, de familias ni del centro: este repositorio es público.
 **Esta carpeta no viaja a la aplicación de Android.** `npm run build:www`
 excluye `_dev`, así que ni los PDF ni el Markdown le pesan al maestro en el
 teléfono.
+
+## cnb-2003-completo.pdf
+
+Currículo Nacional Básico (versión completa) de la Secretaría de Educación de
+Honduras, 2003. 69 páginas. Título interno «PORTADA CNB». Es la versión
+completa, distinta de `cnb-sintetizado.pdf` (Versión Sintetizada de 2004,
+15 páginas). Los dos archivos se quedan.
