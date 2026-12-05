@@ -70,7 +70,8 @@ const CARPETAS = [
   '3ciclo-n6-palabras',
   /* Educación Media: misma Ruta de la Palabra, mismo motor de fichas. */
   'media-figuras-retoricas',
-  'media-tecnicas-grupales'
+  'media-tecnicas-grupales',
+  'media-publicidad-propaganda'
 ];
 const N = CARPETAS.length;
 
