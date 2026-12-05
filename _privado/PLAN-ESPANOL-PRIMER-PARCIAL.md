@@ -217,7 +217,7 @@ lenguaje libre de discriminación sociocultural, étnica y de género» (N1).
 | febrero | RA1 (contenido) | Nivel morfológico del habla | Las cinco de gramática y El Adjetivo Avanzado |
 | marzo | RA1 (contenido) | Estereotipos discriminatorios; lenguaje sin discriminación | N1 |
 | marzo | CE1.3 | Técnicas grupales; la entrevista; el debate, la mesa redonda y el panel | **Técnicas grupales y entrevista** (misión nueva del 3 de diciembre, ver 3.7; espera el visto bueno de Josué) |
-| marzo | CE1.3 | Publicidad y propaganda | sin misión (después) |
+| marzo | CE1.3 | Publicidad y propaganda | [Publicidad y propaganda](../misiones/media-publicidad-propaganda/publicidad-propaganda.html), desde el 5 de diciembre (3.8); espera el visto bueno de Josué |
 
 **11.º BTP** [CNB BTP pp. 94 a 105], 3 horas por semana: **las mismas
 misiones que el BCH** (decisión de Josué, 24 de noviembre), más vicios de
@@ -665,7 +665,7 @@ Nombre de carpeta provisional; se fija al escribirla.
 | 8.º | 20 | 20 (la línea de perífrasis, solo como sinónimos y antónimos) |
 | 9.º | 20 | 20 (igual) |
 | 10.º | propuesta | completa en lo propuesto: las figuras retóricas tienen misión desde el 2 de diciembre (3.6), que espera el visto bueno de Josué |
-| 11.º BCH y BTP | propuesta | las técnicas grupales y la entrevista tienen misión desde el 3 de diciembre (3.7), que espera el visto bueno de Josué; falta la publicidad y la propaganda |
+| 11.º BCH y BTP | propuesta | las técnicas grupales y la entrevista tienen misión desde el 3 de diciembre (3.7), y la publicidad y la propaganda, desde el 5 de diciembre (3.8); las dos esperan el visto bueno de Josué |
 
 ### 3.6 Figuras retóricas en la poesía (2 de diciembre)
 
@@ -749,6 +749,67 @@ oral (debates, entrevistas, foros, etc.)» [p. 16].
 - **Sondas**: `verifica-tecnicas-grupales.js` y su par de navegador, más las
   compartidas, que ya la cuentan. La de figuras retóricas dejó de exigir que
   aquella fuera la última etapa de la ruta.
+
+### 3.8 Publicidad y propaganda (5 de diciembre)
+
+La tercera misión de Español hecha para Educación Media, y la que cierra el
+CE1.3 de 11.º del BCH, «Elabora y realiza entrevistas, debates, propagandas
+publicitarias, con personas de su comunidad, compañeros y docentes» [CNB
+BCH, pág. 8 impresa, hoja 109 del PDF]. En el PDF del BCH la hoja es la
+página impresa más 101, y es la «Versión Preliminar 2025». Sus contenidos:
+«Los estereotipos discriminatorios de tipo étnico, género o religioso»
+[pág. 9, hoja 110]; «Causas más comunes de discriminación (étnica y
+Grupal)», «Publicidad y propaganda», «Procesos de la comunicación
+persuasiva», «Propaganda política y su influencia en la sociedad»,
+«Elementos que se conjugan al realizar una imagen (color, sonido, mensaje)»
+y el actitudinal «Análisis y comprensión de la información» [pág. 10, hoja
+111]; «El texto persuasivo» y «La prensa» [pág. 11, hoja 112]. Del BTP toma
+el CE3.2 y el CE3.3 [Administración, pág. 95, hoja 95; Sistematización, hoja
+97, sin número impreso] y sus contenidos [Administración, págs. 96 y 97;
+Sistematización, hojas 98 y 99]. Del DCNEB de III Ciclo, solo como apoyo y
+con palabras propias, las características del anuncio [7.º, pág. 98
+impresa, hoja 94; 8.º, pág. 134 impresa, hoja 130; 9.º, pág. 173 impresa,
+hoja 169].
+
+- **Dónde está**: `misiones/media-publicidad-propaganda/` (página, contenido,
+  laboratorio y bloque de ficha), `fichas/ficha-publicidad-propaganda.html`,
+  `img/qr-mision-publicidad-propaganda.png`. En el catálogo es la misión 151
+  y la etapa 18 de la Ruta de la Palabra, con nivel «Bachillerato», sin
+  número de grado. Las 18 páginas de la ruta dicen «de 18».
+- **Qué enseña**, en nueve bloques: publicidad y propaganda; las partes de
+  un anuncio y sus recursos; la comunicación persuasiva y el texto
+  persuasivo; la propaganda política; los estereotipos y la discriminación;
+  los medios; la lectura crítica en tres preguntas; la Inteligencia
+  Artificial en los anuncios; y cómo crear una campaña ética.
+- **Añadido por la plataforma** (no está en el programa, y la misión lo
+  dice en la tarjeta y en Recursos): las cuatro maneras de convencer (razón,
+  emoción, pertenencia y urgencia); las redes sociales y los
+  influenciadores; y la Inteligencia Artificial en los anuncios, cuyas
+  definiciones salen de `js/data/ia-conceptos.js`.
+- **Qué crea el alumno**: una campaña ética para una causa de su comunidad o
+  para un emprendimiento inventado, como afiche, cuña de 20 segundos o guion
+  de 30, en cuatro pasos (idea, boceto, prueba y mejora). En tres sitios: el
+  laboratorio (con un revisor que cuenta y no califica, y que no guarda
+  nada), dos tareas y la hoja 6 de la ficha, con renglones y un recuadro
+  para el boceto.
+- **Cada tarjeta dice de dónde sale**: el apartado del programa, la página
+  impresa y la hoja del PDF, sin grado ni modalidad. Y al calificar el
+  examen, la misión le dice al alumno en qué tarjeta se estudia cada
+  pregunta que falló.
+- **Los ejemplos**: todos los anuncios, lemas, marcas, partidos, personas y
+  casos son inventados y lo dicen («Ejemplo nuestro»). Los nombres
+  políticos inventados (Partido Colmena, Movimiento Aurora, Unión Colibrí,
+  planillas Semilla y Roble, candidata Nora, municipio de Valle Sereno)
+  están listados en la tarjeta del docente. No hay cifras ni casos reales.
+- **Pendiente de fuente**: un manual o un libro de texto oficial de Español
+  de Media; la definición de publicidad y de propaganda y la raya entre las
+  dos (el DLE no se consultó); el nombre de las estrategias persuasivas; una
+  programación mensual de Media; si la versión definitiva del programa
+  cambia la preliminar; las leyes de publicidad y de protección al
+  consumidor de Honduras (no están en `_dev/leyes/`); y casos reales de
+  falsificaciones hechas con Inteligencia Artificial.
+- **Sondas**: `verifica-publicidad-propaganda.js` y su par de navegador, más
+  las compartidas, que ya la cuentan.
 
 ---
 

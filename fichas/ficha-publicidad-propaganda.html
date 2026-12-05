@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ficha Didáctica · Misión Publicidad y propaganda</title>
+<meta name="robots" content="noindex">
+<!-- ⚠️ ESTA FICHA NO SE EDITA A MANO. La arma `node _dev/arma-ficha.js media-publicidad-propaganda` desde
+     misiones/media-publicidad-propaganda/js/ficha.js y el CSS único de _dev/fichas-motor/ficha.css.
+     Una corrección hecha aquí se pierde en el siguiente armado. -->
+<style>
+  :root {
+    --materia: #b45309; --materia-osc: #78350f; --materia-claro: #fefce8;
+    --tinta: #1a2733; --gris: #5b6773; --linea: #ecdcc0;
+    --fondo: #f7f3ea; --par: #fdf9f0; --papel: #fffdf7; --pauta: #faf6ec; --sombra: rgba(180,83,9,.4);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 11pt; color: var(--tinta); background: var(--fondo); line-height: 1.42; }
+  .doc { max-width: 8.5in; margin: 0 auto; }
+
+  /* ─── PÁGINAS: bloques fijos con número, nada se corta ─── */
+  .pagina { background: #fff; padding: 0 0 34px; margin: 0 auto 14px; position: relative; min-height: 253mm; }
+  .pagina .contenido { padding: 26px 40px 0; }
+  .pag-pie {
+    position: absolute; bottom: 10px; left: 40px; right: 40px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 8.5pt; color: var(--gris); border-top: 1px solid var(--linea); padding-top: 5px;
+  }
+  .pag-pie b { color: var(--materia-osc); }
+
+  /* Línea de identificación a TODO lo ancho */
+  .idline { display: flex; align-items: flex-end; gap: 8px; font-size: 11pt; font-weight: 700; margin-bottom: 9px; }
+  .idline .raya { flex: 1; border-bottom: 1.3px solid var(--tinta); min-height: 1.15em; }
+  .idline .raya.corta { flex: 0 0 70px; }
+
+  /* Encabezado con QR */
+  .fh { display: flex; gap: 14px; border-left: 6px solid var(--materia); background: var(--materia-claro); border-radius: 8px; padding: 9px 14px; margin-bottom: 9px; align-items: center; }
+  .fh-txt { flex: 1; }
+  .fh .f-badge { font-size: 14pt; font-weight: 900; color: var(--materia-osc); }
+  .fh .f-meta { font-size: 9.5pt; margin-top: 3px; }
+  .fh .f-meta b { color: var(--materia-osc); }
+  .fh-qr { flex: 0 0 86px; text-align: center; }
+  .fh-qr img { width: 82px; height: 82px; background: #fff; border-radius: 8px; padding: 3px; border: 1px solid var(--linea); }
+  .fh-qr span { display: block; font-size: 6.8pt; color: var(--gris); line-height: 1.25; margin-top: 2px; }
+
+  h2 { font-size: 12pt; color: #fff; background: var(--materia); padding: 6px 12px; border-radius: 7px; margin: 8px 0 6px; }
+  h3 { font-size: 11pt; color: var(--materia-osc); margin: 9px 0 5px; }
+  p { font-size: 11pt; margin-bottom: 5px; text-align: justify; }
+  ul, ol { margin: 4px 0 6px 26px; font-size: 11pt; }
+  li { margin-bottom: 2px; }
+
+  /* Objetivos ENUMERADOS visibles */
+  ol.objetivos { list-style: decimal outside; margin-left: 26px; }
+  ol.objetivos li { margin-bottom: 3px; padding-left: 2px; }
+
+  .caja { border-radius: 8px; padding: 7px 12px; margin: 6px 0; font-size: 10.5pt; break-inside: avoid; }
+  .idea { background: #fff8e6; border: 1px solid #f0dca6; }
+  .idea b { color: #b07d00; }
+  .regla { background: var(--materia-claro); border: 1px solid var(--linea); }
+  .regla b { color: var(--materia-osc); }
+  .hn { background: #eef7ee; border: 1px solid #cfe6cf; }
+  .hn b { color: #1c7c43; }
+  .truco { background: #f3e8ff; border: 1px solid #ddc9f5; }
+  .truco b { color: #7c3aed; }
+
+  table { width: 100%; border-collapse: collapse; margin: 5px 0; font-size: 10pt; break-inside: avoid; }
+  th { background: var(--materia); color: #fff; text-align: left; padding: 3px 8px; font-size: 9.5pt; }
+  td { border: 1px solid var(--linea); padding: 2px 8px; vertical-align: top; }
+  tr:nth-child(even) td { background: var(--par); }
+  td.k { font-weight: 700; color: var(--materia-osc); white-space: nowrap; }
+
+  /* Ilustraciones (widgets de la misión) */
+  .ilus { border: 1.5px dashed var(--linea); border-radius: 9px; padding: 8px; margin: 7px 0; text-align: center; background: var(--papel); break-inside: avoid; }
+  .ilus-t { font-size: 9.5pt; font-weight: 700; color: var(--materia-osc); margin-bottom: 8px; }
+
+
+  /* Los 3 momentos de la estructura narrativa (chunking pedagógico) */
+  .pasos { display: flex; gap: 7px; margin: 9px 0; break-inside: avoid; }
+  .pasos > div { flex: 1; border: 1.5px solid var(--linea); border-radius: 9px; padding: 8px 9px; font-size: 9pt; background: var(--papel); text-align: center; }
+  .pasos .pn { display: inline-block; width: 22px; height: 22px; border-radius: 50%; background: var(--materia); color: #fff; font-weight: 900; line-height: 22px; font-size: 10.5pt; margin-bottom: 4px; }
+  .pasos b { display: block; color: var(--materia-osc); font-size: 9.5pt; margin-bottom: 2px; }
+
+  .tri { display: flex; gap: 7px; margin: 6px 0; break-inside: avoid; }
+  .tri > div { flex: 1; border-radius: 8px; padding: 7px 10px; font-size: 9.5pt; }
+  .tri b { display: block; font-size: 10pt; margin-bottom: 2px; }
+
+  /* Actividades */
+  .acts h3 { border-bottom: 2px solid var(--materia-claro); padding-bottom: 3px; }
+  .acts .val { font-size: 8.5pt; font-weight: 400; color: var(--gris); }
+  .acts ol { margin-left: 24px; }
+  .acts ol li { margin-bottom: 5px; padding-left: 3px; }
+  /* Números de ítem DIFERENCIADOS (paratexto): en negrita y del color de la materia */
+  .acts ol li::marker { font-weight: 800; color: var(--materia); }
+  .linea-resp { display: inline-block; min-width: 95px; border-bottom: 1px solid #9aa7b5; }
+
+  /* ─── Selección múltiple con jerarquía clara ───
+     número en cuadrito de color · pregunta en negrita · letras SIN círculo
+     impreso (el niño debe poder ENCERRARLAS y que su trazo se vea) */
+  .preg { padding: 4px 0; border-bottom: 1px dashed var(--linea); break-inside: avoid; }
+  .preg:last-child { border-bottom: none; }
+  .preg-q { font-weight: 700; color: var(--tinta); margin-bottom: 3px; display: flex; gap: 8px; align-items: baseline; }
+  .preg-n {
+    display: inline-block; flex: 0 0 22px; width: 22px; height: 22px;
+    background: var(--materia); color: #fff; border-radius: 6px;
+    text-align: center; line-height: 22px; font-size: 10.5pt; font-weight: 900;
+  }
+  .preg-ops { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 16px; padding-left: 30px; }
+  .preg-ops .op { font-size: 10pt; font-weight: 400; color: var(--tinta); display: flex; align-items: baseline; gap: 7px; }
+  .preg-ops .op i {
+    font-style: normal; flex: 0 0 auto;
+    font-size: 10.5pt; font-weight: 800; color: var(--materia-osc);
+  }
+  .preg-ops .op i::after { content: ')'; }
+  .preg-ops .op.full { grid-column: 1 / -1; }
+
+  .felic { background: linear-gradient(180deg, var(--materia-claro), #fff); border: 1px solid var(--linea); border-radius: 9px; padding: 9px 14px; margin: 8px 0; break-inside: avoid; font-size: 10.5pt; }
+  .felic b { color: var(--materia-osc); }
+
+  /* Rúbrica compacta */
+  table.rubrica td { padding: 3px 7px; font-size: 9.5pt; }
+  table.rubrica td.lg { white-space: nowrap; }
+
+  .pauta { background: var(--pauta); border: 1px solid var(--linea); border-radius: 9px; padding: 10px 15px; margin-top: 8px; font-size: 10.5pt; break-inside: avoid; }
+  .pauta .pt { font-weight: 800; color: var(--materia-osc); }
+  .pauta > div { margin-bottom: 4px; }
+  .nota-doc { font-size: 10pt; color: var(--gris); border-top: 1.5px solid var(--linea); margin-top: 11px; padding-top: 7px; text-align: justify; }
+
+  .imprimir-btn { position: fixed; right: 18px; bottom: 18px; z-index: 5; border: none; cursor: pointer; padding: 13px 20px; border-radius: 999px; font-size: 0.95rem; font-weight: 800; color: #fff; background: var(--materia); box-shadow: 0 6px 16px var(--sombra); font-family: Arial, sans-serif; }
+  .imprimir-btn:active { transform: scale(.97); }
+
+  @page { size: letter; margin: 11mm 11mm; }
+  @media print {
+    body { background: #fff; }
+    .doc { max-width: none; }
+    .pagina { margin: 0; page-break-after: always; min-height: 253mm; padding-bottom: 22px; }
+    .pagina:last-child { page-break-after: auto; }
+    .pagina .contenido { padding: 0 2px; }
+    .pag-pie { left: 2px; right: 2px; bottom: 0; }
+    .imprimir-btn { display: none; }
+    h2, th, .fh, .caja, .tri > div, .ilus, .felic, .pauta, .pasos > div, .pasos .pn
+      { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
+  /* ─── Lo propio de esta ficha ─── */
+  /* Dos textos, uno al lado del otro */
+  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; text-align: left; }
+  .dos > div { border-radius: 8px; padding: 6px 10px; font-size: 10pt; border: 1.5px solid var(--linea); background: #fff; }
+  .dos b { display: block; font-size: 10pt; margin-bottom: 2px; color: var(--materia-osc); }
+  /* Un anuncio de ejemplo: cada pieza en su renglón, con su nombre en
+     negrita, y al pie la marca de que el ejemplo es nuestro */
+  .dialogo { border-left: 4px solid var(--materia); background: var(--papel); border-radius: 0 8px 8px 0; padding: 5px 12px; margin: 5px 0; font-size: 10pt; break-inside: avoid; }
+  .dialogo i { display: block; font-style: normal; }
+  .dialogo i b { color: var(--materia-osc); }
+  .dialogo small { display: block; font-size: 9pt; font-weight: 700; color: var(--gris); margin-top: 2px; }
+  /* Los renglones donde el alumno escribe: altos, para letra de mano */
+  .renglones { margin: 4px 0; }
+  .renglones div { display: flex; align-items: flex-end; gap: 6px; height: 9mm; font-size: 9.5pt; font-weight: 700; color: var(--gris); }
+  .renglones div::after { content: ''; flex: 1; border-bottom: 1.5px solid var(--gris); }
+  /* El recuadro para dibujar el boceto del afiche */
+  .boceto { height: 58mm; border: 1.5px dashed var(--gris); border-radius: 9px; margin: 4px 0; padding: 4px 10px; font-size: 9.5pt; font-weight: 700; color: var(--gris); break-inside: avoid; }
+  @media print { .dos > div, .dialogo { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+</style>
+</head>
+<body>
+<button class="imprimir-btn" onclick="window.print()">🖨️ Imprimir la ficha</button>
+
+<div class="doc">
+
+<!-- ═══════════ PÁGINA 1 ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <div class="idline"><span>Nombre:</span><span class="raya"></span><span>N.º-Lista:</span><span class="raya corta"></span></div>
+
+    <div class="fh">
+      <div class="fh-txt">
+        <div class="f-badge">📄 Ficha Didáctica: Misión Publicidad y propaganda</div>
+        <div class="f-meta"><b>Asignatura:</b> Español</div>
+        <div class="f-meta"><b>Tema:</b> En qué se distinguen la publicidad y la propaganda, las partes de un anuncio, cómo convence un mensaje, la propaganda política, los estereotipos, los medios y la lectura crítica. Con el plan de tu campaña ética</div>
+      </div>
+      <div class="fh-qr">
+        <img src="../img/qr-mision-publicidad-propaganda.png" alt="QR de la misión">
+        <span>📷 Juega la misión en tu teléfono</span>
+      </div>
+    </div>
+
+    <h2>🎯 Objetivos de Aprendizaje</h2>
+
+    <ol class="objetivos">
+      <li>Distinguir la <strong>publicidad</strong> de la <strong>propaganda</strong> por lo que cada una quiere de ti.</li>
+      <li>Reconocer las <strong>partes de un anuncio</strong> (eslogan, imagen, color, sonido, mensaje y firma) y cómo <strong>persuade</strong> un mensaje.</li>
+      <li>Leer la <strong>propaganda política</strong> con las mismas preguntas para todos.</li>
+      <li>Detectar un <strong>estereotipo</strong> en un anuncio y reescribirlo con <strong>lenguaje respetuoso</strong>.</li>
+      <li>Hacer una <strong>lectura crítica</strong>: ¿quién lo paga?, ¿qué quiere de mí?, ¿qué no dice?, ¿quién lo hizo y cómo lo compruebo?</li>
+      <li>Crear una <strong>campaña ética</strong> con materiales sencillos: un afiche, una cuña o un guion.</li>
+    </ol>
+
+    <h2>📣 1. Publicidad y propaganda</h2>
+
+    <p>Cada día te llegan mensajes que alguien hizo para que <strong>compres</strong> algo, <strong>apoyes</strong> algo o <strong>hagas</strong> algo. Un <strong>anuncio</strong> es un mensaje breve que da a conocer un producto, un servicio o una idea. La publicidad y la propaganda quieren convencerte y pueden usar las mismas herramientas (una frase pegajosa, un dibujo, una melodía). Se distinguen por <strong>lo que quieren de ti</strong>.</p>
+
+    <table>
+      <tr><th></th><th>¿Qué quiere de ti?</th><th>Ejemplo nuestro</th></tr>
+      <tr><td class="k">🛒 Publicidad</td><td>Que COMPRES un producto o PAGUES un servicio. La paga quien vende: una fábrica o la pulpería de la esquina.</td><td>«Jugo Tamarindín, el sabor de tu recreo. Pídelo en la pulpería.»</td></tr>
+      <tr><td class="k">📢 Propaganda</td><td>Que APOYES una idea, una causa o a un grupo. No vende nada: pide tu voto, tu firma, tu ayuda o tu manera de pensar.</td><td>«Cada gota cuenta. Cierra la llave mientras te enjabonas.»</td></tr>
+    </table>
+
+    <div class="caja truco">🧠 <b>La pregunta que las separa:</b> ¿qué quiere este mensaje de mí? Si quiere que pagues, es publicidad. Si quiere que apoyes, es propaganda. Y si solo da un dato («Mañana no hay agua de ocho a doce»), no es ninguna de las dos: informa.</div>
+
+    <div class="caja idea">💡 <b>Ojo:</b> no todos los libros trazan esta raya en el mismo lugar. Algunos llaman «publicidad institucional» o «campaña social» al mensaje de una institución que no vende nada. Si tu docente usa esos nombres, valen. La publicidad que anuncia productos para venderlos se llama <strong>comercial</strong>.</div>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Publicidad y propaganda</span><span>Página 1</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 2 ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <h2 style="margin-top:0;">🧩 2. Las partes de un anuncio</h2>
+
+    <table>
+      <tr><th></th><th>Qué es</th></tr>
+      <tr><td class="k">✨ Eslogan</td><td>La frase corta y pegajosa que resume lo que se quiere decir. Entre más corta, mejor se recuerda.</td></tr>
+      <tr><td class="k">🖼️ Imagen</td><td>La fotografía o el dibujo. Es lo primero que se mira.</td></tr>
+      <tr><td class="k">🎨 Color</td><td>El del fondo y el de las letras. Llama la atención y da un ánimo.</td></tr>
+      <tr><td class="k">🔊 Sonido</td><td>Lo que se oye: melodías, voces, ruidos. En la radio es casi todo.</td></tr>
+      <tr><td class="k">💬 Mensaje</td><td>Lo que el anuncio dice y lo que PIDE HACER: «pídelo», «únete», «cierra la llave».</td></tr>
+      <tr><td class="k">✍️ Firma</td><td>El nombre de quien responde por el anuncio. Suele ir al pie, a veces con un logotipo: el dibujo o las letras que identifican a una marca.</td></tr>
+    </table>
+
+    <div class="dialogo"><i><b>Imagen:</b> un bote volteado y un zancudo tachado.</i><i><b>Color:</b> fondo amarillo y letras negras, gruesas.</i><i><b>Eslogan:</b> «Barrio sin criaderos»</i><i><b>Lo que pide hacer:</b> «Voltea hoy los botes con agua.»</i><i><b>Firma:</b> Comité de salud de la colonia Las Brisas</i><small>Ejemplo nuestro. Es un afiche: por eso no tiene sonido.</small></div>
+
+    <div class="caja truco">🧠 <b>Un buen anuncio</b> es breve y tiene originalidad: no se parece a ningún otro. Con letras gruesas y pocas palabras se lee desde lejos.</div>
+
+    <h2>🎯 3. La comunicación persuasiva</h2>
+
+    <p><strong>Persuadir</strong> es convencer a alguien de pensar o de hacer algo. Lo que un mensaje busca lograr (informar, convencer, entretener) es su <strong>intención comunicativa</strong>. Un <strong>texto persuasivo</strong> es un escrito hecho para convencer a quien lo lee. En la comunicación persuasiva siempre hay:</p>
+
+    <table>
+      <tr><th></th><th>Qué es</th><th>Ejemplo nuestro</th></tr>
+      <tr><td class="k">🗣️ Emisor</td><td>Quien manda el mensaje y quiere convencer.</td><td>El taller El Tornillo Fiel.</td></tr>
+      <tr><td class="k">💬 Mensaje</td><td>Lo que dice, armado con sus recursos.</td><td>«Revisamos tu moto en una hora.»</td></tr>
+      <tr><td class="k">📻 Medio</td><td>Por dónde llega.</td><td>La radio de la mañana.</td></tr>
+      <tr><td class="k">👥 Destinatario</td><td>La persona a quien va dirigido. También se le dice «el público».</td><td>Quienes van al trabajo en moto.</td></tr>
+    </table>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Publicidad y propaganda</span><span>Página 2</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 3 ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <h2 style="margin-top:0;">🧲 4. Cuatro maneras de convencer</h2>
+
+    <p>Para persuadir, un mensaje <strong>apela</strong> a algo de ti, es decir, le habla a una parte de ti. Los ejemplos son nuestros.</p>
+
+    <table>
+      <tr><th>Apela…</th><th>Cómo lo hace</th><th>Suena así</th></tr>
+      <tr><td class="k">🧠 A la razón</td><td>Da un dato o una ventaja que se puede comprobar.</td><td>«Gasta la mitad de luz.»</td></tr>
+      <tr><td class="k">❤️ A la emoción</td><td>Despierta un sentimiento.</td><td>«El sabor de la casa de la abuela.»</td></tr>
+      <tr><td class="k">🤝 A la pertenencia</td><td>Te invita a ser parte de un grupo.</td><td>«Todo el barrio ya vino. Solo faltas tú.»</td></tr>
+      <tr><td class="k">⏰ A la urgencia</td><td>Te mete prisa.</td><td>«Solo este fin de semana.»</td></tr>
+    </table>
+
+    <div class="caja regla">⚡ <b>Emocionar no es engañar.</b> El problema empieza cuando la emoción o la prisa se usan para que no pienses. Si un mensaje te apura, esa es la señal para detenerte.</div>
+
+    <h2>🗳️ 5. La propaganda política</h2>
+
+    <p>La <strong>propaganda política</strong> busca votos o apoyo para un partido, un movimiento o un candidato. La que pide el voto antes de una elección se llama <strong>electoral</strong>. Influye en la sociedad: puede dar a conocer lo que propone cada quien y animar a participar, y puede hacer daño cuando insulta, mete miedo o divide.</p>
+
+    <div class="dialogo"><i><b>Una manta:</b> «Con el Partido Colmena, Valle Sereno avanza.»</i><i><b>Otra manta, enfrente:</b> «Movimiento Aurora: ahora le toca a la gente.»</i><small>Ejemplo nuestro: los dos grupos y el municipio son inventados. Las dos frases suenan bien y ninguna dice qué va a hacer ni cómo.</small></div>
+
+    <table>
+      <tr><th>La pregunta</th><th>Por qué</th></tr>
+      <tr><td class="k">❓ ¿Qué propone?</td><td>Busca la propuesta detrás del lema y de la foto.</td></tr>
+      <tr><td class="k">🛠️ ¿Cómo lo va a lograr?</td><td>Una promesa sin plan ni presupuesto es solo una frase.</td></tr>
+      <tr><td class="k">🔁 ¿Lo repite o lo demuestra?</td><td>Que algo se repita muchas veces no lo vuelve verdad.</td></tr>
+      <tr><td class="k">⚖️ ¿Qué dice el otro lado?</td><td>Oye a todos con las mismas preguntas antes de decidir.</td></tr>
+    </table>
+
+    <div class="caja idea">💡 Esta ficha no está a favor ni en contra de ningún partido: enseña a preguntar, y las preguntas son las mismas para todos.</div>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Publicidad y propaganda</span><span>Página 3</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 4 ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <h2 style="margin-top:0;">🚫 6. Estereotipos y lenguaje respetuoso</h2>
+
+    <p>Un <strong>estereotipo</strong> es una idea fija y simplificada sobre todo un grupo de personas. La <strong>discriminación</strong> es el trato de desprecio hacia alguien por el grupo al que pertenece. Un anuncio que repite un estereotipo ayuda a que ese trato parezca normal.</p>
+
+    <table>
+      <tr><th>Tipo</th><th>Qué hace</th></tr>
+      <tr><td class="k">👫 De género</td><td>Reparte papeles fijos a mujeres y a hombres. Tratar como inferior a alguien por ser mujer o por ser hombre es SEXISMO.</td></tr>
+      <tr><td class="k">🌎 Étnico</td><td>Rebaja a un pueblo por su origen, su lengua o su aspecto. Despreciar a alguien por su origen o por el color de su piel es RACISMO.</td></tr>
+      <tr><td class="k">🕊️ Religioso</td><td>Ridiculiza a las personas por su fe, o las presenta como raras o peligrosas.</td></tr>
+    </table>
+
+    <div class="dos">
+        <div><b>✗ Con estereotipo</b>«Aceite Doña Olla: para que ella cocine rico.»</div>
+        <div><b>✓ Con respeto</b>«Aceite Doña Olla: para cocinar rico en casa.»</div>
+      </div>
+
+    <div class="caja truco">🧠 <b>Para revisar un anuncio:</b> ¿alguien queda fuera o rebajado? Si la respuesta es sí, se reescribe. «Era broma» no lo arregla. Ayudan la <strong>tolerancia</strong> (respetar las ideas de otros aunque no se compartan) y la <strong>empatía</strong> (ponerse en el lugar de la otra persona).</div>
+
+    <h2>📻 7. Los medios</h2>
+
+    <table>
+      <tr><th>Medio</th><th>Lo suyo</th></tr>
+      <tr><td class="k">📰 Prensa escrita</td><td>Periódicos y revistas que se imprimen. Se lee, y se puede volver a leer con calma.</td></tr>
+      <tr><td class="k">📻 Radio</td><td>Solo se oye: no se ve nada. El anuncio pasa y se va. El anuncio breve de radio se llama CUÑA.</td></tr>
+      <tr><td class="k">📺 Televisión</td><td>Se ve y se oye a la vez, en una pantalla, en casa.</td></tr>
+      <tr><td class="k">🌐 Internet</td><td>Se ve, se oye, y la gente puede contestar, comentar y compartir al instante.</td></tr>
+      <tr><td class="k">🛣️ La calle</td><td>Afiches, mantas, rótulos y VALLAS: anuncios muy grandes que se ven desde la carretera.</td></tr>
+    </table>
+
+    <div class="caja idea">📱 <b>En las redes sociales</b>, un <strong>influenciador</strong> es una persona con muchos seguidores a la que una empresa le paga para que recomiende un producto. Si lo recomienda porque le pagaron, es publicidad, aunque parezca el consejo de un amigo. Pregúntate: «¿le pagan por recomendarlo?».</div>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Publicidad y propaganda</span><span>Página 4</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 5 ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <h2 style="margin-top:0;">🔎 8. Lectura crítica: tres preguntas</h2>
+
+    <p>Leer con ojo crítico no es desconfiar de todo: es <strong>preguntarle</strong> al mensaje.</p>
+
+    <table>
+      <tr><th>La pregunta</th><th>Qué buscas</th><th>Con «Academia Rayo: aprende inglés en un mes. ¡Inscríbete ya!» (ejemplo nuestro)</th></tr>
+      <tr><td class="k">1. ¿Quién lo paga?</td><td>Quién firma y qué gana.</td><td>La academia.</td></tr>
+      <tr><td class="k">2. ¿Qué quiere de mí?</td><td>Mi dinero, mi voto, mi firma, mi tiempo, mis datos.</td><td>Que me inscriba y pague.</td></tr>
+      <tr><td class="k">3. ¿Qué no dice?</td><td>El precio completo, las condiciones, lo que puede salir mal.</td><td>Cuánto cuesta, cuántas horas son y qué se alcanza a aprender en un mes.</td></tr>
+    </table>
+
+    <h2>🤖 9. Inteligencia Artificial y anuncios</h2>
+
+    <p>Hoy una máquina puede fabricar la foto, la voz o el video de una persona que nunca dijo ni hizo eso, y no siempre trae un aviso que lo diga. <strong>Falsificación profunda:</strong> Foto, audio o video hechos con Inteligencia Artificial para que parezcan de una persona real. En inglés, deepfake. Sirven para estafar, humillar y desinformar.</p>
+
+    <div class="caja regla">⚡ <b>La cuarta pregunta: ¿quién lo hizo y cómo lo compruebo?</b> 1) ¿De dónde viene: de la cuenta oficial de esa persona o reenviado sin dueño? 2) ¿Quién más lo dice? Busca el dato en otra fuente que responda. 3) ¿Qué me pide? Si pide dinero, datos o que lo reenvíes ya, detente y pregunta a una persona de confianza.</div>
+
+    <div class="caja idea">📰 <b>Otro disfraz: la publicidad con forma de noticia.</b> Tiene titular y parece informar, pero nombra un producto una y otra vez y termina con «pídalo ya». No se trata de tener miedo: se trata de comprobar antes de creer y antes de compartir.</div>
+
+    <h2>🎨 10. Crear una campaña ética</h2>
+
+    <table>
+      <tr><th>Paso</th><th>Qué se hace</th></tr>
+      <tr><td class="k">1. Idea</td><td>Qué quieres lograr, a quién le hablas y con qué eslogan.</td></tr>
+      <tr><td class="k">2. Boceto</td><td>El dibujo rápido o el primer borrador, para ensayar la idea antes del trabajo final.</td></tr>
+      <tr><td class="k">3. Prueba</td><td>Muéstraselo a unos compañeros y oye qué entendieron.</td></tr>
+      <tr><td class="k">4. Mejora</td><td>Corrige lo que no quedó claro y haz la versión final.</td></tr>
+    </table>
+
+    <div class="caja truco">🤝 <b>Ética</b> quiere decir convencer sin trampa: decir la verdad, no prometer lo que no se puede cumplir, no burlarse de nadie, no copiar y decir quién firma. <b>Formatos:</b> un <strong>afiche</strong> (hoja grande, con imagen y pocas palabras, que se pega a la vista), una <strong>cuña</strong> de 20 segundos o un <strong>guion</strong> de 30 (la hoja que dice, renglón por renglón, qué se ve y qué se oye).</div>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Publicidad y propaganda</span><span>Página 5</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 6 ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <h2 style="margin-top:0;">✒️ 11. Taller: el plan de tu campaña</h2>
+
+    <p>Escoge una <strong>causa de tu comunidad</strong> o inventa un <strong>emprendimiento</strong>. No escribas nombres de personas: la firma es un nombre inventado para tu equipo.</p>
+
+    <div class="renglones"><div>Causa o emprendimiento inventado:</div><div>A quién le hablo:</div><div>Qué quiero que haga:</div><div>Mi eslogan (ocho palabras o menos):</div><div>Quién firma (nombre inventado):</div></div>
+
+    <h2>🎬 12. Taller: tu cuña de 20 segundos o tu guion de 30</h2>
+
+    <p>Escribe lo que se oye y, si es guion, también lo que se ve. Después léelo en voz alta con un reloj.</p>
+
+    <div class="renglones"><div>1.</div><div>2.</div><div>3.</div><div>4.</div><div>5.</div><div>6.</div></div>
+
+    <h2>🖼️ 13. Taller: el boceto de tu afiche</h2>
+
+    <div class="boceto">Dibuja aquí, a lápiz: la imagen, el eslogan, lo que pides hacer y la firma.</div>
+
+    <div class="caja idea">✅ <b>Antes de entregarlo, revisa:</b> ☐ todo lo que digo es cierto · ☐ nadie queda fuera ni rebajado · ☐ el eslogan es mío · ☐ dice quién firma · ☐ lo probé con tres compañeros y lo mejoré. Te basta con papel, lápices de color y cartulina reciclada; si hay un celular, sirve para grabar.</div>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Publicidad y propaganda</span><span>Página 6</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 7 ═══════════ -->
+<section class="pagina">
+  <div class="contenido acts">
+
+    <h2>✍️ 14. ¡Ponte a Prueba! Actividades</h2>
+
+    <h3>I. Completa los espacios <span class="val">(Valor: 10 puntos c/u)</span></h3>
+
+    <ol>
+      <li>Doña Lupe pinta en su portón «Se venden tortillas». Lo que ella quiere lograr con ese rótulo es su <span class="linea-resp"></span> comunicativa.</li>
+      <li>El comité pintó su manta con fondo amarillo y letras negras para que se viera de lejos. Escogió con cuidado el <span class="linea-resp"></span>.</li>
+      <li>En el anuncio de la feria que pasa por la emisora se oye un cohete y luego una banda. Son el <span class="linea-resp"></span> del anuncio.</li>
+      <li>Para su campaña, el grado usó la emisora local, el mural y un grupo de mensajes. Usó tres <span class="linea-resp"></span> distintos.</li>
+      <li>Una manta pide el voto para una candidata inventada. No vende nada: su mensaje es <span class="linea-resp"></span>.</li>
+      <li>Antes de creer en un anuncio, Dania busca quién lo firma y qué se calla. Dania hace una lectura <span class="linea-resp"></span>.</li>
+      <li>«Herramientas Roble: solo para hombres fuertes.» Ese anuncio inventado rebaja por motivo de <span class="linea-resp"></span>.</li>
+      <li>Un anuncio inventado disfraza a un actor para reírse de la ropa de un pueblo indígena. Esa burla es de tipo <span class="linea-resp"></span>.</li>
+      <li>Antes de pintar la cartulina, Josselyn traza a lápiz, en una hoja, dónde irá cada cosa. Ese primer trazo es su <span class="linea-resp"></span>.</li>
+      <li>En el cartel de la campaña hay un dibujo de un río con peces. Ese dibujo es la <span class="linea-resp"></span> del cartel.</li>
+    </ol>
+
+    <h3>II. Verdadero o Falso <span class="val">(Valor: 10 puntos c/u)</span></h3>
+
+    <ol>
+      <li>____ Una campaña para cuidar el bosque no puede llevar música ni dibujos: eso es solo para los anuncios que venden.</li>
+      <li>____ Un mensaje puede querer convencerte sin venderte nada: por ejemplo, de que cuides el agua.</li>
+      <li>____ Una frase de cuatro o cinco palabras se recuerda mejor que un párrafo entero.</li>
+      <li>____ Da lo mismo quién firma un anuncio: lo único que importa es que sea bonito.</li>
+      <li>____ Los mensajes de los partidos no cambian nada en lo que piensa o hace la gente.</li>
+      <li>____ Un chiste en un anuncio también puede ofender a un grupo de personas.</li>
+      <li>____ Un anuncio para la emisora puede apoyarse en una buena fotografía.</li>
+      <li>____ Si alguien famoso en las redes recomienda un producto, seguro lo hace solo porque le gusta.</li>
+      <li>____ Hoy se puede fabricar un video en el que una persona parece decir algo que nunca dijo.</li>
+      <li>____ Una campaña honrada anuncia solo lo que el producto de verdad puede hacer.</li>
+    </ol>
+
+    <h3>III. Selección múltiple <span class="val">(Valor: 10 puntos c/u)</span>. Rellena el círculo de la letra de la respuesta correcta.</h3>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">1</span>Un rótulo dice: «Lavandería Burbuja: tu ropa limpia en una tarde». ¿Qué busca ese rótulo?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> que firmes por una causa</span>
+        <span class="op"><i>b</i> que votes por alguien</span>
+        <span class="op"><i>c</i> que pagues por un servicio</span>
+        <span class="op"><i>d</i> solo avisar un horario</span>
+      </div>
+    </div>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Publicidad y propaganda</span><span>Página 7</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 8 ═══════════ -->
+<section class="pagina">
+  <div class="contenido acts">
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">2</span>Un volante dice: «Vota por la planilla Roble para el patronato. ¡Calles con luz!». ¿Qué clase de mensaje es?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> publicidad</span>
+        <span class="op"><i>b</i> carta</span>
+        <span class="op"><i>c</i> noticia</span>
+        <span class="op"><i>d</i> propaganda</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">3</span>«Colegio sin ruido: baja la voz en los pasillos.» ¿Qué parte del mensaje te pide hacer algo?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> «Colegio sin ruido»</span>
+        <span class="op"><i>b</i> «baja la voz en los pasillos»</span>
+        <span class="op"><i>c</i> los dos puntos</span>
+        <span class="op"><i>d</i> ninguna de las dos</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">4</span>Una tienda de útiles pasa su anuncio por la emisora justo antes de que empiecen las clases. ¿A quiénes quiere llegarles?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> los locutores</span>
+        <span class="op"><i>b</i> las familias que van a comprar útiles</span>
+        <span class="op"><i>c</i> los dueños de la emisora</span>
+        <span class="op"><i>d</i> otras tiendas</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">5</span>Un candidato inventado promete «empleo para todos los jóvenes». ¿Cuál es la mejor pregunta para él?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> «¿Con qué plan y en cuánto tiempo?»</span>
+        <span class="op"><i>b</i> «¿De qué tamaño es su manta?»</span>
+        <span class="op"><i>c</i> «¿Cuántas canciones tiene su campaña?»</span>
+        <span class="op"><i>d</i> «¿Quién le tomó la foto?»</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">6</span>Un anuncio dice: «Carritos Turbo: el regalo que todo niño varón quiere». ¿Cuál versión no deja fuera a nadie?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> «Carritos Turbo: para niños valientes»</span>
+        <span class="op"><i>b</i> «Carritos Turbo: los niños primero»</span>
+        <span class="op"><i>c</i> «Carritos Turbo: cosa de hombres»</span>
+        <span class="op"><i>d</i> «Carritos Turbo: el regalo para quien ama la velocidad»</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">7</span>El grado quiere que la gente pueda responder a su campaña y pasarla a otros en el momento. ¿Dónde le conviene publicarla?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> en un rótulo de madera</span>
+        <span class="op"><i>b</i> en una hoja pegada en el mural</span>
+        <span class="op"><i>c</i> en una red social</span>
+        <span class="op"><i>d</i> en el periódico impreso</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">8</span>«Gimnasio Titán: inscríbete gratis.» El anuncio calla que después hay que pagar cada mes. ¿Con qué pregunta se descubre?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> «¿qué no dice?»</span>
+        <span class="op"><i>b</i> «¿qué letra usa?»</span>
+        <span class="op"><i>c</i> «¿quién sale en la foto?»</span>
+        <span class="op"><i>d</i> «¿qué música tiene?»</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">9</span>Tu equipo terminó el primer borrador de su anuncio. ¿Cómo saben si la gente lo entiende?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> lo imprimen en grande</span>
+        <span class="op"><i>b</i> lo guardan hasta el día de la entrega</span>
+        <span class="op"><i>c</i> se lo leen a otro equipo y le preguntan qué entendió</span>
+        <span class="op"><i>d</i> le agregan más dibujos</span>
+      </div>
+    </div>
+
+    <div class="preg">
+      <div class="preg-q"><span class="preg-n">10</span>Te llega un audio de una locutora conocida (inventada): hay que depositar para «reclamar tu premio». ¿Qué haces primero?</div>
+      <div class="preg-ops">
+        <span class="op"><i>a</i> depositas antes de que se acabe</span>
+        <span class="op"><i>b</i> lo reenvías a tu familia</span>
+        <span class="op"><i>c</i> contestas con tus datos</span>
+        <span class="op"><i>d</i> compruebas en su programa o en su cuenta oficial si ella lo dijo</span>
+      </div>
+    </div>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Publicidad y propaganda</span><span>Página 8</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 9 ═══════════ -->
+<section class="pagina">
+  <div class="contenido acts">
+
+    <h3>IV. Relaciona (Pareados) <span class="val">(Valor: 10 puntos c/u)</span>. Escribe en la línea la letra de la Columna B que corresponde.</h3>
+
+    <p>Une cada término con lo que diría alguien en esa situación. Las frases son nuestras.</p>
+
+    <table>
+      <tr><th style="width:30%;">Columna A · El término</th><th>Columna B · Lo que alguien dice</th></tr>
+      <tr><td>1. ____ Publicidad</td><td>A. «A ella no la atendieron por llevar el traje de su pueblo.»</td></tr>
+      <tr><td>2. ____ Propaganda</td><td>B. «Tenemos veinte segundos al aire: una voz, música y un efecto.»</td></tr>
+      <tr><td>3. ____ Eslogan</td><td>C. «Voy a lograr que mis vecinos quieran barrer su acera.»</td></tr>
+      <tr><td>4. ____ Estereotipo</td><td>D. «Ese cartel está pensado para nosotros, los que vamos en bus.»</td></tr>
+      <tr><td>5. ____ Emisor</td><td>E. «Nuestra frase será: "Sembrar hoy, respirar mañana". Va al final de todo.»</td></tr>
+      <tr><td>6. ____ Destinatario</td><td>F. «Este anuncio lo mandamos hacer nosotros, los de la panadería.»</td></tr>
+      <tr><td>7. ____ Persuadir</td><td>G. «Dicen que todos los de ese pueblo son iguales.»</td></tr>
+      <tr><td>8. ____ Cuña de radio</td><td>H. «Firma para que arreglen el puente: es de todos.»</td></tr>
+      <tr><td>9. ____ Afiche</td><td>I. «Lleve tres jabones y pague dos, solo en la tienda La Esquina.»</td></tr>
+      <tr><td>10. ____ Discriminación</td><td>J. «Lo pegamos en la pared de la pulpería: un dibujo grande y cinco palabras.»</td></tr>
+    </table>
+
+    <div class="felic">
+      🏅 <b>¡Felicidades! Has completado la Misión Publicidad y propaganda.</b> Ahora sabes que ningún anuncio está ahí por casualidad: distingues la publicidad de la propaganda, reconoces el eslogan, la imagen, el color y el sonido, le haces a cada mensaje sus preguntas y no dejas pasar un estereotipo. Y ya tienes el plan de tu campaña. Lo que sigue es hacerla, con honradez.
+    </div>
+
+    <h2>📏 Rúbrica de Evaluación</h2>
+
+    <table class="rubrica">
+      <tr><th>Actividad</th><th>Lugar</th><th>Valor</th><th>Nota obtenida</th><th>Observación</th></tr>
+      <tr><td>Copió los contenidos de este material en su cuaderno de Español.</td><td class="lg">Tarea en el hogar</td><td>100</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>Resolvió la sección «Ponte a Prueba» directamente en esta ficha.</td><td class="lg">Tarea en el aula, un día antes del examen</td><td>100</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>Creó su campaña ética (afiche, cuña o guion) siguiendo los cuatro pasos: idea, boceto, prueba y mejora (hoja 6).</td><td class="lg">Tarea en el hogar y trabajo en el aula</td><td>100</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>Prueba impresa realizada en el aula.</td><td class="lg">Evaluación en el aula</td><td>100</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td colspan="3" style="text-align:right;font-weight:700;">Promedio nota final →</td><td colspan="2">&nbsp; %</td></tr>
+    </table>
+
+    <p style="font-size:9pt;color:var(--gris);">Recuerde que ya aprendió a sacar el promedio: sume el total del valor obtenido y divídalo entre cuatro. El resultado será su nota final. Perderá puntos si no completa el trabajo, si su letra no es legible o si escribe con faltas de ortografía.</p>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Publicidad y propaganda</span><span>Página 9</span></div>
+</section>
+
+<!-- ═══════════ PÁGINA 10 · HOJA SUELTA DEL DOCENTE ═══════════ -->
+<section class="pagina">
+  <div class="contenido">
+
+    <h2>✅ Pauta de Respuestas · Hoja del Docente</h2>
+
+    <p style="font-size:10pt;color:var(--gris);">Esta hoja se imprime <strong>suelta</strong>: es solo para el docente o para la autoevaluación guiada.</p>
+
+    <div class="pauta">
+      <div><span class="pt">I. Completar:</span> 1. intención &nbsp; 2. color &nbsp; 3. sonido &nbsp; 4. medios &nbsp; 5. político &nbsp; 6. crítica &nbsp; 7. género &nbsp; 8. étnico &nbsp; 9. boceto &nbsp; 10. imagen</div>
+      <div><span class="pt">II. Verdadero o Falso:</span> 1F, 2V, 3V, 4F, 5F, 6V, 7F, 8F, 9V, 10V</div>
+      <div><span class="pt">III. Selección múltiple:</span> 1c, 2d, 3b, 4b, 5a, 6d, 7c, 8a, 9c, 10d</div>
+      <div><span class="pt">IV. Pareados:</span> 1I, 2H, 3E, 4G, 5F, 6D, 7C, 8B, 9J, 10A</div>
+    </div>
+
+    <div class="nota-doc">
+      <strong>Nota para el docente:</strong> esta ficha está basada en el contenido interactivo de la plataforma M.E.T.A.S «Misión Publicidad y propaganda». La hoja no dice a qué año ni a qué modalidad va dirigida, para que una misma fotocopia sirva en cualquier aula: eso, los apartados del programa oficial de donde sale el contenido (con su página impresa y su hoja del PDF), lo que añadió la plataforma y lo que queda pendiente de fuente están en la misión, en la pestaña Recursos (tarjetas «Para el docente» y «Referencia curricular y bibliografía»). Todos los anuncios, los lemas, las marcas, los partidos y las personas de los ejemplos son inventados. La raya entre publicidad y propaganda es redacción de la plataforma: si usted enseña «publicidad institucional» o «campaña social», vale. La hoja 6 es de trabajo y se puede fotocopiar sola: la campaña no tiene una sola respuesta correcta. Valore que diga la verdad, que no rebaje a nadie, que el eslogan sea propio y que se haya probado y mejorado. En el completar 5 también vale «política».
+    </div>
+
+  </div>
+  <div class="pag-pie"><span><b>M.E.T.A.S</b> · Ficha Didáctica · Publicidad y propaganda · Hoja del Docente</span><span>Página 10</span></div>
+</section>
+
+</div>
+</body>
+</html>
