@@ -238,6 +238,62 @@ Para cerrar la vigencia de hoy (régimen económico y carrera docente):
 
 - [ ] Acuerdos de 2014 y de 2022 sobre carrera docente.
 
+Para la misión D04 del concurso («Ley Fundamental de Educación, su Reglamento
+General y el Reglamento de Centros Educativos», `misiones/directiva-d04-ley-fundamental/`)
+se leyeron tres de los PDF de arriba, cada dato en la imagen de su página
+(`pdftoppm -r 150 -png`). Cómo se leen:
+
+- **La Ley** (`ley-fundamental-educacion-decreto-262-2011.pdf`) es un escaneo
+  de 15 hojas sin capa de texto. La misión usa las hojas 1, 2, 5, 6 y 10:
+  arts. 7 y 8 (hoja 2, columna derecha), 15 a 19 (hoja 5), 20 a 25 (hoja 6) y
+  44 y 45 (hoja 10, columna derecha).
+- **El Reglamento General** (`reglamento-general-lfe-acuerdo-1358-se-2014.pdf`)
+  va a dos columnas y el texto extraído las mezcla. La misión usa las hojas
+  1, 5 y 17: arts. 22 a 25 (hoja 5, columna derecha) y 140, 145 y 147
+  (hoja 17).
+- **El Reglamento de Centros** (`reglamento-centros-educativos-acuerdo-1361-se-2014.pdf`)
+  también va a dos columnas. La misión usa las hojas 1, 2, 3 y 9: arts. 1 a 3
+  (hoja 1), 7, 8 y 9 (hoja 2), 10 (hojas 2 y 3), 11 a 20 (hoja 3) y 72 y 75
+  (hoja 9).
+
+Lo que hay que saber antes de citar, porque la misión lo copia como está y
+`_dev/verifica-directiva-d04.js` lo vigila:
+
+- El artículo 7 del Reglamento de Centros empieza «Los Centros educativos, se
+  clasifican:», con coma; «Fronterizos» (numeral 2) y «Especialidades»
+  (numeral 4) cierran su línea sin punto y coma.
+- El consejo se imprime de tres formas: «Consejo Escolar de Desarrollo»
+  (Reglamento de Centros, art. 72), «Consejos de Desarrollo del Centro
+  Educativo» (Ley, art. 16) y «Consejo Escolar de Desarrollo del Centro
+  Educativo (CED)» (Reglamento General, arts. 140 y 145).
+- El inciso c) del artículo 140 del Reglamento General dice «Proyecto
+  Educativo Institucional»; el 145, «Proyecto Educativo de Centro (PEC)».
+- El artículo 16 de la Ley dice «omitan cumplir con esta disposición
+  incurren, en responsabilidad administrativa y civil»: «omitan», con «o».
+- El artículo 45 de la Ley dice «en base a las necesidades del centro
+  escolar». Es la única cita que `_dev/verifica-ortografia.js` deja pasar con
+  esa forma, y solo en esta misión.
+- El artículo 7 del Reglamento de Centros dice «Jornada doble» y el 15 define
+  la «Jornada extendida»; el 7 dice «Rurales» y los artículos 11 y 12 empiezan
+  «Centro educativo urbano en Zona Rural».
+- El artículo 75 del Reglamento de Centros termina en coma y escribe «el
+  gobierno escolar» con minúsculas. El artículo 10 cierra su lista con un
+  inciso i) vacío.
+
+Y lo que le falta a esa misión, que por eso no lo enseña:
+
+- [ ] **Reglamento de Participación de la Comunidad Educativa.** El artículo
+      72 del Reglamento de Centros le deja la participación de la Asociación
+      de Padres de Familia y del Consejo Escolar de Desarrollo.
+- [ ] **Reglamento de los Educandos.** El artículo 75 le deja el Gobierno
+      Escolar. Sin él, la misión no dice cómo se forma.
+- [ ] **Ley de Fortalecimiento a la Educación Pública y Participación
+      Comunitaria** (la nombra el artículo 72) y **Reglamento de
+      Instituciones Educativas No Gubernamentales** (lo nombra el artículo 8).
+- [ ] **La organización del Consejo de Maestros.** Ninguna de las tres normas
+      dice quién lo integra ni cada cuánto se reúne: el inciso c) del
+      artículo 140 del Reglamento General solo lo nombra como vía de aporte.
+
 Para la misión D09 del concurso (funciones de la Dirección Docente):
 
 - [ ] **Manual de Clasificación de Puestos y Salarios Docentes y

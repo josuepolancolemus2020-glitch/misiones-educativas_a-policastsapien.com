@@ -144,6 +144,19 @@ const MF_AREAS = [
       { t: 'D09 · Funciones y competencias del director; documentación y archivo escolar',
         s: 'El artículo 65 del Reglamento de Centros Educativos, inciso por inciso: las trece funciones del personal en función de Dirección Docente, y lo que dice de los libros de registro, la documentación oficial, el inventario y la información electrónica. Con diagnóstico de 40 preguntas, casos de director, evaluación en 50 formas y ficha imprimible.',
         url: 'misiones/directiva-d09-funciones-archivo/d09-funciones-archivo.html' },
+      /* D04 sale de TRES textos: la Ley Fundamental de Educación (Decreto
+         262-2011), su Reglamento General (Acuerdo 1358-SE-2014) y el
+         Reglamento de Centros Educativos (Acuerdo 1361-SE-2014). No es
+         «La Ley Fundamental de Educación en el aula», que está en el área
+         de las leyes: aquella mira la Ley desde el docente; esta, desde
+         quien va a dirigir. La Ley no escribe «el director»: habla de
+         «La Dirección del centro educativo». No repite las trece funciones
+         del artículo 65 (eso es D09) ni el PEC, el POA y el PCC (D08), y
+         no trae la organización del Consejo de Maestros: ninguna de las
+         tres normas la imprime. */
+      { t: 'D04 · Ley Fundamental de Educación, su Reglamento General y el Reglamento de Centros Educativos',
+        s: 'Las tres normas, leídas desde la silla de quien dirige: los tres componentes y los cuatro niveles del sistema, las siete clasificaciones de los centros educativos, quién gobierna el centro, las dos frases de la gratuidad y los doscientos días de clase. Cada dato, con su norma, su artículo y su página. Con diagnóstico de 40 preguntas, casos de director, evaluación en 50 formas, prueba de pensamiento crítico y ficha imprimible.',
+        url: 'misiones/directiva-d04-ley-fundamental/d04-ley-fundamental.html' },
     ],
   },
   /* Va entre las leyes y las estrategias a propósito, y ese orden es el
