@@ -112,7 +112,9 @@ ok('el aviso de versión nueva va abajo, no encima de la barra',
 ok('sigue ofreciendo Recargar y se puede cerrar',
   /Recargar/.test(leer('index.html')) && /Cerrar el aviso/.test(leer('index.html')) && /Hay una versión nueva/.test(leer('index.html')));
 const cache = (/CACHE_NAME = 'meta-app-v(\d+)'/.exec(leer('sw.js')) || [])[1];
-ok('el sello es el 603 y no repite uno que ya estaba', cache === '603', cache);
+/* El sello de ese cambio fue el 603. Los cambios que vienen después lo suben:
+   lo que no puede pasar es que vuelva a uno que ya estaba. */
+ok('el sello es el 603 o uno posterior, y no repite uno que ya estaba', Number(cache) >= 603, cache);
 
 console.log(fallos ? '\n✘ ' + fallos + ' fallo(s), ' + pasan + ' bien' : '\n✓ aula de usabilidad (' + pasan + ' comprobaciones)');
 process.exit(fallos ? 1 : 0);
