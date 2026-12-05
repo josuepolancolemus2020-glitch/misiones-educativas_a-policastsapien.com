@@ -22,7 +22,9 @@
 
    Y desde el 3 de diciembre de 2026 cubre la segunda de Media,
    «Técnicas grupales y entrevista», con la misma regla estricta; lo
-   suyo curricular lo vigila verifica-tecnicas-grupales.js. El ensayo
+   suyo curricular lo vigila verifica-tecnicas-grupales.js. Desde el 5
+   de diciembre de 2026 cubre también la tercera, «Publicidad y
+   propaganda» (verifica-publicidad-propaganda.js). El ensayo
    de Media ya no prueba solo la última de la lista: rompe cada misión
    de Media, una por una, para que ninguna entre a la lista sin que se
    compruebe que la sonda la ve de verdad.
@@ -74,7 +76,8 @@ const MISIONES = [
   ['3ciclo-n6-palabras', 'n6-palabras'],
   /* Educación Media. Aquí ni el nivel se dice: ver la cabecera. */
   ['media-figuras-retoricas', 'figuras-retoricas'],
-  ['media-tecnicas-grupales', 'tecnicas-grupales']
+  ['media-tecnicas-grupales', 'tecnicas-grupales'],
+  ['media-publicidad-propaganda', 'publicidad-propaganda']
 ];
 
 /* Las marcas. Cada una con su nombre, para que el rojo diga qué vio.

@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Misión Publicidad y propaganda | policastsapien.com</title>
+<meta name="description" content="Misión Publicidad y propaganda: en qué se distinguen, las partes de un anuncio, la comunicación persuasiva, la propaganda política, los estereotipos, los medios y la lectura crítica, con un taller para crear tu propia campaña ética. PolicastSapien.">
+<meta property="og:title" content="Misión Publicidad y propaganda">
+<meta property="og:description" content="Juega, aprende y desbloquea todos los logros. PolicastSapien.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Misiones PolicastSapien">
+<meta property="og:url" content="https://metas.policastsapien.com/misiones/media-publicidad-propaganda/publicidad-propaganda.html">
+<link rel="stylesheet" href="../../css/vendor/fuentes/fuentes.css">
+<link rel="stylesheet" href="css/publicidad-propaganda.css">
+<!-- La barra de secciones, arriba y siempre a la vista. Va DESPUÉS del CSS
+     de la misión a propósito: de ahí saca su color, y así sobrescribe su
+     position:static sin un solo !important. -->
+<link rel="stylesheet" href="../../css/barra-secciones.css">
+<!-- El acierto y el error NO se dicen solo con color: uno de cada doce
+     niños no distingue el rojo del verde. Va DESPUÉS del CSS de la misión,
+     que es lo que le deja pisar sus reglas. -->
+<link rel="stylesheet" href="../../css/senal-no-color.css">
+<link rel="stylesheet" href="../../css/lab-legible.css">
+<!-- Que las actividades se puedan hacer sin el dedo: el foco visible.
+     Va con js/teclado-actividades.js, que pone las paradas de tabulador
+     y hace que Enter y la barra espaciadora sirvan de algo. -->
+<link rel="stylesheet" href="../../css/teclado-actividades.css">
+<!-- La estrella se gana: antes del primer toque del alumno no se marca
+     ninguna sección, generar una prueba no la da y el XP no se vuelve a
+     ganar recargando. VA EN EL <head> a propósito: así envuelve fin()
+     antes de que el arranque de la misión lo llame. -->
+<script src="../../js/estrella-ganada.js"></script>
+</head>
+<body>
+
+<div class="xp-bar" role="status" aria-label="Barra de progreso XP">
+  <a href="../../index.html?view=misiones&filter=español" class="xp-back-btn" title="Regresar a misiones de Español">
+    <svg class="xp-back-arrow" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M12 5l-7 7 7 7"/></svg>
+    <img src="../../img/logo.png" alt="Logo" class="xp-back-logo">
+  </a>
+  <span class="xp-lbl">🎮 XP</span>
+  <div class="xp-track" aria-hidden="true"><div class="xp-fill" id="xpFill"></div></div>
+  <a href="#" class="xp-share-wa" onclick="compartirMision(); return false;" title="Compartir misión por WhatsApp" aria-label="Compartir misión por WhatsApp">
+    <img src="../../img/comparte_whatsapp.webp" alt="WhatsApp" class="xp-share-icon">
+  </a>
+  <span class="xp-pts" id="xpPts">⭐ 0</span>
+  <span class="xp-lvl" id="xpLvl">Espectador 🌱</span>
+</div>
+
+<header class="hero" role="banner">
+  <div class="hero-inner">
+    <div class="hero-mascot" aria-hidden="true">📣</div>
+    <div class="hero-text">
+      <h1>Misión <span>Publicidad y propaganda</span></h1>
+      <p class="sub">¡Aprende a leer con lupa los mensajes que quieren convencerte, y crea tu propia campaña con honradez! 🔎</p>
+      <!-- Sin grado ni nivel a propósito (regla de Josué del 2 de diciembre
+           de 2026): qué año la usa se lee en Recursos, en las tarjetas del
+           docente. -->
+      <div class="badge">✍️ Ruta de la Palabra · Etapa 18 de 18 · Español</div>
+    </div>
+  </div>
+</header>
+
+<main class="main" id="main-content">
+
+<!-- ===== APRENDE ===== -->
+<!-- Todos los anuncios, lemas, marcas, partidos, personas y casos de esta
+     misión son inventados: se escribieron para ella y cada uno lo dice
+     («Ejemplo nuestro»). No hay marcas, personas, partidos ni centros
+     reales. Cada tarjeta dice de qué apartado del programa sale, con la
+     página impresa y la hoja del PDF, sin decir grado ni modalidad (eso
+     está en Recursos, en las tarjetas del docente). Lo comprueba
+     _dev/verifica-publicidad-propaganda.js. -->
+<div class="sec active" id="s-aprende" role="tabpanel">
+  <div class="card ac-amber" data-situacion>
+    <h2>📣 ¿Cuántos mensajes quieren algo de ti antes de las siete?</h2>
+    <p>Camino al colegio, Dania se pone a contar: el rótulo de un refresco, la cuña que suena en el bus, el afiche de la junta de agua,
+    la manta de un candidato, el video que le enseña su hermano en el teléfono. Antes de las siete de la mañana ya lleva nueve.
+    (La escena es inventada.)</p>
+    <div class="tip"><span class="ti">❓</span><div>Ninguno de esos mensajes está ahí por casualidad: <strong>alguien</strong> lo hizo para que Dania
+    <strong>compre</strong> algo, <strong>apoye</strong> algo o <strong>haga</strong> algo. En esta misión vas a aprender a reconocerlos, a leerlos con lupa
+    y a crear tu propia campaña, con honradez.</div></div>
+    <p style="font-size:0.85rem;color:var(--gray);">Ejemplo nuestro, como todos los de esta misión: las marcas, los partidos, las personas y los lugares de los anuncios no existen. Se inventaron para que veas cómo funciona cada cosa.</p>
+  </div>
+
+  <div class="card ac-teal">
+    <h2>🛒 Publicidad y propaganda</h2>
+    <p>Las dos quieren <strong>convencerte</strong>. Se distinguen por <strong>lo que quieren de ti</strong>:</p>
+    <div class="type-grid">
+      <div class="type-chip tc-teal"><div class="t-art">🛒 Publicidad</div><div class="t-info">Busca que <strong>compres</strong> un producto o <strong>pagues</strong> un servicio. La paga quien vende: una fábrica grande o la pulpería de la esquina</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">📢 Propaganda</div><div class="t-info">Busca que <strong>apoyes</strong> una idea, una causa o a un grupo. No vende nada: pide tu voto, tu firma, tu ayuda o tu manera de pensar</div></div>
+    </div>
+    <div class="dialogo">
+      <span class="d-l"><b>Mensaje 1:</b> «Jugo Tamarindín, el sabor de tu recreo. Pídelo en la pulpería.»</span>
+      <span class="d-l"><b>Mensaje 2:</b> «Cada gota cuenta. Cierra la llave mientras te enjabonas.»</span>
+      <span class="d-autor">Ejemplo nuestro</span>
+      <span class="d-nota">Fíjate: el primero quiere que compres un jugo, y es publicidad. El segundo quiere que cuides el agua: defiende una causa y no vende nada, y es propaganda.</span>
+    </div>
+    <p>Un <strong>anuncio</strong> es un mensaje breve que da a conocer un producto, un servicio o una idea. La publicidad y la propaganda pueden usar
+    <strong>las mismas herramientas</strong>: una frase pegajosa, un dibujo llamativo, una melodía. La publicidad que anuncia productos para venderlos se llama publicidad <strong>comercial</strong>.</p>
+    <div class="tip"><span class="ti">💡</span><div>La pregunta que las separa es una sola: <strong>¿qué quiere este mensaje de mí?</strong> Si quiere que pagues, es publicidad. Si quiere que apoyes, es propaganda.</div></div>
+    <p style="font-size:0.85rem;color:var(--gray);">Ojo: no todos los libros trazan esta raya en el mismo lugar. Algunos llaman «publicidad institucional» o «campaña social» al mensaje de una institución que no vende nada. Si tu docente usa esos nombres, valen.</p>
+    <p class="pp-cita">📎 Programa oficial de Español: «Publicidad y propaganda» (contenidos procedimentales, Unidad I), pág. 10 impresa, hoja 111 del PDF. La definición de cada una es redacción nuestra: el programa las nombra y no las define.</p>
+  </div>
+
+  <div class="card ac-gold">
+    <h2>🧩 Las partes de un anuncio</h2>
+    <p>Un anuncio se arma con <strong>recursos</strong>. Unos se ven, otros se oyen, y todos trabajan para lo mismo: que el mensaje se entienda y se recuerde.</p>
+    <div class="type-grid">
+      <div class="type-chip tc-teal"><div class="t-art">✨ Eslogan</div><div class="t-info">La frase corta y pegajosa que resume lo que se quiere decir. Entre más corta, mejor se recuerda</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">🖼️ Imagen</div><div class="t-info">La fotografía o el dibujo. Es lo primero que se mira</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">🎨 Color</div><div class="t-info">El del fondo y el de las letras. Llama la atención y da un ánimo: alegre, serio, fresco</div></div>
+      <div class="type-chip tc-purple"><div class="t-art">🔊 Sonido</div><div class="t-info">Lo que se oye: melodías, voces, ruidos. En la radio es casi todo</div></div>
+      <div class="type-chip tc-amber"><div class="t-art">💬 Mensaje</div><div class="t-info">Lo que el anuncio dice y lo que pide hacer: «pídelo», «únete», «cierra la llave»</div></div>
+      <div class="type-chip tc-teal"><div class="t-art">✍️ Firma</div><div class="t-info">El nombre de quien responde por el anuncio. Suele ir al pie. A veces va con un <strong>logotipo</strong>: el dibujo o las letras que identifican a una marca</div></div>
+    </div>
+    <div class="dialogo">
+      <span class="d-l"><b>Imagen:</b> un bote volteado y un zancudo tachado.</span>
+      <span class="d-l"><b>Color:</b> fondo amarillo y letras negras, gruesas.</span>
+      <span class="d-l"><b>Eslogan:</b> «Barrio sin criaderos»</span>
+      <span class="d-l"><b>Lo que pide hacer:</b> «Voltea hoy los botes con agua.»</span>
+      <span class="d-l"><b>Firma:</b> Comité de salud de la colonia Las Brisas</span>
+      <span class="d-autor">Ejemplo nuestro</span>
+      <span class="d-nota">Fíjate: es un afiche, así que no tiene sonido. Con letras gruesas y un mensaje breve se lee desde lejos. Y dice quién lo firma.</span>
+    </div>
+    <div class="tip"><span class="ti">💡</span><div>Un buen anuncio es <strong>breve</strong> y tiene <strong>originalidad</strong>: no se parece a ningún otro. Copiar el eslogan de otro ni es original ni es honrado.</div></div>
+    <p class="pp-cita">📎 Programa oficial de Español: «Elementos que se conjugan al realizar una imagen (color, sonido, mensaje)» (contenidos procedimentales, Unidad IV), pág. 10 impresa, hoja 111 del PDF. Las definiciones son redacción nuestra.</p>
+  </div>
+
+  <div class="card ac-jade">
+    <h2>🎯 La comunicación persuasiva</h2>
+    <p><strong>Persuadir</strong> es convencer a alguien de pensar o de hacer algo. No todos los mensajes quieren eso: un aviso que dice
+    «Mañana no hay agua de ocho a doce» solo <strong>informa</strong>. Lo que un mensaje busca lograr se llama <strong>intención comunicativa</strong>: informar, convencer, entretener.</p>
+    <p>Cuando la intención es convencer, la comunicación es <strong>persuasiva</strong>, y en ella siempre hay:</p>
+    <div class="type-grid">
+      <div class="type-chip tc-teal"><div class="t-art">🗣️ Emisor</div><div class="t-info">Quien manda el mensaje y quiere convencer</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">💬 Mensaje</div><div class="t-info">Lo que dice, armado con sus recursos</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">📻 Medio</div><div class="t-info">Por dónde llega: un afiche, la radio, el teléfono</div></div>
+      <div class="type-chip tc-purple"><div class="t-art">👥 Destinatario</div><div class="t-info">La persona a quien va dirigido. También se le dice «el público»</div></div>
+    </div>
+    <div class="dialogo">
+      <span class="d-l"><b>Emisor:</b> el taller El Tornillo Fiel.</span>
+      <span class="d-l"><b>Mensaje:</b> «Revisamos tu moto en una hora.»</span>
+      <span class="d-l"><b>Medio:</b> una cuña en la radio de la mañana.</span>
+      <span class="d-l"><b>Destinatario:</b> quienes van al trabajo en moto.</span>
+      <span class="d-autor">Ejemplo nuestro</span>
+      <span class="d-nota">Fíjate: el taller escogió la radio de la mañana porque a esa hora lo oye la gente a la que le quiere hablar.</span>
+    </div>
+    <p>Un <strong>texto persuasivo</strong> es un escrito hecho para convencer a quien lo lee: un anuncio, un volante, una carta que pide apoyo.</p>
+    <p class="pp-cita">📎 Programa oficial de Español: «Procesos de la comunicación persuasiva» (contenidos procedimentales, Unidad IV), pág. 10 impresa, hoja 111 del PDF, y «El texto persuasivo» (contenidos para trabajar a distancia), pág. 11 impresa, hoja 112 del PDF. Las definiciones son redacción nuestra.</p>
+  </div>
+
+  <div class="card ac-purple">
+    <h2>🧲 Cuatro maneras de convencer</h2>
+    <p>Para persuadir, un mensaje <strong>apela</strong> a algo de ti, es decir, le habla a una parte de ti. Estas cuatro son las más comunes:</p>
+    <div class="type-grid">
+      <div class="type-chip tc-teal"><div class="t-art">🧠 A la razón</div><div class="t-info">Da un dato o una ventaja que se puede comprobar: «Gasta la mitad de luz»</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">❤️ A la emoción</div><div class="t-info">Despierta un sentimiento: «El sabor de la casa de la abuela»</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">🤝 A la pertenencia</div><div class="t-info">Te invita a ser parte de un grupo: «Todo el barrio ya vino. Solo faltas tú»</div></div>
+      <div class="type-chip tc-amber"><div class="t-art">⏰ A la urgencia</div><div class="t-info">Te mete prisa: «Solo este fin de semana»</div></div>
+    </div>
+    <div class="tip"><span class="ti">💡</span><div>Emocionar <strong>no es engañar</strong>: una campaña para cuidar el río puede conmover y decir la verdad.
+    El problema empieza cuando la emoción o la prisa se usan para que <strong>no pienses</strong>. Si un mensaje te apura, esa es la señal para detenerte.</div></div>
+    <p style="font-size:0.85rem;color:var(--gray);">Los ejemplos son nuestros.</p>
+    <p class="pp-cita">📎 Añadido de la plataforma: los cuatro nombres no están en el programa oficial. Amplían «Procesos de la comunicación persuasiva», pág. 10 impresa, hoja 111 del PDF.</p>
+  </div>
+
+  <div class="card ac-amber">
+    <h2>🗳️ La propaganda política</h2>
+    <p>La <strong>propaganda política</strong> busca votos o apoyo para un partido, un movimiento o un candidato. La que pide el voto antes de una elección se llama propaganda <strong>electoral</strong>:
+    se reconoce porque pide el voto para una persona o un grupo.</p>
+    <div class="dialogo">
+      <span class="d-l"><b>Una manta:</b> «Con el Partido Colmena, Valle Sereno avanza.»</span>
+      <span class="d-l"><b>Otra manta, enfrente:</b> «Movimiento Aurora: ahora le toca a la gente.»</span>
+      <span class="d-autor">Ejemplo nuestro: los dos grupos y el municipio son inventados</span>
+      <span class="d-nota">Fíjate: las dos frases suenan bien y ninguna dice qué va a hacer ni cómo. A las dos se les hacen las mismas preguntas.</span>
+    </div>
+    <p>La propaganda política <strong>influye en la sociedad</strong>. Puede servir: da a conocer lo que propone cada quien y anima a la gente a participar.
+    Y puede hacer daño: cuando en vez de proponer insulta, mete miedo o divide a los vecinos.</p>
+    <div class="type-grid">
+      <div class="type-chip tc-teal"><div class="t-art">❓ ¿Qué propone?</div><div class="t-info">Busca la propuesta detrás del lema y de la foto</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">🛠️ ¿Cómo lo va a lograr?</div><div class="t-info">Una promesa sin plan ni presupuesto es solo una frase</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">🔁 ¿Lo repite o lo demuestra?</div><div class="t-info">Que algo se repita muchas veces no lo vuelve verdad</div></div>
+      <div class="type-chip tc-purple"><div class="t-art">⚖️ ¿Qué dice el otro lado?</div><div class="t-info">Oye a todos con las mismas preguntas antes de decidir</div></div>
+    </div>
+    <p style="font-size:0.85rem;color:var(--gray);">Esta misión no está a favor ni en contra de ningún partido: enseña a preguntar, y las preguntas son las mismas para todos.</p>
+    <p class="pp-cita">📎 Programa oficial de Español: «Propaganda política y su influencia en la sociedad» (contenidos procedimentales, Unidad IV), pág. 10 impresa, hoja 111 del PDF. La explicación y las preguntas son redacción nuestra.</p>
+  </div>
+
+  <button class="next-sec-btn" aria-label="Ir a la siguiente sección" onclick="go('s-estructura')">
+    <span class="nsb-icon">🔎</span>
+    <span class="nsb-arrow">→</span>
+  </button>
+</div>
+
+<!-- ===== CON LUPA ===== -->
+<div class="sec" id="s-estructura" role="tabpanel">
+  <div class="card ac-teal">
+    <h2>🚫 Estereotipos y discriminación en los anuncios</h2>
+    <p>Un <strong>estereotipo</strong> es una idea fija y simplificada sobre todo un grupo de personas: «las mujeres cocinan», «los de tal pueblo son así».
+    La <strong>discriminación</strong> es el trato de desprecio hacia alguien por el grupo al que pertenece. Un anuncio que repite un estereotipo ayuda a que ese trato parezca normal.</p>
+    <div class="type-grid">
+      <div class="type-chip tc-teal"><div class="t-art">👫 De género</div><div class="t-info">Reparte papeles fijos a mujeres y a hombres. Tratar como inferior a alguien por ser mujer o por ser hombre es <strong>sexismo</strong></div></div>
+      <div class="type-chip tc-gold"><div class="t-art">🌎 Étnico</div><div class="t-info">Rebaja a un pueblo por su origen, su lengua o su aspecto. Despreciar a alguien por su origen o por el color de su piel es <strong>racismo</strong></div></div>
+      <div class="type-chip tc-jade"><div class="t-art">🕊️ Religioso</div><div class="t-info">Ridiculiza a las personas por su fe, o las presenta como raras o peligrosas</div></div>
+    </div>
+    <div class="dialogo">
+      <span class="d-l"><b>Con estereotipo:</b> «Aceite Doña Olla: para que ella cocine rico.»</span>
+      <span class="d-l"><b>Con respeto:</b> «Aceite Doña Olla: para cocinar rico en casa.»</span>
+      <span class="d-autor">Ejemplo nuestro</span>
+      <span class="d-nota">Fíjate: la segunda versión anuncia lo mismo y ya no decide quién tiene que cocinar.</span>
+    </div>
+    <div class="tip"><span class="ti">💡</span><div>«Era broma» no lo arregla: la burla también discrimina. Para revisar un anuncio, pregúntate: <strong>¿alguien queda fuera o rebajado?</strong>
+    Si la respuesta es sí, se reescribe. Un lenguaje de <strong>respeto</strong> no se burla de nadie ni rebaja a ningún grupo.</div></div>
+    <p>Dos actitudes ayudan a escribir así: la <strong>tolerancia</strong>, que es respetar las ideas de otros aunque no se compartan, y la <strong>empatía</strong>, que es ponerse en el lugar de la otra persona.</p>
+    <p class="pp-cita">📎 Programa oficial de Español: «Los estereotipos discriminatorios de tipo étnico, género o religioso» (contenidos conceptuales, Unidad I), pág. 9 impresa, hoja 110 del PDF; «Causas más comunes de discriminación (étnica y Grupal)» y «Tolerancia y respeto por la opinión ajena», pág. 10 impresa, hoja 111 del PDF; «Empatía», pág. 11 impresa, hoja 112 del PDF. Las definiciones son redacción nuestra.</p>
+  </div>
+
+  <div class="card ac-gold">
+    <h2>📻 Los medios: prensa, radio, televisión e internet</h2>
+    <p>Un periódico, una emisora, un canal y una página de internet son <strong>medios de comunicación</strong>. El mismo mensaje se arma distinto para cada uno, porque cada medio tiene lo suyo:</p>
+    <div class="type-grid">
+      <div class="type-chip tc-teal"><div class="t-art">📰 Prensa escrita</div><div class="t-info">Los periódicos y las revistas que se imprimen. Se lee, y se puede volver a leer con calma</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">📻 Radio</div><div class="t-info">Solo se oye: no se ve nada. El anuncio pasa y se va. El anuncio breve de radio se llama <strong>cuña</strong></div></div>
+      <div class="type-chip tc-jade"><div class="t-art">📺 Televisión</div><div class="t-info">Se ve y se oye a la vez, en una pantalla, en casa</div></div>
+      <div class="type-chip tc-purple"><div class="t-art">🌐 Internet</div><div class="t-info">Se ve, se oye, y además la gente puede contestar, comentar y compartir al instante</div></div>
+      <div class="type-chip tc-amber"><div class="t-art">🛣️ La calle</div><div class="t-info">Afiches, mantas, rótulos y <strong>vallas</strong>: anuncios muy grandes que se ven desde la carretera</div></div>
+    </div>
+    <div class="tip"><span class="ti">💡</span><div>Para escoger el medio, piensa en tu público: ¿dónde está?, ¿qué mira?, ¿qué oye? A quien no lee con facilidad le llega mejor una cuña por el altoparlante de la comunidad que un afiche lleno de letras.</div></div>
+    <p class="pp-cita">📎 Programa oficial de Español: «La prensa» (contenidos para trabajar a distancia), pág. 11 impresa, hoja 112 del PDF; y el criterio que pide juzgar los mensajes de «los distintos medios de comunicación social (prensa, radio, televisión, entre otros)», pág. 95, hoja 95 del PDF del segundo programa (los dos documentos se nombran en Recursos). Las descripciones son redacción nuestra.</p>
+  </div>
+
+  <div class="card ac-jade">
+    <h2>📱 Redes sociales e influenciadores</h2>
+    <p>En las redes sociales, la publicidad muchas veces <strong>no parece publicidad</strong>. Un <strong>influenciador</strong> es una persona con muchos seguidores a la que una empresa
+    le paga para que recomiende un producto. Cuando lo recomienda porque le pagaron, eso es <strong>publicidad</strong>, aunque parezca el consejo de un amigo.</p>
+    <div class="dialogo">
+      <span class="d-l"><b>En un video:</b> «Estas galletas son mis favoritas, las como todos los días. Les dejo el enlace para pedirlas.»</span>
+      <span class="d-autor">Ejemplo nuestro</span>
+      <span class="d-nota">Fíjate: no dice si le pagaron. La pregunta que toca es: «¿le pagan por recomendarlas?». Si la respuesta es sí, es un anuncio, y se lee como anuncio.</span>
+    </div>
+    <div class="tip"><span class="ti">💡</span><div>Las redes escogen qué enseñarte según lo que miras. Si ves muchos mensajes que dicen lo mismo, no significa que todo el mundo piense así: puede ser solo lo que la red te está mostrando a ti.</div></div>
+    <p class="pp-cita">📎 Añadido de la plataforma: las redes sociales y los influenciadores no están en el programa oficial. Amplían «La prensa», pág. 11 impresa, hoja 112 del PDF.</p>
+  </div>
+
+  <div class="card ac-purple">
+    <h2>🔎 Lectura crítica: tres preguntas</h2>
+    <p>Leer un mensaje con ojo crítico no es desconfiar de todo: es <strong>preguntarle</strong>. Con tres preguntas basta para casi cualquier anuncio:</p>
+    <div class="type-grid">
+      <div class="type-chip tc-teal"><div class="t-art">1. ¿Quién lo paga?</div><div class="t-info">Saber quién paga un mensaje ayuda a entender qué busca. Mira la firma</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">2. ¿Qué quiere de mí?</div><div class="t-info">Mi dinero, mi voto, mi firma, mi tiempo, mis datos</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">3. ¿Qué no dice?</div><div class="t-info">El precio completo, las condiciones, lo que puede salir mal</div></div>
+    </div>
+    <div class="dialogo">
+      <span class="d-l"><b>Anuncio:</b> «Academia Rayo: aprende inglés en un mes. ¡Inscríbete ya!»</span>
+      <span class="d-l"><b>¿Quién lo paga?</b> La academia.</span>
+      <span class="d-l"><b>¿Qué quiere de mí?</b> Que me inscriba y pague.</span>
+      <span class="d-l"><b>¿Qué no dice?</b> Cuánto cuesta, cuántas horas son y qué se alcanza a aprender de verdad en un mes.</span>
+      <span class="d-autor">Ejemplo nuestro</span>
+      <span class="d-nota">Fíjate: el anuncio no miente con ninguna palabra, pero calla lo que más importa para decidir.</span>
+    </div>
+    <p class="pp-cita">📎 Programa oficial de Español: «Análisis y comprensión de la información» (contenidos actitudinales), pág. 10 impresa, hoja 111 del PDF. Las tres preguntas son redacción nuestra.</p>
+  </div>
+
+  <div class="card ac-teal">
+    <h2>🤖 Inteligencia Artificial y anuncios</h2>
+    <p>Hoy una máquina puede fabricar la foto, la voz o el video de una persona que nunca dijo ni hizo eso. Y no siempre trae un aviso que lo diga.</p>
+    <!-- Estas dos definiciones no se escriben aquí: las pinta
+         js/publicidad-propaganda-propio.js desde js/data/ia-conceptos.js,
+         para que la plataforma las diga igual en todas partes. -->
+    <div class="tip"><span class="ti">🎭</span><div id="pp-deepfake">La definición de falsificación profunda está en el vocabulario de Inteligencia Artificial de la plataforma.</div></div>
+    <div class="tip"><span class="ti">🔎</span><div id="pp-verificar">Verificar es comprobar el dato en una fuente que responde.</div></div>
+    <p>Por eso, a las tres preguntas de antes se les suma una cuarta: <strong>¿quién lo hizo y cómo lo compruebo?</strong></p>
+    <div class="type-grid">
+      <div class="type-chip tc-teal"><div class="t-art">1. ¿De dónde viene?</div><div class="t-info">¿Lo publicó la cuenta oficial de esa persona, o llegó reenviado sin que nadie sepa de quién?</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">2. ¿Quién más lo dice?</div><div class="t-info">Busca el mismo dato en otra fuente que responda por lo que publica</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">3. ¿Qué me pide?</div><div class="t-info">Si pide dinero, datos o que lo reenvíes ya, detente y pregunta a una persona de confianza</div></div>
+    </div>
+    <p>Hay otro disfraz, más viejo que las máquinas: la <strong>publicidad con forma de noticia</strong>. Tiene titular y parece informar, pero nombra un producto una y otra vez y termina con «pídalo ya» o un botón de «comprar».</p>
+    <div class="tip"><span class="ti">💡</span><div>Ver la cara y oír la voz ya no basta para creer. No se trata de tener miedo ni de dudar de todo: se trata de <strong>comprobar antes de creer y antes de compartir</strong>.</div></div>
+    <p class="pp-cita">📎 Añadido de la plataforma: la Inteligencia Artificial en los anuncios no está en el programa oficial. Se apoya en «Análisis y comprensión de la información», pág. 10 impresa, hoja 111 del PDF. Las dos definiciones son las del vocabulario de Inteligencia Artificial de la plataforma.</p>
+  </div>
+
+  <div class="card ac-amber">
+    <h2>🎨 Crear una campaña ética</h2>
+    <p>Una <strong>campaña</strong> es un mensaje pensado para lograr algo en un público. Puede ser por una <strong>causa de tu comunidad</strong> o para un <strong>emprendimiento inventado</strong>. Se hace en cuatro pasos:</p>
+    <div class="type-grid">
+      <div class="type-chip tc-teal"><div class="t-art">1. Idea</div><div class="t-info">Qué quieres lograr, a quién le hablas y con qué eslogan</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">2. Boceto</div><div class="t-info">El dibujo rápido o el primer borrador, para ensayar la idea antes del trabajo final</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">3. Prueba</div><div class="t-info">Muéstraselo a unos compañeros y oye qué entendieron</div></div>
+      <div class="type-chip tc-purple"><div class="t-art">4. Mejora</div><div class="t-info">Corrige lo que no quedó claro y haz la versión final</div></div>
+    </div>
+    <p>Escoge un formato:</p>
+    <div class="type-grid">
+      <div class="type-chip tc-teal"><div class="t-art">🖼️ Afiche</div><div class="t-info">Una hoja grande, con imagen y pocas palabras, que se pega a la vista</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">📻 Cuña de 20 segundos</div><div class="t-info">Solo se oye: una voz, un sonido y el eslogan</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">🎬 Guion de 30 segundos</div><div class="t-info">La hoja que dice, renglón por renglón, qué se ve y qué se oye en un video corto</div></div>
+    </div>
+    <div class="tip"><span class="ti">🤝</span><div><strong>Ética</strong> quiere decir que tu campaña convence sin hacer trampa: dice la verdad aunque quede menos espectacular, no promete lo que no se puede cumplir,
+    no se burla de nadie, no copia el trabajo de otro y dice quién la firma.</div></div>
+    <p style="font-size:0.9rem;">Te basta con papel, lápices de color y cartulina reciclada. Si hay un celular, sirve para grabar la cuña o el video; si no, se lee o se actúa en vivo.</p>
+    <p class="pp-cita">📎 Programa oficial de Español: criterio de evaluación «Elabora y realiza entrevistas, debates, propagandas publicitarias, con personas de su comunidad, compañeros y docentes», pág. 8 impresa, hoja 109 del PDF. Los cuatro pasos y las normas son redacción nuestra.</p>
+  </div>
+
+  <button class="next-sec-btn" aria-label="Ir a la siguiente sección" onclick="go('s-lab')">
+    <span class="nsb-icon">🧪</span>
+    <span class="nsb-arrow">→</span>
+  </button>
+</div>
+
+<!-- ===== LAB ===== -->
+<!-- El laboratorio lo pinta js/publicidad-propaganda-propio.js con los datos
+     de `laboratorioMensaje` (js/contenido.js). No da XP, no se arrastra
+     nada, lo que el alumno escribe no se guarda ni se envía, y en ninguna
+     caja se pide un dato personal. -->
+<div class="sec" id="s-lab" role="tabpanel">
+  <div class="card ac-jade">
+    <h2>🧪 Laboratorio: ¿publicidad, propaganda o solo informa?</h2>
+    <p style="margin-bottom:0.8rem;">Lee el mensaje y toca lo que es. Aquí no hay puntos que ganar ni que perder: es para afinar el ojo. Si fallas, el taller no te dice la respuesta: te dice en qué fijarte.</p>
+    <div class="lab-stage">
+      <div id="lab-display" class="lab-display-box" role="status" aria-live="polite"></div>
+    </div>
+    <div class="pp-paso">
+      <div class="pp-paso-t">🏷️ Este mensaje es…</div>
+      <div class="pp-ops" id="pp-clases" role="group" aria-label="Clase de mensaje"></div>
+    </div>
+    <div id="pp-res1" role="status" aria-live="polite"></div>
+    <div style="display:flex;gap:0.6rem;flex-wrap:wrap;justify-content:center;margin-top:0.9rem;">
+      <button class="lab-btn" style="min-height:44px;" onclick="ppOtroMensaje()">▶ Otro mensaje</button>
+    </div>
+    <p class="pp-cuenta" id="pp-cuenta1" aria-live="polite"></p>
+  </div>
+
+  <div class="card ac-gold">
+    <h2>🧩 Encuentra los recursos</h2>
+    <p style="margin-bottom:0.6rem;">Este anuncio está partido en piezas. El taller te pide una y tú la tocas.</p>
+    <p class="pp-paso-t" id="pp-anuncio-titulo"></p>
+    <p class="pp-firma" id="pp-anuncio-nota"></p>
+    <p class="pp-pide" id="pp-pide" role="status" aria-live="polite"></p>
+    <div class="pp-ops pp-partes" id="pp-partes" role="group" aria-label="Piezas del anuncio"></div>
+    <div id="pp-res2" role="status" aria-live="polite"></div>
+    <div style="display:flex;gap:0.6rem;flex-wrap:wrap;justify-content:center;margin-top:0.9rem;">
+      <button class="lab-btn" style="min-height:44px;" onclick="ppPintaAnuncio()">🔄 Empezar de nuevo</button>
+      <button class="lab-btn" style="min-height:44px;" onclick="ppOtroAnuncio()">▶ Otro anuncio</button>
+    </div>
+    <p class="pp-cuenta" id="pp-cuenta2" aria-live="polite"></p>
+  </div>
+
+  <div class="card ac-teal">
+    <h2>🚫 Detecta el estereotipo y reescríbelo</h2>
+    <p style="margin-bottom:0.8rem;">Lee el anuncio y di qué clase de estereotipo repite. Cuidado: alguno no repite ninguno.</p>
+    <div class="lab-stage">
+      <div id="pp-estereo" class="lab-display-box" role="status" aria-live="polite"></div>
+    </div>
+    <div class="pp-paso">
+      <div class="pp-paso-t">1. ¿Qué estereotipo repite?</div>
+      <div class="pp-ops" id="pp-tipos" role="group" aria-label="Clase de estereotipo"></div>
+    </div>
+    <div id="pp-res3" role="status" aria-live="polite"></div>
+    <div class="pp-paso" id="pp-reescribe" hidden>
+      <div class="pp-paso-t">2. ¿Cuál versión anuncia lo mismo con respeto?</div>
+      <div class="pp-ops pp-partes" id="pp-versiones" role="group" aria-label="Versiones del anuncio"></div>
+      <div id="pp-res3b" role="status" aria-live="polite"></div>
+      <label for="pp-e-propia" class="pp-campo-t">3. Si quieres, escribe tu propia versión</label>
+      <textarea id="pp-e-propia" class="pp-caja" rows="3" autocomplete="off" spellcheck="true" maxlength="300"></textarea>
+      <div style="display:flex;gap:0.6rem;flex-wrap:wrap;justify-content:center;margin-top:0.6rem;">
+        <button class="lab-btn" style="min-height:44px;" onclick="ppRevisaVersion()">🔎 Revisar mi versión</button>
+      </div>
+      <div id="pp-res3c" role="status" aria-live="polite"></div>
+    </div>
+    <div style="display:flex;gap:0.6rem;flex-wrap:wrap;justify-content:center;margin-top:0.9rem;">
+      <button class="lab-btn" style="min-height:44px;" onclick="ppOtroCaso()">▶ Otro caso</button>
+    </div>
+    <p class="pp-cuenta" id="pp-cuenta3" aria-live="polite"></p>
+  </div>
+
+  <div class="card ac-purple">
+    <h2>🔎 Pregúntale al mensaje</h2>
+    <p style="margin-bottom:0.8rem;">Cada mensaje viene con una de las preguntas de la lectura crítica. Lee y contesta.</p>
+    <div class="lab-stage">
+      <div id="pp-preg-mensaje" class="lab-display-box" role="status" aria-live="polite"></div>
+    </div>
+    <div class="pp-paso">
+      <div class="pp-paso-t" id="pp-preg-titulo"></div>
+      <div class="pp-ops pp-partes" id="pp-preg-ops" role="group" aria-label="Respuestas"></div>
+    </div>
+    <div id="pp-res4" role="status" aria-live="polite"></div>
+    <div style="display:flex;gap:0.6rem;flex-wrap:wrap;justify-content:center;margin-top:0.9rem;">
+      <button class="lab-btn" style="min-height:44px;" onclick="ppOtraPregunta()">▶ Otro mensaje</button>
+    </div>
+    <p class="pp-cuenta" id="pp-cuenta4" aria-live="polite"></p>
+  </div>
+
+  <div class="card ac-amber">
+    <h2>🎨 Tu campaña ética</h2>
+    <p style="margin-bottom:0.6rem;">Arma el plan de tu campaña. Lo que escribas aquí <strong>no se guarda ni se envía</strong>: al terminar, cópialo en tu cuaderno.</p>
+    <div class="tip"><span class="ti">🔒</span><div>No escribas tu nombre ni el de nadie, ni teléfonos ni direcciones. Aquí solo va tu idea, y la firma de tu campaña es un nombre inventado.</div></div>
+    <div class="pp-paso">
+      <div class="pp-paso-t">1. ¿Qué clase de campaña es?</div>
+      <div class="pp-ops" id="pp-plan-tipo" role="group" aria-label="Clase de campaña"></div>
+    </div>
+    <label for="pp-p-que" class="pp-campo-t">2. ¿Qué anuncias?</label>
+    <p id="pp-p-pide" style="font-size:0.85rem;color:var(--gray);margin:0 0 0.3rem;"></p>
+    <input type="text" id="pp-p-que" class="pp-campo" autocomplete="off" maxlength="200">
+    <label for="pp-p-publico" class="pp-campo-t">3. ¿A quién le hablas? (tu público, no nombres de personas)</label>
+    <input type="text" id="pp-p-publico" class="pp-campo" autocomplete="off" maxlength="160">
+    <label for="pp-p-accion" class="pp-campo-t">4. ¿Qué quieres que haga esa gente?</label>
+    <input type="text" id="pp-p-accion" class="pp-campo" autocomplete="off" maxlength="160">
+    <label for="pp-p-eslogan" class="pp-campo-t">5. Tu eslogan (ocho palabras o menos, y que sea tuyo)</label>
+    <input type="text" id="pp-p-eslogan" class="pp-campo" autocomplete="off" maxlength="120">
+    <div class="pp-paso">
+      <div class="pp-paso-t">6. ¿En qué formato?</div>
+      <div class="pp-ops" id="pp-plan-formato" role="group" aria-label="Formato de la campaña"></div>
+    </div>
+    <label for="pp-p-texto" class="pp-campo-t">7. El texto de tu campaña</label>
+    <p id="pp-p-pide-texto" style="font-size:0.85rem;color:var(--gray);margin:0 0 0.3rem;"></p>
+    <textarea id="pp-p-texto" class="pp-caja" rows="7" autocomplete="off" spellcheck="true" maxlength="900"></textarea>
+    <label for="pp-p-firma" class="pp-campo-t">8. ¿Quién firma? (el nombre inventado de tu equipo o de tu emprendimiento, no el tuyo)</label>
+    <input type="text" id="pp-p-firma" class="pp-campo" autocomplete="off" maxlength="80">
+    <div class="pp-paso">
+      <div class="pp-paso-t">9. Normas éticas: marca al menos tres que te comprometes a cumplir</div>
+      <ul class="pp-lista" id="pp-plan-normas"></ul>
+    </div>
+    <div style="display:flex;gap:0.6rem;flex-wrap:wrap;justify-content:center;margin-top:0.9rem;">
+      <button class="lab-btn" style="min-height:44px;" onclick="ppRevisaPlan()">🔎 Revisar mi plan</button>
+      <button class="lab-btn" style="min-height:44px;" onclick="ppArmaPlan()">📄 Armar mi plan</button>
+    </div>
+    <div id="pp-revision" role="status" aria-live="polite"></div>
+    <div id="pp-hoja-plan" role="status" aria-live="polite"></div>
+    <div class="pp-paso">
+      <div class="pp-paso-t">📝 Lo que revisas tú</div>
+      <ul class="pp-lista" id="pp-lista-plan"></ul>
+    </div>
+    <p style="font-size:0.85rem;color:var(--gray);margin-bottom:0;" id="pp-p-materiales"></p>
+  </div>
+
+  <button class="next-sec-btn" aria-label="Ir a la siguiente sección" onclick="go('s-flash')">
+    <span class="nsb-icon">🃏</span>
+    <span class="nsb-arrow">→</span>
+  </button>
+</div>
+
+<!-- ===== FLASHCARDS ===== -->
+<div class="sec" id="s-flash" role="tabpanel">
+  <div class="card ac-teal">
+    <h2>🃏 Tarjetas: toca para voltear</h2>
+    <div class="fc-wrap">
+      <div class="fc-inner" id="fcInner" onclick="flipCard()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();flipCard();}" tabindex="0" role="button" aria-label="Tarjeta de estudio. Presiona Enter para voltear">
+        <div class="fc-front"><div class="fw" id="fcW"></div><div class="fhint">🃏 Toca · Enter para voltear</div></div>
+        <div class="fc-back"><div class="fca" id="fcA"></div></div>
+      </div>
+    </div>
+    <div class="fc-nav">
+      <button class="btn btn-d" onclick="prevFC()">◀ Anterior</button>
+      <span class="fc-ctr" id="fcCtr" aria-live="polite">1 / 14</span>
+      <button class="btn btn-pri" onclick="nextFC()">Siguiente ▶</button>
+    </div>
+    <div id="fbFlash" class="fb" role="alert"></div>
+  </div>
+  <button class="next-sec-btn" aria-label="Ir a la siguiente sección" onclick="go('s-quiz')">
+    <span class="nsb-icon">🧠</span>
+    <span class="nsb-arrow">→</span>
+  </button>
+</div>
+
+<!-- ===== QUIZ ===== -->
+<div class="sec" id="s-quiz" role="tabpanel">
+  <div class="card ac-gold">
+    <h2>🧠 Quiz de Comprensión</h2>
+    <p class="qz-prog" id="qzProg" aria-live="polite">Pregunta 1 de 9</p>
+    <div class="qz-q" id="qzQ" role="heading" aria-level="3"></div>
+    <div class="qz-opts" id="qzOpts" role="group" aria-label="Opciones"></div>
+    <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+      <button class="btn btn-g" onclick="checkQz()">✔ Verificar</button><button class="btn btn-pri" onclick="nextQz()">▶ Siguiente</button>
+      <button class="btn btn-d" onclick="resetQz()">🔄 Reiniciar Quiz</button>
+    </div>
+    <div id="fbQz" class="fb" role="alert"></div>
+  </div>
+  <button class="next-sec-btn" aria-label="Ir a la siguiente sección" onclick="go('s-clasifica')">
+    <span class="nsb-icon">🗂️</span>
+    <span class="nsb-arrow">→</span>
+  </button>
+</div>
+
+<!-- ===== CLASIFICA ===== -->
+<div class="sec" id="s-clasifica" role="tabpanel">
+  <div class="card ac-jade">
+    <h2>🗂️ Clasifica: ¿de qué lado va?</h2>
+    <p style="font-size:0.88rem;margin-bottom:0.5rem;">Selecciona una frase del banco y toca la columna donde va.</p>
+    <p style="font-size:0.82rem;color:var(--pri);font-weight:600;margin-bottom:1rem;">💡 Consejo: usa el botón «Variar grupo». Hay cuatro grupos: publicidad y propaganda, lo que se ve y lo que se oye, lo que respeta y lo que discrimina, y lo que es ético y lo que no.</p>
+    <div class="word-bank" id="clsBank" role="list"></div>
+    <div class="drop-cols">
+      <div class="drop-col" id="col-left" role="list" aria-label="Columna izquierda"><h4 id="col-left-head">Columna A</h4><div id="items-left"></div></div>
+      <div class="drop-col" id="col-right" role="list" aria-label="Columna derecha"><h4 id="col-right-head">Columna B</h4><div id="items-right"></div></div>
+    </div>
+    <div style="margin-top:0.8rem;display:flex;gap:0.6rem;flex-wrap:wrap;">
+      <button class="btn btn-g" onclick="checkClass()">✔ Verificar</button>
+      <button class="btn btn-pri" onclick="nextClassGroup()">🔄 Variar grupo</button>
+      <button class="btn btn-d" onclick="resetClass()">🔄 Reiniciar</button>
+    </div>
+    <div id="fbCls" class="fb" role="alert"></div>
+  </div>
+  <button class="next-sec-btn" aria-label="Ir a la siguiente sección" onclick="go('s-identifica')">
+    <span class="nsb-icon">🔍</span>
+    <span class="nsb-arrow">→</span>
+  </button>
+</div>
+
+<!-- ===== IDENTIFICA ===== -->
+<div class="sec" id="s-identifica" role="tabpanel">
+  <div class="card ac-purple">
+    <h2>🔍 Identifica: toca la palabra que se pide</h2>
+    <p class="id-prog" id="idProg" aria-live="polite">Oración 1 de 8</p>
+    <p style="font-size:0.85rem;margin-bottom:0.8rem;">Lee la oración y toca la palabra que se te pide:</p>
+    <div class="id-sent" id="idSent" role="group"></div>
+    <div class="id-info" id="idInfo" role="status" aria-live="polite" style="font-size:0.82rem;color:var(--gray);font-style:italic;margin-top:0.4rem;"></div>
+    <div style="margin-top:0.8rem;display:flex;gap:0.6rem;flex-wrap:wrap;">
+      <button class="btn btn-pri" onclick="nextId()">▶ Siguiente</button>
+      <button class="btn btn-d" onclick="resetId()">🔄 Reiniciar</button>
+    </div>
+    <div id="fbId" class="fb" role="alert"></div>
+  </div>
+  <button class="next-sec-btn" aria-label="Ir a la siguiente sección" onclick="go('s-completa')">
+    <span class="nsb-icon">✏️</span>
+    <span class="nsb-arrow">→</span>
+  </button>
+</div>
+
+<!-- ===== COMPLETA ===== -->
+<div class="sec" id="s-completa" role="tabpanel">
+  <div class="card ac-amber">
+    <h2>✏️ Completa la oración</h2>
+    <p style="font-family:'Fredoka',sans-serif;font-size:0.82rem;color:var(--gray);margin-bottom:0.6rem;" id="cmpProg" aria-live="polite">Oración 1 de 8</p>
+    <div class="cmp-sent" id="cmpSent"></div>
+    <div class="cmp-opts" id="cmpOpts" role="group"></div>
+    <button class="btn btn-g" onclick="checkCmp()">✔ Verificar</button><button class="btn btn-pri" onclick="nextCmp()">▶ Siguiente</button>
+    <div id="fbCmp" class="fb" role="alert"></div>
+  </div>
+  <button class="next-sec-btn" aria-label="Ir a la siguiente sección" onclick="go('s-widgets')">
+    <span class="nsb-icon">🧩</span>
+    <span class="nsb-arrow">→</span>
+  </button>
+</div>
+
+<!-- ===== WIDGETS ===== -->
+<!-- Los cuatro widgets llevan los ids por lo que hacen (describe, empareja,
+     situacion): son los que el motor busca primero. Sus datos, en
+     js/contenido.js, se llaman igual: ordenaData, describeData,
+     emparejaData y situacionData. -->
+<div class="sec" id="s-widgets" role="tabpanel">
+
+  <div class="card ac-teal">
+    <h2>🔀 Ponlo en orden</h2>
+    <p style="font-size:0.85rem;margin-bottom:0.8rem;">Usa las flechas <strong>▲ ▼</strong> para poner en orden los pasos de una campaña, el camino de un mensaje y las partes de una cuña.</p>
+    <div class="sort-list" id="routeList"></div>
+    <div style="display:flex;gap:0.6rem;margin-top:0.8rem;flex-wrap:wrap;">
+      <button class="btn btn-g" onclick="checkRoute()">✅ Verificar orden</button>
+      <button class="btn btn-pri" onclick="nextRoute()">🔄 Nueva secuencia</button>
+    </div>
+    <div id="fbRoute" class="fb" role="alert"></div>
+  </div>
+
+  <div class="card ac-gold">
+    <h2>🧩 ¿Qué recurso es?</h2>
+    <p class="id-prog" id="describeProg" aria-live="polite">Parte 1 de 8</p>
+    <p style="font-size:0.85rem;margin-bottom:0.6rem;">Lee la descripción y elige el recurso. Todos los anuncios son inventados:</p>
+    <div class="neuron-desc" id="describeDesc">Cargando...</div>
+    <div class="cmp-opts" id="describeOpts" role="group" style="margin-top:0.8rem;"></div>
+    <div id="fbDescribe" class="fb" role="alert"></div>
+    <div style="margin-top:0.8rem;display:flex;gap:0.6rem;flex-wrap:wrap;">
+      <button class="btn btn-pri" onclick="nextDescribe()">▶ Siguiente</button>
+      <button class="btn btn-d" onclick="resetDescribe()">🔄 Reiniciar</button>
+    </div>
+  </div>
+
+  <div class="card ac-jade">
+    <h2>🧲 ¿A qué apela?</h2>
+    <p class="id-prog" id="emparejaProg" aria-live="polite">1 de 5</p>
+    <p style="font-size:0.85rem;margin-bottom:0.6rem;">Son frases de anuncios inventados. Lee cada una y elige a qué apela:</p>
+    <div class="neuro-trans-display" id="emparejaTerm">Cargando...</div>
+    <div class="qz-opts" id="emparejaOpts" role="group" style="margin-top:0.8rem;"></div>
+    <div id="fbEmpareja" class="fb" role="alert"></div>
+    <div style="margin-top:0.8rem;">
+      <button class="btn btn-d" onclick="resetEmpareja()">🔄 Reiniciar</button>
+    </div>
+  </div>
+
+  <div class="card ac-purple">
+    <h2>🧭 ¿Qué formato te conviene?</h2>
+    <p class="id-prog" id="situacionProg" aria-live="polite">1 de 6</p>
+    <p style="font-size:0.85rem;margin-bottom:0.6rem;">Ahora decides tú, como quien arma la campaña. Lee lo que necesitas y elige el formato:</p>
+    <div class="neuro-trans-display" id="situacionTerm">Cargando...</div>
+    <div class="qz-opts" id="situacionOpts" role="group" style="margin-top:0.8rem;"></div>
+    <div id="fbSituacion" class="fb" role="alert"></div>
+    <div style="margin-top:0.8rem;">
+      <button class="btn btn-d" onclick="resetSituacion()">🔄 Reiniciar</button>
+    </div>
+  </div>
+
+  <button class="next-sec-btn" aria-label="Ir a la siguiente sección" onclick="go('s-reto')">
+    <span class="nsb-icon">🏆</span>
+    <span class="nsb-arrow">→</span>
+  </button>
+</div>
+
+<!-- ===== RETO ===== -->
+<div class="sec" id="s-reto" role="tabpanel">
+  <div class="card ac-teal">
+    <h2>🏆 Reto Final: ¡30 segundos!</h2>
+    <p style="font-size:0.88rem;margin-bottom:0.8rem;">Decide rápido de qué lado va cada mensaje.</p>
+    <p style="font-size:0.82rem;color:var(--pri);font-weight:600;margin-bottom:1rem;">💡 Consejo: al terminar, usa «Variar pareja» para jugar con lo que se ve y lo que se oye, o con informar y persuadir.</p>
+    <div class="game" aria-live="polite">
+      <div class="reto-timer" id="retoTimer">⏱ 30</div>
+      <div class="reto-word" id="retoWord" aria-live="assertive">¡Prepárate!</div>
+      <div class="reto-btns">
+        <button class="btn btn-pri" onclick="">🛒 Publicidad</button>
+        <button class="btn btn-sec" onclick="">📢 Propaganda</button>
+      </div>
+      <div class="reto-score" id="retoScore" aria-live="polite">✅ 0 correctas | ❌ 0 errores</div>
+    </div>
+    <div style="margin-top:1rem;display:flex;gap:0.6rem;justify-content:center;flex-wrap:wrap;">
+      <button class="btn btn-pri" onclick="startReto()">🚀 ¡Iniciar!</button>
+      <button class="btn btn-g" onclick="nextRetoPair()">🔄 Variar pareja</button>
+      <button class="btn btn-d" onclick="resetReto()">🔄 Reiniciar</button>
+    </div>
+    <div id="fbReto" class="fb" role="alert"></div>
+  </div>
+  <button class="next-sec-btn" aria-label="Ir a la siguiente sección" onclick="go('s-sopa')">
+    <span class="nsb-icon">🤍</span>
+    <span class="nsb-arrow">→</span>
+  </button>
+</div>
+
+<!-- ===== SOPA ===== -->
+<div class="sec" id="s-sopa" role="tabpanel">
+  <div class="card ac-teal">
+    <h2>🤍 Sopa de Letras</h2>
+    <div class="sopa-words" id="sopaWords"></div>
+    <p class="sopa-hint" id="sopaHint">👆 Toca la primera letra y luego la última (o desliza el dedo sobre la palabra)</p>
+    <div class="sopa-container">
+      <div class="sopa-grid" id="sopaGrid"></div>
+    </div>
+    <div style="margin-top:1rem;display:flex;gap:0.6rem;justify-content:center;flex-wrap:wrap;">
+      <button class="btn btn-pri" onclick="nextSopaSet()">🔄 Variar sopa</button>
+    </div>
+    <div id="fbSopa" class="fb" role="alert"></div>
+  </div>
+  <button class="next-sec-btn" aria-label="Ir a la siguiente sección" onclick="go('s-tareas')">
+    <span class="nsb-icon">📋</span>
+    <span class="nsb-arrow">→</span>
+  </button>
+</div>
+
+<!-- ===== TAREAS ===== -->
+<div class="sec" id="s-tareas" role="tabpanel">
+  <div class="card ac-gold">
+    <h2>📋 Generador de Tareas</h2>
+    <div class="tg-controls">
+      <select class="tg-sel" id="tgType">
+        <option value="identify">🔍 ¿Publicidad o propaganda?</option>
+        <option value="classify">🗂️ Analizar mensajes en una tabla</option>
+        <option value="complete">✏️ Completar oraciones</option>
+        <option value="explain">✒️ Explicar y crear</option>
+      </select>
+      <select class="tg-sel" id="tgCount">
+        <option value="5">5 tareas</option>
+        <option value="8" selected>8 tareas</option>
+        <option value="10">10 tareas</option>
+        <option value="15">15 tareas</option>
+      </select>
+      <button class="btn btn-pri" onclick="genTask()">⚡ Generar</button>
+      <button class="btn btn-d" onclick="toggleAns()">👁 Respuestas</button>
+    </div>
+    <div id="tgOut"></div>
+  </div>
+  <div class="card ac-teal" id="tarea-afiche">
+    <h2>🖼️ Tarea: mi afiche para una causa</h2>
+    <p>Escoge una causa de <strong>tu comunidad</strong> (el agua, la basura, los árboles, el respeto en la cancha) y haz un afiche que invite a hacer algo concreto.</p>
+    <div class="type-grid">
+      <div class="type-chip tc-teal"><div class="t-art">1. Idea</div><div class="t-info">Escribe en tu cuaderno qué quieres lograr, a quién le hablas y tu eslogan de ocho palabras o menos</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">2. Boceto</div><div class="t-info">Dibújalo rápido, a lápiz: dónde va la imagen, dónde el eslogan, qué colores usas y quién firma</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">3. Prueba</div><div class="t-info">Enséñaselo a tres compañeros sin explicarles nada y anota qué entendieron</div></div>
+      <div class="type-chip tc-amber"><div class="t-art">4. Mejora</div><div class="t-info">Corrige lo que no se entendió y haz el afiche final en cartulina reciclada</div></div>
+    </div>
+    <div class="tip"><span class="ti">🤝</span><div>Antes de pegarlo, revisa tres cosas: que todo lo que dice sea <strong>cierto</strong>, que <strong>nadie quede fuera ni rebajado</strong> y que el eslogan sea <strong>tuyo</strong>.
+    Si no sabes por dónde empezar, arma un borrador en el <strong>Laboratorio</strong> y sigue desde ahí.</div></div>
+  </div>
+  <div class="card ac-purple" id="tarea-cuna-guion">
+    <h2>📻 Tarea en equipo: una cuña de 20 segundos o un guion de 30</h2>
+    <p>Con tu equipo, inventen un <strong>emprendimiento</strong> (un producto o un servicio que no existe) o escojan una causa, y escriban en el cuaderno su anuncio para oír o para ver:</p>
+    <div class="type-grid">
+      <div class="type-chip tc-teal"><div class="t-art">1. Idea</div><div class="t-info">Qué anuncian, a quién le hablan y con qué eslogan. El nombre del emprendimiento es inventado</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">2. El texto</div><div class="t-info">Para la cuña: lo que dice la voz y, entre paréntesis, lo que se oye. Para el guion: renglón por renglón, qué se ve y qué se oye</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">3. Prueba con reloj</div><div class="t-info">Léanlo o actúenlo ante otro equipo. Tiene que caber en el tiempo sin correr, y tiene que entenderse</div></div>
+      <div class="type-chip tc-amber"><div class="t-art">4. Mejora</div><div class="t-info">Quiten lo que sobra, aclaren lo que no se entendió y preséntenlo al grado</div></div>
+    </div>
+    <p style="font-size:0.9rem;">Te basta con papel y lápiz. Si hay un celular, sirve para grabar; si no, la cuña se lee y el guion se actúa en vivo. Y recuerden: sin prometer lo que no se puede cumplir, sin burlas y sin copiar.</p>
+  </div>
+  <button class="next-sec-btn" aria-label="Ir a la siguiente sección" onclick="go('s-evaluacion')">
+    <span class="nsb-icon">🎓</span>
+    <span class="nsb-arrow">→</span>
+  </button>
+</div>
+
+<!-- ===== EVALUACIÓN ===== -->
+<div class="sec" id="s-evaluacion" role="tabpanel">
+  <div class="eval-mode-toggle" role="tablist" aria-label="Tipo de evaluación">
+    <button class="eval-mode-btn active" id="evalModeBtnConcept" role="tab" aria-selected="true" onclick="evalSwitchMode('concept')">🎓 Evaluación Conceptual</button>
+    <button class="eval-mode-btn" id="evalModeBtnCrit" role="tab" aria-selected="false" onclick="evalSwitchMode('crit')">🧠 Pensamiento Crítico</button>
+  </div>
+  <div id="evalConceptWrap">
+  <div class="card ac-purple">
+    <div class="eval-print-header">
+      <h2>Evaluación Final · Publicidad y propaganda · Español</h2>
+      <div class="eval-ph-nombre"><strong>Nombre:</strong><span class="eval-ph-line-full">&nbsp;</span><strong>Fecha:</strong><span class="eval-ph-line-fecha">&nbsp;</span></div>
+      <div class="eval-ph-nombre"><strong>Centro Educativo:</strong><span class="eval-ph-line-full">&nbsp;</span><strong>Grado y Sección:</strong><span class="eval-ph-line-xs">&nbsp;</span><strong>N.º Lista:</strong><span class="eval-ph-line-xs">&nbsp;</span></div>
+      <p style="font-size:0.72rem;margin-top:0.2rem;text-align:center;">Valor total: 100 puntos · Cada respuesta vale 5 puntos</p>
+    </div>
+    <h2 id="eval-screen-title">🎓 Evaluación Final · Publicidad y propaganda</h2>
+    <div class="eval-controls">
+      <button class="btn btn-purple" onclick="genEval()">🔄 Nueva Evaluación</button>
+      <button class="btn btn-d" onclick="toggleEvalAns()">👁 Ver Pauta</button>
+      <button class="btn btn-g" onclick="gradeEval()">🧮 Calificar prueba</button>
+      <button class="btn btn-amber" onclick="printEval()">🖨️ Imprimir</button>
+    </div>
+    <div id="evalOut"></div>
+    <!-- Lo pinta js/publicidad-propaganda-propio.js después de calificar: en
+         qué tarjeta de la guía se estudia cada pregunta que falló. -->
+    <div id="pp-donde" class="pp-donde" role="status" aria-live="polite" hidden></div>
+  </div>
+  </div>
+  <div id="evalCritWrap" style="display:none;">
+  <div class="card ac-amber">
+    <div class="eval-print-header">
+      <h2>Evaluación Competencial · Pensamiento Crítico · Publicidad y propaganda · Español</h2>
+      <div class="eval-ph-nombre"><strong>Nombre:</strong><span class="eval-ph-line-full">&nbsp;</span><strong>Fecha:</strong><span class="eval-ph-line-fecha">&nbsp;</span></div>
+      <div class="eval-ph-nombre"><strong>Centro Educativo:</strong><span class="eval-ph-line-full">&nbsp;</span><strong>Grado y Sección:</strong><span class="eval-ph-line-xs">&nbsp;</span><strong>N.º Lista:</strong><span class="eval-ph-line-xs">&nbsp;</span></div>
+      <p style="font-size:0.72rem;margin-top:0.2rem;text-align:center;">Valor total: 100 puntos · 5 secciones de 20 puntos</p>
+    </div>
+    <h2 id="evalcrit-screen-title">🧠 Prueba de Pensamiento Crítico · Publicidad y propaganda</h2>
+    <p class="eval-desc" style="font-size:0.9rem;margin-bottom:0.8rem;">Responde cada caso con tus propias palabras (en pantalla o en tu cuaderno), compara con la <strong>Pauta</strong> y anótate el puntaje de cada sección. <strong>Genera una nueva prueba cuando quieras.</strong></p>
+    <div class="eval-controls">
+      <button class="btn btn-purple" onclick="genEvalCrit()">🔄 Nueva Prueba</button>
+      <button class="btn btn-d" onclick="toggleEvalCritAns()">👁 Ver Pauta</button>
+      <button class="btn btn-g" onclick="calcCritTotal()">🧮 Calcular Total</button>
+      <button class="btn btn-amber" onclick="printEvalCrit()">🖨️ Imprimir</button>
+    </div>
+    <div id="evalCritOut"></div>
+  </div>
+  </div>
+  <div id="eval-pauta-sheet"></div>
+  <button class="next-sec-btn" onclick="openDiploma()" style="background:linear-gradient(135deg,var(--pri),var(--sec));">
+    <span class="nsb-icon">🏅</span>
+    <span class="nsb-label"><span class="nsb-hint">¡Misión completada!</span><span class="nsb-name">Ver mi Constancia</span></span>
+    <span class="nsb-arrow">📣</span>
+  </button>
+</div>
+
+<div class="sec" id="s-recursos" role="tabpanel">
+  <div class="card ac-blue">
+    <h2>📁 Recursos del Tema</h2>
+<div style="border:1.5px solid var(--border,#e2e8f0);border-radius:12px;padding:1rem 1.2rem;margin-bottom:1.2rem;background:rgba(0,0,0,0.02);">
+      <p style="font-size:0.98rem;font-weight:800;margin-bottom:0.4rem;">📄 Ficha didáctica imprimible</p>
+      <p style="font-size:0.86rem;margin-bottom:0.85rem;">Guía de estudio de 10 páginas (teoría, una hoja con renglones para tu guion y un recuadro para el boceto de tu afiche, y una práctica con su pauta) para imprimir o resolver antes del examen. Su código QR trae de vuelta a esta misión.</p>
+      <a href="../../fichas/ficha-publicidad-propaganda.html" target="_blank" rel="noopener noreferrer" class="btn btn-pri" style="display:inline-flex;align-items:center;gap:0.5rem;text-decoration:none;font-size:1rem;padding:0.7rem 1.4rem;">📄 Abrir / Imprimir la ficha</a>
+    </div>
+    <p style="font-size:0.9rem;margin-bottom:0.6rem;"><strong>Para seguir practicando</strong> con misiones que ya están publicadas:</p>
+    <p style="font-size:0.9rem;margin-bottom:0.4rem;">🎙️ Preguntar, escuchar y discutir con orden antes de salir a convencer: <a href="../media-tecnicas-grupales/tecnicas-grupales.html">Técnicas grupales y entrevista</a>.</p>
+    <p style="font-size:0.9rem;margin-bottom:0.4rem;">📰 La noticia y los textos de todos los días, para distinguirlos de un anuncio: <a href="../3ciclo-n3-periodico/n3-periodico.html">El periódico y los textos de todos los días</a>.</p>
+    <p style="font-size:0.9rem;margin-bottom:0.4rem;">🌹 Los recursos con que un eslogan se vuelve pegajoso: <a href="../media-figuras-retoricas/figuras-retoricas.html">Figuras retóricas en la poesía</a>.</p>
+    <p style="font-size:0.9rem;margin-bottom:0;">🤖 Las fotos, las voces y los videos fabricados, con más detalle: <a href="../3ciclo-peligros-ia/peligros-ia.html">Los Peligros de la Inteligencia Artificial</a>.</p>
+  </div>
+  <!-- Las dos tarjetas que siguen son solo para el docente, y son la única
+       parte de la misión que dice grados y bachilleratos (regla de Josué
+       del 2 de diciembre de 2026). La sonda
+       _dev/verifica-sin-marcas-de-grado-espanol-iii.js las deja pasar por
+       su id «docente-». Las páginas están comprobadas, mirando la imagen
+       de cada hoja, en los PDF de _dev/dcnb-pdf/:
+       cnb-media-bch-ciencias-y-humanidades.pdf,
+       cnb-media-btp-administracion-empresas-2025.pdf,
+       cnb-media-btp-sistematizacion-informatica-12-2025.pdf y
+       dcneb-basica-iii-ciclo.pdf. Lo vuelve a comprobar contra los trozos
+       de _dev/dcnb/ la sonda _dev/verifica-publicidad-propaganda.js. -->
+  <div class="card ac-purple" id="docente-grados">
+    <h2>🧑‍🏫 Para el docente</h2>
+    <p style="font-size:0.95rem;">Esta misión es de Español de Educación Media y está pensada para 11.º grado. Ni la pantalla del alumno ni la ficha impresa dicen grado ni modalidad: lo que le toca a cada programa está aquí. En cada cita va la página impresa y la hoja del PDF.</p>
+    <div class="type-grid" id="indicadores-grado">
+      <div class="type-chip tc-teal"><div class="t-art">11.º grado, BCH</div><div class="t-info">Criterio de evaluación CE1.3: «Elabora y realiza entrevistas, debates, propagandas publicitarias, con personas de su comunidad, compañeros y docentes» (pág. 8 impresa, hoja 109 del PDF). Contenidos: «Los estereotipos discriminatorios de tipo étnico, género o religioso» (pág. 9 impresa, hoja 110 del PDF); «Causas más comunes de discriminación (étnica y Grupal)», «Publicidad y propaganda», «Procesos de la comunicación persuasiva», «Propaganda política y su influencia en la sociedad» y «Elementos que se conjugan al realizar una imagen (color, sonido, mensaje)» (pág. 10 impresa, hoja 111 del PDF); «El texto persuasivo» y «La prensa» (pág. 11 impresa, hoja 112 del PDF). Es el programa al que la misión va dirigida de lleno</div></div>
+      <div class="type-chip tc-gold"><div class="t-art">11.º grado, BTP</div><div class="t-info">Criterios CE3.2, «Interpreta textos persuasivos y la influencia positiva y negativa que estos proporcionan a la sociedad, elaborando y presentando ejemplos de publicidad para empresas creadas por el alumno», y CE3.3, «Emite juicios críticos sobre los mensajes que percibe a través de los distintos medios de comunicación social (prensa, radio, televisión, entre otros)» (Administración de Empresas: pág. 95, hoja 95 del PDF; Sistematización Informática: hoja 97 del PDF). Contenidos «El texto persuasivo» (Administración: pág. 96, hoja 96 del PDF; Sistematización: hoja 98 del PDF) y «Publicidad y Propaganda», «Proceso de la comunicación persuasiva.» y «Propaganda política y su influencia en la sociedad» (Administración: pág. 97, hoja 97 del PDF). De aquí sale la campaña para un emprendimiento inventado</div></div>
+      <div class="type-chip tc-jade"><div class="t-art">7.º, 8.º y 9.º grado: solo apoyo</div><div class="t-info">La misión no es de III Ciclo. De su currículo toma únicamente, con palabras propias, las características del anuncio: los estereotipos en la publicidad (7.º, pág. 98 impresa, hoja 94 del PDF), el eslogan y los recursos gráficos y auditivos (8.º, pág. 134 impresa, hoja 130 del PDF) y la publicidad en los distintos medios (9.º, pág. 173 impresa, hoja 169 del PDF)</div></div>
+    </div>
+    <p style="font-size:0.95rem;"><strong>Cuándo darla es una propuesta.</strong> Los programas de Media no reparten los contenidos por mes. El plan de Español de la plataforma la propone en 11.º, después de <a href="../media-tecnicas-grupales/tecnicas-grupales.html">Técnicas grupales y entrevista</a>: el CE1.3 pide las dos cosas en el mismo criterio.</p>
+    <p style="font-size:0.95rem;"><strong>Lo que el alumno crea.</strong> Una campaña ética, para una causa de su comunidad o para un emprendimiento inventado, en uno de tres formatos: afiche, cuña de radio de 20 segundos o guion de 30 segundos. La prepara en tres lugares: el Laboratorio («Tu campaña ética»), las dos tareas de la pestaña Tareas y la hoja de trabajo de la ficha. El revisor del Laboratorio no califica: solo cuenta palabras y normas marcadas. La valoración es tuya, y la rúbrica sugerida está en la ficha. Bastan papel, lápices, cartulina reciclada y, si lo hay, un celular para grabar.</p>
+    <p style="font-size:0.95rem;"><strong>Datos personales: ninguno.</strong> Lo que el alumno escribe en el Laboratorio no se guarda ni se envía, y ninguna caja le pide su nombre ni el de nadie: la firma de la campaña es un nombre inventado. La única caja que admite un nombre es la de la Constancia, que es la misma de todas las misiones y es opcional.</p>
+    <p style="font-size:0.95rem;margin-bottom:0;"><strong>La propaganda política, sin partido.</strong> Todos los casos son inventados: el Partido Colmena, el Movimiento Aurora, la Unión Colibrí, las planillas Semilla y Roble, la candidata Nora y el municipio de Valle Sereno no existen. La misión no opina de ningún partido ni de ninguna persona real: enseña las preguntas, que son las mismas para todos. Si alguno de esos nombres coincide con uno de tu zona, cámbialo al dar la clase.</p>
+  </div>
+  <div class="card ac-purple" id="docente-referencia">
+    <h2>📚 Referencia curricular y bibliografía</h2>
+    <p style="font-size:0.95rem;">Para ti, docente: de dónde sale lo que enseña esta misión, qué añadió la plataforma y qué queda pendiente de fuente.</p>
+    <h3 style="font-size:1rem;margin:0.9rem 0 0.4rem;">De dónde sale el contenido</h3>
+    <ul style="font-size:0.9rem;padding-left:1.2rem;margin:0;">
+      <li><strong>Bachillerato en Ciencias y Humanidades (BCH)</strong>, Secretaría de Educación. Es la <strong>Versión Preliminar 2025</strong>: lo dice el pie de cada página. Es la fuente principal. En este PDF, la hoja es la página impresa más 101. Español de 11.º: CE1.3, «Elabora y realiza entrevistas, debates, propagandas publicitarias, con personas de su comunidad, compañeros y docentes», en la pág. 8 impresa, hoja 109 del PDF; el conceptual «Los estereotipos discriminatorios de tipo étnico, género o religioso», en la pág. 9 impresa, hoja 110 del PDF; los procedimentales «Causas más comunes de discriminación (étnica y Grupal)», «Publicidad y propaganda», «Procesos de la comunicación persuasiva», «Propaganda política y su influencia en la sociedad» y «Elementos que se conjugan al realizar una imagen (color, sonido, mensaje)», y los actitudinales «Tolerancia y respeto por la opinión ajena», «Cortesía» y «Análisis y comprensión de la información», en la pág. 10 impresa, hoja 111 del PDF; el actitudinal «Empatía» y los contenidos a distancia «El texto persuasivo» y «La prensa», en la pág. 11 impresa, hoja 112 del PDF.</li>
+      <li><strong>Bachillerato Técnico Profesional (BTP) en Administración de Empresas</strong>, 2025 (Secretaría de Educación), también versión preliminar. Aquí la página impresa y la hoja del PDF llevan el mismo número. Español de 11.º: CE3.2, «Interpreta textos persuasivos y la influencia positiva y negativa que estos proporcionan a la sociedad, elaborando y presentando ejemplos de publicidad para empresas creadas por el alumno», y CE3.3, «Emite juicios críticos sobre los mensajes que percibe a través de los distintos medios de comunicación social (prensa, radio, televisión, entre otros)», en la pág. 95, hoja 95 del PDF; «El texto persuasivo», en la pág. 96, hoja 96 del PDF; «Publicidad y Propaganda», «Proceso de la comunicación persuasiva.», «Propaganda política y su influencia en la sociedad» y «Valoración del lenguaje en la producción de textos publicitarios», en la pág. 97, hoja 97 del PDF.</li>
+      <li><strong>BTP en Sistematización Informática</strong>, 2025: trae el mismo programa de Español. Sus páginas no llevan número impreso, así que se cita solo la hoja: CE3.2 y CE3.3, en la hoja 97 del PDF; «El texto persuasivo» y «Publicidad y Propaganda», en la hoja 98 del PDF; «Proceso de la comunicación persuasiva.» y «Propaganda política y su influencia en la sociedad», en la hoja 99 del PDF.</li>
+      <li><strong>Diseño Curricular Nacional para la Educación Básica, III Ciclo</strong>: solo de apoyo, para las características del anuncio, y dicho con palabras propias. Comunicación de 7.º, pág. 98 impresa, hoja 94 del PDF: «estereotipo de género, sexismo y racismo». De 8.º, pág. 134 impresa, hoja 130 del PDF: «originalidad, brevedad, expresividad, innovación y el eslogan», los recursos de la publicidad gráfica y auditiva, y la publicidad «comercial o institucional». De 9.º, pág. 173 impresa, hoja 169 del PDF: «La publicidad en la radio, periódico, internet, el cine y la TV.».</li>
+      <li><strong>Las definiciones.</strong> El programa de Media nombra la publicidad, la propaganda, la comunicación persuasiva y los estereotipos, y no define ninguno. Todas las definiciones de la misión son redacción de la plataforma, y así se le dice al alumno en cada tarjeta.</li>
+      <li><strong>Los ejemplos.</strong> Todos los anuncios, los lemas, las marcas, los partidos, las personas y los casos son inventados para esta misión, y cada uno lo dice («Ejemplo nuestro»). No hay marcas, personas, partidos ni centros reales, ni cifras.</li>
+    </ul>
+    <h3 style="font-size:1rem;margin:0.9rem 0 0.4rem;">Añadido por la plataforma (no está en el programa)</h3>
+    <ul style="font-size:0.9rem;padding-left:1.2rem;margin:0;" id="docente-anadidos">
+      <li><strong>AÑADIDO: cuatro maneras de convencer.</strong> Las apelaciones a la razón, a la emoción, a la pertenencia y a la urgencia. El programa pide «Procesos de la comunicación persuasiva» y no da ninguna lista; los cuatro nombres son de la plataforma.</li>
+      <li><strong>AÑADIDO: redes sociales e influenciadores.</strong> El programa habla de la prensa, la radio y la televisión. La misión suma las redes porque es donde el alumno ve más anuncios.</li>
+      <li><strong>AÑADIDO: Inteligencia Artificial y anuncios.</strong> La falsificación profunda y la publicidad con forma de noticia. Se enseña una pregunta («¿quién lo hizo y cómo lo compruebo?»), no el miedo. Las definiciones de falsificación profunda y de verificar no se escribieron de nuevo: son las del vocabulario de Inteligencia Artificial de la plataforma. No se cuenta ningún caso real ni se da ninguna cifra.</li>
+    </ul>
+    <h3 style="font-size:1rem;margin:0.9rem 0 0.4rem;">Pendiente de fuente</h3>
+    <ul style="font-size:0.9rem;padding-left:1.2rem;margin:0;" id="docente-pendientes">
+      <li><strong>Un manual o un libro de texto oficial de Español de Media</strong>: no hay ninguno entre las fuentes de la plataforma. Con él habría que contrastar todas las definiciones de la misión.</li>
+      <li><strong>La definición de publicidad y de propaganda, y la raya entre las dos.</strong> Aquí la publicidad busca una compra y la propaganda busca apoyo para una idea, una causa o un grupo. Es redacción de la plataforma. El Diccionario de la lengua española no se consultó, y unos libros llaman «publicidad institucional» o «campaña social» a lo que aquí cae del lado de la propaganda. El examen usa casos que no dejan duda.</li>
+      <li><strong>El nombre de las estrategias persuasivas.</strong> Razón, emoción, pertenencia y urgencia son nombres de la plataforma: falta una fuente que los acredite o que dé otros.</li>
+      <li><strong>Programación mensual de Media</strong>: no existe una oficial. El lugar de esta misión en el año es una propuesta.</li>
+      <li><strong>La versión definitiva del programa.</strong> El de BCH es la «Versión Preliminar 2025». Si la definitiva cambia los contenidos o las páginas, hay que revisar las citas.</li>
+      <li><strong>Las leyes de publicidad y de protección al consumidor de Honduras</strong>: no están entre las fuentes de la plataforma. Por eso la misión no dice qué permite ni qué prohíbe la ley.</li>
+      <li><strong>Casos reales de falsificaciones hechas con Inteligencia Artificial</strong>: no hay ninguno documentado entre las fuentes. Por eso todos los de la misión son inventados.</li>
+    </ul>
+  </div>
+</div>
+
+</main>
+
+<!-- DIPLOMA -->
+<div class="diploma-overlay" id="diplomaOverlay" role="dialog" aria-modal="true">
+  <div class="diploma-card">
+    <div class="diploma-stars" id="diplStars">⭐⭐⭐</div>
+    <div class="diploma-title">CONSTANCIA DE LOGRO</div>
+    <div class="diploma-sub">Misión Publicidad y propaganda</div>
+    <div class="diploma-mascot" aria-hidden="true">📣</div>
+    <div class="diploma-name" id="diplName">Estudiante</div>
+    <div class="diploma-pct" id="diplPct" style="color:var(--jade)">0%</div>
+    <div class="diploma-bar-wrap"><div class="diploma-bar" id="diplBar" style="width:0%"></div></div>
+    <div class="diploma-msg" id="diplMsg">¡Sigue adelante!</div>
+    <div class="diploma-date" id="diplDate"></div>
+    <div class="diploma-ach" id="diplAch"></div>
+    <div class="diploma-fam">🏠 Proyecto Educativo M.E.T.A.S</div>
+    <hr style="margin:0.8rem 0;border-color:var(--border);">
+    <input class="diploma-input" type="text" placeholder="Escribe tu nombre aquí..." oninput="updateDiplomaName(this.value)">
+    <div class="diploma-actions">
+      <button class="btn btn-wa" onclick="shareWA()">📲 WhatsApp</button>
+      <button class="btn btn-pri" onclick="captureDiploma()">📷 Guardar foto</button>
+      <button class="btn btn-d" onclick="closeDiploma()">✖ Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- LOGROS -->
+<div class="ach-panel" id="achPanel" role="region" aria-label="Logros desbloqueados">
+  <h4>🏅 Mis Logros</h4>
+  <div id="achList"></div>
+</div>
+
+<!-- NAV -->
+<nav class="nav" role="tablist" aria-label="Secciones de la misión">
+  <button class="nav-t active" role="tab" aria-selected="true" aria-controls="s-aprende" data-s="s-aprende" onclick="go('s-aprende')"><span class="ico">📖</span> Aprende</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-estructura" data-s="s-estructura" onclick="go('s-estructura')"><span class="ico">🔎</span> Con lupa</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-lab" data-s="s-lab" onclick="go('s-lab')"><span class="ico">🧪</span> Lab</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-flash" data-s="s-flash" onclick="go('s-flash')"><span class="ico">🃏</span> Tarjetas</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-quiz" data-s="s-quiz" onclick="go('s-quiz')"><span class="ico">🧠</span> Quiz</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-clasifica" data-s="s-clasifica" onclick="go('s-clasifica')"><span class="ico">🗂️</span> Clasifica</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-identifica" data-s="s-identifica" onclick="go('s-identifica')"><span class="ico">🔍</span> Identifica</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-completa" data-s="s-completa" onclick="go('s-completa')"><span class="ico">✏️</span> Completa</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-widgets" data-s="s-widgets" onclick="go('s-widgets')"><span class="ico">🧩</span> Widgets</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-reto" data-s="s-reto" onclick="go('s-reto')"><span class="ico">🏆</span> Reto</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-sopa" data-s="s-sopa" onclick="go('s-sopa')"><span class="ico">🤍</span> Sopa</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-tareas" data-s="s-tareas" onclick="go('s-tareas')"><span class="ico">📋</span> Tareas</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-evaluacion" data-s="s-evaluacion" onclick="go('s-evaluacion')"><span class="ico">🎓</span> Evaluación</button>
+  <button class="nav-t" role="button" onclick="openDiploma()" style="border-color:var(--purple);" aria-haspopup="dialog"><span class="ico">🏅</span> Constancia</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-recursos" data-s="s-recursos" onclick="go('s-recursos')"><span class="ico">📁</span> Recursos</button>
+</nav>
+
+<footer class="credits">
+  <p class="fam">🏠 Proyecto Educativo M.E.T.A.S</p>
+  <p class="ppl">Desarrolladores: Josué E. Polanco_Evelyn Castellanos_Jael &amp; Angelly Polanco</p>
+  <div class="mot">«Limita el uso del teléfono móvil solo como herramienta de aprendizaje de lo contrario puede ser perjudicial» 🌱 · Lee, interactúa, recuerda el saber.</div>
+  <div class="cred-contact">
+    <span>💬 <a href="mailto:josuepolancolemus2020@gmail.com">📧 josuepolancolemus2020@gmail.com</a></span>
+    <span>🌐 <a href="https://policastsapien.com/" target="_blank">🔗 policastsapien.com</a></span>
+  </div>
+  <div class="cred-tools">
+    <button class="cred-btn" id="sndBtn" onclick="toggleSnd()">🔊 Sonido</button>
+    <button class="cred-btn" id="themeBtn" onclick="toggleTheme()">🌙 Tema</button>
+    <button class="cred-btn" id="achBtn" onclick="toggleAchPanel()">🏅 Logros</button>
+    <button class="cred-btn" onclick="toggleLetra()">🔤 Letra</button>
+    <button class="cred-btn" onclick="resetXP()">🔄 Reiniciar XP</button>
+  </div>
+</footer>
+
+  <script src="../../js/html2canvas.min.js?v=462"></script>
+  <script src="../../js/metas-centro.js?v=575"></script>
+  <script src="../../js/motor-misiones.js?v=579"></script>
+  <!-- La misión son tres archivos. El motor compartido hace lo que toda
+       misión hace; contenido.js es lo que esta dice y pregunta (solo
+       datos); y publicidad-propaganda-propio.js, lo que es solo suyo (su
+       laboratorio). En ese orden. Antes va js/data/ia-conceptos.js, de donde
+       sale la definición de falsificación profunda. La ficha imprimible tiene su bloque en
+       js/ficha.js, que esta página no carga. -->
+  <script src="../../js/data/ia-conceptos.js?v=605"></script>
+  <script src="../../js/motor-mision.js?v=605"></script>
+  <script src="js/contenido.js?v=605"></script>
+  <script src="js/publicidad-propaganda-propio.js?v=605"></script>
+  <!-- Registro local de evidencia de aprendizaje (panel: registro.html) -->
+  <script src="../../js/metas-presentacion.js"></script>
+  <script src="../../js/metas-registro.js?v=571"></script>
+<script src="../../js/barra-secciones.js"></script>
+<script src="../../js/teclado-actividades.js"></script>
+</body>
+</html>
