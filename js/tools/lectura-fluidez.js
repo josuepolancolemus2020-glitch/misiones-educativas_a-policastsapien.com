@@ -159,7 +159,15 @@ function lecRenderElegir(body, d) {
   const al = d.lista.find(a => String(a.num) === String(_lecNum));
   const gradoGrupo = lecGradoGrupo(d);
   const textos = lecTextosDe(_lecGrado);
-  if (!textos.some(t => t.id === _lecTextoId)) _lecTextoId = textos.length ? textos[0].id : null;
+  /* Un texto ya viene elegido: el primero de este grado que este alumno
+     todavía no leyó. Si ya los leyó todos, el primero. */
+  if (!textos.some(t => t.id === _lecTextoId)) {
+    const sug = textos.find(t => !lecVecesLeido(d, _lecNum, t.id)) || textos[0];
+    _lecTextoId = sug ? sug.id : null;
+  }
+  const sugerido = textos.find(t => t.id === _lecTextoId) || null;
+  const idSugerido = (textos.find(t => !lecVecesLeido(d, _lecNum, t.id)) || textos[0] || {}).id;
+  const esSugerido = !!(sugerido && sugerido.id === idSugerido);
   const nom = a => '#' + a.num + (a.nombre ? ' · ' + a.nombre : '');
   const banda = (typeof LECTURA_NORMAS !== 'undefined' && gradoGrupo) ? LECTURA_NORMAS.bandas[gradoGrupo] : null;
 
@@ -172,11 +180,13 @@ function lecRenderElegir(body, d) {
         expediente y en 📈 Estadísticas.</p>
       <div class="est-selector">
         <button class="pa-generate-btn ad-btn-sec" id="lec-prev" aria-label="Alumno anterior">‹</button>
-        <select id="lec-alumno" class="pa-inp-field" aria-label="Elegir alumno">
-          ${d.lista.map(a => '<option value="' + a.num + '"' + (String(a.num) === String(_lecNum) ? ' selected' : '') + '>' + adEsc(nom(a)) + '</option>').join('')}
-        </select>
+        <button type="button" class="est-alumno-btn" id="lec-alumno" value="${al.num}" aria-label="Elegir alumno">${adEsc(nom(al))}</button>
         <button class="pa-generate-btn ad-btn-sec" id="lec-next" aria-label="Alumno siguiente">›</button>
       </div>
+      <label class="pa-field lec-busca">Buscar alumno
+        <input type="search" id="lec-busca" class="pa-inp-field" placeholder="Escribe un nombre" autocomplete="off" aria-label="Buscar alumno">
+      </label>
+      <div class="lec-busca-res" id="lec-busca-res"></div>
       ${banda ? '<p class="pa-optional-hint" style="margin-top:8px">La banda de ' + gradoGrupo + 'º al terminar el año es de <strong>' + banda[0] + ' a ' + banda[1] + ' palabras por minuto</strong> (' + adEsc(LECTURA_NORMAS.fuenteCorta) + ').</p>' : ''}
     </div>
 
@@ -186,12 +196,14 @@ function lecRenderElegir(body, d) {
         ${[2, 3, 4, 5, 6, 7, 8, 9].map(g => '<button class="ad-mes-btn ' + (g === _lecGrado ? 'ad-mes-on' : '') + '" data-lecgrado="' + g + '">' + g + 'º' + (gradoGrupo === g ? ' ⭐' : '') + '</button>').join('')}
       </div>
       ${_lecGrado !== gradoGrupo && gradoGrupo ? '<p class="pa-optional-hint">Estás usando textos de ' + _lecGrado + 'º con un grupo de ' + gradoGrupo + 'º: vale para nivelar (más fácil) o retar (más difícil); el nivel se juzga siempre contra la banda de ' + gradoGrupo + 'º.</p>' : ''}
+      ${sugerido ? '<p class="ad-linea" id="lec-sugerido">Texto elegido: <strong>' + adEsc(sugerido.titulo) + '</strong>.'
+        + (esSugerido ? ' Es el sugerido para este alumno.' : ' Puedes cambiarlo.') + '</p>' : ''}
       <div class="lec-lista">
         ${textos.map(t => {
           const ps = lecPalabras(t.texto).length;
           const veces = lecVecesLeido(d, _lecNum, t.id);
           return `<button class="lec-texto-row ${t.id === _lecTextoId ? 'lec-texto-on' : ''}" data-lectexto="${t.id}">
-            <span class="lec-tr-tit">${adEsc(t.titulo)}</span>
+            <span class="lec-tr-tit">${adEsc(t.titulo)}${t.id === _lecTextoId && esSugerido ? ' · Sugerido' : ''}</span>
             <span class="lec-tr-meta">${t.genero ? adEsc(t.genero) + ' · ' : ''}${ps} palabras${veces ? ' · 🔁 ya lo leyó ' + veces + (veces === 1 ? ' vez' : ' veces') : ''}</span>
           </button>`;
         }).join('')}
@@ -203,8 +215,28 @@ function lecRenderElegir(body, d) {
       </div>
     </div>`;
 
-  const sel = document.getElementById('lec-alumno');
-  sel.addEventListener('change', () => { _lecNum = +sel.value; adRenderLectura(body, adLoad()); });
+  document.getElementById('lec-alumno').addEventListener('click', async () => {
+    const n = await adElegirAlumnoVentana(d.lista, _lecNum, '📖 ¿Quién va a leer?');
+    if (n == null) return;
+    _lecNum = n;
+    _lecTextoId = null;
+    adRenderLectura(body, adLoad());
+  });
+  const busca = document.getElementById('lec-busca');
+  const caja = document.getElementById('lec-busca-res');
+  if (busca && caja) busca.addEventListener('input', () => {
+    const q = (typeof adClaveNombre === 'function' ? adClaveNombre : s => String(s || '').toLowerCase())(busca.value.trim());
+    const hits = !q ? [] : d.lista.filter(a => {
+      const t = (typeof adClaveNombre === 'function' ? adClaveNombre : s => String(s || '').toLowerCase())(nom(a));
+      return t.indexOf(q) >= 0;
+    }).slice(0, 6);
+    caja.innerHTML = hits.map(a => '<button type="button" class="ad-herr" data-lecbusca="' + a.num + '">' + adEsc(nom(a)) + '</button>').join('');
+    caja.querySelectorAll('[data-lecbusca]').forEach(b => b.addEventListener('click', () => {
+      _lecNum = +b.dataset.lecbusca;
+      _lecTextoId = null;
+      adRenderLectura(body, adLoad());
+    }));
+  });
   const mover = paso => {
     const i = d.lista.findIndex(a => String(a.num) === String(_lecNum));
     _lecNum = d.lista[(i + paso + d.lista.length) % d.lista.length].num;

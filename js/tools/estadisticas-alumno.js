@@ -637,7 +637,13 @@ function estGBarras(filas, opts) {
   opts = opts || {};
   if (!filas.length) return '';
   const rowH = opts.compacto ? 17 : 22, gap = 5, padT = 8, padB = 14;
-  const labelW = 112, barX = labelW + 6, W = opts.w || 420;
+  /* En la pantalla el nombre cabe entero: «Educación Artística» no se
+     corta si el ancho da. En el papel (compacto) la columna es estrecha
+     y se deja el corte de siempre, para que la hoja no crezca. */
+  const compacto = !!opts.compacto;
+  const largo = Math.max(0, ...filas.map(it => String(it.mat || '').length));
+  const labelW = compacto ? 112 : Math.max(112, Math.min(220, Math.ceil(largo * 6.4)));
+  const barX = labelW + 6, W = Math.max(opts.w || 420, barX + 130);
   const barMax = W - barX - 50;
   const H = padT + filas.length * (rowH + gap) - gap + padB;
   const x70 = barX + barMax * 0.7;
@@ -646,7 +652,7 @@ function estGBarras(filas, opts) {
     const y = padT + i * (rowH + gap);
     const w = Math.max(2, barMax * (Math.min(100, Math.max(0, it.val)) / 100));
     const color = adNotaCat(it.val).color;
-    const lbl = it.mat.length > 18 ? it.mat.slice(0, 17) + '…' : it.mat;
+    const lbl = compacto && it.mat.length > 18 ? it.mat.slice(0, 17) + '…' : it.mat;
     let marca = '', delta = '';
     if (it.prev != null) {
       const xp = barX + barMax * (Math.min(100, Math.max(0, it.prev)) / 100);
@@ -670,9 +676,18 @@ function estGBarras(filas, opts) {
     bars + '</svg>';
 }
 
-function estLeyendaNotas() {
+function estLeyendaNotas(op) {
+  op = op || {};
+  /* La raya del riesgo es Inicial, hasta 69: es lo mismo que «bajo 70»,
+     y Básico empieza en 70 (ya aprobado). En la pantalla se dice igual
+     en la alerta y en la leyenda. En el papel no se agrega el renglón,
+     para no empujar la hoja. */
+  const riesgo = op.riesgo
+    ? '<span><i style="background:#c0392b"></i>En riesgo: Inicial, hasta 69</span>'
+    : '';
   return '<div class="est-leyenda">' + AD_NOTA_CATS.map(c =>
     '<span><i style="background:' + c.color + '"></i>' + c.label + ' ' + c.rango + '</span>').join('') +
+    riesgo +
     '<span><i style="background:#0f2350"></i>| parcial anterior</span></div>';
 }
 
@@ -821,11 +836,41 @@ function estDecisionHtml(dec, compacto) {
     }
     return dec.aprueba
       ? '<div class="est-dec ok"><b>📜 Año lectivo cerrado: APROBADO.</b> Los cuatro parciales están llenos y todas las materias cierran en 70 o más (promedio general ' + dec.promGen + '). ' + regla + '</div>'
-      : '<div class="est-dec rep"><b>📜 Año lectivo cerrado: NO APROBADO.</b> Con los cuatro parciales llenos, queda bajo 70 en ' + dec.bajas.map(b => b.mat + ' (' + b.val + ')').join(', ') + '; promedio general ' + dec.promGen + '. ' + regla + '</div>';
+      : '<div class="est-dec rep"><b>📜 Año lectivo cerrado: NO APROBADO.</b> Con los cuatro parciales llenos, queda en Inicial (hasta 69) en ' + dec.bajas.map(b => b.mat + ' (' + b.val + ')').join(', ') + '; promedio general ' + dec.promGen + '. ' + regla + '</div>';
   }
   return dec.aprueba
     ? '<div class="est-dec ok"><b>⚖️ Si el año cerrara hoy: aprobaría.</b> Con ' + dec.parciales + ' de IV parciales guardados, todas las materias promedian 70 o más (promedio ' + dec.promGen + '). Es una proyección, no un veredicto. ' + regla + '</div>'
-    : '<div class="est-dec rep"><b>⚖️ Si el año cerrara hoy: en riesgo.</b> Con ' + dec.parciales + ' de IV parciales guardados, promedia bajo 70 en ' + dec.bajas.map(b => b.mat + ' (' + b.val + ')').join(', ') + '. Todavía hay año para levantarlas: ahí va el refuerzo. ' + regla + '</div>';
+    : '<div class="est-dec rep"><b>⚖️ Si el año cerrara hoy: en riesgo.</b> Con ' + dec.parciales + ' de IV parciales guardados, promedia en Inicial (hasta 69) en ' + dec.bajas.map(b => b.mat + ' (' + b.val + ')').join(', ') + '. Todavía hay año para levantarlas: ahí va el refuerzo. ' + regla + '</div>';
+}
+
+/* Lo primero que se ve: el grupo, no las tarjetas vacías de un alumno.
+   «Sin dato» no abre la pestaña. El riesgo se dice «Inicial, hasta 69»,
+   la misma frase de la leyenda (Básico empieza en 70 y ya es aprobado). */
+function estGrupoResumenHtml(d) {
+  let g;
+  try { g = estDatosGrado(d); } catch (_) { g = null; }
+  if (!g || !g.evaluables) {
+    return '<div class="est-grupo" id="est-grupo" data-metas="est-grupo">'
+      + '<p class="est-grupo-prom">Todavía no hay notas del grupo.</p>'
+      + '<p class="ad-linea">Cuando escribas Notas SACE, aquí ves el promedio y quién está en Inicial (hasta 69), y en qué materia.</p></div>';
+  }
+  const nivel = g.promGen != null ? adNotaCat(g.promGen) : null;
+  const nombres = (typeof adNombresLista === 'function')
+    ? adNombresLista(g.refuerzo.map(r => r.a.nombre))
+    : g.refuerzo.map(r => adPrimerNombre(r.a.nombre) || ('#' + r.a.num));
+  const lista = g.refuerzo.slice(0, 12).map((r, i) => {
+    const mats = r.bajas.map(b => b.mat + ' (' + b.val + ')').join(', ');
+    return '<li><b>#' + r.a.num + ' ' + adEsc(nombres[i] || '') + '</b> · ' + adEsc(mats) + '</li>';
+  }).join('');
+  const mas = g.refuerzo.length > 12 ? '<li>y ' + (g.refuerzo.length - 12) + ' más</li>' : '';
+  return '<div class="est-grupo" id="est-grupo" data-metas="est-grupo">'
+    + '<p class="est-grupo-prom">Promedio del grupo: <b>' + (g.promGen != null ? g.promGen : '—') + '</b>'
+    + (nivel ? ' · ' + adEsc(nivel.label) : '') + '</p>'
+    + (g.refuerzo.length
+      ? '<p class="est-grupo-riesgo">En riesgo, Inicial (hasta 69): <b>' + g.refuerzo.length + '</b> de ' + g.evaluables + '</p>'
+        + '<ul class="est-grupo-lista">' + lista + mas + '</ul>'
+      : '<p class="est-grupo-riesgo">Nadie está en Inicial (hasta 69) con las notas de hoy.</p>')
+    + '</div>';
 }
 
 /* ══════════════ PANTALLA (la pestaña en Mi aula) ══════════════ */
@@ -857,13 +902,14 @@ function adRenderEstadisticas(body, d) {
 
   body.innerHTML = `
     <div class="pa-card">
-      <div class="ad-tit-fila"><div class="pa-card-title">📈 Estadísticas del alumno</div>
+      <div class="ad-tit-fila"><div class="pa-card-title">📈 Estadísticas del grupo</div>
         <button type="button" class="ad-sace-ayuda" id="est-ayuda">ⓘ ¿Para qué sirve?</button></div>
+      ${estGrupoResumenHtml(d)}
       <!-- el alumno se elige con ‹ ›, o tocando su nombre: abre una ventana
-           con un botón por alumno (antes, una lista desplegable) -->
+           con búsqueda, no una lista desplegable -->
       <div class="est-selector">
         <button class="pa-generate-btn ad-btn-sec" id="est-prev" aria-label="Alumno anterior">‹</button>
-        <button type="button" class="est-alumno-btn" id="est-alumno" value="${al.num}" aria-label="Elegir alumno">${adEsc(nom(al))} <span aria-hidden="true">▾</span></button>
+        <button type="button" class="est-alumno-btn" id="est-alumno" value="${al.num}" aria-label="Elegir alumno">${adEsc(nom(al))}</button>
         <button class="pa-generate-btn ad-btn-sec" id="est-next" aria-label="Alumno siguiente">›</button>
       </div>
       ${esPrueba ? '<p class="ad-linea">🧪 Alumno de prueba: no cuenta en informes ni en equipos.</p>' : ''}
@@ -896,10 +942,10 @@ function adRenderEstadisticas(body, d) {
       <div class="est-chips">
         ${chip('Promedio del año', x.sace.promGen != null ? x.sace.promGen + (nivel ? ' · ' + nivel.label : '') : 'Sin notas', x.sace.promGen == null ? '' : x.sace.promGen >= 70 ? 'good' : 'low')}
         ${chip('Tendencia', !tend ? '—' : tend.tipo === 'sube' ? '▲ Subiendo (' + tend.de + '→' + tend.a + ')' : tend.tipo === 'baja' ? '▼ Bajando (' + tend.de + '→' + tend.a + ')' : '· Estable', !tend ? '' : tend.tipo === 'sube' ? 'good' : tend.tipo === 'baja' ? 'low' : '')}
-        ${chip('Inasistencias (SACE)', x.sace.inasisSace != null ? String(x.sace.inasisSace) : 'Sin dato', (x.sace.inasisSace || 0) >= 10 ? 'low' : '')}
+        ${x.sace.inasisSace != null ? chip('Inasistencias (SACE)', String(x.sace.inasisSace), x.sace.inasisSace >= 10 ? 'low' : '') : ''}
         ${chip('Pase de lista', '🚫 ' + x.asis.totalA + ' · 📝 ' + x.asis.totalE, x.asis.totalA >= 5 ? 'low' : '')}
         ${chip('Evaluaciones', x.evals.length ? x.evals.length + (x.evals.some(e => e.nsp) ? ' · ' + x.evals.filter(e => e.nsp).length + ' NSP' : '') : 'Ninguna', x.evals.some(e => e.nsp) ? 'low' : '')}
-        ${chip('Misiones', x.misiones == null ? 'Sin consultar' : x.misiones.intentos ? x.misiones.intentos + ' eval. · ' + x.misiones.dominadas + ' dominadas' : 'Sin práctica', x.misiones && x.misiones.intentos ? 'good' : '')}
+        ${x.misiones == null ? '' : chip('Misiones', x.misiones.intentos ? x.misiones.intentos + ' eval. · ' + x.misiones.dominadas + ' dominadas' : 'Sin práctica', x.misiones.intentos ? 'good' : '')}
         ${x.controles.de ? chip('Controles', x.controles.hechos + ' de ' + x.controles.de, (x.controles.hechos / x.controles.de) < 0.5 ? 'low' : '') : ''}
         ${x.lectura.length ? chip('Lectura', x.lectura[x.lectura.length - 1].ppm + ' ppm', '') : ''}
       </div>
@@ -907,7 +953,7 @@ function adRenderEstadisticas(body, d) {
 
     <div class="pa-card">
       <div class="pa-card-title">🧮 Notas por materia <small class="est-sub">(la última nota de cada una, con su parcial anterior)</small></div>
-      ${x.sace.estado.length ? estGBarras(x.sace.estado) + estLeyendaNotas()
+      ${x.sace.estado.length ? estGBarras(x.sace.estado) + estLeyendaNotas({ riesgo: true })
         : '<p class="ad-linea">Aún no hay notas en Notas SACE para este alumno.</p>'}
     </div>
 

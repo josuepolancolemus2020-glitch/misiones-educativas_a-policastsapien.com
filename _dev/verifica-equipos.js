@@ -45,6 +45,13 @@ const comprueba = (m, c, extra) => {
   if (c) { pasan++; console.log('  ✅ ' + m); }
   else { fallos++; console.log('  ❌ ' + m + (extra !== undefined ? '  ' + JSON.stringify(extra).slice(0, 400) : '')); }
 };
+/* Si ya hay equipos, armar pregunta antes. La primera vez no pregunta. */
+async function tocarArmar(pg) {
+  await pg.click('#eq-armar');
+  const dlg = await pg.waitForSelector('#mdlg-ok', { timeout: 800 }).catch(() => null);
+  if (dlg) await dlg.click();
+  await pg.waitForTimeout(500);
+}
 
 /* Nombres largos de verdad: el que parte el renglón no es «Ana Paz». */
 const NOMS = ['Ada Sarai Sevilla', 'Ashly Belén Miranda', 'Brianna Monserrath López', 'Carlos Eduardo Paz',
@@ -246,7 +253,7 @@ async function paginasDe(nav, html, nombre) {
   /* ── 3 · armar ── */
   console.log('\n── los equipos ──');
   const confAntes = await pg.$('.eq-card-conf');
-  await pg.click('#eq-armar'); await pg.waitForTimeout(500);
+  await tocarArmar(pg);
   let gs = await equiposPintados();
   const todos = gs.flat().map(o => o.n).sort((a, b) => a - b);
   const entran = Array.from({ length: 43 }, (_, i) => i + 1).filter(n => ![42, 43, 4, 17, 30, 10].includes(n));
@@ -310,7 +317,7 @@ async function paginasDe(nav, html, nombre) {
   /* ── 5 · armar otros y volver ── */
   console.log('\n── «Armar otros» y «Los de antes» ──');
   const hechoAMano = (await eq()).reparto;
-  await pg.click('#eq-armar'); await pg.waitForTimeout(500);
+  await tocarArmar(pg);
   const reparto2 = (await eq()).reparto;
   comprueba('«Armar otros» da otros', reparto2 && reparto2 !== hechoAMano && reparto2 !== reparto1);
   await pg.click('#eq-antes'); await pg.waitForTimeout(200);
@@ -453,7 +460,7 @@ async function paginasDe(nav, html, nombre) {
   comprueba('«parejos» y «por nivel» no se ofrecen si no hay notas, y se dice por qué',
     await pg.$eval('input[value="parejos"]', r => r.disabled) && await pg.$eval('input[value="nivel"]', r => r.disabled) &&
     /cuando tengas notas/.test(await pg.textContent('#eq-como')));
-  await pg.click('#eq-armar'); await pg.waitForTimeout(400);
+  await tocarArmar(pg);
   comprueba('y se arman igual', (await equiposPintados()).flat().length === 39);
   comprueba('sin inventar un promedio', !/promedio/.test(await pg.textContent('.eq-medida')));
 
