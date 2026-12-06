@@ -293,7 +293,9 @@ function elegirPorCambios(candidatas, base) {
       if (partes.length === 2 && candidatas.includes(sinDev.replace(/\.js$/, ''))) {
         elegir(sinDev.replace(/\.js$/, ''), 'cambió la sonda misma'); propia = true;
       }
-      nombres.add(sinDev); nombres.add(archivo);
+      /* El nombre suelto solo vale en la raíz de _dev/: dentro de una
+         subcarpeta, «README.md» es el de cualquiera. */
+      nombres.add(sinDev); if (partes.length === 2) nombres.add(archivo);
       if (partes.length > 2) ['/', "'", '"'].forEach(c => nombres.add(c === '/' ? partes[1] + '/' : c + partes[1] + c));
     } else {
       nombres.add(rel); nombres.add(archivo);
