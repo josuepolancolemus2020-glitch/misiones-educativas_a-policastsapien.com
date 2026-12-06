@@ -183,15 +183,28 @@
        dentro del otro. Por dentro, sus dos nervios ── */
     P.brazo = el('g', { class: 'am-viaja', 'data-brazo': '' }, svg);
     P.brazo.style.transformOrigin = HOMBRO[0] + 'px ' + HOMBRO[1] + 'px';
-    el('path', { class: 'sn-manga', d: 'M 74 88 L 152 108 L 146 124 L 72 106 Z' }, P.brazo);
+    /* La manga termina en el codo con una curva centrada donde gira el
+       antebrazo: así, al doblarse, no asoma ninguna esquina. */
+    el('path', { class: 'sn-manga', d: 'M 74 88 L 150.4 107.9 A 8.4 8.4 0 0 1 145.6 124.1 L 72 106 Z' }, P.brazo);
     P.antebrazo = el('g', { class: 'am-viaja', 'data-antebrazo': '' }, P.brazo);
     P.antebrazo.style.transformOrigin = CODO[0] + 'px ' + CODO[1] + 'px';
-    el('path', { class: 'sn-piel', d: 'M 146 108 L 206 128 L 202 142 L 144 124 Z' }, P.antebrazo);
-    el('path', { class: 'sn-piel', 'data-mano': '', d: 'M 202 126 Q 214 124 224 132 Q 228 140 222 146 Q 212 150 202 142 Z' }, P.antebrazo);
-    el('circle', { class: 'sn-piel', cx: CODO[0], cy: CODO[1], r: 8 }, P.brazo);
+    /* ⚠️ El antebrazo va con manga larga hasta el puño, y lo color piel es
+       solo la muñeca y la mano abierta: cuatro dedos separados y el pulgar.
+       Una barra larga color piel con la punta redonda y un círculo en el
+       codo, vista en un teléfono, no se leía como brazo, y esto lo miran
+       niños. La mano es un solo contorno; su muñeca entra debajo del puño.
+       El antebrazo es corto para que, levantada, la mano no tape «si
+       esperara al cerebro»; y los dedos bajan hacia el comal para tocarlo
+       en el paso 1. */
+    el('path', { class: 'sn-piel', 'data-mano': '', d: 'M 182.8 120.2 L 187.8 123.5 Q 189.6 124.2 192.6 123.4 L 202.8 122.6 A 2.3 2.3 0 0 1 203.2 127.1 Q 195.3 128 199.4 127.1 L 201.7 127.8 L 214 133 A 2 2 0 0 1 212.5 136.7 L 200.1 131.4 Q 198.9 130.9 200.8 132.5 L 213.8 140.3 A 2 2 0 0 1 211.8 143.7 L 198.7 135.9 Q 196.8 134.7 198.6 136.4 L 209.5 145.2 A 2 2 0 0 1 207 148.3 L 196.1 139.4 Q 193.4 137.7 195 139.4 L 202 146.3 A 2 2 0 0 1 199.2 149.1 L 192.2 142.2 Q 190 142.2 186 135.1 Q 184.3 132.3 182.7 131.3 L 177.7 128.1 Z' }, P.antebrazo);
+    /* La manga del antebrazo se afina hacia la muñeca, y su cola es redonda
+       alrededor del codo, del ancho del brazo: hace de codo sin bulto. */
+    el('path', { class: 'sn-manga', d: 'M 150.5 108 Q 164.4 111.6 180.4 119.4 L 176.8 131.3 Q 160.7 129.1 145.5 124 A 8.4 8.4 0 0 1 150.5 108 Z' }, P.antebrazo);
+    el('path', { class: 'sn-puno', d: 'M 179.2 118.1 L 185.5 120 Q 184.5 127.2 181.3 133.6 L 175.1 131.7 Q 178.3 125.3 179.2 118.1 Z' }, P.antebrazo);
     P.musculo = el('ellipse', { class: 'sn-musculo', 'data-musculo': '', cx: 112, cy: 104, rx: 16, ry: 5.5, transform: 'rotate(15 112 104)' }, P.brazo);
-    var dedos = [222, 144];
-    el('path', { class: 'sn-nervio', d: d([dedos, [204, 136], CODO]) }, P.antebrazo);
+    /* El aviso nace en el dedo de en medio y pasa por la muñeca. */
+    var dedos = [206.6, 138.3], MUNECA = [185.3, 127.4];
+    el('path', { class: 'sn-nervio', d: d([dedos, MUNECA, CODO]) }, P.antebrazo);
     el('path', { class: 'sn-nervio', d: d([CODO, [HOMBRO[0], HOMBRO[1] + 2]]) }, P.brazo);
     el('path', { class: 'sn-nervio', d: d([[HOMBRO[0], HOMBRO[1] + 6], [112, 108]]) }, P.brazo);
     /* Los nervios del cuerpo, del hombro a la médula. */
@@ -201,7 +214,9 @@
     /* ── Las señales ── */
     /* El aviso: de los dedos al codo (gira con el antebrazo), del codo al
        hombro (gira con el brazo) y del hombro a la médula (se queda). */
-    P.avisoMano = senal(P.antebrazo, [dedos, [204, 136], CODO], { 'data-senal': 'aviso-mano' }, 'sn-aviso', false);
+    /* ⚠️ En dos tramos, como antes: con el antebrazo corto este camino mide
+       menos, y en un solo tramo corría más lento que los demás. */
+    P.avisoMano = senal(P.antebrazo, [dedos, MUNECA, CODO], { 'data-senal': 'aviso-mano' }, 'sn-aviso', false, 2);
     P.avisoBrazo = senal(P.brazo, [CODO, [HOMBRO[0], HOMBRO[1] + 2]], { 'data-senal': 'aviso-brazo' }, 'sn-aviso', false);
     P.avisoCuerpo = senal(svg, alHombro, { 'data-senal': 'aviso-cuerpo' }, 'sn-aviso', true);
     /* La orden: de la médula al hombro y del hombro al músculo. */
