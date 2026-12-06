@@ -1656,7 +1656,13 @@ function renderProfile() {
     // Visitante: formulario de suscripción
     /* Orden: primero ENTRAR (el maestro que vuelve es el caso de todos los
        días) y debajo el REGISTRO, plegado. La redacción habla de lo que el
-       maestro gana, no de lo que el sistema hace. */
+       maestro gana, no de lo que el sistema hace.
+       El texto largo va en la etiqueta y no dentro del campo: con la letra
+       al máximo (145 %) en un celular de 320 px el placeholder se corta
+       («El correo con que te registraste» se iba unos 120 px) y el maestro
+       no alcanza a leer qué va. La etiqueta sí parte renglón. El ejemplo
+       de adentro tiene que ser corto: «correo@ejemplo.com» todavía se
+       sale unos 30 px en esa misma pantalla, y «tu@correo.com» sí cabe. */
     cont.innerHTML = `
       <div class="setting-group teacher-panel-group">
 
@@ -1668,13 +1674,13 @@ function renderProfile() {
               <span class="doc-acceso-s">Tu aula te está esperando.</span>
             </span>
           </div>
-          <label class="doc-lbl" for="doc-rec-correo">📧 Tu correo</label>
+          <label class="doc-lbl" for="doc-rec-correo">📧 El correo con que te registraste</label>
           <input id="doc-rec-correo" data-metas="entrar-correo" class="pa-inp-field doc-inp" maxlength="100" autocomplete="email" type="email"
-                 placeholder="El correo con que te registraste">
-          <label class="doc-lbl" for="doc-rec-clave">🔒 Tu contraseña</label>
+                 placeholder="tu@correo.com">
+          <label class="doc-lbl" for="doc-rec-clave">🔒 La contraseña que elegiste</label>
           <div class="doc-clave-wrap">
             <input id="doc-rec-clave" data-metas="entrar-clave" class="pa-inp-field doc-inp" type="password" maxlength="40" autocomplete="current-password"
-                   placeholder="La contraseña que elegiste" oninput="docenteClaveOjito(this)">
+                   placeholder="••••••" oninput="docenteClaveOjito(this)">
             <button class="doc-ver-clave" aria-pressed="false" aria-controls="doc-rec-clave"
                     onclick="docenteVerClave('doc-rec-clave', this)">👁 Ver</button>
           </div>
