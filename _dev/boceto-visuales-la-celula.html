@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Boceto · Láminas de La Célula</title>
+<!-- Boceto de prueba: no se publica (_dev/). No toca la misión. Cada par
+     muestra la tarjeta tal como está publicada (ANTES) y con su lámina
+     (DESPUÉS), las dos dentro de un marco de 360 px para que se vea como en
+     el teléfono: las reglas @media de la misión miran el ancho del marco, no
+     el de esta página. Las tarjetas son copias exactas de
+     misiones/2y3ciclo-la-celula/la-celula.html. Sirve para aprobar los
+     dibujos antes de cambiar el archivo real. -->
+<link rel="stylesheet" href="../css/vendor/fuentes/fuentes.css">
+<style>
+body{margin:0;padding:1rem;background:#e9efe9;font-family:Nunito,system-ui,sans-serif;color:#14342b}
+h1{font-family:Fredoka,Nunito,sans-serif;font-size:1.4rem;margin:0 0 .3rem}
+.intro{max-width:760px;margin:0 0 1rem;line-height:1.45}
+.tema{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:0 1rem;border-radius:22px;border:2px solid #14342b;background:#fff;font:inherit;font-weight:700;cursor:pointer}
+.fila{background:#fff;border-radius:14px;padding:1rem;margin:1rem 0;max-width:780px}
+.fila h2{font-family:Fredoka,Nunito,sans-serif;font-size:1.15rem;margin:0 0 .3rem}
+.nota{margin:0 0 .8rem;line-height:1.45;font-size:.95rem}
+.par{display:flex;flex-wrap:wrap;gap:1rem}
+.col{width:360px;max-width:100%}
+.etq{font-weight:800;font-size:.85rem;padding:.3rem .6rem;border-radius:8px 8px 0 0;color:#fff}
+.antes{background:#636e72}.despues{background:#16a34a}
+iframe{display:block;width:360px;max-width:100%;border:2px solid #c9ecd6;border-top:0;border-radius:0 0 10px 10px;background:#eefdf3}
+</style>
+</head>
+<body>
+<h1>🔬 Boceto · Láminas de La Célula</h1>
+<p class="intro">Tres láminas en SVG plano (formas simples, contorno fino, colores sólidos), cada una dentro de su sección. Ancho del teléfono: 360 px. Nada más cambia: textos, juegos, animación y evaluaciones quedan iguales. Amarillo no se usa en ninguna lámina.</p>
+<button class="tema" type="button" aria-pressed="false" id="tema">🌙 Ver en pantalla oscura</button>
+<section class="fila">
+  <h2>1 · Partes básicas de la Célula</h2>
+  <p class="nota">La lámina va después de los tres recuadros de resumen y antes de la explicación larga: el niño ve primero dónde está cada parte y luego lee para qué sirve. Rótulos con las mismas palabras del texto (Membrana celular, Citoplasma, Núcleo) y debajo la frase corta de los recuadros (controla el paso, medio interno, guarda el ADN).</p>
+  <div class="par">
+    <div class="col"><div class="etq antes">ANTES · como está publicado</div><iframe title="Antes: 1 · Partes básicas de la Célula" data-src="  &lt;div class=&quot;card ac-jade&quot;&gt;
+    &lt;h2&gt;🧩 Partes básicas de la Célula&lt;/h2&gt;
+    &lt;p&gt;Aunque hay muchos tipos de células, casi todas comparten &lt;strong&gt;tres partes fundamentales&lt;/strong&gt;:&lt;/p&gt;
+    &lt;div class=&quot;stat-bar&quot;&gt;
+      &lt;div class=&quot;stat-item&quot;&gt;&lt;div class=&quot;stat-label&quot;&gt;🧴 Membrana&lt;/div&gt;&lt;div class=&quot;stat-val&quot;&gt;Controla el paso&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;stat-item&quot;&gt;&lt;div class=&quot;stat-label&quot;&gt;💧 Citoplasma&lt;/div&gt;&lt;div class=&quot;stat-val&quot;&gt;Medio interno&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;stat-item&quot;&gt;&lt;div class=&quot;stat-label&quot;&gt;🧬 Núcleo/ADN&lt;/div&gt;&lt;div class=&quot;stat-val&quot;&gt;Dirige y guarda&lt;/div&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;vs-grid&quot;&gt;
+      &lt;div class=&quot;vs-box vs-a&quot;&gt;
+        &lt;h4&gt;🧴 Membrana celular&lt;/h4&gt;
+        &lt;p&gt;Capa delgada que &lt;strong&gt;rodea la célula&lt;/strong&gt; y controla lo que entra y sale (permeabilidad selectiva). Formada por una &lt;strong&gt;bicapa de lípidos&lt;/strong&gt;. Está en TODAS las células.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;vs-box vs-b&quot;&gt;
+        &lt;h4&gt;💧 Citoplasma&lt;/h4&gt;
+        &lt;p&gt;Medio &lt;strong&gt;gelatinoso&lt;/strong&gt; entre la membrana y el núcleo. Contiene agua, sales y los &lt;strong&gt;organelos&lt;/strong&gt;. Allí ocurren muchas reacciones químicas.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;vs-grid&quot;&gt;
+      &lt;div class=&quot;vs-box vs-c&quot;&gt;
+        &lt;h4&gt;🧬 Material genético (ADN)&lt;/h4&gt;
+        &lt;p&gt;Guarda la &lt;strong&gt;información hereditaria&lt;/strong&gt;. En las células &lt;strong&gt;eucariotas&lt;/strong&gt; está dentro del &lt;strong&gt;núcleo&lt;/strong&gt;; en las &lt;strong&gt;procariotas&lt;/strong&gt; está libre en el citoplasma.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;vs-box vs-d&quot;&gt;
+        &lt;h4&gt;⚙️ Organelos&lt;/h4&gt;
+        &lt;p&gt;Pequeñas &quot;máquinas&quot; con funciones específicas: &lt;strong&gt;mitocondrias&lt;/strong&gt; (energía), &lt;strong&gt;ribosomas&lt;/strong&gt; (proteínas), &lt;strong&gt;cloroplastos&lt;/strong&gt; (fotosíntesis), &lt;strong&gt;vacuolas&lt;/strong&gt; (almacén).&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;"></iframe></div>
+    <div class="col"><div class="etq despues">DESPUÉS · con la lámina</div><iframe title="Después: 1 · Partes básicas de la Célula" data-src="  &lt;div class=&quot;card ac-jade&quot;&gt;
+    &lt;h2&gt;🧩 Partes básicas de la Célula&lt;/h2&gt;
+    &lt;p&gt;Aunque hay muchos tipos de células, casi todas comparten &lt;strong&gt;tres partes fundamentales&lt;/strong&gt;:&lt;/p&gt;
+    &lt;div class=&quot;stat-bar&quot;&gt;
+      &lt;div class=&quot;stat-item&quot;&gt;&lt;div class=&quot;stat-label&quot;&gt;🧴 Membrana&lt;/div&gt;&lt;div class=&quot;stat-val&quot;&gt;Controla el paso&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;stat-item&quot;&gt;&lt;div class=&quot;stat-label&quot;&gt;💧 Citoplasma&lt;/div&gt;&lt;div class=&quot;stat-val&quot;&gt;Medio interno&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;stat-item&quot;&gt;&lt;div class=&quot;stat-label&quot;&gt;🧬 Núcleo/ADN&lt;/div&gt;&lt;div class=&quot;stat-val&quot;&gt;Dirige y guarda&lt;/div&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;figure class=&quot;img-visual-wrap&quot;&gt;
+      &lt;img src=&quot;boceto-visuales-la-celula/celula-partes-basicas.svg&quot; class=&quot;img-visual&quot; width=&quot;320&quot; height=&quot;220&quot; alt=&quot;Dibujo de una célula con tres rótulos: la membrana celular que la rodea, el citoplasma que la llena y el núcleo, que guarda el ADN.&quot; loading=&quot;lazy&quot;&gt;
+      &lt;figcaption class=&quot;img-caption&quot;&gt;Las tres partes básicas: membrana, citoplasma y núcleo.&lt;/figcaption&gt;
+    &lt;/figure&gt;
+    &lt;div class=&quot;vs-grid&quot;&gt;
+      &lt;div class=&quot;vs-box vs-a&quot;&gt;
+        &lt;h4&gt;🧴 Membrana celular&lt;/h4&gt;
+        &lt;p&gt;Capa delgada que &lt;strong&gt;rodea la célula&lt;/strong&gt; y controla lo que entra y sale (permeabilidad selectiva). Formada por una &lt;strong&gt;bicapa de lípidos&lt;/strong&gt;. Está en TODAS las células.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;vs-box vs-b&quot;&gt;
+        &lt;h4&gt;💧 Citoplasma&lt;/h4&gt;
+        &lt;p&gt;Medio &lt;strong&gt;gelatinoso&lt;/strong&gt; entre la membrana y el núcleo. Contiene agua, sales y los &lt;strong&gt;organelos&lt;/strong&gt;. Allí ocurren muchas reacciones químicas.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;vs-grid&quot;&gt;
+      &lt;div class=&quot;vs-box vs-c&quot;&gt;
+        &lt;h4&gt;🧬 Material genético (ADN)&lt;/h4&gt;
+        &lt;p&gt;Guarda la &lt;strong&gt;información hereditaria&lt;/strong&gt;. En las células &lt;strong&gt;eucariotas&lt;/strong&gt; está dentro del &lt;strong&gt;núcleo&lt;/strong&gt;; en las &lt;strong&gt;procariotas&lt;/strong&gt; está libre en el citoplasma.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;vs-box vs-d&quot;&gt;
+        &lt;h4&gt;⚙️ Organelos&lt;/h4&gt;
+        &lt;p&gt;Pequeñas &quot;máquinas&quot; con funciones específicas: &lt;strong&gt;mitocondrias&lt;/strong&gt; (energía), &lt;strong&gt;ribosomas&lt;/strong&gt; (proteínas), &lt;strong&gt;cloroplastos&lt;/strong&gt; (fotosíntesis), &lt;strong&gt;vacuolas&lt;/strong&gt; (almacén).&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;"></iframe></div>
+  </div>
+</section>
+<section class="fila">
+  <h2>2 · Procariota vs. Eucariota</h2>
+  <p class="nota">Una sola idea: dónde está el ADN. El mismo hilo morado va suelto en la procariota y encerrado en el núcleo de la eucariota. La bacteria se dibuja como cápsula corta <b>sin cola ni flagelo</b> (con cola se confunde con un espermatozoide). Sin núcleo / con núcleo llevan ✗ y ✓, no solo color.</p>
+  <div class="par">
+    <div class="col"><div class="etq antes">ANTES · como está publicado</div><iframe title="Antes: 2 · Procariota vs. Eucariota" data-src="  &lt;div class=&quot;card ac-teal&quot;&gt;
+    &lt;h2&gt;🦠 Procariota vs. 🧬 Eucariota&lt;/h2&gt;
+    &lt;p&gt;Según tengan o no un &lt;strong&gt;núcleo definido&lt;/strong&gt;, las células se clasifican en dos grandes tipos:&lt;/p&gt;
+    &lt;div class=&quot;vs-grid&quot;&gt;
+      &lt;div class=&quot;vs-box vs-a&quot;&gt;
+        &lt;h4&gt;🦠 Célula Procariota&lt;/h4&gt;
+        &lt;p&gt;&lt;strong&gt;Sin núcleo definido&lt;/strong&gt;: su ADN está libre en el citoplasma (nucleoide). No tiene organelos rodeados de membrana. Es &lt;strong&gt;pequeña y sencilla&lt;/strong&gt;. Ejemplo: las &lt;strong&gt;bacterias&lt;/strong&gt;. Fue la primera forma de vida en la Tierra.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;vs-box vs-b&quot;&gt;
+        &lt;h4&gt;🧬 Célula Eucariota&lt;/h4&gt;
+        &lt;p&gt;&lt;strong&gt;Con núcleo definido&lt;/strong&gt; y organelos rodeados de membrana. Más &lt;strong&gt;grande y compleja&lt;/strong&gt;. Forma a los &lt;strong&gt;protistas, hongos, plantas y animales&lt;/strong&gt; (incluido el ser humano).&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;type-grid&quot;&gt;
+      &lt;div class=&quot;type-chip tc-teal&quot;&gt;&lt;div class=&quot;t-art&quot;&gt;🦠 Procariota&lt;/div&gt;&lt;div class=&quot;t-info&quot;&gt;Sin núcleo · ADN libre · Bacterias&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;type-chip tc-jade&quot;&gt;&lt;div class=&quot;t-art&quot;&gt;🧬 Eucariota&lt;/div&gt;&lt;div class=&quot;t-info&quot;&gt;Con núcleo · Organelos · Plantas y animales&lt;/div&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;"></iframe></div>
+    <div class="col"><div class="etq despues">DESPUÉS · con la lámina</div><iframe title="Después: 2 · Procariota vs. Eucariota" data-src="  &lt;div class=&quot;card ac-teal&quot;&gt;
+    &lt;h2&gt;🦠 Procariota vs. 🧬 Eucariota&lt;/h2&gt;
+    &lt;p&gt;Según tengan o no un &lt;strong&gt;núcleo definido&lt;/strong&gt;, las células se clasifican en dos grandes tipos:&lt;/p&gt;
+    &lt;div class=&quot;vs-grid&quot;&gt;
+      &lt;div class=&quot;vs-box vs-a&quot;&gt;
+        &lt;h4&gt;🦠 Célula Procariota&lt;/h4&gt;
+        &lt;p&gt;&lt;strong&gt;Sin núcleo definido&lt;/strong&gt;: su ADN está libre en el citoplasma (nucleoide). No tiene organelos rodeados de membrana. Es &lt;strong&gt;pequeña y sencilla&lt;/strong&gt;. Ejemplo: las &lt;strong&gt;bacterias&lt;/strong&gt;. Fue la primera forma de vida en la Tierra.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;vs-box vs-b&quot;&gt;
+        &lt;h4&gt;🧬 Célula Eucariota&lt;/h4&gt;
+        &lt;p&gt;&lt;strong&gt;Con núcleo definido&lt;/strong&gt; y organelos rodeados de membrana. Más &lt;strong&gt;grande y compleja&lt;/strong&gt;. Forma a los &lt;strong&gt;protistas, hongos, plantas y animales&lt;/strong&gt; (incluido el ser humano).&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;figure class=&quot;img-visual-wrap&quot;&gt;
+      &lt;img src=&quot;boceto-visuales-la-celula/celula-procariota-eucariota.svg&quot; class=&quot;img-visual&quot; width=&quot;320&quot; height=&quot;236&quot; alt=&quot;Dos células lado a lado. A la izquierda, una procariota pequeña en forma de cápsula, sin núcleo, con su ADN libre en el citoplasma. A la derecha, una eucariota más grande, con el ADN dentro del núcleo.&quot; loading=&quot;lazy&quot;&gt;
+      &lt;figcaption class=&quot;img-caption&quot;&gt;La procariota tiene el ADN libre; la eucariota, dentro del núcleo.&lt;/figcaption&gt;
+    &lt;/figure&gt;
+    &lt;div class=&quot;type-grid&quot;&gt;
+      &lt;div class=&quot;type-chip tc-teal&quot;&gt;&lt;div class=&quot;t-art&quot;&gt;🦠 Procariota&lt;/div&gt;&lt;div class=&quot;t-info&quot;&gt;Sin núcleo · ADN libre · Bacterias&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;type-chip tc-jade&quot;&gt;&lt;div class=&quot;t-art&quot;&gt;🧬 Eucariota&lt;/div&gt;&lt;div class=&quot;t-info&quot;&gt;Con núcleo · Organelos · Plantas y animales&lt;/div&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;"></iframe></div>
+  </div>
+</section>
+<section class="fila">
+  <h2>3 · Célula Animal vs. Célula Vegetal</h2>
+  <p class="nota">Lo que pediste en la vegetal: pared celular, cloroplastos y vacuola central grande, rotulados. Cupieron mitocondria y ribosomas, rotulados en la animal (las dos células los tienen). Arriba, «Solo membrana» frente a «Pared celular» es la diferencia que más se pregunta. La animal es irregular con varios bordes suaves, nunca dos lóbulos parejos; las mitocondrias son óvalos gordos.</p>
+  <div class="par">
+    <div class="col"><div class="etq antes">ANTES · como está publicado</div><iframe title="Antes: 3 · Célula Animal vs. Célula Vegetal" data-src="  &lt;div class=&quot;card ac-amber&quot;&gt;
+    &lt;h2&gt;🐾 Célula Animal vs. 🌿 Célula Vegetal&lt;/h2&gt;
+    &lt;p&gt;Ambas son &lt;strong&gt;eucariotas&lt;/strong&gt;, pero tienen diferencias importantes:&lt;/p&gt;
+    &lt;div class=&quot;vs-grid&quot;&gt;
+      &lt;div class=&quot;vs-box vs-a&quot;&gt;
+        &lt;h4&gt;🐾 Célula Animal&lt;/h4&gt;
+        &lt;p&gt;• &lt;strong&gt;No&lt;/strong&gt; tiene pared celular (solo membrana)&lt;br&gt;• &lt;strong&gt;No&lt;/strong&gt; tiene cloroplastos&lt;br&gt;• Tiene &lt;strong&gt;centriolos&lt;/strong&gt;&lt;br&gt;• Vacuolas &lt;strong&gt;pequeñas&lt;/strong&gt; y varias&lt;br&gt;• Forma &lt;strong&gt;irregular&lt;/strong&gt;&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;vs-box vs-b&quot;&gt;
+        &lt;h4&gt;🌿 Célula Vegetal&lt;/h4&gt;
+        &lt;p&gt;• Tiene &lt;strong&gt;pared celular&lt;/strong&gt; de celulosa&lt;br&gt;• Tiene &lt;strong&gt;cloroplastos&lt;/strong&gt; (fotosíntesis)&lt;br&gt;• Una &lt;strong&gt;vacuola central&lt;/strong&gt; grande&lt;br&gt;• Forma &lt;strong&gt;rectangular&lt;/strong&gt; y fija&lt;br&gt;• Fabrica su propio alimento&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;ex-box&quot;&gt;
+      &lt;span class=&quot;ex-tag ex-d&quot;&gt;🔑 La diferencia que más se pregunta&lt;/span&gt;&lt;br&gt;
+      &lt;span&gt;La célula vegetal tiene &lt;span class=&quot;hl&quot;&gt;pared celular&lt;/span&gt;, &lt;span class=&quot;hl2&quot;&gt;cloroplastos&lt;/span&gt; y una &lt;span class=&quot;hl3&quot;&gt;vacuola central grande&lt;/span&gt;. La animal NO tiene ninguna de esas tres. ¡Eso las distingue al microscopio!&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;"></iframe></div>
+    <div class="col"><div class="etq despues">DESPUÉS · con la lámina</div><iframe title="Después: 3 · Célula Animal vs. Célula Vegetal" data-src="  &lt;div class=&quot;card ac-amber&quot;&gt;
+    &lt;h2&gt;🐾 Célula Animal vs. 🌿 Célula Vegetal&lt;/h2&gt;
+    &lt;p&gt;Ambas son &lt;strong&gt;eucariotas&lt;/strong&gt;, pero tienen diferencias importantes:&lt;/p&gt;
+    &lt;div class=&quot;vs-grid&quot;&gt;
+      &lt;div class=&quot;vs-box vs-a&quot;&gt;
+        &lt;h4&gt;🐾 Célula Animal&lt;/h4&gt;
+        &lt;p&gt;• &lt;strong&gt;No&lt;/strong&gt; tiene pared celular (solo membrana)&lt;br&gt;• &lt;strong&gt;No&lt;/strong&gt; tiene cloroplastos&lt;br&gt;• Tiene &lt;strong&gt;centriolos&lt;/strong&gt;&lt;br&gt;• Vacuolas &lt;strong&gt;pequeñas&lt;/strong&gt; y varias&lt;br&gt;• Forma &lt;strong&gt;irregular&lt;/strong&gt;&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;vs-box vs-b&quot;&gt;
+        &lt;h4&gt;🌿 Célula Vegetal&lt;/h4&gt;
+        &lt;p&gt;• Tiene &lt;strong&gt;pared celular&lt;/strong&gt; de celulosa&lt;br&gt;• Tiene &lt;strong&gt;cloroplastos&lt;/strong&gt; (fotosíntesis)&lt;br&gt;• Una &lt;strong&gt;vacuola central&lt;/strong&gt; grande&lt;br&gt;• Forma &lt;strong&gt;rectangular&lt;/strong&gt; y fija&lt;br&gt;• Fabrica su propio alimento&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;figure class=&quot;img-visual-wrap&quot;&gt;
+      &lt;img src=&quot;boceto-visuales-la-celula/celula-animal-vegetal.svg&quot; class=&quot;img-visual&quot; width=&quot;320&quot; height=&quot;252&quot; alt=&quot;Célula animal y célula vegetal lado a lado. La animal tiene forma irregular, solo membrana, mitocondrias y ribosomas. La vegetal es rectangular, con pared celular, cloroplastos verdes y una vacuola central grande.&quot; loading=&quot;lazy&quot;&gt;
+      &lt;figcaption class=&quot;img-caption&quot;&gt;La vegetal tiene pared celular, cloroplastos y vacuola central grande.&lt;/figcaption&gt;
+    &lt;/figure&gt;
+    &lt;div class=&quot;ex-box&quot;&gt;
+      &lt;span class=&quot;ex-tag ex-d&quot;&gt;🔑 La diferencia que más se pregunta&lt;/span&gt;&lt;br&gt;
+      &lt;span&gt;La célula vegetal tiene &lt;span class=&quot;hl&quot;&gt;pared celular&lt;/span&gt;, &lt;span class=&quot;hl2&quot;&gt;cloroplastos&lt;/span&gt; y una &lt;span class=&quot;hl3&quot;&gt;vacuola central grande&lt;/span&gt;. La animal NO tiene ninguna de esas tres. ¡Eso las distingue al microscopio!&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;"></iframe></div>
+  </div>
+</section>
+<section class="fila">
+  <h2>4 · Los Organelos y sus funciones</h2>
+  <p class="nota"><b>Sin lámina nueva</b>: pediste tres y esta sección ya queda cubierta por la lámina 3, que está justo arriba y rotula mitocondria, ribosomas, cloroplasto y vacuola. Si prefieres una cuarta lámina aquí (por ejemplo, cada organelo con su función), dímelo y la dibujo.</p>
+  <div class="par">
+    <div class="col"><div class="etq antes">ANTES · como está publicado</div><iframe title="Antes: 4 · Los Organelos y sus funciones" data-src="  &lt;div class=&quot;card ac-jade&quot;&gt;
+    &lt;h2&gt;⚙️ Los Organelos y sus funciones&lt;/h2&gt;
+    &lt;div class=&quot;vs-grid&quot;&gt;
+      &lt;div class=&quot;vs-box vs-a&quot;&gt;
+        &lt;h4&gt;🔋 Mitocondria&lt;/h4&gt;
+        &lt;p&gt;Produce la &lt;strong&gt;energía (ATP)&lt;/strong&gt; por la respiración celular. La &quot;central energética&quot;. En células animales y vegetales.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;vs-box vs-b&quot;&gt;
+        &lt;h4&gt;🌿 Cloroplasto&lt;/h4&gt;
+        &lt;p&gt;Realiza la &lt;strong&gt;fotosíntesis&lt;/strong&gt; con su &lt;strong&gt;clorofila&lt;/strong&gt;. Fabrica alimento con luz. Solo en la célula vegetal.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;vs-grid&quot;&gt;
+      &lt;div class=&quot;vs-box vs-c&quot;&gt;
+        &lt;h4&gt;⚙️ Ribosoma&lt;/h4&gt;
+        &lt;p&gt;Fabrica las &lt;strong&gt;proteínas&lt;/strong&gt; siguiendo las instrucciones del ADN. En todas las células.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;vs-box vs-d&quot;&gt;
+        &lt;h4&gt;🫧 Vacuola&lt;/h4&gt;
+        &lt;p&gt;Almacena &lt;strong&gt;agua, alimentos o desechos&lt;/strong&gt;. Grande y central en la planta; pequeñas en la animal.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;type-grid&quot;&gt;
+      &lt;div class=&quot;type-chip tc-teal&quot;&gt;&lt;div class=&quot;t-art&quot;&gt;🧬 Núcleo&lt;/div&gt;&lt;div class=&quot;t-info&quot;&gt;Dirige · Guarda el ADN&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;type-chip tc-gold&quot;&gt;&lt;div class=&quot;t-art&quot;&gt;🔋 Mitocondria&lt;/div&gt;&lt;div class=&quot;t-info&quot;&gt;Energía · ATP · Respiración&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;type-chip tc-jade&quot;&gt;&lt;div class=&quot;t-art&quot;&gt;🌿 Cloroplasto&lt;/div&gt;&lt;div class=&quot;t-info&quot;&gt;Fotosíntesis · Clorofila&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;type-chip tc-amber&quot;&gt;&lt;div class=&quot;t-art&quot;&gt;⚙️ Ribosoma&lt;/div&gt;&lt;div class=&quot;t-info&quot;&gt;Fabrica proteínas&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;type-chip tc-purple&quot;&gt;&lt;div class=&quot;t-art&quot;&gt;🧴 Membrana&lt;/div&gt;&lt;div class=&quot;t-info&quot;&gt;Controla el paso&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;type-chip tc-blue&quot;&gt;&lt;div class=&quot;t-art&quot;&gt;🧱 Pared celular&lt;/div&gt;&lt;div class=&quot;t-info&quot;&gt;Rigidez · Celulosa · Vegetal&lt;/div&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;"></iframe></div>
+    <div class="col"><div class="etq despues">DESPUÉS · sin cambio</div><iframe title="Después: 4 · Los Organelos y sus funciones" data-src="  &lt;div class=&quot;card ac-jade&quot;&gt;
+    &lt;h2&gt;⚙️ Los Organelos y sus funciones&lt;/h2&gt;
+    &lt;div class=&quot;vs-grid&quot;&gt;
+      &lt;div class=&quot;vs-box vs-a&quot;&gt;
+        &lt;h4&gt;🔋 Mitocondria&lt;/h4&gt;
+        &lt;p&gt;Produce la &lt;strong&gt;energía (ATP)&lt;/strong&gt; por la respiración celular. La &quot;central energética&quot;. En células animales y vegetales.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;vs-box vs-b&quot;&gt;
+        &lt;h4&gt;🌿 Cloroplasto&lt;/h4&gt;
+        &lt;p&gt;Realiza la &lt;strong&gt;fotosíntesis&lt;/strong&gt; con su &lt;strong&gt;clorofila&lt;/strong&gt;. Fabrica alimento con luz. Solo en la célula vegetal.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;vs-grid&quot;&gt;
+      &lt;div class=&quot;vs-box vs-c&quot;&gt;
+        &lt;h4&gt;⚙️ Ribosoma&lt;/h4&gt;
+        &lt;p&gt;Fabrica las &lt;strong&gt;proteínas&lt;/strong&gt; siguiendo las instrucciones del ADN. En todas las células.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;vs-box vs-d&quot;&gt;
+        &lt;h4&gt;🫧 Vacuola&lt;/h4&gt;
+        &lt;p&gt;Almacena &lt;strong&gt;agua, alimentos o desechos&lt;/strong&gt;. Grande y central en la planta; pequeñas en la animal.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;type-grid&quot;&gt;
+      &lt;div class=&quot;type-chip tc-teal&quot;&gt;&lt;div class=&quot;t-art&quot;&gt;🧬 Núcleo&lt;/div&gt;&lt;div class=&quot;t-info&quot;&gt;Dirige · Guarda el ADN&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;type-chip tc-gold&quot;&gt;&lt;div class=&quot;t-art&quot;&gt;🔋 Mitocondria&lt;/div&gt;&lt;div class=&quot;t-info&quot;&gt;Energía · ATP · Respiración&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;type-chip tc-jade&quot;&gt;&lt;div class=&quot;t-art&quot;&gt;🌿 Cloroplasto&lt;/div&gt;&lt;div class=&quot;t-info&quot;&gt;Fotosíntesis · Clorofila&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;type-chip tc-amber&quot;&gt;&lt;div class=&quot;t-art&quot;&gt;⚙️ Ribosoma&lt;/div&gt;&lt;div class=&quot;t-info&quot;&gt;Fabrica proteínas&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;type-chip tc-purple&quot;&gt;&lt;div class=&quot;t-art&quot;&gt;🧴 Membrana&lt;/div&gt;&lt;div class=&quot;t-info&quot;&gt;Controla el paso&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;type-chip tc-blue&quot;&gt;&lt;div class=&quot;t-art&quot;&gt;🧱 Pared celular&lt;/div&gt;&lt;div class=&quot;t-info&quot;&gt;Rigidez · Celulosa · Vegetal&lt;/div&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;"></iframe></div>
+  </div>
+</section>
+<script>
+// Cada marco se arma con la hoja real de la misión y se estira a su alto.
+var CABEZA = '<link rel="stylesheet" href="../css/vendor/fuentes/fuentes.css">' +
+  '<link rel="stylesheet" href="../misiones/2y3ciclo-la-celula/css/la-celula.css">' +
+  '<style>body{margin:0}.main{padding:1rem 1rem .2rem}</style>';
+var marcos = Array.prototype.slice.call(document.querySelectorAll('iframe'));
+function ajusta(f){ try { f.style.height = f.contentDocument.documentElement.scrollHeight + 'px'; } catch (e) {} }
+marcos.forEach(function (f) {
+  f.srcdoc = '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
+    CABEZA + '</head><body><main class="main">' + f.getAttribute('data-src') + '</main></body></html>';
+  f.addEventListener('load', function () {
+    ajusta(f);
+    f.contentDocument.querySelectorAll('img').forEach(function (i) { i.loading = 'eager'; i.addEventListener('load', function () { ajusta(f); }); });
+  });
+});
+var oscuro = false;
+document.getElementById('tema').addEventListener('click', function () {
+  oscuro = !oscuro;
+  this.setAttribute('aria-pressed', String(oscuro));
+  this.textContent = oscuro ? '☀️ Ver en pantalla clara' : '🌙 Ver en pantalla oscura';
+  marcos.forEach(function (f) {
+    var r = f.contentDocument && f.contentDocument.documentElement;
+    if (r) { if (oscuro) r.setAttribute('data-theme', 'dark'); else r.setAttribute('data-theme', 'light'); ajusta(f); }
+  });
+});
+</script>
+</body>
+</html>

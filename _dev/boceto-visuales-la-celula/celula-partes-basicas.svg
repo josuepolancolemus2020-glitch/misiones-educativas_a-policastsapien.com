@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" width="320" height="220" role="img" aria-labelledby="t">
+<title id="t">Célula con sus tres partes básicas rotuladas: membrana celular, citoplasma y núcleo.</title>
+<style>
+  text{font-family:Nunito,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;fill:#14342b}
+  .rot{font-size:14px;font-weight:800}
+  .sub{font-size:12px;font-weight:600;fill:#3f5a52}
+  .guia{stroke:#14342b;stroke-width:1.2;fill:none}
+  .punta{fill:#14342b}
+</style>
+<rect x="0" y="0" width="320" height="220" rx="12" fill="#f7fdf9"/>
+<!-- Contorno apenas irregular a propósito: un círculo perfecto con otro al
+     centro se lee como ojo o huevo frito, no como célula. -->
+<path d="M110 26 C150 24 188 44 196 82 C204 118 194 160 160 184 C130 204 82 202 52 180 C26 160 18 122 28 88 C38 52 72 28 110 26 Z"
+      fill="#ccfbf1" stroke="#0f766e" stroke-width="3.5"/>
+<circle cx="104" cy="112" r="31" fill="#c4b5fd" stroke="#5b21b6" stroke-width="1.6"/>
+<!-- El ADN es el mismo hilo morado de la lámina procariota/eucariota:
+     así se ve que es lo mismo, encerrado o suelto. -->
+<path d="M86 104 c4 -10 14 -6 12 2 c-2 8 6 12 10 4 c4 -8 14 -6 12 4 c-2 8 -10 8 -12 14 c-2 6 6 8 10 4" fill="none" stroke="#5b21b6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+<!-- Membrana -->
+<line class="guia" x1="212" y1="44" x2="184" y2="56"/>
+<circle class="punta" cx="184" cy="56" r="2.6"/>
+<text class="rot" x="216" y="40">Membrana</text>
+<text class="rot" x="216" y="56">celular</text>
+<text class="sub" x="216" y="71">controla el paso</text>
+
+<!-- Citoplasma -->
+<line class="guia" x1="212" y1="112" x2="166" y2="112"/>
+<circle class="punta" cx="166" cy="112" r="2.6"/>
+<text class="rot" x="216" y="113">Citoplasma</text>
+<text class="sub" x="216" y="128">medio interno</text>
+
+<!-- Núcleo -->
+<line class="guia" x1="212" y1="166" x2="126" y2="134"/>
+<circle class="punta" cx="126" cy="134" r="2.6"/>
+<text class="rot" x="216" y="170">Núcleo</text>
+<text class="sub" x="216" y="185">guarda el ADN</text>
+</svg>

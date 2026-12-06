@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 252" width="320" height="252" role="img" aria-labelledby="t">
+<title id="t">Célula animal y célula vegetal lado a lado. La vegetal tiene pared celular, cloroplastos y una vacuola central grande.</title>
+<style>
+  text{font-family:Nunito,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;fill:#14342b;text-anchor:middle}
+  .tit{font-size:15px;font-weight:800}
+  .rot{font-size:13px;font-weight:800}
+  .vac{font-size:13px;font-weight:800;fill:#1e3a8a}
+  .guia{stroke:#14342b;stroke-width:1.2;fill:none}
+  .punta{fill:#14342b}
+  .citop{fill:#ccfbf1}
+  .memb{fill:none;stroke:#0f766e;stroke-width:2.2}
+  .nuc{fill:#c4b5fd;stroke:#5b21b6;stroke-width:1.5}
+  .adn{fill:none;stroke:#5b21b6;stroke-width:1.5;stroke-linecap:round}
+  .mito{fill:#fdba8c;stroke:#c2410c;stroke-width:1.2}
+  .cresta{fill:none;stroke:#c2410c;stroke-width:1}
+  .cloro{fill:#4ade80;stroke:#166534;stroke-width:1.2}
+  .grana{stroke:#166534;stroke-width:1.2}
+  .vacu{fill:#bfdbfe;stroke:#1d4ed8;stroke-width:1.4}
+  .ribo{fill:#1e3a5f}
+</style>
+<defs>
+  <!-- Mitocondria: óvalo gordo (2 a 1) con crestas en zigzag. Larga y con
+       punta redonda se presta a otra lectura; así no. -->
+  <g id="mito"><ellipse class="mito" rx="12" ry="6.5"/><path class="cresta" d="M-8 1.5 l2.7 -4 l2.7 4 l2.7 -4 l2.7 4 l2.7 -4"/></g>
+  <g id="cloro-v"><ellipse class="cloro" rx="5.5" ry="10"/><path class="grana" d="M-3.5 -4 h7 M-3.5 0 h7 M-3.5 4 h7"/></g>
+  <g id="cloro-h"><ellipse class="cloro" rx="10" ry="5.5"/><path class="grana" d="M-4 -3.5 v7 M0 -3.5 v7 M4 -3.5 v7"/></g>
+</defs>
+<rect x="0" y="0" width="320" height="252" rx="12" fill="#f7fdf9"/>
+<line x1="160" y1="14" x2="160" y2="240" stroke="#c9ecd6" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+<text class="tit" x="80" y="22">Célula animal</text>
+<text class="tit" x="240" y="22">Célula vegetal</text>
+
+<!-- ===== ANIMAL: forma irregular de varios bordes suaves (nunca dos
+     lóbulos iguales), solo membrana. ===== -->
+<path class="citop" d="M78 56 C98 52 122 60 134 78 C146 96 140 112 144 130 C148 152 132 176 108 184 C88 192 72 186 56 190 C36 194 20 176 20 154 C20 136 28 126 24 108 C20 86 34 64 54 60 C62 58 70 57 78 56 Z"/>
+<path class="memb" d="M78 56 C98 52 122 60 134 78 C146 96 140 112 144 130 C148 152 132 176 108 184 C88 192 72 186 56 190 C36 194 20 176 20 154 C20 136 28 126 24 108 C20 86 34 64 54 60 C62 58 70 57 78 56 Z"/>
+<circle class="nuc" cx="80" cy="116" r="21"/>
+<path class="adn" d="M68 112 c3 -7 10 -5 9 1 c-1 6 5 9 8 3 c3 -6 10 -5 9 3 c-1 6 -8 6 -9 11"/>
+<use href="#mito" transform="translate(118 92) rotate(-25)"/>
+<use href="#mito" transform="translate(46 168) rotate(15)"/>
+<circle class="vacu" cx="42" cy="100" r="7"/>
+<circle class="vacu" cx="122" cy="140" r="6"/>
+<g class="ribo"><circle cx="104" cy="168" r="2"/><circle cx="111" cy="174" r="2"/><circle cx="118" cy="166" r="2"/><circle cx="112" cy="160" r="2"/><circle cx="54" cy="134" r="2"/><circle cx="96" cy="72" r="2"/><circle cx="62" cy="78" r="2"/></g>
+
+<!-- rótulos animal -->
+<line class="guia" x1="80" y1="44" x2="80" y2="56"/><circle class="punta" cx="80" cy="56" r="2.4"/>
+<text class="rot" x="80" y="40">Solo membrana</text>
+<line class="guia" x1="48" y1="204" x2="46" y2="175"/><circle class="punta" cx="46" cy="175" r="2.4"/>
+<text class="rot" x="52" y="218">Mitocondria</text>
+<line class="guia" x1="118" y1="226" x2="111" y2="174"/><circle class="punta" cx="111" cy="174" r="2.4"/>
+<text class="rot" x="118" y="240">Ribosomas</text>
+
+<!-- ===== VEGETAL: rectángulo con pared gruesa por fuera de la membrana. ===== -->
+<rect x="178" y="50" width="124" height="148" rx="6" fill="#d6b77a" stroke="#7c5a2a" stroke-width="1.4"/>
+<rect x="185" y="57" width="110" height="134" rx="3" class="citop"/>
+<rect x="185" y="57" width="110" height="134" rx="3" class="memb" stroke-width="1.6"/>
+<rect x="206" y="72" width="78" height="88" rx="16" class="vacu"/>
+<text class="vac" x="245" y="112">Vacuola</text>
+<text class="vac" x="245" y="128">central</text>
+<circle class="nuc" cx="203" cy="177" r="11"/>
+<path class="adn" d="M197 176 q3 -5 6 0 t6 0"/>
+<use href="#cloro-v" transform="translate(195 88)"/>
+<use href="#cloro-v" transform="translate(195 132)"/>
+<use href="#cloro-h" transform="translate(244 65)"/>
+<use href="#cloro-v" transform="translate(289 96)"/>
+<use href="#cloro-v" transform="translate(289 140)"/>
+<use href="#cloro-h" transform="translate(240 179)"/>
+<use href="#mito" transform="translate(274 178) scale(0.85)"/>
+<g class="ribo"><circle cx="216" cy="65" r="2"/><circle cx="272" cy="65" r="2"/><circle cx="222" cy="168" r="2"/><circle cx="289" cy="117" r="2"/><circle cx="194" cy="155" r="2"/></g>
+
+<!-- rótulos vegetal -->
+<line class="guia" x1="240" y1="44" x2="240" y2="50"/><circle class="punta" cx="240" cy="51" r="2.4"/>
+<text class="rot" x="240" y="40">Pared celular</text>
+<line class="guia" x1="240" y1="204" x2="240" y2="184"/><circle class="punta" cx="240" cy="184" r="2.4"/>
+<text class="rot" x="240" y="218">Cloroplasto</text>
+</svg>
