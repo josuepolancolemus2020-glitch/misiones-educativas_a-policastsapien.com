@@ -66,10 +66,74 @@ function entraComoMaestro() {
 }
 function conMaestro(nav) {
   const contexto = nav.newContext.bind(nav), pagina = nav.newPage.bind(nav);
-  nav.newContext = async o => { const c = await contexto(o); await c.addInitScript(entraComoMaestro); return c; };
-  nav.newPage = async o => { const p = await pagina(o); await p.addInitScript(entraComoMaestro); return p; };
-  nav.sinMaestro = contexto;
+  nav.newContext = async o => { const c = await sinAnalitica(await contexto(o)); await c.addInitScript(entraComoMaestro); return c; };
+  nav.newPage = async o => { const p = await pagina(o); await sinAnalitica(p.context()); callarAnalitica(p); await p.addInitScript(entraComoMaestro); return p; };
+  /* El contexto sin maestro de mentira tampoco manda visitas a Cloudflare:
+     lo que se le quita es la cuenta, no el arreglo de la analítica. */
+  nav.sinMaestro = async o => sinAnalitica(await contexto(o));
   return nav;
+}
+
+/* ============================================================
+   La analítica de Cloudflare, fuera de las sondas.
+
+   Cada página publicada lleva el beacon de Cloudflare Web Analytics
+   (_dev/lib-analitica.js). En producción manda la visita a
+   cloudflareinsights.com/cdn-cgi/rum y nadie se entera. Abierto desde
+   http://localhost:8123, ese envío rebota por CORS y Chromium lo escribe
+   como ERROR en la consola. Las sondas que exigen «sin errores en la
+   consola» lo contaban como si la misión estuviera rota: once salían
+   rojas en cada pull request de diciembre de 2026 sin que nada del
+   producto fallara, y una sonda que está roja siempre enseña a no
+   mirarla.
+
+   Dos cosas, y las dos solo sobre cloudflareinsights.com:
+
+   1. La petición no sale. El beacon se contesta con un guion vacío (así
+      no queda un «no se pudo cargar» en la consola) y cualquier otra
+      cosa a ese dominio se aborta. Las sondas no miden visitas, y que
+      una sonda cuente como visita real ensuciaría los números del
+      maestro.
+   2. Si aun así se cuela un error de consola que nombra a
+      cloudflareinsights (por ejemplo, una ruta de la sonda que deja
+      pasar todo a la red), se calla ESE y solo ese. Cualquier otro error
+      llega igual que antes y sigue poniendo la sonda en rojo.
+
+   Una sonda que quiera otra cosa con ese dominio pone su propia ruta
+   después (verifica-arranque-sw lo hace): la ruta puesta al final es la
+   que manda.
+   ============================================================ */
+const ES_ANALITICA = /cloudflareinsights\.com/i;
+const esHostAnalitica = u => /(^|\.)cloudflareinsights\.com$/i.test(u.hostname);
+
+async function sinAnalitica(ctx) {
+  if (ctx.__sinAnalitica) return ctx;
+  ctx.__sinAnalitica = true;
+  await ctx.route(esHostAnalitica, r => r.request().resourceType() === 'script'
+    ? r.fulfill({ status: 200, contentType: 'text/javascript', body: '/* beacon de mentira: las sondas no cuentan visitas */' })
+    : r.abort());
+  callarAnalitica(ctx);
+  ctx.on('page', callarAnalitica);
+  return ctx;
+}
+
+function esErrorDeAnalitica(m) {
+  try {
+    if (m.type() !== 'error') return false;
+    return ES_ANALITICA.test(m.text()) || ES_ANALITICA.test((m.location() || {}).url || '');
+  } catch (_) { return false; }
+}
+
+/* Se calla al emitir, no al escuchar: así da igual cómo pida la sonda el
+   aviso (on, once, waitForEvent) y en qué momento se ponga a escuchar. */
+function callarAnalitica(emisor) {
+  if (!emisor || emisor.__callaAnalitica) return;
+  emisor.__callaAnalitica = true;
+  const emitir = emisor.emit;
+  emisor.emit = function (evento, mensaje, ...resto) {
+    if (evento === 'console' && mensaje && esErrorDeAnalitica(mensaje)) return false;
+    return emitir.call(this, evento, mensaje, ...resto);
+  };
 }
 
 async function abrir(opciones) { return conMaestro(await lanzar(opciones)); }
@@ -138,4 +202,4 @@ async function lanzar(opciones) {
    ============================================================ */
 const SIN_SW = { serviceWorkers: 'block' };
 
-module.exports = { abrir, SIN_SW };
+module.exports = { abrir, SIN_SW, esErrorDeAnalitica };
