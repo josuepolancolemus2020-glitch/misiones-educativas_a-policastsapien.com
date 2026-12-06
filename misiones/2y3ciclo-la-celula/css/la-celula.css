@@ -434,6 +434,33 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
 .img-caption{font-size:0.76rem;color:var(--gray);font-style:italic;margin-top:0.4rem;text-align:center;}
 .img-duo{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0;}
 
+/* LÁMINAS DE LA CÉLULA: SVG en línea dentro de cada <figure>, para que los
+   rótulos salgan en la letra de la página (como <img> se veían con la del
+   aparato). Todo cuelga de .cel-lamina y las clases llevan «cl-» porque un
+   <style> o una clase suelta dentro de un SVG en línea vale para TODA la
+   página (la portada ya usa .sub). Los colores son fijos a propósito: la
+   lámina trae su propio fondo claro y se lee igual en la pantalla oscura. */
+.cel-lamina{overflow:visible;}
+.cel-lamina text{font-family:'Nunito',sans-serif;fill:#14342b;}
+.cel-lamina.cel-centro text{text-anchor:middle;}
+.cel-lamina .cl-tit{font-size:15px;font-weight:800;}
+.cel-lamina .cl-rot{font-size:14px;font-weight:800;}
+.cel-lamina.cel-centro .cl-rot{font-size:13px;}
+.cel-lamina .cl-sub{font-size:12px;font-weight:700;fill:#3f5a52;}
+.cel-lamina .cl-vac{font-size:13px;font-weight:800;fill:#1e3a8a;}
+.cel-lamina .cl-guia{stroke:#14342b;stroke-width:1.2;fill:none;}
+.cel-lamina .cl-punta{fill:#14342b;}
+.cel-lamina .cl-citop{fill:#ccfbf1;}
+.cel-lamina .cl-memb{fill:none;stroke:#0f766e;stroke-width:2.2;}
+.cel-lamina .cl-nuc{fill:#c4b5fd;stroke:#5b21b6;stroke-width:1.5;}
+.cel-lamina .cl-adn{fill:none;stroke:#5b21b6;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.cel-lamina .cl-ribo{fill:#1e3a5f;}
+.cel-lamina .cl-mito{fill:#fdba8c;stroke:#c2410c;stroke-width:1.2;}
+.cel-lamina .cl-cresta{fill:none;stroke:#c2410c;stroke-width:1;}
+.cel-lamina .cl-cloro{fill:#4ade80;stroke:#166534;stroke-width:1.2;}
+.cel-lamina .cl-grana{stroke:#166534;stroke-width:1.2;}
+.cel-lamina .cl-vacu{fill:#bfdbfe;stroke:#1d4ed8;stroke-width:1.4;}
+
 @media(max-width:600px){
   .card{padding:1.2rem;}.vs-grid{grid-template-columns:1fr;}.type-grid{grid-template-columns:repeat(2,1fr);}
   .hero h1{font-size:1rem;}.hero .sub{display:none;}.drop-cols{flex-direction:column;}

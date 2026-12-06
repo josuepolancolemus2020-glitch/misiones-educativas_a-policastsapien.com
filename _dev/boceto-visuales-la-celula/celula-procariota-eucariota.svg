@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 236" width="320" height="236" role="img" aria-labelledby="t">
+<title id="t">Célula procariota con el ADN libre en el citoplasma, al lado de una célula eucariota con el ADN dentro del núcleo.</title>
+<style>
+  text{font-family:Nunito,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;fill:#14342b;text-anchor:middle}
+  .tit{font-size:15px;font-weight:800}
+  .rot{font-size:13px;font-weight:800}
+  .sub{font-size:12px;font-weight:600;fill:#3f5a52}
+  .guia{stroke:#14342b;stroke-width:1.2;fill:none}
+  .punta{fill:#14342b}
+  .adn{fill:none;stroke:#5b21b6;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .ribo{fill:#1e3a5f}
+</style>
+<rect x="0" y="0" width="320" height="236" rx="12" fill="#f7fdf9"/>
+<line x1="160" y1="14" x2="160" y2="222" stroke="#c9ecd6" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+<text class="tit" x="80" y="24">Procariota</text>
+<text class="tit" x="240" y="24">Eucariota</text>
+
+<!-- PROCARIOTA: más pequeña, sin núcleo. Cápsula corta y gruesa, SIN cola
+     ni flagelo: con cola se confunde con un espermatozoide. -->
+<rect x="32" y="66" width="96" height="58" rx="29" fill="#ccfbf1" stroke="#0f766e" stroke-width="2.5"/>
+<path class="adn" d="M50 92 c4 -10 14 -8 12 0 c-2 8 6 14 12 6 c6 -8 14 -10 16 -2 c2 8 -8 10 -4 16 c4 6 14 2 16 -6 c2 -8 -4 -12 4 -16"/>
+<circle class="ribo" cx="46" cy="80" r="2"/><circle class="ribo" cx="112" cy="80" r="2"/>
+<circle class="ribo" cx="44" cy="108" r="2"/><circle class="ribo" cx="114" cy="110" r="2"/>
+<circle class="ribo" cx="80" cy="74" r="2"/>
+<line class="guia" x1="80" y1="158" x2="81" y2="106"/>
+<circle class="punta" cx="81" cy="106" r="2.6"/>
+<text class="rot" x="80" y="174">ADN libre</text>
+
+<!-- EUCARIOTA: más grande, el ADN encerrado en el núcleo. -->
+<path d="M236 42 C266 40 292 60 294 92 C296 122 278 148 248 154 C218 160 192 144 186 116 C180 86 200 44 236 42 Z"
+      fill="#ccfbf1" stroke="#0f766e" stroke-width="2.5"/>
+<circle cx="238" cy="98" r="22" fill="#c4b5fd" stroke="#5b21b6" stroke-width="1.6"/>
+<path class="adn" d="M224 94 c3 -7 10 -5 9 1 c-1 6 5 9 8 3 c3 -6 10 -5 9 3 c-1 6 -8 6 -9 11"/>
+<g transform="translate(272 74) rotate(-30)">
+  <ellipse rx="11" ry="6" fill="#fdba8c" stroke="#c2410c" stroke-width="1.2"/>
+  <path d="M-7 0 l2.5 -3.5 l2.5 3.5 l2.5 -3.5 l2.5 3.5 l2.5 -3.5" fill="none" stroke="#c2410c" stroke-width="1"/>
+</g>
+<circle class="ribo" cx="204" cy="86" r="2"/><circle class="ribo" cx="212" cy="128" r="2"/>
+<circle class="ribo" cx="270" cy="128" r="2"/><circle class="ribo" cx="278" cy="104" r="2"/>
+<circle class="ribo" cx="226" cy="58" r="2"/>
+<line class="guia" x1="240" y1="162" x2="240" y2="120"/>
+<circle class="punta" cx="240" cy="120" r="2.6"/>
+<text class="rot" x="240" y="174">Núcleo</text>
+
+<text class="rot" x="80" y="198">✗ Sin núcleo</text>
+<text class="sub" x="80" y="215">Ej.: bacterias</text>
+<text class="rot" x="240" y="198">✓ Con núcleo</text>
+<text class="sub" x="240" y="215">Ej.: plantas y animales</text>
+</svg>
