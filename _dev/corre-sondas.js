@@ -89,6 +89,10 @@ const NO_SON_SONDAS = {
   'mide-paginas-encabezado': 'MIDE las páginas de las 168 hojas por tamaño de logo; tarda minutos, no falla'
 };
 
+/* verifica-correo-publicado entra en la tanda rápida (no está en la lista de
+   arriba). Lee lo que se publica y se pone roja si vuelve el Gmail personal
+   o el correo de la cuenta. */
+
 /* ── qué sondas hay ──────────────────────────────────────────── */
 const todas = fs.readdirSync(DIR)
   .filter(f => f.endsWith('.js'))
