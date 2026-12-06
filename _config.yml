@@ -9,7 +9,9 @@
 # monte de nuevo (_dev/ANDROID-IOS-PLAN.md), sus copias tampoco son el sitio.
 #
 # `node_modules/` y `_dev/` se van por lo mismo: son del árbol de trabajo, no
-# del sitio.
+# del sitio. `pruebas-dispositivos/` es la revisión de la portada en
+# celulares y tablets (Playwright): sus reportes y su package.json no son
+# una página del maestro.
 #
 # Desde la limpieza de noviembre de 2026 también se van los documentos de
 # trabajo: `_privado/` (SQL de Supabase, auditorías, propuestas, manuales),
@@ -22,6 +24,7 @@ exclude:
   - android/
   - node_modules/
   - _dev/
+  - pruebas-dispositivos/
   - _privado/
   - docs/
   - .claude/

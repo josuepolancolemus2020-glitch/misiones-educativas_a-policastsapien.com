@@ -79,7 +79,7 @@ function versionados(ext) {
   const out = [];
   (function anda(dir) {
     for (const e of fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name < b.name ? -1 : 1)) {
-      if (e.name === '.git' || e.name === 'node_modules' || e.name === 'www' || e.name === '_dev') continue;
+      if (e.name === '.git' || e.name === 'node_modules' || e.name === 'www' || e.name === '_dev' || e.name === 'pruebas-dispositivos') continue;
       const p = path.join(dir, e.name);
       if (e.isDirectory()) anda(p);
       else if (e.name.endsWith(ext)) out.push(path.relative(RAIZ, p));

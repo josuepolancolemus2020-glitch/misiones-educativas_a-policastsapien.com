@@ -23,7 +23,7 @@ const { ETIQUETA_ANALITICA } = require('./lib-analitica');
 
 const RAIZ = path.resolve(__dirname, '..');
 /* Lo que no es el sitio: lo mismo que excluye _config.yml. */
-const FUERA = new Set(['_dev', '_privado', 'docs', 'www', 'android', 'node_modules', '.git', '.github', '.claude', '.idea']);
+const FUERA = new Set(['_dev', '_privado', 'docs', 'www', 'android', 'node_modules', '.git', '.github', '.claude', '.idea', 'pruebas-dispositivos']);
 
 let fallos = 0;
 const ok = (nombre, cond, extra) => {
