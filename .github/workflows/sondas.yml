@@ -85,9 +85,13 @@ jobs:
       # de la noche y la manual siguen corriendo TODAS.
       - name: Correr las sondas de navegador (solo las del cambio)
         if: github.event_name == 'pull_request'
+        # ⚠️ NO se llama BASE: diecinueve sondas leen process.env.BASE
+        #    como la dirección del servidor, y con «origin/main» ahí
+        #    abrían una URL inválida y reventaban en un segundo. El
+        #    nombre largo no lo lee ninguna sonda.
         env:
-          BASE: origin/${{ github.base_ref }}
-        run: node _dev/corre-sondas.js navegador --cambios "$BASE"
+          METAS_RAMA_BASE: origin/${{ github.base_ref }}
+        run: node _dev/corre-sondas.js navegador --cambios "$METAS_RAMA_BASE"
       - name: Correr las sondas de navegador (todas)
         if: github.event_name != 'pull_request'
         run: node _dev/corre-sondas.js navegador

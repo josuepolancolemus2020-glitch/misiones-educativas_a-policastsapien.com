@@ -399,10 +399,17 @@ function porQueSeCorto(r) {
   return '';
 }
 
+/* La rama base de --cambios es cosa de esta herramienta, no de las sondas:
+   no se les hereda. El 6 de diciembre de 2026 el flujo la pasó como BASE,
+   que es el nombre con que diecinueve sondas leen la dirección del
+   servidor, y las diecinueve abrieron «origin/main/…». */
+const ENTORNO_SONDAS = Object.assign({}, process.env);
+delete ENTORNO_SONDAS.METAS_RAMA_BASE;
+
 function correr(nombre) {
   const t0 = Date.now();
   const r = spawnSync(process.execPath, [path.join(DIR, nombre + '.js')],
-    { cwd: RAIZ, encoding: 'utf8', timeout: TIEMPO_MAX, maxBuffer: SALIDA_MAX });
+    { cwd: RAIZ, env: ENTORNO_SONDAS, encoding: 'utf8', timeout: TIEMPO_MAX, maxBuffer: SALIDA_MAX });
   const seg = ((Date.now() - t0) / 1000).toFixed(0);
   const corte = porQueSeCorto(r);
   const salida = (r.stdout || '') + (r.stderr || '') +
