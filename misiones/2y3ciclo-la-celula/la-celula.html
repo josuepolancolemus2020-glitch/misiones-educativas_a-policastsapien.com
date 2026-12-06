@@ -11,7 +11,7 @@
 <meta property="og:site_name" content="Misiones PolicastSapien">
 <meta property="og:url" content="https://metas.policastsapien.com/misiones/2y3ciclo-la-celula/la-celula.html">
 <link rel="stylesheet" href="../../css/vendor/fuentes/fuentes.css">
-<link rel="stylesheet" href="css/la-celula.css">
+<link rel="stylesheet" href="css/la-celula.css?v=610">
 <!-- La barra de secciones, arriba y siempre a la vista. Va DESPUÉS del CSS
      de la misión a propósito: de ahí saca su color, y así sobrescribe su
      position:static sin un solo !important. -->
@@ -136,6 +136,40 @@
       <div class="stat-item"><div class="stat-label">💧 Citoplasma</div><div class="stat-val">Medio interno</div></div>
       <div class="stat-item"><div class="stat-label">🧬 Núcleo/ADN</div><div class="stat-val">Dirige y guarda</div></div>
     </div>
+    <figure class="img-visual-wrap">
+      <svg class="img-visual cel-lamina" viewBox="0 0 320 220" width="320" height="220" role="img" aria-labelledby="cl1-t">
+      <title id="cl1-t">Dibujo de una célula con tres rótulos: la membrana celular que la rodea, el citoplasma que la llena y el núcleo, que guarda el ADN.</title>
+      <rect x="0" y="0" width="320" height="220" rx="12" fill="#f7fdf9"/>
+      <!-- Contorno apenas irregular a propósito: un círculo perfecto con otro al
+           centro se lee como ojo o huevo frito, no como célula. -->
+      <path d="M110 26 C150 24 188 44 196 82 C204 118 194 160 160 184 C130 204 82 202 52 180 C26 160 18 122 28 88 C38 52 72 28 110 26 Z"
+            fill="#ccfbf1" stroke="#0f766e" stroke-width="3.5"/>
+      <circle cx="104" cy="112" r="31" fill="#c4b5fd" stroke="#5b21b6" stroke-width="1.6"/>
+      <!-- El ADN es el mismo hilo morado de la lámina procariota/eucariota:
+           así se ve que es lo mismo, encerrado o suelto. -->
+      <path d="M86 104 c4 -10 14 -6 12 2 c-2 8 6 12 10 4 c4 -8 14 -6 12 4 c-2 8 -10 8 -12 14 c-2 6 6 8 10 4" fill="none" stroke="#5b21b6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <!-- Membrana -->
+      <line class="cl-guia" x1="212" y1="44" x2="184" y2="56"/>
+      <circle class="cl-punta" cx="184" cy="56" r="2.6"/>
+      <text class="cl-rot" x="216" y="40">Membrana</text>
+      <text class="cl-rot" x="216" y="56">celular</text>
+      <text class="cl-sub" x="216" y="71">controla el paso</text>
+
+      <!-- Citoplasma -->
+      <line class="cl-guia" x1="212" y1="112" x2="166" y2="112"/>
+      <circle class="cl-punta" cx="166" cy="112" r="2.6"/>
+      <text class="cl-rot" x="216" y="113">Citoplasma</text>
+      <text class="cl-sub" x="216" y="128">medio interno</text>
+
+      <!-- Núcleo -->
+      <line class="cl-guia" x1="212" y1="166" x2="126" y2="134"/>
+      <circle class="cl-punta" cx="126" cy="134" r="2.6"/>
+      <text class="cl-rot" x="216" y="170">Núcleo</text>
+      <text class="cl-sub" x="216" y="185">guarda el ADN</text>
+      </svg>
+      <figcaption class="img-caption">Las tres partes básicas: membrana, citoplasma y núcleo.</figcaption>
+    </figure>
     <div class="vs-grid">
       <div class="vs-box vs-a">
         <h4>🧴 Membrana celular</h4>
@@ -179,6 +213,49 @@
         <p><strong>Con núcleo definido</strong> y organelos rodeados de membrana. Más <strong>grande y compleja</strong>. Forma a los <strong>protistas, hongos, plantas y animales</strong> (incluido el ser humano).</p>
       </div>
     </div>
+    <figure class="img-visual-wrap">
+      <svg class="img-visual cel-lamina cel-centro" viewBox="0 0 320 236" width="320" height="236" role="img" aria-labelledby="cl2-t">
+      <title id="cl2-t">Dos células lado a lado. A la izquierda, una procariota pequeña en forma de cápsula, sin núcleo, con su ADN libre en el citoplasma. A la derecha, una eucariota más grande, con el ADN dentro del núcleo.</title>
+      <rect x="0" y="0" width="320" height="236" rx="12" fill="#f7fdf9"/>
+      <line x1="160" y1="14" x2="160" y2="222" stroke="#c9ecd6" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+      <text class="cl-tit" x="80" y="24">Procariota</text>
+      <text class="cl-tit" x="240" y="24">Eucariota</text>
+
+      <!-- PROCARIOTA: más pequeña, sin núcleo. Cápsula corta y gruesa, SIN cola
+           ni flagelo: con cola se confunde con un espermatozoide. -->
+      <rect x="32" y="66" width="96" height="58" rx="29" fill="#ccfbf1" stroke="#0f766e" stroke-width="2.5"/>
+      <path class="cl-adn" d="M50 92 c4 -10 14 -8 12 0 c-2 8 6 14 12 6 c6 -8 14 -10 16 -2 c2 8 -8 10 -4 16 c4 6 14 2 16 -6 c2 -8 -4 -12 4 -16"/>
+      <circle class="cl-ribo" cx="46" cy="80" r="2"/><circle class="cl-ribo" cx="112" cy="80" r="2"/>
+      <circle class="cl-ribo" cx="44" cy="108" r="2"/><circle class="cl-ribo" cx="114" cy="110" r="2"/>
+      <circle class="cl-ribo" cx="80" cy="74" r="2"/>
+      <line class="cl-guia" x1="80" y1="158" x2="81" y2="106"/>
+      <circle class="cl-punta" cx="81" cy="106" r="2.6"/>
+      <text class="cl-rot" x="80" y="174">ADN libre</text>
+
+      <!-- EUCARIOTA: más grande, el ADN encerrado en el núcleo. -->
+      <path d="M236 42 C266 40 292 60 294 92 C296 122 278 148 248 154 C218 160 192 144 186 116 C180 86 200 44 236 42 Z"
+            fill="#ccfbf1" stroke="#0f766e" stroke-width="2.5"/>
+      <circle cx="238" cy="98" r="22" fill="#c4b5fd" stroke="#5b21b6" stroke-width="1.6"/>
+      <path class="cl-adn" d="M224 94 c3 -7 10 -5 9 1 c-1 6 5 9 8 3 c3 -6 10 -5 9 3 c-1 6 -8 6 -9 11"/>
+      <g transform="translate(272 74) rotate(-30)">
+        <ellipse rx="11" ry="6" fill="#fdba8c" stroke="#c2410c" stroke-width="1.2"/>
+        <path d="M-7 0 l2.5 -3.5 l2.5 3.5 l2.5 -3.5 l2.5 3.5 l2.5 -3.5" fill="none" stroke="#c2410c" stroke-width="1"/>
+      </g>
+      <circle class="cl-ribo" cx="204" cy="86" r="2"/><circle class="cl-ribo" cx="212" cy="128" r="2"/>
+      <circle class="cl-ribo" cx="270" cy="128" r="2"/><circle class="cl-ribo" cx="278" cy="104" r="2"/>
+      <circle class="cl-ribo" cx="226" cy="58" r="2"/>
+      <line class="cl-guia" x1="240" y1="162" x2="240" y2="120"/>
+      <circle class="cl-punta" cx="240" cy="120" r="2.6"/>
+      <text class="cl-rot" x="240" y="174">Núcleo</text>
+
+      <text class="cl-rot" x="80" y="198">✗ Sin núcleo</text>
+      <text class="cl-sub" x="80" y="215">Ej.: bacterias</text>
+      <text class="cl-rot" x="240" y="198">✓ Con núcleo</text>
+      <text class="cl-sub" x="240" y="215">Ej.: plantas y animales</text>
+      </svg>
+      <figcaption class="img-caption">La procariota tiene el ADN libre; la eucariota, dentro del núcleo.</figcaption>
+    </figure>
     <div class="type-grid">
       <div class="type-chip tc-teal"><div class="t-art">🦠 Procariota</div><div class="t-info">Sin núcleo · ADN libre · Bacterias</div></div>
       <div class="type-chip tc-jade"><div class="t-art">🧬 Eucariota</div><div class="t-info">Con núcleo · Organelos · Plantas y animales</div></div>
@@ -198,6 +275,63 @@
         <p>• Tiene <strong>pared celular</strong> de celulosa<br>• Tiene <strong>cloroplastos</strong> (fotosíntesis)<br>• Una <strong>vacuola central</strong> grande<br>• Forma <strong>rectangular</strong> y fija<br>• Fabrica su propio alimento</p>
       </div>
     </div>
+    <figure class="img-visual-wrap">
+      <svg class="img-visual cel-lamina cel-centro" viewBox="0 0 320 252" width="320" height="252" role="img" aria-labelledby="cl3-t">
+      <title id="cl3-t">Célula animal y célula vegetal lado a lado. La animal tiene forma irregular, solo membrana, mitocondrias y ribosomas. La vegetal es rectangular, con pared celular, cloroplastos verdes y una vacuola central grande.</title>
+      <rect x="0" y="0" width="320" height="252" rx="12" fill="#f7fdf9"/>
+      <line x1="160" y1="14" x2="160" y2="240" stroke="#c9ecd6" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+      <text class="cl-tit" x="80" y="22">Célula animal</text>
+      <text class="cl-tit" x="240" y="22">Célula vegetal</text>
+
+      <!-- ===== ANIMAL: forma irregular de varios bordes suaves (nunca dos
+           lóbulos iguales), solo membrana. ===== -->
+      <path class="cl-citop" d="M78 56 C98 52 122 60 134 78 C146 96 140 112 144 130 C148 152 132 176 108 184 C88 192 72 186 56 190 C36 194 20 176 20 154 C20 136 28 126 24 108 C20 86 34 64 54 60 C62 58 70 57 78 56 Z"/>
+      <path class="cl-memb" d="M78 56 C98 52 122 60 134 78 C146 96 140 112 144 130 C148 152 132 176 108 184 C88 192 72 186 56 190 C36 194 20 176 20 154 C20 136 28 126 24 108 C20 86 34 64 54 60 C62 58 70 57 78 56 Z"/>
+      <circle class="cl-nuc" cx="80" cy="116" r="21"/>
+      <path class="cl-adn" d="M68 112 c3 -7 10 -5 9 1 c-1 6 5 9 8 3 c3 -6 10 -5 9 3 c-1 6 -8 6 -9 11"/>
+      <!-- Mitocondria: óvalo gordo (2 a 1) con crestas en zigzag. Larga y con
+       punta redonda se presta a otra lectura; así no. -->
+      <g transform="translate(118 92) rotate(-25)"><ellipse class="cl-mito" rx="12" ry="6.5"/><path class="cl-cresta" d="M-8 1.5 l2.7 -4 l2.7 4 l2.7 -4 l2.7 4 l2.7 -4"/></g>
+      <g transform="translate(46 168) rotate(15)"><ellipse class="cl-mito" rx="12" ry="6.5"/><path class="cl-cresta" d="M-8 1.5 l2.7 -4 l2.7 4 l2.7 -4 l2.7 4 l2.7 -4"/></g>
+      <circle class="cl-vacu" cx="42" cy="100" r="7"/>
+      <circle class="cl-vacu" cx="122" cy="140" r="6"/>
+      <g class="cl-ribo"><circle cx="104" cy="168" r="2"/><circle cx="111" cy="174" r="2"/><circle cx="118" cy="166" r="2"/><circle cx="112" cy="160" r="2"/><circle cx="54" cy="134" r="2"/><circle cx="96" cy="72" r="2"/><circle cx="62" cy="78" r="2"/></g>
+
+      <!-- rótulos animal -->
+      <line class="cl-guia" x1="80" y1="44" x2="80" y2="56"/><circle class="cl-punta" cx="80" cy="56" r="2.4"/>
+      <text class="cl-rot" x="80" y="40">Solo membrana</text>
+      <line class="cl-guia" x1="48" y1="204" x2="46" y2="175"/><circle class="cl-punta" cx="46" cy="175" r="2.4"/>
+      <text class="cl-rot" x="52" y="218">Mitocondria</text>
+      <line class="cl-guia" x1="118" y1="226" x2="111" y2="174"/><circle class="cl-punta" cx="111" cy="174" r="2.4"/>
+      <text class="cl-rot" x="118" y="240">Ribosomas</text>
+
+      <!-- ===== VEGETAL: rectángulo con pared gruesa por fuera de la membrana. ===== -->
+      <rect x="178" y="50" width="124" height="148" rx="6" fill="#d6b77a" stroke="#7c5a2a" stroke-width="1.4"/>
+      <rect x="185" y="57" width="110" height="134" rx="3" class="cl-citop"/>
+      <rect x="185" y="57" width="110" height="134" rx="3" class="cl-memb" style="stroke-width:1.6"/>
+      <rect x="206" y="72" width="78" height="88" rx="16" class="cl-vacu"/>
+      <text class="cl-vac" x="245" y="112">Vacuola</text>
+      <text class="cl-vac" x="245" y="128">central</text>
+      <circle class="cl-nuc" cx="203" cy="177" r="11"/>
+      <path class="cl-adn" d="M197 176 q3 -5 6 0 t6 0"/>
+      <g transform="translate(195 88)"><ellipse class="cl-cloro" rx="5.5" ry="10"/><path class="cl-grana" d="M-3.5 -4 h7 M-3.5 0 h7 M-3.5 4 h7"/></g>
+      <g transform="translate(195 132)"><ellipse class="cl-cloro" rx="5.5" ry="10"/><path class="cl-grana" d="M-3.5 -4 h7 M-3.5 0 h7 M-3.5 4 h7"/></g>
+      <g transform="translate(244 65)"><ellipse class="cl-cloro" rx="10" ry="5.5"/><path class="cl-grana" d="M-4 -3.5 v7 M0 -3.5 v7 M4 -3.5 v7"/></g>
+      <g transform="translate(289 96)"><ellipse class="cl-cloro" rx="5.5" ry="10"/><path class="cl-grana" d="M-3.5 -4 h7 M-3.5 0 h7 M-3.5 4 h7"/></g>
+      <g transform="translate(289 140)"><ellipse class="cl-cloro" rx="5.5" ry="10"/><path class="cl-grana" d="M-3.5 -4 h7 M-3.5 0 h7 M-3.5 4 h7"/></g>
+      <g transform="translate(240 179)"><ellipse class="cl-cloro" rx="10" ry="5.5"/><path class="cl-grana" d="M-4 -3.5 v7 M0 -3.5 v7 M4 -3.5 v7"/></g>
+      <g transform="translate(274 178) scale(0.85)"><ellipse class="cl-mito" rx="12" ry="6.5"/><path class="cl-cresta" d="M-8 1.5 l2.7 -4 l2.7 4 l2.7 -4 l2.7 4 l2.7 -4"/></g>
+      <g class="cl-ribo"><circle cx="216" cy="65" r="2"/><circle cx="272" cy="65" r="2"/><circle cx="222" cy="168" r="2"/><circle cx="289" cy="117" r="2"/><circle cx="194" cy="155" r="2"/></g>
+
+      <!-- rótulos vegetal -->
+      <line class="cl-guia" x1="240" y1="44" x2="240" y2="50"/><circle class="cl-punta" cx="240" cy="51" r="2.4"/>
+      <text class="cl-rot" x="240" y="40">Pared celular</text>
+      <line class="cl-guia" x1="240" y1="204" x2="240" y2="184"/><circle class="cl-punta" cx="240" cy="184" r="2.4"/>
+      <text class="cl-rot" x="240" y="218">Cloroplasto</text>
+      </svg>
+      <figcaption class="img-caption">La vegetal tiene pared celular, cloroplastos y vacuola central grande.</figcaption>
+    </figure>
     <div class="ex-box">
       <span class="ex-tag ex-d">🔑 La diferencia que más se pregunta</span><br>
       <span>La célula vegetal tiene <span class="hl">pared celular</span>, <span class="hl2">cloroplastos</span> y una <span class="hl3">vacuola central grande</span>. La animal NO tiene ninguna de esas tres. ¡Eso las distingue al microscopio!</span>
