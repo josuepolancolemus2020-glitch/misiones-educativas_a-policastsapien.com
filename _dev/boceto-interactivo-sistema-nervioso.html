@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Boceto · Manda el mensaje (Sistema Nervioso)</title>
+<!-- Boceto de prueba: no se publica (_dev/). No es la misión.
+     No lee ni guarda nada: ni localStorage ni Supabase.
+     No llama fin, pts ni unlockAchievement: solo los anota en el panel
+     de depuración para que Josué vea qué pasaría en la misión real.
+     Reemplaza a la tarjeta «Ordena» de la sección Widgets.
+     El arte sale de la demo de Indi (neurona, médula, encéfalo, llama,
+     brillo del pulso y saltos con mielina), adaptado: sin brazo ni
+     silueta del cuerpo, y con la mielina blanca en vez de amarilla. -->
+<style>
+/* Las mismas variables de css/sistema-nervioso.css, para que el tema
+   oscuro salga igual que en la misión. En la fase 2 se borran de aquí
+   y se usan las de la hoja de la misión. */
+:root{
+  --bg:#f3f0ff;--dark:#1b2838;--card:#fff;--border:#ddd5ff;--gray:#636e72;
+  --shadow:rgba(45,52,54,.10);
+  --pri:#6c5ce7;--pri-lt:#a29bfe;--pri-gl:rgba(108,92,231,.12);
+  --jade:#00b894;--jade-gl:rgba(0,184,148,.12);
+  --red:#d63031;--yellow:#fdcb6e;
+}
+[data-theme="dark"]{
+  --bg:#0f1117;--card:#1e2130;--dark:#e8f0fe;--border:#2d3450;--gray:#a0aec0;
+  --shadow:rgba(0,0,0,.4);--pri-gl:rgba(108,92,231,.22);--jade-gl:rgba(0,184,148,.20);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1117;--card:#1e2130;--dark:#e8f0fe;--border:#2d3450;--gray:#a0aec0;
+    --shadow:rgba(0,0,0,.4);--pri-gl:rgba(108,92,231,.22);--jade-gl:rgba(0,184,148,.20);
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito',system-ui,sans-serif;background:var(--bg);color:var(--dark);font-size:16px;line-height:1.45;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--pri);outline-offset:3px}
+.pagina{max-width:720px;margin:0 auto;padding:12px 10px 48px}
+.boceto-cab{border:2px dashed var(--gray);border-radius:14px;padding:10px 12px;margin-bottom:14px;font-size:15px}
+.boceto-cab h1{font-size:18px;margin-bottom:4px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:16px;box-shadow:0 4px 20px var(--shadow);position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--pri)}
+.card h2{font-family:'Fredoka','Nunito',system-ui,sans-serif;font-size:1.25rem;display:flex;align-items:center;gap:.4rem}
+.card.igual{opacity:.6}
+.card.igual p{font-size:15px;color:var(--gray)}
+.seg{display:flex;flex-wrap:wrap;border:2px solid var(--pri);border-radius:14px;overflow:hidden;width:max-content;max-width:100%}
+.seg button{min-height:44px;min-width:44px;padding:0 14px;border:0;background:var(--card);font-weight:700;font-size:15px}
+.seg button+button{border-left:2px solid var(--pri)}
+.seg button[aria-pressed="true"]{background:var(--pri);color:#fff}
+.seg button[aria-pressed="true"]::before{content:'✓ '}
+.dep{border:2px dashed var(--gray);border-radius:14px;padding:12px;font-size:14px}
+.dep h2{font-size:16px;margin-bottom:6px}
+.dep ol{padding-left:20px}
+.dep li{margin:4px 0}
+.dep code{font-family:ui-monospace,monospace;font-size:13px;background:var(--pri-gl);padding:1px 4px;border-radius:5px}
+.dep .no{color:var(--gray)}
+
+/* ── Manda el mensaje ── */
+.mm-cab{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mm-herr{display:flex;gap:6px}
+.mm-ico{width:44px;height:44px;border-radius:50%;border:2px solid var(--border);background:var(--card);font-size:20px;line-height:1}
+.mm-ico[aria-pressed="true"],.mm-ico[aria-expanded="true"]{border-color:var(--pri);background:var(--pri-gl)}
+.mm-ayuda{margin:10px 0 0;padding:10px 12px 10px 28px;border-radius:12px;background:var(--pri-gl);font-size:15px}
+.mm-ruta{margin-top:8px;font-size:14px;color:var(--gray);font-weight:700}
+.mm-paso{margin-top:2px;font-size:18px;font-weight:800;min-height:1.5em}
+.mm-pista{font-size:15px;min-height:1.45em}
+.mm-lienzo{margin:6px 0 4px;border:1px solid var(--border);border-radius:14px;padding:2px;background:linear-gradient(var(--bg),var(--card))}
+.mm-svg{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
+.mm-svg text{font-family:'Nunito',system-ui,sans-serif;font-weight:800;font-size:15px;fill:var(--dark);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.mm-piel{fill:var(--border)}
+.mm-piel-borde{fill:none;stroke:var(--gray);stroke-width:2;opacity:.6}
+.mm-parte{opacity:.42;transition:opacity .45s}
+.mm-parte.on{opacity:1}
+.mm-via{opacity:.38}
+.mm-luz{fill:none}
+.mm-luz-halo{fill:none;stroke:#a29bfe!important;stroke-width:15px!important;opacity:.4}
+.mm-vaina{fill:#f8fafc;stroke:#64748b;stroke-width:1.5;opacity:0;transition:opacity .3s}
+.con-mielina .mm-vaina{opacity:1}
+.mm-pulso,.mm-mol{opacity:0;pointer-events:none}
+.mm-mol{fill:#ec4899;stroke:#fff;stroke-width:1.2}
+.mm-halo{opacity:0;transform-box:fill-box;transform-origin:center}
+.mm-halo.on{opacity:.65}
+.mm-halo.brilla{animation:brilla .9s ease-out}
+@keyframes brilla{0%{opacity:1;transform:scale(.55)}100%{opacity:.65;transform:scale(1)}}
+.mm-ins{fill:var(--card);stroke:var(--gray);stroke-width:2;stroke-dasharray:4 3}
+.mm-et.on .mm-ins{fill:var(--pri);stroke:var(--pri);stroke-dasharray:none}
+.mm-svg .mm-ins-t{text-anchor:middle;fill:var(--gray)}
+.mm-svg .mm-et.on .mm-ins-t{fill:#fff;stroke:none}
+.mm-nombre{opacity:0;transition:opacity .45s}
+.mm-et.on .mm-nombre{opacity:1}
+.mm-guia{stroke:var(--gray);stroke-width:1.5;stroke-dasharray:3 4;opacity:.75}
+.llama{animation:llama .5s infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes llama{to{transform:scaleY(1.1) scaleX(.94)}}
+.mm-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.mm-chip{min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--pri);background:var(--card);font-weight:700;font-size:15px;line-height:1.25;text-align:left}
+.mm-chip.ok{border-color:var(--jade);background:var(--jade-gl);cursor:default}
+.mm-chip.tiembla{animation:tiembla .32s ease}
+@keyframes tiembla{25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+.mm-fin{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mm-fin[hidden]{display:none}
+.mm-btn{min-height:48px;padding:0 18px;border-radius:14px;border:0;background:var(--pri);color:#fff;font-weight:800;font-size:16px}
+.mm-btn.sec{background:transparent;color:var(--dark);border:2px solid var(--border)}
+.mm-ajustes{margin-top:14px;display:flex;flex-wrap:wrap;gap:12px 18px}
+.mm-ajustes span{display:block;font-size:14px;color:var(--gray);font-weight:700;margin-bottom:3px}
+@media (prefers-reduced-motion:reduce){
+  .mm-parte,.mm-nombre,.mm-vaina{transition:none}
+  .llama,.mm-halo.brilla,.mm-chip.tiembla{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="pagina">
+
+<header class="boceto-cab">
+  <h1>Boceto: «Manda el mensaje»</h1>
+  <p>Va en lugar de «Ordena». No guarda nada.</p>
+  <div class="seg" role="group" aria-label="Tema del boceto" id="tema" style="margin-top:8px">
+    <button type="button" data-tema="" aria-pressed="true">Auto</button><button type="button" data-tema="light" aria-pressed="false">Claro</button><button type="button" data-tema="dark" aria-pressed="false">Oscuro</button>
+  </div>
+</header>
+
+<!-- ===== WIDGETS (así quedaría la sección) ===== -->
+<div class="sec" id="s-widgets" role="tabpanel">
+  <div class="card" id="mmCard"></div>
+  <div class="card igual"><h2>🔬 Identifica la Parte de la Neurona</h2><p>Sigue igual que hoy.</p></div>
+  <div class="card igual"><h2>💊 Neuro-Empareja: Neurotransmisor → Función</h2><p>Sigue igual que hoy.</p></div>
+  <div class="card igual"><h2>🩺 Enfermedades: ¿Qué provoca cada una?</h2><p>Sigue igual que hoy.</p></div>
+</div>
+
+<section class="dep" aria-label="Panel de depuración">
+  <h2>🛠 Depuración (solo boceto)</h2>
+  <p>En la misión real se llamaría esto. Aquí no se llama nada.</p>
+  <ol id="depLog"><li class="no">Todavía nada. Entrega una ruta.</li></ol>
+  <p id="depXp" style="margin-top:6px"></p>
+</section>
+
+</div>
+
+<script id="motor">
+/* ===== MOTOR · «Manda el mensaje» =====
+   Genérico: no sabe de neuronas. Recibe un dibujo SVG con sus partes
+   marcadas (data-est) y sus caminos (data-tramo), y se encarga de lo
+   demás: apagar y encender partes, el pulso que viaja, la mielina, los
+   nombres y los botones para elegir. Sirve para cualquier misión con rutas
+   de pasos (routeSets u ordenaData), tenga su copia de las funciones o use
+   js/motor-mision.js: solo toca fin, pts, unlockAchievement y sfx por su
+   nombre global, y solo si existen. */
+(function(){
+'use strict';
+var NS='http://www.w3.org/2000/svg',ANCHO=360,LH=17,MUESTRAS=80;
+var VEL={lento:1.7,normal:1,rapido:.55};
+var DUR={sin:1900,con:650,onda:800,moleculas:950};
+var VAINA=16,NODO=6;
+var cuenta=0;
+
+function el(tag,at,padre){var e=document.createElementNS(NS,tag);for(var k in at)e.setAttribute(k,at[k]);if(padre)padre.appendChild(e);return e;}
+function h(tag,at,txt){var e=document.createElement(tag);for(var k in at)e.setAttribute(k,at[k]);if(txt!=null)e.textContent=txt;return e;}
+function quieto(){return !!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);}
+/* El azar de barajar sale de crypto, como pide CLAUDE.md para los ids. */
+function azar(n){try{var a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n;}catch(e){return Math.floor(Math.random()*n);}}
+function barajar(n){
+  var o=[],i,j,t;for(i=0;i<n;i++)o.push(i);
+  /* Si los botones salen en el orden correcto, regalan la respuesta. */
+  do{for(i=n-1;i>0;i--){j=azar(i+1);t=o[i];o[i]=o[j];o[j]=t;}}while(n>2&&o.every(function(v,k){return v===k;}));
+  return o;
+}
+/* El salto de un nodo al siguiente, como en la demo: quieto, salta, quieto. */
+function salto(f){var x=Math.min(1,Math.max(0,(f-.45)*4.5));return x*x*(3-2*x);}
+
+function montar(raiz,D,T,op){
+  op=op||{};
+  var uid='mm'+(++cuenta);
+  var st={ruta:0,paso:0,ocupado:null,repaso:false,mielina:false,vel:'normal',voz:false,yaPago:{},primera:true};
+  var vozEs=null,partes=[],tramos=[],etqs=[],capa={};
+
+  raiz.innerHTML='';
+  var cab=h('div',{'class':'mm-cab'});
+  cab.appendChild(h('h2',{},T.ui.titulo));
+  var herr=h('div',{'class':'mm-herr'});
+  var bVoz=h('button',{type:'button','class':'mm-ico','aria-pressed':'false','aria-label':T.ui.vozAria,title:T.ui.vozAria,hidden:''},'🔇');
+  var bAyu=h('button',{type:'button','class':'mm-ico','aria-expanded':'false','aria-controls':uid+'a','aria-label':T.ui.ayudaAria,title:T.ui.ayudaAria},'ⓘ');
+  herr.appendChild(bVoz);herr.appendChild(bAyu);cab.appendChild(herr);raiz.appendChild(cab);
+  var ayu=h('ul',{'class':'mm-ayuda',id:uid+'a',hidden:''});
+  T.ui.ayuda.forEach(function(t){ayu.appendChild(h('li',{},t));});
+  raiz.appendChild(ayu);
+  var pRuta=h('p',{'class':'mm-ruta'});
+  var pPaso=h('p',{'class':'mm-paso','aria-live':'polite',tabindex:'-1'});
+  raiz.appendChild(pRuta);raiz.appendChild(pPaso);
+  var lienzo=h('div',{'class':'mm-lienzo'});
+  var svg=el('svg',{'class':'mm-svg',role:'img'});lienzo.appendChild(svg);raiz.appendChild(lienzo);
+  var pPista=h('p',{'class':'mm-pista','aria-live':'polite'});raiz.appendChild(pPista);
+  var chips=h('div',{'class':'mm-chips',role:'group','aria-label':T.ui.chipsAria});raiz.appendChild(chips);
+  var fin=h('div',{'class':'mm-fin',hidden:''});
+  var bSig=h('button',{type:'button','class':'mm-btn'},T.ui.siguiente);
+  var bVer=h('button',{type:'button','class':'mm-btn sec'},T.ui.verOtraVez);
+  fin.appendChild(bSig);fin.appendChild(bVer);raiz.appendChild(fin);
+
+  var aj=h('div',{'class':'mm-ajustes'});
+  function grupo(rotulo,opciones,clave){
+    var w=h('div'),s=h('div',{'class':'seg',role:'group','aria-label':rotulo});
+    w.appendChild(h('span',{'aria-hidden':'true'},rotulo));
+    opciones.forEach(function(o){
+      var b=h('button',{type:'button','aria-pressed':String(st[clave]===o[0])},o[1]);
+      b.addEventListener('click',function(){st[clave]=o[0];
+        [].forEach.call(s.children,function(x){x.setAttribute('aria-pressed',String(x===b));});
+        svg.classList.toggle('con-mielina',st.mielina);});
+      s.appendChild(b);
+    });
+    w.appendChild(s);aj.appendChild(w);
+  }
+  grupo(T.ui.nervio,[[false,T.ui.sinMielina],[true,T.ui.conMielina]],'mielina');
+  grupo(T.ui.velocidad,[['lento',T.ui.lento],['normal',T.ui.normal],['rapido',T.ui.rapido]],'vel');
+  raiz.appendChild(aj);
+
+  bAyu.addEventListener('click',function(){var a=ayu.hidden;ayu.hidden=!a;bAyu.setAttribute('aria-expanded',String(a));});
+
+  /* ── Voz: apagada de entrada. Sin voz en español, el botón no aparece. ── */
+  function buscarVoz(){
+    var vs=[];try{vs=speechSynthesis.getVoices()||[];}catch(e){}
+    var pref=[/^es[-_]HN/i,/^es[-_]419/i,/^es[-_](MX|US|GT|SV|NI|CR|PA|CO)/i,/^es/i];
+    vozEs=null;
+    for(var p=0;p<pref.length&&!vozEs;p++)for(var i=0;i<vs.length;i++)if(vs[i]&&pref[p].test(vs[i].lang||'')){vozEs=vs[i];break;}
+    bVoz.hidden=!vozEs;if(!vozEs)ponerVoz(false);
+  }
+  function ponerVoz(on){st.voz=on;bVoz.setAttribute('aria-pressed',String(on));bVoz.textContent=on?'🔊':'🔇';
+    if(!on)try{speechSynthesis.cancel();}catch(e){}}
+  function decir(t){
+    if(!st.voz||!vozEs||!t)return;
+    try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.voice=vozEs;u.lang=vozEs.lang;u.rate=.95;speechSynthesis.speak(u);}catch(e){}
+  }
+  if('speechSynthesis' in window&&'SpeechSynthesisUtterance' in window){
+    buscarVoz();
+    try{speechSynthesis.addEventListener('voiceschanged',buscarVoz);}catch(e){}
+    bVoz.addEventListener('click',function(){ponerVoz(!st.voz);if(st.voz)decir(pPaso.textContent);});
+  }
+  function decirPaso(t){pPaso.textContent=t;decir(t);}
+  function decirPista(t){pPista.textContent=t?'✗ '+t:'';if(t)decir(t);}
+
+  /* ── Puente con la misión. Las claves route_N son las mismas que usa hoy
+     checkRoute en xpTracker.wgt: quien ya ganó una ruta no la cobra otra vez. ── */
+  function llamar(n,args){
+    if(op.alLlamar)return op.alLlamar(n,args);
+    if(typeof window[n]==='function')try{window[n].apply(null,args);}catch(e){}
+  }
+  function yaPagada(k){
+    if(!op.alLlamar)try{if(typeof xpTracker!=='undefined'&&xpTracker.wgt)return xpTracker.wgt.has(k);}catch(e){}
+    return !!st.yaPago[k];
+  }
+  function pagar(k){
+    if(!op.alLlamar)try{if(typeof xpTracker!=='undefined'&&xpTracker.wgt)xpTracker.wgt.add(k);}catch(e){}
+    st.yaPago[k]=1;
+  }
+  function entregada(){
+    var k=D.prefijoClave+st.ruta,pagaAhora=!yaPagada(k);
+    if(op.alAnotar)op.alAnotar(st.ruta,pagaAhora,st.primera);
+    llamar('sfx',['fan']);
+    if(pagaAhora){pagar(k);llamar('pts',[D.puntos]);}
+    if(st.primera){llamar('fin',[D.seccion]);llamar('unlockAchievement',[D.logro]);st.primera=false;}
+  }
+
+  /* ── Dibujo ── */
+  function medir(t){var m=el('text',{},capa.etq);m.textContent=t;var w=0;try{w=m.getComputedTextLength();}catch(e){}capa.etq.removeChild(m);return w||t.length*8.3;}
+  function partir(t,max){var ls=[],cur='';
+    t.split(' ').forEach(function(p){var n=cur?cur+' '+p:p;if(!cur||medir(n)<=max)cur=n;else{ls.push(cur);cur=p;}});
+    if(cur)ls.push(cur);return ls;}
+
+  /* La mielina se arma sola a lo largo del camino: vainas blancas con
+     nodos entre ellas. Los nodos son donde el pulso cae al saltar. */
+  function vainas(base,len){
+    var paso=VAINA+NODO,m=Math.max(1,Math.floor((len-NODO)/paso)),ini=(len-m*paso+NODO)/2,saltos=[0];
+    for(var k=0;k<m;k++){
+      var c=ini+k*paso+VAINA/2,P=base.getPointAtLength(c),P2=base.getPointAtLength(Math.min(len,c+1));
+      var ang=Math.atan2(P2.y-P.y,P2.x-P.x)*180/Math.PI;
+      el('rect',{'class':'mm-vaina',x:-VAINA/2,y:-6.5,width:VAINA,height:13,rx:6,transform:'translate('+P.x.toFixed(1)+' '+P.y.toFixed(1)+') rotate('+ang.toFixed(1)+')'},capa.vainas);
+      if(k)saltos.push((ini+k*paso-NODO/2)/len);
+    }
+    saltos.push(1);return saltos;
+  }
+
+  function dibujar(){
+    parar();
+    var R=D.rutas[st.ruta],A=R.dibujo,n=R.pasos.length;
+    st.paso=0;st.repaso=false;fin.hidden=true;
+    svg.setAttribute('viewBox','0 0 '+ANCHO+' '+A.alto);
+    svg.setAttribute('aria-label',R.titulo);
+    svg.innerHTML='<defs><radialGradient id="'+uid+'g"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#e0e7ff"/><stop offset=".7" stop-color="#a29bfe" stop-opacity=".85"/><stop offset="1" stop-color="#6c5ce7" stop-opacity="0"/></radialGradient>'+
+      '<radialGradient id="'+uid+'h"><stop offset="0" stop-color="#00b894" stop-opacity=".6"/><stop offset="1" stop-color="#00b894" stop-opacity="0"/></radialGradient></defs>'+
+      '<g class="g-guias"></g><g class="g-halos"></g><g class="g-arte">'+A.arte+'</g><g class="g-luces"></g><g class="g-vainas"></g>'+
+      '<g class="mm-pulso"><circle r="18" fill="url(#'+uid+'g)"/><circle r="4.5" fill="#fff"/></g><g class="g-moles"></g><g class="g-etq" aria-hidden="true"></g>';
+    ['guias','halos','luces','vainas','moles','etq'].forEach(function(k){capa[k]=svg.querySelector('.g-'+k);});
+    capa.pulso=svg.querySelector('.mm-pulso');
+    partes=[];tramos=[];etqs=[];
+    for(var i=0;i<n;i++){
+      var p=svg.querySelector('[data-est="'+i+'"]');if(p)p.classList.add('mm-parte');partes.push(p);
+    }
+    for(var t=0;t<n-1;t++){
+      var base=svg.querySelector('[data-tramo="'+t+'"]'),cfg=A.tramos[t]||{};
+      if(!base){tramos.push(null);continue;}
+      base.classList.add('mm-via');
+      var g=el('g',{},capa.luces);g.style.opacity='0';
+      if(cfg.tipo!=='moleculas'){var halo=base.cloneNode();halo.removeAttribute('data-tramo');halo.setAttribute('class','mm-luz-halo');g.appendChild(halo);}
+      var luz=base.cloneNode();luz.removeAttribute('data-tramo');luz.setAttribute('class','mm-luz');g.appendChild(luz);
+      var len=base.getTotalLength(),pts=[];
+      for(var s=0;s<=MUESTRAS;s++){var P=base.getPointAtLength(len*s/MUESTRAS);pts.push([P.x,P.y]);}
+      tramos.push({g:g,pts:pts,tipo:cfg.tipo||'nervio',saltos:cfg.mielina?vainas(base,len):null});
+    }
+    R.pasos.forEach(function(nombre,i){
+      var E=A.est[i],b=E.b;
+      var hal=el('circle',{'class':'mm-halo',cx:E.p[0],cy:E.p[1],r:E.r||26,fill:'url(#'+uid+'h)'},capa.halos);
+      if(A.guias)el('line',{'class':'mm-guia',x1:b[0],y1:b[1],x2:E.p[0],y2:E.p[1]},capa.guias);
+      var g=el('g',{'class':'mm-et'},capa.etq);
+      el('circle',{'class':'mm-ins',cx:b[0],cy:b[1],r:12},g);
+      var ins=el('text',{'class':'mm-ins-t',x:b[0],y:b[1]+5},g);ins.textContent='?';
+      var tx=el('text',{'class':'mm-nombre'},g);
+      partir(nombre,E.w).forEach(function(l,j){var s=el('tspan',{x:b[0]+18,y:b[1]+5+j*LH},tx);s.textContent=l;});
+      etqs.push({g:g,ins:ins,halo:hal});
+    });
+    chips.innerHTML='';
+    barajar(n).forEach(function(pi){
+      var c=h('button',{type:'button','class':'mm-chip'},R.pasos[pi]);
+      c.addEventListener('click',function(){elegir(pi,c);});
+      chips.appendChild(c);
+    });
+    pRuta.textContent=T.ui.rutaDe.replace('{n}',st.ruta+1).replace('{t}',D.rutas.length)+' · '+R.titulo;
+    decirPista('');decirPaso(T.ui.primera);
+  }
+
+  function encenderParte(i,on){
+    if(partes[i])partes[i].classList.toggle('on',on);
+    var h=etqs[i].halo;h.classList.toggle('on',on);
+    if(on){h.classList.remove('brilla');void h.getBoundingClientRect();h.classList.add('brilla');}
+  }
+  function nombrar(i){var e=etqs[i];e.g.classList.add('on');e.ins.textContent=String(i+1);}
+  function punto(t,s){var f=s*MUESTRAS,k=Math.min(MUESTRAS-1,Math.floor(f)),r=f-k,a=t.pts[k],b=t.pts[k+1];return[a[0]+(b[0]-a[0])*r,a[1]+(b[1]-a[1])*r];}
+  function mover(e,P,o){e.style.transform='translate('+P[0].toFixed(1)+'px,'+P[1].toFixed(1)+'px)';e.style.opacity=String(o);}
+
+  /* El pulso y las moléculas solo mueven transform y opacity. */
+  function correr(ti,listo){
+    parar();
+    var t=tramos[ti];if(!t){listo();return;}
+    var dur=(t.tipo==='nervio'?(st.mielina&&t.saltos?DUR.con:DUR.sin):DUR[t.tipo])*VEL[st.vel];
+    if(quieto()){t.g.style.transition='none';t.g.style.opacity='1';listo();return;}
+    t.g.style.transition='opacity '+dur+'ms linear';void t.g.getBoundingClientRect();t.g.style.opacity='1';
+    var t0=null,raf=0,moles=[];
+    if(t.tipo==='moleculas')for(var k=0;k<6;k++)moles.push({c:el('circle',{'class':'mm-mol',r:3.6},capa.moles),dy:(k-2.5)*11,d:k*.07});
+    function cuadro(ts){
+      if(t0===null)t0=ts;var p=Math.min(1,(ts-t0)/dur);
+      if(moles.length)moles.forEach(function(m){var f=Math.min(1,Math.max(0,(p-m.d)/.62)),P=punto(t,f);
+        mover(m.c,[P[0],P[1]+m.dy*Math.sin(f*Math.PI)],f>0&&f<1?1:0);});
+      else{var s=p;
+        if(st.mielina&&t.saltos&&t.tipo==='nervio'){var H=t.saltos.length-1,x=p*H,j=Math.floor(x);s=j>=H?1:t.saltos[j]+(t.saltos[j+1]-t.saltos[j])*salto(x-j);}
+        mover(capa.pulso,punto(t,s),1);}
+      if(p<1)raf=requestAnimationFrame(cuadro);else terminar();
+    }
+    function terminar(){cancelAnimationFrame(raf);capa.pulso.style.opacity='0';moles.forEach(function(m){m.c.remove();});
+      st.ocupado=null;t.g.style.transition='none';t.g.style.opacity='1';listo();}
+    st.ocupado=terminar;raf=requestAnimationFrame(cuadro);
+  }
+  function parar(){if(st.ocupado)st.ocupado();}
+
+  function elegir(pi,c){
+    if(st.repaso||!fin.hidden||c.classList.contains('ok'))return;
+    parar();
+    if(!fin.hidden)return;
+    var R=D.rutas[st.ruta],n=R.pasos.length;
+    if(pi!==st.paso){
+      c.classList.remove('tiembla');void c.offsetWidth;c.classList.add('tiembla');
+      setTimeout(function(){c.classList.remove('tiembla');},360);
+      llamar('sfx',['no']);
+      decirPista(st.paso===0?R.pistaInicio:T.ui.pistaSigue);return;
+    }
+    decirPista('');llamar('sfx',['ok']);
+    c.classList.add('ok');c.setAttribute('aria-disabled','true');c.textContent='✓ '+(pi+1)+' · '+R.pasos[pi];
+    var i=st.paso++,ultimo=st.paso===n;
+    nombrar(i);
+    function llegar(){encenderParte(i,true);
+      if(ultimo)terminarRuta();else decirPaso(st.paso===n-1?T.ui.falta1:T.ui.sigue);}
+    if(i===0)llegar();else correr(i-1,llegar);
+  }
+  function terminarRuta(){
+    decirPaso(T.ui.entregado);fin.hidden=false;
+    if(!st.repaso)entregada();
+    st.repaso=false;bSig.focus();
+  }
+  function verOtraVez(){
+    var n=D.rutas[st.ruta].pasos.length;
+    st.repaso=true;fin.hidden=true;
+    tramos.forEach(function(t){if(t){t.g.style.transition='none';t.g.style.opacity='0';}});
+    for(var i=0;i<n;i++)encenderParte(i,false);
+    decirPaso(T.ui.mira);encenderParte(0,true);
+    (function uno(i){
+      if(i>=n){terminarRuta();return;}
+      correr(i-1,function(){encenderParte(i,true);uno(i+1);});
+    })(1);
+  }
+  bSig.addEventListener('click',function(){st.ruta=(st.ruta+1)%D.rutas.length;dibujar();pPaso.focus();});
+  bVer.addEventListener('click',verOtraVez);
+
+  dibujar();
+  return{estado:function(){return st;}};
+}
+window.MetasMensaje={montar:montar};
+})();
+/* ===== FIN MOTOR ===== */
+</script>
+
+<script id="datos">
+/* ===== DATOS · El Sistema Nervioso =====
+   Las rutas son las de routeSets de js/sistema-nervioso.js, sin cambiar
+   una palabra. Todo lo que se lee está en TEXTOS_MENSAJE, para pasarlo
+   tal cual al -en.js y a js/metas-i18n.js. El dibujo no lleva letras:
+   los nombres los pone el motor desde los textos.
+   Las pistas no dicen lo que pregunta el examen. */
+var TEXTOS_MENSAJE={
+  ui:{
+    titulo:'⚡ Manda el mensaje',
+    ayudaAria:'Ayuda',
+    vozAria:'Leer en voz alta',
+    chipsAria:'Partes para elegir',
+    ayuda:[
+      'Mira el dibujo. Elige abajo la parte que sigue.',
+      'Si aciertas, esa parte se enciende.',
+      'El pulso viaja hasta la parte nueva.',
+      'Si fallas, no pierdes nada. Prueba otra vez.',
+      'Prueba sin mielina y con mielina. ¿Qué cambia?',
+      'Con teclado: Tab para moverte y Enter para elegir.'
+    ],
+    rutaDe:'Ruta {n} de {t}',
+    primera:'¿Dónde empieza el mensaje? Elige abajo.',
+    sigue:'¡Bien! ¿Qué parte sigue?',
+    falta1:'¡Bien! ¿Cuál es la última?',
+    pistaSigue:'No es esa. Mira hacia dónde va el camino.',
+    entregado:'¡Mensaje entregado!',
+    mira:'Mira el viaje del mensaje.',
+    siguiente:'Siguiente ruta ▶',
+    verOtraVez:'↻ Ver el viaje otra vez',
+    nervio:'Nervio',
+    sinMielina:'Sin mielina',
+    conMielina:'Con mielina',
+    velocidad:'Velocidad',
+    lento:'Lento',normal:'Normal',rapido:'Rápido'
+  },
+  rutas:[
+    {titulo:'Ruta del Impulso Nervioso',
+     pasos:['Receptor sensorial','Neurona sensorial','SNC (médula o encéfalo)','Neurona motora','Efector (músculo)'],
+     pistaInicio:'El mensaje empieza donde el cuerpo nota algo.'},
+    {titulo:'Arco Reflejo',
+     pasos:['Estímulo externo','Receptor nervioso','Neurona sensorial','Médula espinal','Neurona motora','Efector (músculo)'],
+     pistaInicio:'Antes de todo, algo pasa fuera del cuerpo.'},
+    {titulo:'Transmisión Sináptica',
+     pasos:['Potencial de acción en el axón','Botón sináptico activado','Liberación de neurotransmisor','Cruce del espacio sináptico','Receptor postsináptico activado'],
+     pistaInicio:'La señal todavía viaja dentro de la neurona.'}
+  ]
+};
+
+/* Piezas que se repiten: el cuerpo de una neurona (de la demo) y el
+   músculo, dibujado como un haz de fibras y no como un brazo. */
+function soma(x,y){return '<circle cx="'+x+'" cy="'+y+'" r="13" fill="#7c3aed" stroke="#4c1d95" stroke-width="3"/><circle cx="'+x+'" cy="'+y+'" r="5" fill="#4c1d95"/><circle cx="'+(x-3)+'" cy="'+(y-3)+'" r="2" fill="#a78bfa"/>';}
+function dendritas(d){return '<path d="'+d+'" stroke="#16a34a" stroke-width="3" stroke-linecap="round" fill="none"/>';}
+function musculo(x,y){
+  var s='<g fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"><rect x="'+(x-58)+'" y="'+(y-10)+'" width="10" height="20" rx="4"/><rect x="'+(x+48)+'" y="'+(y-10)+'" width="10" height="20" rx="4"/></g><g stroke="#991b1b" stroke-width="2">';
+  [-18,-5,8].forEach(function(dy,i){s+='<rect x="'+(x-48)+'" y="'+(y+dy)+'" width="96" height="12" rx="6" fill="'+(i%2?'#dc2626':'#ef4444')+'"/>';});
+  s+='</g><path d="';
+  for(var k=-34;k<=34;k+=17)s+='M'+(x+k)+' '+(y-16)+'v8M'+(x+k+8)+' '+(y-3)+'v8M'+(x+k)+' '+(y+10)+'v8';
+  return s+'" stroke="#fecaca" stroke-width="1.5"/>';
+}
+function piel(x,y){var d='M'+x+' '+(y+4);for(var i=0;i<8;i++)d+='q7 -5 14 0';return '<rect class="mm-piel" x="'+x+'" y="'+y+'" width="118" height="22" rx="9"/><path class="mm-piel-borde" d="'+d+'"/>';}
+function receptor(x,y){return '<path d="M'+x+' '+(y+4)+'l-12 12M'+x+' '+(y+4)+'v16M'+x+' '+(y+4)+'l12 12" stroke="#16a34a" stroke-width="3.5" stroke-linecap="round" fill="none"/><circle cx="'+x+'" cy="'+y+'" r="8" fill="#2563eb" stroke="#fff" stroke-width="2.5"/>';}
+/* Terminales del axón, rosados como en la demo, abiertos hacia (ux,uy). */
+function terminal(x,y,ux,uy){
+  var px=-uy,py=ux,d='',c='';
+  [[9,7],[11,0],[9,-7]].forEach(function(e){var X=x+ux*e[0]+px*e[1],Y=y+uy*e[0]+py*e[1];d+='M'+x+' '+y+'L'+X.toFixed(1)+' '+Y.toFixed(1);c+='<circle cx="'+X.toFixed(1)+'" cy="'+Y.toFixed(1)+'" r="3.2"/>';});
+  return '<path d="'+d+'" stroke="#ec4899" stroke-width="3" stroke-linecap="round"/><g fill="#ec4899">'+c+'</g>';
+}
+var ENCEFALO='<ellipse cx="205" cy="64" rx="15" ry="9" fill="#c4b5fd" stroke="#7c3aed" stroke-width="2.5"/><ellipse cx="180" cy="40" rx="44" ry="30" fill="#e9d5ff" stroke="#7c3aed" stroke-width="3"/>'+
+  '<path d="M180 12v20M146 32q8-10 16 0t16 0t16 0t16 0M142 46q9-9 19 0t19 0t19 0t19 0M152 60q7-6 14 0t14 0t14 0" stroke="#a78bfa" stroke-width="2.5" fill="none" stroke-linecap="round"/>';
+var AXON='stroke="#f97316" fill="none" stroke-linecap="round"';
+var DIBUJOS=[
+  /* 1 · Ruta del impulso: de la piel al encéfalo y la médula, y de ahí al músculo. */
+  {alto:330,
+   arte:piel(6,246)+
+    '<g data-est="0">'+receptor(56,242)+'</g>'+
+    '<path data-tramo="0" d="M56 232C60 214 76 202 94 197" stroke="#16a34a" stroke-width="5" fill="none" stroke-linecap="round"/>'+
+    '<g data-est="1">'+dendritas('M100 182l-6-12M112 182l4-12')+soma(106,194)+terminal(164,158,.9,-.4)+'</g>'+
+    '<path data-tramo="1" d="M118 189C136 178 150 164 164 158" stroke-width="6" '+AXON+'/>'+
+    '<g data-est="2">'+ENCEFALO+'<rect x="173" y="70" width="14" height="126" rx="7" fill="#c4b5fd" stroke="#7c3aed" stroke-width="2.5"/><g fill="#7c3aed"><circle cx="180" cy="92" r="2.5"/><circle cx="180" cy="112" r="2.5"/><circle cx="180" cy="132" r="2.5"/></g><circle cx="180" cy="162" r="7" fill="#7c3aed" stroke="#4c1d95" stroke-width="2"/></g>'+
+    '<path data-tramo="2" d="M187 166C200 174 210 180 219 186" stroke-width="5" '+AXON+'/>'+
+    '<g data-est="3">'+dendritas('M226 178l-4-12M238 179l6-10M245 193l12-1')+soma(232,190)+terminal(259,236,.1,1)+'</g>'+
+    '<path data-tramo="3" d="M238 202C250 212 258 224 259 236" stroke-width="6" '+AXON+'/>'+
+    '<g data-est="4">'+musculo(262,262)+'</g>',
+   tramos:[{},{mielina:true},{},{mielina:true}],
+   est:[{p:[56,246],r:28,b:[14,292],w:110},{p:[106,194],r:30,b:[14,124],w:100},{p:[180,110],r:66,b:[232,30],w:110},
+        {p:[232,190],r:30,b:[250,128],w:92},{p:[262,262],r:58,b:[214,300],w:120}]},
+  /* 2 · Arco reflejo: la llama, la piel, la médula vista en corte y el músculo.
+     No hay encéfalo ni persona: no repite la animación del atajo. */
+  {alto:330,
+   arte:'<g data-est="0"><g class="llama"><path d="M25 282C3 272 6 246 20 232C20 246 28 246 28 232C44 248 47 272 25 282Z" fill="#f97316"/><path d="M25 279C15 271 18 259 25 251C32 259 35 271 25 279Z" fill="#fed7aa"/></g></g>'+
+    piel(58,250)+
+    '<path data-tramo="0" d="M46 252C54 240 62 244 70 246S84 250 90 246" stroke="#f97316" stroke-width="3.5" stroke-dasharray="5 4" fill="none" stroke-linecap="round"/>'+
+    '<g data-est="1">'+receptor(92,246)+'</g>'+
+    '<path data-tramo="1" d="M92 236C96 206 104 178 114 160" stroke="#16a34a" stroke-width="5" fill="none" stroke-linecap="round"/>'+
+    '<g data-est="2">'+soma(122,148)+terminal(160,114,.8,-.6)+'</g>'+
+    '<path data-tramo="2" d="M133 140C142 130 150 122 160 114" stroke-width="5" '+AXON+'/>'+
+    '<g data-est="3"><ellipse cx="190" cy="104" rx="50" ry="42" fill="#ede9fe" stroke="#7c3aed" stroke-width="3"/><path d="M190 82c-8-12-28-16-32-4c-3 10 9 18 20 22c-11 4-23 12-20 22c4 12 24 8 32-4c8 12 28 16 32 4c3-10-9-18-20-22c11-4 23-12 20-22c-4-12-24-8-32 4z" fill="#a78bfa" stroke="#7c3aed" stroke-width="2"/><circle cx="190" cy="104" r="4" fill="#4c1d95"/></g>'+
+    '<path data-tramo="3" d="M204 124C216 140 228 152 240 162" stroke-width="5" '+AXON+'/>'+
+    '<g data-est="4">'+dendritas('M244 158l-6-10M258 160l6-10')+soma(250,170)+terminal(271,236,0,1)+'</g>'+
+    '<path data-tramo="4" d="M256 182C265 200 271 218 271 236" stroke-width="6" '+AXON+'/>'+
+    '<g data-est="5">'+musculo(272,262)+'</g>',
+   tramos:[{tipo:'onda'},{},{mielina:true},{},{mielina:true}],
+   est:[{p:[25,258],r:36,b:[14,196],w:110},{p:[92,248],r:28,b:[66,298],w:110},{p:[122,148],r:28,b:[14,100],w:96},
+        {p:[190,104],r:64,b:[130,32],w:130},{p:[250,170],r:30,b:[262,124],w:92},{p:[272,262],r:58,b:[214,300],w:120}]},
+  /* 3 · Transmisión sináptica: el final del axón, el botón, el espacio y la
+     neurona que recibe, vistos de cerca. */
+  {alto:310,guias:true,
+   arte:'<g data-est="0"><path d="M0 165C30 160 70 170 120 165" stroke="#fdba74" stroke-width="16" fill="none" stroke-linecap="round"/></g>'+
+    '<path data-tramo="0" d="M0 165C30 160 70 170 120 165" stroke-width="6" '+AXON+'/>'+
+    '<g data-est="1"><ellipse cx="156" cy="165" rx="38" ry="46" fill="#fbcfe8" stroke="#ec4899" stroke-width="4"/></g>'+
+    '<g data-est="2"><g fill="#fff" stroke="#db2777" stroke-width="2"><circle cx="146" cy="140" r="8"/><circle cx="168" cy="134" r="8"/><circle cx="140" cy="164" r="8"/><circle cx="162" cy="158" r="8"/><circle cx="150" cy="188" r="8"/><circle cx="174" cy="182" r="8"/></g><g fill="#ec4899"><circle cx="146" cy="140" r="2.5"/><circle cx="168" cy="134" r="2.5"/><circle cx="140" cy="164" r="2.5"/><circle cx="162" cy="158" r="2.5"/><circle cx="150" cy="188" r="2.5"/><circle cx="174" cy="182" r="2.5"/></g><path d="M194 151a9 9 0 0 0 0 18" fill="none" stroke="#db2777" stroke-width="2.5"/></g>'+
+    '<path data-tramo="1" d="M124 165Q160 146 192 160" stroke="#ec4899" stroke-width="3" stroke-dasharray="4 4" fill="none" stroke-linecap="round"/>'+
+    '<g data-est="3"><rect x="198" y="118" width="38" height="94" rx="10" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 5"/><g fill="#ec4899" opacity=".6"><circle cx="210" cy="148" r="3"/><circle cx="224" cy="172" r="3"/><circle cx="212" cy="192" r="3"/></g></g>'+
+    '<path data-tramo="2" d="M196 160L216 165" stroke="none" fill="none"/>'+
+    '<path data-tramo="3" d="M216 165L242 165" stroke="none" fill="none"/>'+
+    '<g data-est="4"><circle cx="376" cy="165" r="48" fill="#7c3aed" stroke="#4c1d95" stroke-width="3"/><path d="M332 146C300 138 268 112 244 116C236 146 236 184 244 214C268 218 300 192 332 184Z" fill="#bbf7d0" stroke="#16a34a" stroke-width="3"/>'+
+    dendritas('M300 132l8-16M314 140l14-10M300 198l8 16M314 190l14 10')+'<path d="M254 134h-8v10h8M254 152h-8v10h8M254 170h-8v10h8M254 188h-8v10h8" fill="none" stroke="#15803d" stroke-width="3" stroke-linecap="round"/></g>',
+   tramos:[{mielina:true},{tipo:'onda'},{tipo:'moleculas'},{tipo:'moleculas'}],
+   est:[{p:[60,166],r:36,b:[14,26],w:140},{p:[156,165],r:56,b:[14,262],w:96},{p:[166,165],r:40,b:[196,26],w:140},
+        {p:[217,165],r:36,b:[128,262],w:92},{p:[270,165],r:56,b:[240,262],w:102}]}
+];
+var DATOS_MENSAJE={
+  seccion:'s-widgets',
+  puntos:4,
+  logro:'widgets_master',
+  prefijoClave:'route_',
+  rutas:TEXTOS_MENSAJE.rutas.map(function(r,i){return{titulo:r.titulo,pasos:r.pasos,pistaInicio:r.pistaInicio,dibujo:DIBUJOS[i]};})
+};
+/* ===== FIN DATOS ===== */
+</script>
+
+<script id="arranque-boceto">
+/* Solo del boceto: tema, panel de depuración y arranque. En la misión
+   real basta con MetasMensaje.montar(tarjeta, DATOS_MENSAJE, TEXTOS_MENSAJE). */
+(function(){
+  var tema=document.getElementById('tema');
+  tema.addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    var t=b.getAttribute('data-tema');
+    if(t)document.documentElement.setAttribute('data-theme',t);else document.documentElement.removeAttribute('data-theme');
+    [].forEach.call(tema.children,function(x){x.setAttribute('aria-pressed',String(x===b));});
+  });
+
+  var log=document.getElementById('depLog'),xpEl=document.getElementById('depXp'),xp=0,item=null;
+  function linea(html,no){var li=document.createElement('li');if(no)li.className='no';li.innerHTML=html;item.appendChild(li);}
+  window.__llamadas=[];
+  var api=MetasMensaje.montar(document.getElementById('mmCard'),DATOS_MENSAJE,TEXTOS_MENSAJE,{
+    alAnotar:function(ruta,paga,primera){
+      if(log.firstElementChild&&log.firstElementChild.className==='no')log.innerHTML='';
+      var li=document.createElement('li');li.textContent='Ruta '+(ruta+1)+' entregada:';
+      item=document.createElement('ul');li.appendChild(item);log.appendChild(li);
+      if(!paga)linea('<code>pts(4)</code> no: esa ruta ya dio su XP.',true);
+      if(!primera)linea('<code>fin</code> y <code>unlockAchievement</code> no: ya se llamaron.',true);
+    },
+    alLlamar:function(n,args){
+      window.__llamadas.push(n+'('+args.map(function(a){return JSON.stringify(a);}).join(',')+')');
+      if(n==='pts')xp+=args[0];
+      if(item&&(n==='pts'||n==='fin'||n==='unlockAchievement'||args[0]==='fan'))
+        linea('✓ <code>'+n+'('+args.map(function(a){return JSON.stringify(a).replace(/"/g,"'");}).join(', ')+')</code>');
+      xpEl.textContent='XP que daría esta tarjeta: '+xp+' de '+(DATOS_MENSAJE.puntos*DATOS_MENSAJE.rutas.length)+'.';
+    }
+  });
+  window.__mm=api;
+})();
+</script>
+</body>
+</html>
