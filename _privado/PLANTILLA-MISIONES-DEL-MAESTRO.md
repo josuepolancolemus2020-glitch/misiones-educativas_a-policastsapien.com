@@ -201,7 +201,7 @@ agradeceremos que nos lo reporte.
 «Cuanto mejor preparado esté, mejores serán sus decisiones. Al maestro que
 estudia no se le impone: se le consulta.» 🎓
 
-📧 josuepolancolemus2020@gmail.com   🌐 policastsapien.com
+📧 contacto@policastsapien.com   🌐 policastsapien.com
 ```
 
 Botones del pie: `🔊 Sonido` · `🌙 Tema` · `🏅 Logros` · `🔄 Reiniciar XP`, más
