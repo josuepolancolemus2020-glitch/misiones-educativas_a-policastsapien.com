@@ -17,7 +17,7 @@
        Va antes de app.css para que el @font-face esté cuando la hoja lo pida. -->
   <link rel="stylesheet" href="css/vendor/fuentes/fuentes.css?v=462">
   <link rel="stylesheet" href="css/app.css?v=603">
-  <link rel="stylesheet" href="css/mi-aula.css?v=603">
+  <link rel="stylesheet" href="css/mi-aula.css?v=612">
 
   <!-- El tamaño de letra del maestro se aplica ANTES del primer pintado:
        si se aplicara al final, vería la pantalla pequeña y luego un salto,
@@ -693,7 +693,124 @@
       </span>
       </div>
     </header>
-    <div class="view-scroll"><div id="mi-aula" data-metas="mi-aula"></div></div>
+    <div class="view-scroll">
+      <!-- Un solo punto de entrada. La guía es texto: no lee alumnos ni
+           habla con la base. ZipGrade es otra app. -->
+      <div class="zg-entrada" id="zg-entrada">
+        <button type="button" class="zg-abrir" id="zg-abrir" data-metas="revisar-zipgrade" aria-controls="zg-guia" aria-expanded="false">Revisar con ZipGrade</button>
+      </div>
+      <div id="zg-guia" class="zg-guia" hidden>
+        <button type="button" class="zg-cerrar" data-zg="cerrar">Cerrar</button>
+        <h2 id="zg-titulo" tabindex="-1">Cómo usar ZipGrade</h2>
+        <p class="zg-lead">ZipGrade es otra app. M.E.T.A.S no la maneja. Sirve para revisar exámenes de selección: el alumno marca la hoja y tú la escaneas con la cámara del teléfono o de la tablet.</p>
+        <ol class="zg-pasos">
+          <li data-paso="1">
+            <div class="zg-fila">
+              <h3>Instala la app</h3>
+              <button type="button" class="zg-info" aria-expanded="false" aria-controls="zg-d1" aria-label="Más de este paso">ⓘ</button>
+            </div>
+            <div class="zg-texto">
+              <p>Bájala en el teléfono o en la tablet que ya usas.</p>
+              <a class="zg-enlace" href="https://play.google.com/store/apps/details?id=com.zipgradellc.android.zipgrade" target="_blank" rel="noopener noreferrer">Play Store, para Android</a>
+              <a class="zg-enlace" href="https://apps.apple.com/app/zipgrade/id635077270" target="_blank" rel="noopener noreferrer">App Store, para iPhone o iPad</a>
+              <div id="zg-d1" class="zg-detalle" hidden>
+                <p>La app es de ZipGrade, no de M.E.T.A.S. En su sitio explican cómo empezar.</p>
+                <a class="zg-enlace" href="https://www.zipgrade.com/" target="_blank" rel="noopener noreferrer">Sitio de ZipGrade</a>
+              </div>
+            </div>
+          </li>
+          <li data-paso="2">
+            <div class="zg-fila">
+              <h3>Crea la cuenta</h3>
+              <button type="button" class="zg-info" aria-expanded="false" aria-controls="zg-d2" aria-label="Más de este paso">ⓘ</button>
+            </div>
+            <div class="zg-texto">
+              <p>Abre la app y crea la cuenta con un correo que puedas abrir. Anota la contraseña: la misma te sirve en el teléfono y en la página de ZipGrade.</p>
+              <div id="zg-d2" class="zg-detalle" hidden>
+                <p>Si ya tienes cuenta, entra con ese correo. No hace falta una cuenta nueva para cada grupo.</p>
+              </div>
+            </div>
+          </li>
+          <li data-paso="3">
+            <div class="zg-fila">
+              <h3>Imprime las hojas</h3>
+              <button type="button" class="zg-info" aria-expanded="false" aria-controls="zg-d3" aria-label="Más de este paso">ⓘ</button>
+            </div>
+            <div class="zg-texto">
+              <p>Cada página trae dos hojas: imprime la mitad de copias que alumnos y córtala por la mitad.</p>
+              <a class="zg-bajar" href="assets/zipgrade/hoja-respuestas-metas.pdf" download="Hoja de respuestas M.E.T.A.S para ZipGrade.pdf">Descargar hoja de respuestas (PDF)</a>
+              <p>Esa hoja trae 20 preguntas, las de la evaluación conceptual: 1 a 5 completar, 6 a 10 verdadero o falso, 11 a 15 selección y 16 a 20 pareados.</p>
+              <p>ZipGrade también ofrece hojas genéricas gratis, de 20, 50 o 100 preguntas. Para los exámenes de M.E.T.A.S usa la hoja de arriba.</p>
+              <a class="zg-enlace" href="https://www.zipgrade.com/forms/" target="_blank" rel="noopener noreferrer">Hojas genéricas de ZipGrade</a>
+              <div id="zg-d3" class="zg-detalle" hidden>
+                <p>Imprímela en papel blanco, en horizontal, a tamaño carta. El círculo se rellena con lápiz o tinta negra, sin salirse. No tapes los cuadros negros de las esquinas: la cámara los usa para leer la hoja.</p>
+                <p>Las preguntas 1 a 5 son de completar. El alumno las escribe en el examen y tú las revisas. En la hoja se marca ✓ si quedó bien y ✗ si no. De la 6 a la 10 marca V o F. De la 11 a la 15 marca A, B, C o D. De la 16 a la 20 marca la letra del pareado, de A a E.</p>
+                <a class="zg-enlace" href="https://drive.google.com/file/d/1QaVSfkcI_5xorBnAWPVN1_OP2HscWlLE/view?usp=sharing" target="_blank" rel="noopener noreferrer">También está en Google Drive</a>
+              </div>
+            </div>
+          </li>
+          <li data-paso="4">
+            <div class="zg-fila">
+              <h3>Crea el examen y carga la clave</h3>
+              <button type="button" class="zg-info" aria-expanded="false" aria-controls="zg-d4" aria-label="Más de este paso">ⓘ</button>
+            </div>
+            <div class="zg-texto">
+              <p>En la app toca Quizzes, el ícono de la izquierda abajo, y luego + New Quiz, abajo a la derecha. Elige la hoja de 20 preguntas y toca Edit Key.</p>
+              <p>Al imprimir la evaluación conceptual, la pauta (la hoja que es solo para ti) trae la clave de esa forma, con los círculos ya rellenos, para que la copies. El alumno no marca esa pauta: marca la hoja que descargaste.</p>
+              <p>Esta hoja solo admite 4 versiones: A, B, C y D. En M.E.T.A.S las pruebas se numeran Forma 1, Forma 2 y así. La mayoría llega hasta la Forma 30. Algunas se quedan en la 20. Las que traen más preguntas llegan hasta la Forma 50. La letra no sigue ese número hasta el final: la Forma 1 es A, la 2 es B, la 3 es C, la 4 es D, y la Forma 5 vuelve a ser A.</p>
+              <p>Carga una clave por letra, no una por cada forma. En Edit Key, arriba, toca Add Key y elige Provide Answers. El alumno marca en Test Version la letra de su forma. Si el mismo día usas la Forma 5 o una posterior, arma otro examen en ZipGrade y no las escanees juntas: esa letra ya la usó otra forma.</p>
+              <div id="zg-d4" class="zg-detalle" hidden>
+                <p>En la clave, las preguntas 1 a 5 van en A: el ✓ quiere decir correcta. Verdadero es A y falso es B. En la selección (11 a 15) son 5 preguntas de 4 opciones, y la letra es la que ya está rellena en la pauta. En los pareados (16 a 20) la letra va de A a E.</p>
+                <p>Add Key también ofrece Map Each Question. Eso sirve cuando las preguntas son las mismas y solo cambió el orden. En M.E.T.A.S cada forma trae otras preguntas, así que escribe las respuestas con Provide Answers.</p>
+                <p>Si el alumno marcó otra letra, puedes corregirla en Edit Answers.</p>
+              </div>
+            </div>
+          </li>
+          <li data-paso="5">
+            <div class="zg-fila">
+              <h3>Escanea las hojas</h3>
+              <button type="button" class="zg-info" aria-expanded="false" aria-controls="zg-d5" aria-label="Más de este paso">ⓘ</button>
+            </div>
+            <div class="zg-texto">
+              <p>Abre el examen y toca Scan Papers. Pon la hoja sobre la mesa, plana, y alinea los 4 cuadros negros de las esquinas con las 4 marcas de la pantalla. La app avisa con un sonido o una vibración cuando ya la leyó. Sigue con la siguiente.</p>
+              <div id="zg-d5" class="zg-detalle" hidden>
+                <p>Busca una luz pareja, sin una sombra fuerte encima de la hoja. Si un círculo quedó a medias, la cámara puede leer dos marcas.</p>
+              </div>
+            </div>
+          </li>
+          <li data-paso="6">
+            <div class="zg-fila">
+              <h3>Mira los resultados</h3>
+              <button type="button" class="zg-info" aria-expanded="false" aria-controls="zg-d6" aria-label="Más de este paso">ⓘ</button>
+            </div>
+            <div class="zg-texto">
+              <p>Toca Review Papers para ver cada hoja y el puntaje. Toca Item Analysis para ver cómo salió cada pregunta.</p>
+              <div id="zg-d6" class="zg-detalle" hidden>
+                <p>Si una marca se leyó mal, la corriges en esa hoja.</p>
+              </div>
+            </div>
+          </li>
+          <li data-paso="7">
+            <div class="zg-fila">
+              <h3>Saca el archivo para Excel</h3>
+              <button type="button" class="zg-info" aria-expanded="false" aria-controls="zg-d7" aria-label="Más de este paso">ⓘ</button>
+            </div>
+            <div class="zg-texto">
+              <p>En Review Papers, arriba a la derecha, toca el botón de exportar: un rectángulo con una flecha hacia arriba. Elige CSV. Ese archivo se abre en Excel.</p>
+              <a class="zg-enlace" href="https://support.zipgrade.com/hc/en-us/articles/203689505-How-can-I-export-data-from-ZipGrade-into-Excel" target="_blank" rel="noopener noreferrer">Cómo pasar los datos a Excel</a>
+              <div id="zg-d7" class="zg-detalle" hidden>
+                <p>En el iPhone, elige CSV. Full Data Format trae más datos. Luego toca Next y eliges a dónde enviarlo. En Android eliges PDF o CSV.</p>
+                <p>En la computadora entra a zipgrade.com, abre Quizzes, toca el nombre del examen y, en Quiz Statistics, los botones PDF y CSV. Ahí solo sale lo que ya enviaste desde el teléfono a tu cuenta de ZipGrade.</p>
+              </div>
+            </div>
+          </li>
+        </ol>
+        <p class="zg-precio">Precio revisado el 6 de diciembre de 2026 en zipgrade.com y en la App Store: gratis hasta 100 hojas al mes. Sin límite cuesta USD 6.99 al año, sin renovación automática.</p>
+        <a class="zg-enlace" href="https://www.zipgrade.com/" target="_blank" rel="noopener noreferrer">Sitio de ZipGrade</a>
+      </div>
+      <!-- /zg-guia -->
+      <div id="mi-aula" data-metas="mi-aula"></div>
+    </div>
   </div>
 
   <!-- ========== GOBIERNO ESCOLAR ========== -->
@@ -1385,6 +1502,16 @@
     window.METAS_PAISES_ON = true;
   </script>
   <script src="js/app.js?v=607"></script>
+  <!-- La guía se pide cuando la portada ya abrió. Un guion más, pedido
+       antes, con la señal lenta, le quitaba a un teléfono viejo el tiempo
+       de llegar a abrirse (verifica-arranque-sw). -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var s = document.createElement('script');
+      s.src = 'js/tools/guia-zipgrade.js?v=612';
+      document.body.appendChild(s);
+    });
+  </script>
   <!-- La fusión de los datos del aula. Va ANTES del blob por sesión, que es
        quien la llama al juntar lo de dos aparatos: con ella el maestro que
        usa el teléfono y la PC el mismo día no pierde nada. -->

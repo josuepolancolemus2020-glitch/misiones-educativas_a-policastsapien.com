@@ -411,3 +411,78 @@ textarea.ma-inp { min-height: 96px; resize: vertical; line-height: 1.45; }
   #mi-aula *, #ma-tarjeta * { transition: none !important; animation: none !important; }
   .ma-ch:active, .ma-btn:active, .ma-sec:active, .ma-grupo:active, .ma-colecta:active, .ma-puerta:active { transform: none; }
 }
+
+/* ── Cómo usar ZipGrade ───────────────────────────────────────────────
+   Un botón en Mi aula abre los pasos. ZipGrade es otra app: aquí solo
+   se explica. Todo lo que se toca mide al menos 44 px. */
+.zg-entrada, .zg-guia { max-width: 720px; margin: 0 auto; }
+.zg-entrada { margin-bottom: 14px; }
+.zg-abrir, .zg-cerrar, .zg-bajar, .zg-enlace, .zg-info {
+  font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.zg-abrir, .zg-cerrar, .zg-bajar, .zg-enlace, .zg-info { min-height: 44px; min-width: 44px; }
+.zg-abrir {
+  display: flex; align-items: center; justify-content: center; width: 100%;
+  min-height: 48px; padding: 10px 16px; border: 0; border-radius: 14px;
+  background: #1e3a7c; color: #fff; font-weight: 700;
+  font-size: calc(17px * var(--metas-fz, 1));
+}
+.zg-abrir:focus-visible, .zg-cerrar:focus-visible, .zg-bajar:focus-visible,
+.zg-enlace:focus-visible, .zg-info:focus-visible {
+  outline: 3px solid #3b82f6; outline-offset: 2px;
+}
+.zg-guia { padding-bottom: 12px; }
+.zg-guia[hidden], .zg-detalle[hidden], .zg-entrada[hidden] { display: none; }
+.zg-cerrar {
+  display: inline-flex; align-items: center; justify-content: center;
+  margin: 0 0 12px; padding: 0 16px; border-radius: 12px;
+  border: 1.5px solid #cbd5e1; background: #fff; color: #1e3a7c; font-weight: 700;
+  font-size: calc(16px * var(--metas-fz, 1));
+}
+.zg-guia h2 {
+  margin: 0 0 8px; font-size: calc(22px * var(--metas-fz, 1)); line-height: 1.25; color: #0f172a;
+}
+.zg-lead, .zg-texto p, .zg-precio, .zg-detalle p {
+  margin: 0 0 10px; font-size: calc(16px * var(--metas-fz, 1)); line-height: 1.45; color: #1e293b;
+}
+.zg-precio { margin-top: 16px; color: #334155; }
+.zg-pasos { list-style: none; margin: 12px 0 0; padding: 0; counter-reset: zg; }
+.zg-pasos > li {
+  margin: 0 0 14px; padding: 14px; border-radius: 16px; background: #fff;
+  border: 1px solid #e2e8f0;
+}
+.zg-fila { display: flex; align-items: center; gap: 10px; }
+.zg-fila::before {
+  content: counter(zg); counter-increment: zg;
+  flex: 0 0 44px; width: 44px; height: 44px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: #1e3a7c; color: #fff; font-weight: 800;
+  font-size: calc(16px * var(--metas-fz, 1));
+}
+.zg-fila h3 {
+  flex: 1; min-width: 0; margin: 0; font-size: calc(17px * var(--metas-fz, 1));
+  line-height: 1.3; color: #0f172a;
+}
+.zg-info {
+  flex: 0 0 44px; width: 44px; height: 44px; padding: 0; border-radius: 12px;
+  border: 1.5px solid #cbd5e1; background: #f8fafc; color: #1e3a7c;
+  font-weight: 700; font-size: calc(18px * var(--metas-fz, 1));
+}
+.zg-info[aria-expanded="true"] { background: #e8efff; border-color: #1e3a7c; }
+.zg-texto { margin-top: 10px; }
+.zg-bajar {
+  display: flex; align-items: center; justify-content: center; width: 100%;
+  min-height: 52px; margin: 4px 0 12px; padding: 12px 16px; border-radius: 14px;
+  background: #1e3a7c; color: #fff; font-weight: 700; text-decoration: none;
+  font-size: calc(17px * var(--metas-fz, 1)); text-align: center;
+}
+.zg-enlace {
+  display: flex; align-items: center; width: 100%; min-height: 44px; margin: 0 0 8px;
+  padding: 8px 14px; border-radius: 12px; border: 1.5px solid #cbd5e1;
+  background: #fff; color: #1d4ed8; font-weight: 700; text-decoration: underline;
+  font-size: calc(16px * var(--metas-fz, 1));
+}
+.zg-detalle {
+  margin-top: 8px; padding: 12px; border-radius: 12px; background: #f8fafc;
+}
+.zg-detalle .zg-enlace:last-child { margin-bottom: 0; }
