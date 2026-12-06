@@ -15,7 +15,7 @@
 //    las etiquetas ?v=NN de las páginas (normativa de sellado del CLAUDE.md).
 //    CACHE_DATOS no se toca nunca: subirlo volvería a borrarle al alumno lo
 //    que tenía guardado, que es justo lo que este arreglo vino a evitar.
-const CACHE_NAME = 'meta-app-v611';
+const CACHE_NAME = 'meta-app-v612';
 const CACHE_APP = CACHE_NAME;
 const CACHE_DATOS = 'meta-datos-v1';
 
@@ -51,6 +51,11 @@ const ARMAZON = [
   './js/datos/claves-familia.js',
   './js/metas-centro.js',
   './js/tools/mi-aula.js',
+  // La guía de ZipGrade y la hoja de respuestas. Van en el armazón para
+  // que, una vez instalada la app, el maestro las abra sin señal. La hoja
+  // es un PDF propio: no se pide a ZipGrade ni a Google Drive.
+  './js/tools/guia-zipgrade.js',
+  './assets/zipgrade/hoja-respuestas-metas.pdf',
   // El nombre corto del pase de lista (primer nombre y primer apellido).
   './js/tools/nombres-lista.js',
   './js/tools/mi-aula-papel.js',
