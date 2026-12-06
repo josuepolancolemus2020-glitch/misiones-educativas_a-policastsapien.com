@@ -124,6 +124,12 @@ async function contextoNuevo(nav) {
   await ctx.route('**/*.supabase.co/**', r => r.abort());
   await ctx.route(/fonts\.googleapis\.com|fonts\.gstatic\.com|cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net|unpkg\.com/,
     r => r.fulfill({ status: 200, contentType: 'text/css', body: '/* de mentira */' }));
+  /* La analítica de Cloudflare tampoco entra: sw.js la deja pasar directo a
+     la red, así que su suerte no dice nada del reloj del service worker. Sin
+     esto, donde ese dominio está bloqueado (el contenedor de las pruebas) el
+     beacon salía como «cortado» en la misión que se abre con red lenta. */
+  await ctx.route(/cloudflareinsights\.com/,
+    r => r.fulfill({ status: 200, contentType: 'text/javascript', body: '/* de mentira */' }));
   return ctx;
 }
 

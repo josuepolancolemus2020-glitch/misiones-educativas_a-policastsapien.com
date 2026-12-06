@@ -54,6 +54,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
+const { ETIQUETA_ANALITICA } = require('./lib-analitica');
 const vm = require('vm');
 const L = require('./lib-formas.js');
 const F = require('./lib-ficha.js');
@@ -339,7 +340,7 @@ function pinta(B) {
     + '     Una corrección hecha aquí se pierde en el siguiente armado. -->\n'
     + '<style>\n' + raiz + css + propio + '</style>\n</head>\n<body>\n'
     + '<button class="imprimir-btn" onclick="window.print()">🖨️ Imprimir la ficha</button>\n\n<div class="doc">\n\n'
-    + hojas.join('\n\n') + '\n\n' + docente + '\n\n</div>\n</body>\n</html>\n';
+    + hojas.join('\n\n') + '\n\n' + docente + '\n\n</div>\n' + ETIQUETA_ANALITICA + '\n</body>\n</html>\n';
 }
 
 /* ── Releer lo escrito con el lector de las sondas ──────────── */

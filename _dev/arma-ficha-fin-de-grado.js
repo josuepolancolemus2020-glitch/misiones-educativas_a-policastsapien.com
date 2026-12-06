@@ -28,6 +28,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
+const { ETIQUETA_ANALITICA } = require('./lib-analitica');
 const { abrir } = require('./lib-navegador');
 
 const RAIZ = path.join(__dirname, '..');
@@ -542,6 +543,7 @@ ${p.html.join('\n\n')}
 </section>
 `).join('') + `
 </div>
+${ETIQUETA_ANALITICA}
 </body>
 </html>
 `;

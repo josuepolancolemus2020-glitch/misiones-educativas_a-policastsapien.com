@@ -36,6 +36,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
+const { ETIQUETA_ANALITICA } = require('./lib-analitica');
 const RAIZ = path.resolve(__dirname, '..');
 
 const { IA_CONCEPTOS, IA_MITOS, IA_REGLAS_ORO, IA_APLICACIONES, IA_VERIFICA, IA_PIEZAS_PETICION } =
@@ -249,7 +250,7 @@ ${cuerpo.replace(/\s+$/, '')}
 </section>
 `);
   });
-  partes.push('\n</div>\n\n</body>\n</html>\n');
+  partes.push('\n</div>\n\n' + ETIQUETA_ANALITICA + '\n</body>\n</html>\n');
   fs.writeFileSync(path.join(RAIZ, destino), partes.join(''));
   console.log('  ✓', destino, '·', paginas.length, 'páginas de partida');
 }

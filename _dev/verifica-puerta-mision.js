@@ -28,7 +28,14 @@ const path = require('path');
 const vm = require('vm');
 
 const RAIZ = path.resolve(__dirname, '..');
-const html = fs.readFileSync(path.join(RAIZ, 'mision.html'), 'utf8');
+const { RE_ANALITICA } = require('./lib-analitica');
+const html0 = fs.readFileSync(path.join(RAIZ, 'mision.html'), 'utf8');
+/* La analítica de Cloudflare es lo único de fuera que la puerta lleva, y
+   a propósito: cuenta visitas sin cookies, va con «defer» y no decide
+   adónde se va. Se comprueba que esté una sola vez y se aparta; todo lo
+   demás tiene que seguir siendo del sitio. */
+const ANALITICAS = (html0.match(new RegExp(RE_ANALITICA.source, 'g')) || []).length;
+const html = html0.replace(RE_ANALITICA, '');
 
 let fallos = 0;
 const ok = (nombre, cond, detalle) => {
@@ -51,6 +58,7 @@ console.log('— Lo que mision.html pide existe —');
 const faltan = guiones.filter(g => g.src).map(g => g.src).concat(hojas).filter(f => !fs.existsSync(path.join(RAIZ, f)));
 ok('ningún guion ni hoja de estilo que no exista', faltan.length === 0, '      falta: ' + faltan.join(', '));
 ok('carga el motor', guiones.some(g => g.src === 'js/motor-misiones.js'));
+ok('la analítica de Cloudflare va una sola vez', ANALITICAS === 1);
 ok('nada de fuera (ni CDN ni otra web)', !/(?:src|href)=["'](?:https?:)?\/\//.test(html.replace(/<!--[\s\S]*?-->/g, '')));
 
 /* ── abrir la página con una dirección dada ──────────────────── */
