@@ -166,6 +166,27 @@
     '✅ Verificar orden': '✅ Check the order', '🔄 Nuevo caso': '🔄 New case',
     '¡Perfecto! Orden correcto. +4 XP': 'Perfect! Correct order. +4 XP',
     'Cargando...': 'Loading…',
+    /* «Manda el mensaje» (js/motor-interactivo.js), la tarjeta que
+       reemplaza a Ordena. Los nombres de las partes y las pistas son de
+       cada misión y van en su -en.js. */
+    '⚡ Manda el mensaje': '⚡ Send the message',
+    'Ayuda': 'Help', 'Leer en voz alta': 'Read aloud', 'Partes para elegir': 'Parts to choose from',
+    'Mira el dibujo. Elige abajo la parte que sigue.': 'Look at the drawing. Choose the next part below.',
+    'Si aciertas, esa parte se enciende.': 'If you are right, that part lights up.',
+    'El pulso viaja hasta la parte nueva.': 'The pulse travels to the new part.',
+    'Si fallas, no pierdes nada. Prueba otra vez.': 'If you miss, you lose nothing. Try again.',
+    'Prueba sin mielina y con mielina. ¿Qué cambia?': 'Try without myelin and with myelin. What changes?',
+    'Con teclado: Tab para moverte y Enter para elegir.': 'With a keyboard: Tab to move and Enter to choose.',
+    '¿Dónde empieza el mensaje? Elige abajo.': 'Where does the message start? Choose below.',
+    '¡Bien! ¿Qué parte sigue?': 'Good! Which part comes next?',
+    '¡Bien! ¿Cuál es la última?': 'Good! Which one is last?',
+    '✗ No es esa. Mira hacia dónde va el camino.': '✗ Not that one. Look where the path goes.',
+    '¡Mensaje entregado!': 'Message delivered!',
+    '¡Mensaje entregado! +4 XP': 'Message delivered! +4 XP',
+    'Mira el viaje del mensaje.': 'Watch the message travel.',
+    'Siguiente ruta ▶': 'Next route ▶', '↻ Ver el viaje otra vez': '↻ Watch the trip again',
+    'Nervio': 'Nerve', 'Sin mielina': 'Without myelin', 'Con mielina': 'With myelin',
+    'Velocidad': 'Speed', 'Lento': 'Slow', 'Normal': 'Normal', 'Rápido': 'Fast',
     /* reto */
     '🏆 Reto Final: ¡30 segundos!': '🏆 Final Challenge: 30 seconds!',
     'Clasifica cada término lo más rápido que puedas.': 'Sort each term as fast as you can.',

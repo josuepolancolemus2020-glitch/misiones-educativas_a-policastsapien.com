@@ -181,6 +181,12 @@ const STATIC_ASSETS = [
   './js/estrella-ganada.js',
   './js/motor-misiones.js',
   './js/motor-mision.js',
+  // «Manda el mensaje», la tarjeta que reemplaza a Ordena en Widgets. Es
+  // compartido: va aquí. Los datos de cada misión (misiones/…/js/
+  // interactivo.js) entran en CACHE_DATOS la primera vez que se abre la
+  // misión, igual que el resto de sus archivos; y si el motor faltara sin
+  // señal, la misión enseña Ordena, que sigue en su página.
+  './js/motor-interactivo.js',
   // Las piezas propias de la Ruta de la Máquina que Aprende, compartidas por
   // sus cuatro misiones (el entrenador, la línea del tiempo, el predictor, el
   // cazador de inventos). Sin él esas cuatro pantallas se ven sin formato, y

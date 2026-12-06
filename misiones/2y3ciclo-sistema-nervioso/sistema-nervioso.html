@@ -395,7 +395,11 @@
 <!-- ===== WIDGETS ===== -->
 <div class="sec" id="s-widgets" role="tabpanel">
 
-  <div class="card ac-teal">
+  <!-- «Manda el mensaje» reemplaza a Ordena (js/interactivo.js). Ordena se
+       queda como respaldo: vuelve sola si el motor no carga. -->
+  <div class="card ac-teal" id="mensajeCard" hidden></div>
+
+  <div class="card ac-teal" id="ordenaCard">
     <h2>🔗 Ordena: Ruta del Impulso Nervioso</h2>
     <p style="font-size:0.85rem;margin-bottom:0.8rem;">Usa las flechas <strong>▲ ▼</strong> para poner los pasos en el orden correcto de principio a fin:</p>
     <div class="sort-list" id="routeList"></div>
@@ -660,6 +664,8 @@
   <script src="../../js/metas-centro.js?v=575"></script>
   <script src="../../js/motor-misiones.js?v=579"></script>
   <script src="js/sistema-nervioso.js?v=565"></script>
+  <script src="../../js/motor-interactivo.js?v=608"></script>
+  <script src="js/interactivo.js?v=608"></script>
   <!-- Registro local de evidencia de aprendizaje (panel: registro.html) -->
   <script src="../../js/metas-presentacion.js"></script>
   <script src="../../js/metas-registro.js?v=571"></script>
