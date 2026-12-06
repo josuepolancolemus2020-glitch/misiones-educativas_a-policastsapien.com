@@ -14,6 +14,12 @@
 
      node _dev/corre-sondas.js            → las rápidas (npm test)
      node _dev/corre-sondas.js navegador  → las de Playwright
+     node _dev/corre-sondas.js navegador --cambios origin/main
+                                          → solo las de Playwright que
+                                            tienen que ver con lo que
+                                            cambió contra esa base (es
+                                            lo que corre un pull request)
+     … --cambios origin/main --sin-correr → dice cuáles elegiría y para
 
    Las rápidas solo leen archivos: tardan segundos y caben en
    cada empujón. Las del navegador abren Chromium, miden hojas
@@ -34,7 +40,11 @@ const { spawn, spawnSync } = require('child_process');
 
 const DIR = __dirname;
 const RAIZ = path.resolve(DIR, '..');
-const MODO = (process.argv[2] || 'rapidas').toLowerCase();
+const ARGS = process.argv.slice(2);
+const MODO = (ARGS[0] && !ARGS[0].startsWith('--') ? ARGS[0] : 'rapidas').toLowerCase();
+const I_CAMBIOS = ARGS.indexOf('--cambios');
+const BASE_CAMBIOS = I_CAMBIOS >= 0 ? (ARGS[I_CAMBIOS + 1] || '') : null;
+const SIN_CORRER = ARGS.includes('--sin-correr');
 
 /* Lo que vive en _dev/ y NO es una sonda. Se nombra una por una y con su
    motivo: descubrirlas solas por el nombre acabaría dejando fuera una sonda
@@ -108,7 +118,249 @@ const todas = fs.readdirSync(DIR)
 const conNavegador = n => /require\((['"])(playwright|\.\/lib-navegador)\1\)/.test(
   fs.readFileSync(path.join(DIR, n + '.js'), 'utf8'));
 
-const sondas = todas.filter(n => (MODO === 'navegador') === conNavegador(n));
+let sondas = todas.filter(n => (MODO === 'navegador') === conNavegador(n));
+
+/* ============================================================
+   ── En un pull request, solo lo que cambió ──────────────────────
+
+   La tanda de navegador entera tarda más de una hora en GitHub. En un
+   pull request que toca UNA misión, correrla toda es esperar una hora
+   para enterarse de cosas que ese cambio no pudo romper, y lo que pasa
+   después es lo previsible: se deja de esperar el resultado.
+
+   Con `--cambios <base>` se elige. La regla, en orden:
+
+   1. Lo que solo cambió el sello de versión (`?v=NN`, `CACHE_NAME`) no
+      cuenta: la regla 1 de CLAUDE.md lo sube en TODO cambio, así que si
+      contara, todo pull request correría la tanda entera.
+   2. Lo compartido pide la tanda COMPLETA: js/, css/ de la raíz, sw.js,
+      index.html, mision.html (la puerta de todas las misiones), las
+      bibliotecas de las sondas, el servidor, esta herramienta y el flujo
+      de GitHub.
+   3. Una misión (o su ficha, o su QR) pide las sondas que la NOMBRAN
+      —en su propio texto o en los archivos de _dev/ que piden con
+      require— y además las que RECORREN todas las misiones o el
+      catálogo, porque esas también la abren aunque no la nombren.
+   4. Cualquier otro archivo pide las sondas que lo nombran.
+   5. Si nadie lo nombra: lo de _dev/ (bocetos, fuentes, herramientas a
+      mano) y la documentación no piden ninguna; cualquier otra cosa del
+      sitio pide la tanda COMPLETA, porque no se sabe qué la prueba.
+
+   Ante la duda, más sondas y no menos: si git no puede comparar, si la
+   base no existe o si no salió ningún archivo, se corre todo.
+   ============================================================ */
+
+/* Lo que se sirve a todas las páginas: si cambió, cualquier sonda puede
+   salir distinta y no hay forma segura de saber cuál. */
+function esCompartido(rel) {
+  if (rel.startsWith('.github/')) return 'es el flujo de GitHub';
+  if (rel.startsWith('js/')) return 'es js/ compartido (fuera de misiones/)';
+  if (rel.startsWith('css/')) return 'es css/ global';
+  if (rel === 'sw.js') return 'es el service worker de todas las páginas';
+  if (rel === 'index.html') return 'es la portada y Mi aula';
+  if (rel === 'mision.html') return 'es la puerta de todas las misiones';
+  if (rel === 'package.json') return 'dice cómo se corren las sondas';
+  if (/^_dev\/lib-[^/]+\.js$/.test(rel)) return 'es una biblioteca de las sondas';
+  if (rel === '_dev/corre-sondas.js') return 'es esta misma herramienta';
+  if (rel === '_dev/servidor-estatico.js') return 'es el servidor de todas las sondas';
+  return '';
+}
+
+/* Lo que no se publica ni lo abre una página: si ninguna sonda lo nombra,
+   no hay sonda de navegador que pueda ponerse roja por él. */
+function esFueraDelSitio(rel) {
+  if (/\.md$/i.test(rel)) return 'es documentación';
+  if (/^(docs|_privado|pruebas-dispositivos)\//.test(rel)) return 'es documentación o va fuera del sitio';
+  if (/^(LICENSE|\.gitignore)$/.test(rel)) return 'es documentación';
+  if (rel.startsWith('_dev/')) return 'es de _dev/ (boceto, fuente o herramienta a mano)';
+  return '';
+}
+
+const SIN_SELLO = t => t
+  .replace(/\?v=\d+/g, '?v=N')
+  .replace(/(const\s+CACHE_NAME\s*=\s*['"][^'"]*?)\d+(['"])/, '$1N$2');
+
+function git(args) {
+  const r = spawnSync('git', ['-c', 'core.quotepath=off'].concat(args),
+    { cwd: RAIZ, encoding: 'utf8', maxBuffer: SALIDA_MAX });
+  if (r.error) throw r.error;
+  if (r.status !== 0) throw new Error((r.stderr || '').trim().split('\n')[0] || 'git falló');
+  return r.stdout;
+}
+
+/* Si lo único distinto contra la base es el número del sello. Solo se mira
+   en texto; una imagen nunca es «solo sello». */
+function soloSello(rel, comun) {
+  if (!/\.(html|js|css|json)$/.test(rel)) return false;
+  const aqui = path.join(RAIZ, rel);
+  if (!fs.existsSync(aqui)) return false;
+  let antes;
+  try { antes = git(['show', comun + ':' + rel]); } catch (_) { return false; }
+  const ahora = fs.readFileSync(aqui, 'utf8');
+  return antes !== ahora && SIN_SELLO(antes) === SIN_SELLO(ahora);
+}
+
+/* El texto de una sonda incluye el de lo que pide de _dev/ con require:
+   la del motor de La Célula no nombra la carpeta, la nombra
+   verifica-motor-arranque.js, que es quien la pide. lib-navegador no se
+   sigue: lo piden todas y nombra las carpetas de las misiones del maestro
+   solo para abrirlas con cuenta. */
+function textoDe(nombre, visto) {
+  visto = visto || new Set();
+  if (visto.has(nombre)) return '';
+  visto.add(nombre);
+  const f = path.join(DIR, nombre + '.js');
+  if (!fs.existsSync(f)) return '';
+  const t = fs.readFileSync(f, 'utf8');
+  let mas = '';
+  const re = /require\(\s*['"]\.\/([^'"]+?)(?:\.js)?['"]\s*\)/g;
+  let m;
+  while ((m = re.exec(t))) if (m[1] !== 'lib-navegador') mas += '\n' + textoDe(m[1], visto);
+  return t + mas;
+}
+
+/* «Recorre»: lista una carpeta o carga el catálogo en Node, así que puede
+   abrir cualquier misión o ficha sin nombrarla. Se busca en grande a
+   propósito: una de más tarda unos minutos, una de menos deja pasar el
+   error. */
+const RECORRE = /readdirSync|readdir\(|misiones\.js|catalogo-misiones/;
+
+function carpetasDeSlug(slug) {
+  const dir = path.join(RAIZ, 'misiones');
+  if (!slug || !fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir).filter(c => c === slug || c.endsWith('-' + slug));
+}
+
+/* Las palabras con que una sonda puede nombrar una misión: su carpeta y
+   las páginas de su raíz (menos index.html, que lo tiene cualquiera). */
+function nombresDeMision(carpeta) {
+  const n = new Set([carpeta]);
+  const dir = path.join(RAIZ, 'misiones', carpeta);
+  if (fs.existsSync(dir)) fs.readdirSync(dir)
+    .filter(f => f.endsWith('.html') && f !== 'index.html').forEach(f => n.add(f));
+  return [...n];
+}
+
+function elegirPorCambios(candidatas, base) {
+  let comun = '', archivos;
+  const todasYa = (por, detalle) => ({ sondas: candidatas, completa: true, por, archivos: detalle || [], comun });
+  if (!base) return todasYa(['--cambios sin base: no hay contra qué comparar']);
+
+  try {
+    comun = git(['merge-base', base, 'HEAD']).trim();
+    const cambiados = git(['diff', '--name-only', '--no-renames', '-z', comun]).split('\0');
+    const nuevos = git(['ls-files', '--others', '--exclude-standard', '-z']).split('\0');
+    archivos = [...new Set(cambiados.concat(nuevos).filter(Boolean))].sort();
+  } catch (e) {
+    return todasYa(['no se pudo comparar con «' + base + '»: ' + e.message]);
+  }
+  if (!archivos.length) return todasYa(['no salió ningún archivo cambiado contra «' + base + '»']);
+
+  const texto = {};
+  candidatas.forEach(n => { texto[n] = textoDe(n); });
+  const recorren = candidatas.filter(n => RECORRE.test(texto[n]));
+
+  const elegidas = new Map();               // sonda → motivos
+  const elegir = (n, por) => { if (!elegidas.has(n)) elegidas.set(n, new Set()); elegidas.get(n).add(por); };
+  const completa = [];
+  const detalle = [];                       // [archivo, qué se hizo con él]
+
+  for (const rel of archivos) {
+    if (soloSello(rel, comun)) { detalle.push([rel, 'solo cambió el sello de versión: no pide sondas']); continue; }
+
+    const compartido = esCompartido(rel);
+    if (compartido) { completa.push(rel + ' ' + compartido); detalle.push([rel, compartido + ' → tanda COMPLETA']); continue; }
+
+    const nombres = new Set();
+    let carpetas = [];                      // las misiones a las que pertenece
+    let abreTodas = '';                     // si además piden las que recorren
+    let propia = false;
+    const partes = rel.split('/');
+    const archivo = partes[partes.length - 1];
+
+    if (partes[0] === 'misiones' && partes.length > 2) {
+      carpetas = [partes[1]];
+    } else if (partes[0] === 'fichas') {
+      nombres.add(rel);
+      if (archivo !== 'index.html') { nombres.add(archivo); nombres.add(archivo.replace(/\.html$/, '')); }
+      carpetas = carpetasDeSlug((archivo.match(/^ficha-(.+)\.html$/) || [])[1]);
+      abreTodas = 'recorre todas las fichas o misiones';
+    } else if (partes[0] === 'img' && /^qr-mision-.+\.png$/.test(archivo)) {
+      nombres.add(rel); nombres.add(archivo);
+      carpetas = carpetasDeSlug(archivo.replace(/^qr-mision-|\.png$/g, ''));
+    } else if (partes[0] === '_dev') {
+      const sinDev = partes.slice(1).join('/');
+      if (partes.length === 2 && candidatas.includes(sinDev.replace(/\.js$/, ''))) {
+        elegir(sinDev.replace(/\.js$/, ''), 'cambió la sonda misma'); propia = true;
+      }
+      nombres.add(sinDev); nombres.add(archivo);
+      if (partes.length > 2) ['/', "'", '"'].forEach(c => nombres.add(c === '/' ? partes[1] + '/' : c + partes[1] + c));
+    } else {
+      nombres.add(rel); nombres.add(archivo);
+    }
+    if (carpetas.length) {
+      carpetas.forEach(c => nombresDeMision(c).forEach(x => nombres.add(x)));
+      abreTodas = 'recorre todas las misiones o el catálogo';
+    }
+
+    const porNombre = [];
+    for (const n of candidatas) {
+      const dice = [...nombres].find(x => x.length >= 6 && texto[n].includes(x));
+      if (dice) { elegir(n, 'nombra «' + dice + '»'); porNombre.push(n); }
+    }
+    if (abreTodas) recorren.forEach(n => elegir(n, abreTodas));
+
+    if (porNombre.length || abreTodas || propia) {
+      const que = [];
+      if (carpetas.length) que.push('misión ' + carpetas.join(', '));
+      if (propia) que.push('es una sonda de navegador: se corre ella');
+      if (porNombre.length) que.push(porNombre.length + ' sonda(s) lo nombran');
+      if (abreTodas) que.push(recorren.length + ' recorren todas');
+      detalle.push([rel, que.join(' · ')]);
+      continue;
+    }
+
+    const fuera = esFueraDelSitio(rel);
+    if (fuera) { detalle.push([rel, fuera + ': ninguna sonda de navegador lo usa']); continue; }
+    completa.push(rel + ' es del sitio y ninguna sonda lo nombra: no se sabe qué lo prueba');
+    detalle.push([rel, 'del sitio y nadie lo nombra → tanda COMPLETA']);
+  }
+
+  if (completa.length) return todasYa(completa, detalle);
+  return {
+    sondas: candidatas.filter(n => elegidas.has(n)),
+    completa: false,
+    por: candidatas.filter(n => elegidas.has(n)).map(n => [n, [...elegidas.get(n)].join('; ')]),
+    archivos: detalle,
+    base, comun
+  };
+}
+
+/* Lo primero que se lee en el registro: qué se eligió y por qué. Una
+   elección callada es igual de peligrosa que una lista de exclusiones
+   callada. */
+function contarEleccion(e, total) {
+  console.log(`\n════════ QUÉ SE CORRE · --cambios ${BASE_CAMBIOS || '(sin base)'} ════════\n`);
+  if (e.comun) console.log('· base común: ' + e.comun.slice(0, 10));
+  if (e.archivos.length) {
+    console.log(`· ${e.archivos.length} archivo(s) cambiado(s):`);
+    const ancho = Math.min(60, Math.max(...e.archivos.map(a => a[0].length)));
+    e.archivos.forEach(([f, que]) => console.log('    ' + f.padEnd(ancho) + '  ' + que));
+  }
+  if (e.completa) {
+    console.log(`\n· se corre la tanda COMPLETA (${total}) porque:`);
+    e.por.forEach(p => console.log('    – ' + p));
+    return;
+  }
+  if (!e.sondas.length) {
+    console.log(`\n· 0 de ${total}: lo que cambió no lo abre ninguna sonda de navegador (solo _dev/, documentación o el sello).`);
+    return;
+  }
+  console.log(`\n· se corren ${e.sondas.length} de ${total}:`);
+  const ancho = Math.max(...e.por.map(p => p[0].length));
+  e.por.forEach(([n, por]) => console.log('    ' + n.padEnd(ancho) + '  ' + por));
+  console.log(`  (las otras ${total - e.sondas.length} quedan para la corrida de la noche, que las corre todas)`);
+}
 
 /* ── el servidor, si hace falta ──────────────────────────────── */
 function esperarPuerto(intentos) {
@@ -157,6 +409,18 @@ function correr(nombre) {
 }
 
 (async () => {
+  if (BASE_CAMBIOS !== null) {
+    if (MODO !== 'navegador') { console.error('✘ --cambios solo va con la tanda de navegador: las rápidas tardan segundos y se corren todas.'); process.exit(2); }
+    const e = elegirPorCambios(sondas, BASE_CAMBIOS);
+    contarEleccion(e, sondas.length);
+    sondas = e.sondas;
+    if (!sondas.length) {
+      console.log('\n✅ Ninguna sonda de navegador tiene que ver con estos cambios: no se corre ninguna.\n');
+      return;
+    }
+  }
+  if (SIN_CORRER) { console.log('\n· --sin-correr: aquí se para.\n'); return; }
+
   console.log(`\n════════ SONDAS · ${MODO} · ${sondas.length} ════════\n`);
 
   let servidor = null;

@@ -50,8 +50,9 @@ jobs:
     name: Sondas de navegador
     runs-on: ubuntu-latest
     # En un empujón cualquiera no se corren: solo de noche, a
-    # mano, o en un pull request, que es cuando conviene mirar
-    # entero lo que se va a fusionar.
+    # mano, o en un pull request. De noche y a mano van TODAS; en
+    # un pull request, solo las que tienen que ver con lo que
+    # cambió (ver el último paso).
     if: github.event_name != 'push'
     # Con cada misión nueva del maestro entra otra sonda de
     # navegador. Con D14 la batería ya tardaba 56 minutos y con
@@ -59,7 +60,12 @@ jobs:
     # algo estaba roto. Se deja holgura para las que vienen.
     timeout-minutes: 90
     steps:
+      # Con la historia entera: en un pull request hay que comparar
+      # contra la rama base, y con la copia corta de siempre (un
+      # solo commit) git no encuentra el punto donde se separaron.
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -70,5 +76,18 @@ jobs:
         run: |
           npm install --no-save playwright
           npx playwright install --with-deps chromium
-      - name: Correr las sondas de navegador
+      # La tanda entera tardaba 65-70 minutos en cada pull request,
+      # aunque el cambio tocara una sola misión. En un pull request
+      # se corren solo las sondas relacionadas con lo que cambió; si
+      # cambió algo compartido (js/, css/, sw.js, index.html, las
+      # bibliotecas de las sondas, este flujo) o no se puede decidir,
+      # van todas. El registro empieza diciendo cuáles y por qué. La
+      # de la noche y la manual siguen corriendo TODAS.
+      - name: Correr las sondas de navegador (solo las del cambio)
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: origin/${{ github.base_ref }}
+        run: node _dev/corre-sondas.js navegador --cambios "$BASE"
+      - name: Correr las sondas de navegador (todas)
+        if: github.event_name != 'pull_request'
         run: node _dev/corre-sondas.js navegador
