@@ -110,7 +110,7 @@
     '@keyframes mi-tiembla{25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}' +
     '.mi-fin{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.mi-fin[hidden]{display:none}' +
     '.mi-btn{min-height:48px;padding:0 18px;border-radius:14px;border:0;background:var(--pri,#6c5ce7);color:#fff;font:inherit;font-weight:800;font-size:1rem;cursor:pointer}' +
-    '.mi-btn.sec{background:transparent;color:var(--dark,#1b2838);border:2px solid var(--border,#ddd5ff)}' +
+    '.mi-btn-sec{background:transparent;color:var(--dark,#1b2838);border:2px solid var(--border,#ddd5ff)}' +
     '.mi-ajustes{margin-top:14px;display:flex;flex-wrap:wrap;gap:12px 18px}' +
     '.mi-ajustes span{display:block;font-size:.85rem;color:var(--gray,#636e72);font-weight:700;margin-bottom:3px}' +
     '.mi-seg{display:flex;flex-wrap:wrap;border:2px solid var(--pri,#6c5ce7);border-radius:14px;overflow:hidden;width:max-content;max-width:100%}' +
@@ -197,7 +197,7 @@
     var chips = h('div', { 'class': 'mi-chips', role: 'group', 'aria-label': T.chipsAria }); raiz.appendChild(chips);
     var fin = h('div', { 'class': 'mi-fin', hidden: '' });
     var bSig = h('button', { type: 'button', 'class': 'mi-btn' }, T.siguiente);
-    var bVer = h('button', { type: 'button', 'class': 'mi-btn sec' }, T.verOtraVez);
+    var bVer = h('button', { type: 'button', 'class': 'mi-btn mi-btn-sec' }, T.verOtraVez);
     fin.appendChild(bSig); fin.appendChild(bVer); raiz.appendChild(fin);
 
     var aj = h('div', { 'class': 'mi-ajustes' });
