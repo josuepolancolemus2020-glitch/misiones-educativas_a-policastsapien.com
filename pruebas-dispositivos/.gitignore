@@ -1,0 +1,6 @@
+# Lo que instala y lo que genera esta carpeta. Nada de esto es el sitio.
+node_modules/
+reporte/
+test-results/
+playwright-report/
+blob-report/

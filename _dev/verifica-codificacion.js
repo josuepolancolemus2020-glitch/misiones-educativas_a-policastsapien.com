@@ -48,7 +48,7 @@ const fs = require('fs');
 const path = require('path');
 
 const RAIZ = path.resolve(__dirname, '..');
-const FUERA = new Set(['node_modules', 'android', 'www', '.git']);
+const FUERA = new Set(['node_modules', 'android', 'www', '.git', 'pruebas-dispositivos']);
 
 let fallos = 0;
 const ok = (nombre, cond, detalle) => {

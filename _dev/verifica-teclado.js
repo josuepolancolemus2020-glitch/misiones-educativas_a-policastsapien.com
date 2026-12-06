@@ -42,7 +42,7 @@ function htmls() {
   const out = [];
   (function anda(d) {
     for (const f of fs.readdirSync(d)) {
-      if (f === 'www' || f === 'android' || f === 'node_modules' || f === '.git' || f === '_dev') continue;
+      if (f === 'www' || f === 'android' || f === 'node_modules' || f === '.git' || f === '_dev' || f === 'pruebas-dispositivos') continue;
       const p = path.join(d, f);
       if (fs.statSync(p).isDirectory()) anda(p);
       else if (f.endsWith('.html')) out.push(p);

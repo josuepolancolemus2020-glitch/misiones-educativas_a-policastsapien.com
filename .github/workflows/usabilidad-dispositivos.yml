@@ -1,0 +1,97 @@
+# ============================================================
+# M.E.T.A.S · La portada en el teléfono de verdad
+# ------------------------------------------------------------
+# Las sondas de _dev miran que el contenido esté bien escrito.
+# Esto mira otra cosa: si en un celular chico, en una tablet
+# acostada y con la letra grande, la portada y la Zona Docente
+# se pueden usar. Un botón fuera de la pantalla no lo caza
+# una sonda que solo lee el archivo.
+#
+# No frena la publicación. GitHub Pages sigue construyendo
+# solo. Aquí se avisa, con fotos, de lo que no cabe.
+# Un aviso de diseño no pone la corrida en rojo: un error de
+# JavaScript o no poder entrar a la Zona Docente y volver, sí.
+#
+# Corre en cada pull request hacia main, a mano, y los lunes
+# a las 7:00 de Honduras (13:00 UTC), que es cuando el aula
+# aún no abrió y el resultado está listo para leerlo.
+# ============================================================
+name: Usabilidad en dispositivos
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '0 13 * * 1'
+
+concurrency:
+  group: usabilidad-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  portada:
+    name: Portada y Zona Docente
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: pruebas-dispositivos
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: pruebas-dispositivos/package-lock.json
+
+      # Los navegadores pesan. Se guardan por la versión que
+      # fija package-lock: si no cambia, la siguiente corrida
+      # no los vuelve a bajar. Las librerías del sistema
+      # (lo de --with-deps) sí se instalan cada vez: son del
+      # runner, no de la caché.
+      - name: Caché de los navegadores de Playwright
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('pruebas-dispositivos/package-lock.json') }}
+
+      - name: Instalar las dependencias de las pruebas
+        run: npm ci
+
+      # Solo Chromium y WebKit. Firefox no se instala: en estas
+      # dos pantallas no cambia el dibujo y alarga la corrida.
+      - name: Instalar Chromium y WebKit
+        run: npx playwright install --with-deps chromium webkit
+
+      - name: Revisar la portada y la Zona Docente
+        run: npx playwright test
+
+      # Aunque la prueba salga roja (un error grave), el
+      # resumen y las fotos tienen que quedar. El de diseño
+      # se lee aquí mismo, sin bajar el artefacto.
+      - name: Armar el resumen en castellano
+        if: always()
+        run: node armar-resumen.js
+
+      - name: Publicar el resumen en la página de la ejecución
+        if: always()
+        run: |
+          if [ -f reporte/resumen.md ]; then
+            cat reporte/resumen.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No se pudo armar el resumen de usabilidad." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Subir el reporte y las capturas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reporte-usabilidad
+          if-no-files-found: warn
+          retention-days: 21
+          path: |
+            pruebas-dispositivos/reporte/resumen.md
+            pruebas-dispositivos/reporte/html
+            pruebas-dispositivos/reporte/capturas

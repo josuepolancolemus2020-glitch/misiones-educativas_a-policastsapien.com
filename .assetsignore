@@ -8,6 +8,8 @@
 .gitignore
 _dev
 _privado
+# La revisión de celulares y tablets. No es una página del sitio.
+pruebas-dispositivos
 docs
 www
 node_modules

@@ -23,7 +23,7 @@ const RAIZ = path.resolve(__dirname, '..');
 const UNICA = path.join(RAIZ, 'js', 'html2canvas.min.js');
 /* Lo que no es el sitio que se publica. `www/` es la copia para Android:
    se arma sola desde la raíz y no se edita a mano. */
-const FUERA = new Set(['node_modules', 'www', 'android', '.git', '_dev', '_privado']);
+const FUERA = new Set(['node_modules', 'www', 'android', '.git', '_dev', '_privado', 'pruebas-dispositivos']);
 
 let fallos = 0;
 const ok = (nombre, cond, detalle) => {

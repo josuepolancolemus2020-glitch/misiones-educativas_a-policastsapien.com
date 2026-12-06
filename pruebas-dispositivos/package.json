@@ -1,0 +1,12 @@
+{
+  "name": "pruebas-dispositivos",
+  "private": true,
+  "description": "Pruebas de usabilidad de la portada y la Zona Docente en celulares y tablets. No forma parte del sitio: no se publica y no lleva dependencias al package.json de la raíz.",
+  "scripts": {
+    "test": "playwright test",
+    "resumen": "node armar-resumen.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.1"
+  }
+}
