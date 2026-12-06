@@ -16,8 +16,20 @@
 
   function abierta() { return !guia.hidden; }
 
+  /* Al abrir la guía se pide la hoja una vez. El service worker la guarda
+     y, desde entonces, el botón de descarga funciona sin señal. */
+  var hojaPedida = false;
+  function pedirHoja() {
+    if (hojaPedida) return;
+    hojaPedida = true;
+    var a = guia.querySelector('.zg-bajar');
+    if (!a) return;
+    fetch(a.getAttribute('href')).catch(function () {});
+  }
+
   function abrir() {
     guia.hidden = false;
+    pedirHoja();
     abrirBtn.setAttribute('aria-expanded', 'true');
     if (entrada) entrada.hidden = true;
     if (aula) aula.hidden = true;

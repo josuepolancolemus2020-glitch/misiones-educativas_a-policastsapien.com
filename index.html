@@ -1490,7 +1490,6 @@
   <script src="js/datos/claves-familia.js?v=558"></script>
   <script src="js/metas-centro.js?v=578"></script>
   <script src="js/tools/mi-aula.js?v=603"></script>
-  <script src="js/tools/guia-zipgrade.js?v=612"></script>
   <script src="js/tools/mi-aula-papel.js?v=577"></script>
   <script src="js/tools/mi-aula-puente.js?v=552"></script>
   <script>
@@ -1503,6 +1502,16 @@
     window.METAS_PAISES_ON = true;
   </script>
   <script src="js/app.js?v=607"></script>
+  <!-- La guía se pide cuando la portada ya abrió. Un guion más, pedido
+       antes, con la señal lenta, le quitaba a un teléfono viejo el tiempo
+       de llegar a abrirse (verifica-arranque-sw). -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var s = document.createElement('script');
+      s.src = 'js/tools/guia-zipgrade.js?v=612';
+      document.body.appendChild(s);
+    });
+  </script>
   <!-- La fusión de los datos del aula. Va ANTES del blob por sesión, que es
        quien la llama al juntar lo de dos aparatos: con ella el maestro que
        usa el teléfono y la PC el mismo día no pierde nada. -->
