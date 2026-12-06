@@ -521,11 +521,10 @@ body.letra-grande .sopa-cell{font-size:125%!important;line-height:1.6;}
    blanca se quedaba en 3,3:1 y 3,7:1. Un tono más hondo de los dos la deja
    por encima de 5:1. */
 :root { --am-boton: linear-gradient(135deg, #15803d, #0f766e); }
-.am-raiz .ce-brazo      { fill: #c68642; stroke: #7c4f2c; stroke-width: 1; }
-.am-raiz .ce-mano       { fill: #c68642; stroke: #7c4f2c; stroke-width: 1; }
-.am-raiz .ce-dedos      { fill: none; stroke: #7c4f2c; stroke-width: 0.9; stroke-linecap: round; }
+.am-raiz .ce-brazo      { fill: #c68642; stroke: #7c4f2c; stroke-width: 1; stroke-linejoin: round; }
 .am-raiz .ce-manga      { fill: #3b6fb6; stroke: #1e3a5f; stroke-width: 1; }
-.am-raiz .ce-puno       { fill: none; stroke: #1e3a5f; stroke-width: 1; }
+.am-raiz .ce-puno       { fill: #e3ebf6; stroke: #1e3a5f; stroke-width: 1; }
+.am-raiz .ce-pliegue    { fill: none; stroke: #1e3a5f; stroke-width: 0.8; }
 .am-raiz .ce-corte      { fill: none; stroke: #b91c1c; stroke-width: 2.6; stroke-linecap: round; }
 .am-raiz .ce-lupa       { fill: none; stroke: var(--dark, #2d3436); stroke-width: 1.3; stroke-dasharray: 3 2; }
 .am-raiz .ce-lupa-raya  { stroke: var(--gray, #636e72); stroke-width: 1; stroke-dasharray: 3 3; }
