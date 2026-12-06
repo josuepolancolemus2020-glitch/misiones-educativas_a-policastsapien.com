@@ -15,7 +15,7 @@
 //    las etiquetas ?v=NN de las páginas (normativa de sellado del CLAUDE.md).
 //    CACHE_DATOS no se toca nunca: subirlo volvería a borrarle al alumno lo
 //    que tenía guardado, que es justo lo que este arreglo vino a evitar.
-const CACHE_NAME = 'meta-app-v611';
+const CACHE_NAME = 'meta-app-v612';
 const CACHE_APP = CACHE_NAME;
 const CACHE_DATOS = 'meta-datos-v1';
 
@@ -89,6 +89,26 @@ const ARMAZON = [
   './js/data/frases.js',
   './js/data/consejos-padres.js',
 ];
+
+/* La guía de ZipGrade y su hoja no van en el armazón de arriba. Ese
+   armazón se baja entero cuando un teléfono con un service worker viejo
+   recibe este archivo: con la señal lenta, esas bajadas le quitaban las
+   conexiones a la portada y no alcanzaba a abrirse (los de junio y agosto
+   de 2026, en verifica-arranque-sw). Se guardan en CACHE_DATOS la primera
+   vez que se piden. Desde ahí, la guía y la hoja funcionan sin señal. */
+const AL_ABRIR = [
+  './js/tools/guia-zipgrade.js',
+  './assets/zipgrade/hoja-respuestas-metas.pdf',
+];
+/* Solo la hoja. El guion lleva sello (?v=) y lo guarda la rama de los
+   archivos propios, que distingue una versión de la siguiente. Si esta
+   rama también lo tomara, una hoja vieja de ese guion se quedaría para
+   siempre: CACHE_DATOS no se sella. */
+function esHojaAlAbrir(url) {
+  return AL_ABRIR.some(function (p) {
+    return /\.pdf$/.test(p) && url.pathname.endsWith(p.replace(/^\.\//, '/'));
+  });
+}
 
 const STATIC_ASSETS = [
   // Idioma inglés: se pre-cachea para que el botón EN/ES funcione sin red
@@ -676,6 +696,26 @@ self.addEventListener('fetch', event => {
       || event.request.headers.has('authorization')) return;
 
   const esGet = event.request.method === 'GET';
+
+  /* La hoja de ZipGrade (y su guía, si el navegador la pide sin pasar por
+     la rama de los guiones) se sirve de lo guardado y, si no está, se baja
+     y se queda. Una descarga cuenta como navegación: sin esta rama, sin
+     señal saldría la página de «se necesita señal» en vez del PDF. */
+  if (isLocal && esGet && esHojaAlAbrir(url)) {
+    event.respondWith(
+      buscarCopia(event.request).then(function (copia) {
+        if (copia) {
+          event.waitUntil(actualizarPorDetras(event.request.url, event.request.url));
+          return copia;
+        }
+        return traer(event.request, { cache: 'no-cache' }, PLAZO_RECURSO).then(function (respuesta) {
+          guardar(event.request, respuesta, CACHE_DATOS);
+          return respuesta;
+        });
+      })
+    );
+    return;
+  }
 
   if (isLocal && isNavigate && esGet && esPortada(url)) {
     /* La portada: lo guardado al instante, lo nuevo por detrás. Se guarda
