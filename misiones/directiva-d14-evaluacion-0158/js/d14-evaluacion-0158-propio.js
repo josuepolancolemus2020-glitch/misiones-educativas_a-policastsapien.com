@@ -4,7 +4,7 @@
    ------------------------------------------------------------
    Lo común a todas las misiones está en js/motor-mision.js y lo que
    esta misión dice y pregunta está en js/contenido.js. Aquí queda el
-   código que es de esta misión y de ninguna otra. Son tres cosas:
+   código que es de esta misión y de ninguna otra. Son cuatro cosas:
 
    1. EL LABORATORIO, «aplique el acuerdo en su centro». Casos de
       director: quien estudia dirige un centro inventado y decide qué
@@ -38,6 +38,14 @@
       para quien estudia: la nota mínima que trae el acuerdo es la de
       los educandos, y el listón del concurso se estudia en la misión
       D01.
+
+   4. «AFIANZA LO APRENDIDO», la última sección de estudio. Aquí solo
+      se monta: las actividades son datos (js/afianza-datos.js) y quien
+      las pinta es el motor compartido de js/afianza/. En la pantalla
+      de una actividad no sale ningún número; lo que se acierta a la
+      primera se guarda por actividad y este archivo lo suma, por tema,
+      a lo de la prueba en el panel de «qué falta para el 100 %», que
+      es el único sitio donde se usa: para decir qué tema repasar.
 
    Nada se pinta con texto escrito por quien estudia metido como HTML:
    todo son nodos y textContent. Todo se hace tocando, sin arrastrar,
@@ -354,6 +362,67 @@ function ddFallosDeLaPrueba(){
   return fallos;
 }
 
+/* Lo que quedó guardado de «Afianza lo aprendido», tema por tema. Si
+   el motor o los datos no cargaron, no hay nada que sumar y el panel
+   habla solo de la prueba, como antes. */
+const DD_LLAVE_AFIANZA='afianza_d14_v1';
+function ddAfianzaPorTema(){
+  try{
+    if(window.MetasAfianza&&Array.isArray(window.AFIANZA_D14))return MetasAfianza.resumenPorTema(window.AFIANZA_D14,DD_LLAVE_AFIANZA);
+  }catch(e){/* el panel es un añadido: sin Afianza sigue diciendo lo de la prueba */}
+  return null;
+}
+function ddComillas(titulos){return titulos.map(x=>'«'+x+'»').join(', ');}
+
+/* Cuántas preguntas de la forma que está en pantalla son de cada tema. */
+function ddPreguntasPorTema(){
+  const d=window._evalPrintData,n={};
+  if(!d)return n;
+  [].concat(d.cp,d.tf,d.mc,d.pr.terms).forEach(it=>{n[it.tema]=(n[it.tema]||0)+1;});
+  return n;
+}
+
+/* La parte de Afianza de un tema: lo acertado a la primera sumado a lo
+   de la prueba, lo que falta por hacer y lo que conviene repetir.
+   Devuelve cuánto le falta al tema entre las dos cosas. */
+function ddAfianzaEnTema(caja,t,af,enPrueba,fallosPrueba){
+  const a=af&&af[t.id];
+  if(!a)return fallosPrueba;
+  const p=ddNodo('p','dg-donde falta-afianza');
+  if(a.total>0){
+    p.textContent='Sumando esta prueba y «Afianza lo aprendido»: '+((enPrueba-fallosPrueba)+a.ok)+' de '+(enPrueba+a.total)+' a la primera.';
+  }else if(a.hechas===0){
+    p.textContent='En «Afianza lo aprendido» todavía no ha hecho las actividades de este tema.';
+  }else{
+    p.textContent='En «Afianza lo aprendido» ya hizo actividades de este tema.';
+  }
+  if(a.flojas.length)p.textContent+=' Conviene repetir: '+ddComillas(a.flojas)+'.';
+  if(a.pendientes.length)p.textContent+=' Le quedan por hacer: '+ddComillas(a.pendientes)+'.';
+  caja.appendChild(p);
+  return fallosPrueba+(a.total-a.ok);
+}
+
+/* El cierre del panel cuando hay Afianza: qué tema repasar primero
+   (al que más le falta entre la prueba y las actividades) y el botón
+   para ir. */
+function ddCierreAfianza(panel,af,faltaPorTema){
+  if(!af)return;
+  let peor=null;
+  temasDirectiva.forEach(t=>{if((faltaPorTema[t.id]||0)>0&&(!peor||faltaPorTema[t.id]>faltaPorTema[peor.id]))peor=t;});
+  const quedan=temasDirectiva.some(t=>af[t.id]&&af[t.id].pendientes.length);
+  if(peor){
+    panel.appendChild(ddAviso('lt-no','✗','Tema para repasar primero: '+peor.emoji+' '+peor.nombre+'. Es al que más le falta, sumando la prueba y «Afianza lo aprendido».'));
+  }else if(quedan){
+    panel.appendChild(ddNodo('p','lt-nota','En lo que ya hizo no le falta nada. Le quedan actividades de «Afianza lo aprendido» por hacer.'));
+  }else{
+    panel.appendChild(ddAviso('lt-si','✓','Entre esta prueba y «Afianza lo aprendido» no le falta nada en ningún tema.'));
+  }
+  const b=ddNodo('button','btn btn-pri dd-estudiar','🎯 Ir a Afianza lo aprendido');
+  b.type='button';
+  b.onclick=()=>go('s-afianza');
+  panel.appendChild(b);
+}
+
 function ddPintaFalta(){
   const panel=document.getElementById('faltaPanel');
   if(!panel)return;
@@ -362,9 +431,22 @@ function ddPintaFalta(){
   if(!fallos){panel.hidden=true;return;}
   panel.hidden=false;
   const nota=100-fallos.length*5;
+  const af=ddAfianzaPorTema(),enPrueba=ddPreguntasPorTema(),faltaPorTema={};
   panel.appendChild(ddNodo('h3','falta-titulo','🎯 Qué le falta para el 100 %'));
   if(!fallos.length){
     panel.appendChild(ddAviso('lt-si','✓','100 de 100 en esta forma: no le falta nada. Hay 50 formas; genere otra y compruebe que no fue suerte.'));
+    /* Con la prueba perfecta todavía puede quedar algo flojo o sin
+       hacer en Afianza: se dice por tema, sin filas de fallos. */
+    if(af){
+      temasDirectiva.forEach(t=>{
+        const caja=ddNodo('div','dg-tema');
+        caja.dataset.tema=t.id;
+        caja.appendChild(ddNodo('h4','dg-tema-titulo',t.emoji+' '+t.nombre));
+        faltaPorTema[t.id]=ddAfianzaEnTema(caja,t,af,enPrueba[t.id]||0,0);
+        panel.appendChild(caja);
+      });
+      ddCierreAfianza(panel,af,faltaPorTema);
+    }
     return;
   }
   panel.appendChild(ddAviso('lt-no','✗',
@@ -386,8 +468,10 @@ function ddPintaFalta(){
         caja.appendChild(fila);
       });
     }
+    faltaPorTema[t.id]=ddAfianzaEnTema(caja,t,af,enPrueba[t.id]||0,suyos.length);
     panel.appendChild(caja);
   });
+  ddCierreAfianza(panel,af,faltaPorTema);
   panel.appendChild(ddNodo('p','lt-nota','Estudie lo marcado y genere otra forma. La meta no es pasar: es que este panel salga vacío.'));
 }
 
@@ -457,7 +541,38 @@ MotorMisiones.registrarLaboratorio(function(){
      y pone la estrella cuando quien estudia llega de verdad al final. */
   fin('s-aprende',false);
   fin('s-estructura',false);
+  /* «Afianza lo aprendido» NO se le anuncia al motor aquí: su estrella
+     se gana al terminar la última actividad, y la pone el motor de
+     js/afianza/ cuando eso pasa. */
+  ddMontaAfianza();
 });
+
+// ===================== AFIANZA LO APRENDIDO =====================
+/* Dos puntos por actividad, una sola vez cada una (la llave es su
+   `xp_clave`). Si el motor o los datos no cargan, la sección lo dice
+   con palabras en vez de quedarse en blanco, y el resto de la misión
+   sigue igual. */
+const DD_PUNTOS_AFIANZA=2;
+function ddMontaAfianza(){
+  const el=document.getElementById('afianzaD14');
+  if(!el)return;
+  try{
+    if(!window.MetasAfianza||!Array.isArray(window.AFIANZA_D14)||!window.AFIANZA_D14_META)throw new Error('no cargó el motor de Afianza o sus datos');
+    MetasAfianza.montarSeccion(el,window.AFIANZA_D14,window.AFIANZA_D14_META,{
+      llave:DD_LLAVE_AFIANZA,
+      base:'',
+      seccion:'s-afianza',
+      puntos:DD_PUNTOS_AFIANZA,
+      /* La barra de secciones va pegada arriba: se le dice al motor
+         cuánto mide para que no tape lo que la sección lleva arriba. */
+      tope:()=>{const n=document.querySelector('.nav');return n&&getComputedStyle(n).position==='sticky'?n.offsetHeight:0;}
+    });
+  }catch(e){
+    ddVacia(el);
+    el.appendChild(ddAviso('lt-no','✗','Esta sección no cargó. Recargue la página; si sigue igual, cuéntenoslo por el buzón.'));
+    if(window.console)console.error(e);
+  }
+}
 
 /* Una tabla ancha se desliza dentro de su caja, y en un teléfono eso
    esconde las últimas columnas (justo las del examen y el total) sin que

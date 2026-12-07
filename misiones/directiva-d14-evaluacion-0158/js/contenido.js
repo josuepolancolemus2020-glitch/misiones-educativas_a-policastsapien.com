@@ -90,7 +90,11 @@ const TEXTOS={
 // ===================== IDENTIDAD Y GUARDADO =====================
 const SAVE_KEY='directiva_d14_evaluacion_0158_v1';
 const MXP=200;
-const TOTAL_SECTIONS=14;
+// Quince secciones con estrella: las catorce de antes y «Afianza lo
+// aprendido», que la gana al terminar sus actividades. `MXP` no sube:
+// ya era un tope por debajo de lo que la misión reparte, y subirlo le
+// bajaría la constancia a quien ya había llegado.
+const TOTAL_SECTIONS=15;
 
 // ===================== LOGROS =====================
 const ACHIEVEMENTS={
