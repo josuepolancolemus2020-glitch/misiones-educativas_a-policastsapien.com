@@ -31,9 +31,14 @@ const vm = require('vm');
 const RAIZ = path.resolve(__dirname, '..');
 const leer = r => fs.readFileSync(path.join(RAIZ, r), 'utf8');
 
-/* Las misiones que ya usan el motor. Al pasar otra, se añade aquí. */
+/* Las misiones que ya usan el motor. Al pasar otra, se añade aquí.
+   `propio` es el archivo donde vive routeSets (en las de plantilla es
+   contenido.js); `nueva` y `vieja` son los ids de la tarjeta del motor y
+   de su respaldo Ordena. `ajustes` es lo que la misión le pide al motor
+   (sin él, las dos filas: mielina y velocidad). */
 const MISIONES = [
-  { html: 'misiones/2y3ciclo-sistema-nervioso/sistema-nervioso.html', propio: 'js/sistema-nervioso.js', datos: 'js/interactivo.js' }
+  { html: 'misiones/2y3ciclo-sistema-nervioso/sistema-nervioso.html', propio: 'js/sistema-nervioso.js', datos: 'js/interactivo.js', nueva: 'mensajeCard', vieja: 'ordenaCard', ajustes: undefined },
+  { html: 'misiones/2y3ciclo-la-celula/la-celula.html', propio: 'js/contenido.js', datos: 'js/interactivo.js', nueva: 'caminoCard', vieja: 'ordenaCard', ajustes: ['velocidad'] }
 ];
 
 let fallos = 0;
@@ -55,6 +60,7 @@ ok('no usa Math.random', !/Math\.random/.test(MOTOR));
 ok('nunca user-scalable ni arrastrar', !/user-scalable|dragstart|draggable/.test(MOTOR));
 ok('los botones de elegir miden 44 px o más', /\.mi-chip\{min-height:44px/.test(MOTOR) && /\.mi-ico\{width:44px;height:44px/.test(MOTOR) && /\.mi-seg button\{min-height:44px/.test(MOTOR));
 ok('respeta «reducir movimiento»', /prefers-reduced-motion/.test(MOTOR));
+ok('los ajustes son opcionales y, sin datos.ajustes, salen los dos de siempre', /Array\.isArray\(D\.ajustes\) \? D\.ajustes : \['mielina', 'velocidad'\]/.test(MOTOR));
 
 /* Los textos fijos del motor, sacados de verdad del archivo. */
 const ctx = { window: {}, document: {}, crypto: {} };
@@ -88,14 +94,14 @@ MISIONES.forEach(M => {
   ok('carga el motor y sus datos', !!tagMotor && !!tagDatos);
   ok('los carga DESPUÉS de su propio archivo', !!tagMotor && tagPropio > -1 && html.indexOf(tagMotor[0]) > tagPropio && html.indexOf(tagDatos[0]) > html.indexOf(tagMotor[0]));
   ok('motor y datos con el mismo sello', !!tagMotor && !!tagDatos && tagMotor[1] === tagDatos[1], [tagMotor && tagMotor[1], tagDatos && tagDatos[1]]);
-  ok('la tarjeta nueva empieza escondida', /<div class="card[^"]*" id="mensajeCard" hidden><\/div>/.test(html));
-  ok('Ordena sigue en la página como respaldo', /id="ordenaCard"/.test(html) && /id="routeList"/.test(html) && /onclick="checkRoute\(\)"/.test(html));
+  ok('la tarjeta nueva empieza escondida', new RegExp('<div class="card[^"]*" id="' + M.nueva + '" hidden><\\/div>').test(html));
+  ok('Ordena sigue en la página como respaldo', html.includes('id="' + M.vieja + '"') && /id="routeList"/.test(html) && /onclick="checkRoute\(\)"/.test(html));
 
   /* Los pasos de routeSets contra los dibujos. Se corre el archivo de la
      misión hasta routeSets y el de datos con un montar() de mentira que
      valida con la validación del motor. */
   const propio = leer(path.join(dir, M.propio));
-  const rs = propio.match(/const routeSets=(\[[\s\S]*?\]);/);
+  const rs = propio.match(/const routeSets=(\[[\s\S]*?\n\]);/);
   ok('la misión tiene routeSets', !!rs);
   if (!rs) return;
   const routeSets = vm.runInNewContext('(' + rs[1] + ')');
@@ -110,13 +116,14 @@ MISIONES.forEach(M => {
   });
   const ctxDatos = {
     routeSets, console: { warn: (...a) => { error = a.join(' '); } },
-    document: { readyState: 'complete', getElementById: id => id === 'mensajeCard' ? tarjeta : id === 'ordenaCard' ? ordena : null },
+    document: { readyState: 'complete', getElementById: id => id === M.nueva ? tarjeta : id === M.vieja ? ordena : null },
     window: { MetasInteractivo: { montar: (raiz, D) => { motorReal.validar(D); recibido = D; } } }
   };
   vm.runInNewContext(leer(path.join(dir, M.datos)), ctxDatos);
   ok('los dibujos cuadran con routeSets (una parte por paso y un camino entre cada dos)', !!recibido && !error, error);
   ok('con datos buenos, la nueva se ve y Ordena se esconde', tarjeta.hidden === false && ordena.hidden === true);
   if (recibido) {
+    ok('pide al motor los ajustes que le sirven', JSON.stringify(recibido.ajustes) === JSON.stringify(M.ajustes), recibido.ajustes);
     ok('paga 4 por ruta en s-widgets con la llave de checkRoute', recibido.puntos === 4 && recibido.seccion === 's-widgets' && recibido.prefijoClave === 'route_' && recibido.logro === 'widgets_master');
     ok('los pasos son los de routeSets, sin copiar', JSON.stringify(recibido.rutas.map(r => r.pasos)) === JSON.stringify(routeSets.map(r => r.steps)));
     const pistas = recibido.rutas.map(r => r.pistaInicio || '');
@@ -128,13 +135,13 @@ MISIONES.forEach(M => {
   const rsMal = JSON.parse(JSON.stringify(routeSets)); rsMal[0].steps.push('Paso nuevo sin dibujo');
   vm.runInNewContext(leer(path.join(dir, M.datos)), Object.assign({}, ctxDatos, {
     routeSets: rsMal, console: { warn: () => { } },
-    document: { readyState: 'complete', getElementById: id => id === 'mensajeCard' ? t2 : id === 'ordenaCard' ? o2 : null }
+    document: { readyState: 'complete', getElementById: id => id === M.nueva ? t2 : id === M.vieja ? o2 : null }
   }));
   ok('si routeSets cambia sin dibujo, Ordena vuelve sola', t2.hidden === true && o2.hidden === false);
   const t3 = { hidden: true, innerHTML: '' }, o3 = { hidden: true };
   vm.runInNewContext(leer(path.join(dir, M.datos)), {
     routeSets, console: { warn: () => { } }, window: {},
-    document: { readyState: 'complete', getElementById: id => id === 'mensajeCard' ? t3 : id === 'ordenaCard' ? o3 : null }
+    document: { readyState: 'complete', getElementById: id => id === M.nueva ? t3 : id === M.vieja ? o3 : null }
   });
   ok('si el motor no cargó, Ordena vuelve sola', t3.hidden === true && o3.hidden === false);
 });

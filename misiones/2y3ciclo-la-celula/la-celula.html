@@ -515,7 +515,13 @@
 <!-- ===== WIDGETS ===== -->
 <div class="sec" id="s-widgets" role="tabpanel">
 
-  <div class="card ac-teal">
+  <!-- «Sigue el camino», «Arma la célula» y «¿Animal o vegetal?»
+       (js/interactivo.js) reemplazan a Ordena, Empareja y «¿En qué célula
+       se encuentra?». Las viejas se quedan como respaldo: vuelven solas
+       si el motor no carga o si los datos cambian sin su dibujo. -->
+  <div class="card ac-teal" id="caminoCard" hidden></div>
+
+  <div class="card ac-teal" id="ordenaCard">
     <h2>🔗 Ordena la secuencia</h2>
     <p style="font-size:0.85rem;margin-bottom:0.8rem;">Usa las flechas <strong>▲ ▼</strong> para poner los pasos en el orden correcto de principio a fin:</p>
     <div class="sort-list" id="routeList"></div>
@@ -539,7 +545,9 @@
     </div>
   </div>
 
-  <div class="card ac-jade">
+  <div class="card ac-jade" id="armaCard" hidden></div>
+
+  <div class="card ac-jade" id="emparejaCard">
     <h2>🔗 Empareja: Organelo → Función</h2>
     <p class="id-prog" id="neuroProg" aria-live="polite">1 de 5</p>
     <p style="font-size:0.85rem;margin-bottom:0.6rem;">¿Cuál es la función de este organelo?</p>
@@ -551,7 +559,9 @@
     </div>
   </div>
 
-  <div class="card ac-purple">
+  <div class="card ac-purple" id="dondeCard" hidden></div>
+
+  <div class="card ac-purple" id="situacionCard">
     <h2>🧫 ¿En qué célula se encuentra?</h2>
     <p class="id-prog" id="enferProg" aria-live="polite">1 de 6</p>
     <p style="font-size:0.85rem;margin-bottom:0.6rem;">Selecciona en qué tipo de célula se encuentra esta estructura:</p>
@@ -783,8 +793,10 @@
        que toda misión hace; contenido.js es lo que esta dice y pregunta; y
        la-celula-propio.js, lo que es solo suyo (su laboratorio). En ese orden. -->
   <script src="../../js/motor-mision.js?v=586"></script>
-  <script src="js/contenido.js?v=586"></script>
+  <script src="js/contenido.js?v=617"></script>
   <script src="js/la-celula-propio.js?v=586"></script>
+  <script src="../../js/motor-interactivo.js?v=617"></script>
+  <script src="js/interactivo.js?v=617"></script>
   <!-- Registro local de evidencia de aprendizaje (panel: registro.html) -->
   <script src="../../js/metas-presentacion.js"></script>
   <script src="../../js/metas-registro.js?v=571"></script>

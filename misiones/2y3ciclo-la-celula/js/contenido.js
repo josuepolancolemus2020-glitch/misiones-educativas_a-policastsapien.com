@@ -132,6 +132,11 @@ const routeSets=[
   {label:'Niveles de organización de la vida',steps:['Célula','Tejido','Órgano','Sistema de órganos','Organismo']},
   {label:'La fotosíntesis paso a paso',steps:['La clorofila capta la luz solar','La planta absorbe agua y CO₂','La energía se procesa en el cloroplasto','Se produce glucosa (alimento)','Se libera oxígeno al ambiente']},
   {label:'Ciclo celular (mitosis)',steps:['Interfase: la célula crece y duplica su ADN','Profase: se condensan los cromosomas','Metafase: los cromosomas se alinean al centro','Anafase: los cromosomas se separan','Telofase: se forman dos células hijas']},
+  // 4ª ruta (diciembre de 2026): va al final para que las tres de antes
+  // conserven su llave (route_0..2); esta paga con route_3. El DCNB de
+  // 7.º pide «las células vegetales y sus organelos». Cada ruta lleva su
+  // dibujo en js/interactivo.js: sin él, vuelve Ordena.
+  {label:'La fábrica de proteínas',steps:['El núcleo manda la receta','El ribosoma arma la proteína','El retículo la lleva por dentro','El aparato de Golgi la empaca','La membrana la saca de la célula']},
 ];
 // Widget 2: Identifica el organelo (IDs neuron* reutilizados)
 const neuronPartes=[

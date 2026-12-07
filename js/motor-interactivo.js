@@ -13,6 +13,11 @@
    (data-tramo="0", "1"…). Lo demás lo pone él: apagar y encender,
    la mielina, el pulso, los nombres y los botones.
 
+   Ajustes. Abajo van dos filas de botones: el nervio (sin o con
+   mielina) y la velocidad. Una misión sin nervios (La Célula) pide
+   solo las que le sirven con datos.ajustes, p. ej. ['velocidad'].
+   Sin datos.ajustes salen las dos, como siempre en Sistema Nervioso.
+
    Funciona igual en las misiones con su propia copia de las funciones
    y en las que usan js/motor-mision.js: solo toca fin, pts,
    unlockAchievement y sfx por su nombre global, y solo si existen.
@@ -215,9 +220,10 @@
       });
       w.appendChild(s); aj.appendChild(w);
     }
-    grupo(T.nervio, [[false, T.sinMielina], [true, T.conMielina]], 'mielina');
-    grupo(T.velocidad, [['lento', T.lento], ['normal', T.normal], ['rapido', T.rapido]], 'vel');
-    raiz.appendChild(aj);
+    var AJ = Array.isArray(D.ajustes) ? D.ajustes : ['mielina', 'velocidad'];
+    if (AJ.indexOf('mielina') > -1) grupo(T.nervio, [[false, T.sinMielina], [true, T.conMielina]], 'mielina');
+    if (AJ.indexOf('velocidad') > -1) grupo(T.velocidad, [['lento', T.lento], ['normal', T.normal], ['rapido', T.rapido]], 'vel');
+    if (aj.children.length) raiz.appendChild(aj);
 
     bAyu.addEventListener('click', function () { var a = ayu.hidden; ayu.hidden = !a; bAyu.setAttribute('aria-expanded', String(a)); });
 
@@ -425,5 +431,8 @@
     return { estado: function () { return st; } };
   }
 
-  window.MetasInteractivo = { montar: montar, validar: validar, textos: TEXTOS };
+  /* ponerCSS va afuera para que las tarjetas hermanas de una misión
+     (La Célula: «Arma la célula») usen las mismas piezas de pantalla
+     aunque la tarjeta de rutas no se haya montado. */
+  window.MetasInteractivo = { montar: montar, validar: validar, textos: TEXTOS, ponerCSS: ponerCSS };
 })();
