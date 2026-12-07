@@ -108,21 +108,26 @@
     el('rect', { class: 'am-fondo', x: 0, y: 0, width: ANCHO, height: ALTO }, svg);
 
     /* ── El brazo de don Tulio, y el recuadro sobre la herida ── */
-    el('path', { class: 'ce-brazo', 'data-brazo': '', d: 'M 14 22 Q 60 14 118 20 L 120 42 Q 60 48 14 40 Z' }, svg);
-    /* La mano, con su pulgar y la raya de los dedos; y la manga de la
-       camisa, que dice que el brazo sigue: sin ellas, el brazo solo parece
-       un palo. */
-    el('path', { class: 'ce-mano', d: 'M 117 20 Q 124 17 128 19 L 130 12.5 Q 134 10.5 135.5 14 L 134.5 21 Q 142 22 145 26.5 Q 146.5 31 142 34 Q 135 39.5 119 42.5 Z' }, svg);
-    el('path', { class: 'ce-dedos', d: 'M 135 28.5 L 144 28 M 133.5 33.5 L 141 33' }, svg);
-    el('path', { class: 'ce-manga', d: 'M -2 12 L 30 15 Q 35 31 30 48 L -2 50 Z' }, svg);
-    el('path', { class: 'ce-puno', d: 'M 26 15.4 Q 30.6 31 26 47.6' }, svg);
-    P.corte = el('path', { class: 'ce-corte am-fuera', 'data-corte': '', d: 'M 58 24 L 74 36' }, svg);
-    el('rect', { class: 'ce-lupa', 'data-lupa': '', x: 52, y: 20, width: 28, height: 20, rx: 3 }, svg);
+    /* ⚠️ La manga va arremangada hasta un poco antes de la herida, con el
+       puño claro doblado; lo color piel es solo un antebrazo corto que se
+       afina hacia la muñeca, y la mano abierta: cuatro dedos separados y el
+       pulgar. Antes era un tubo largo color piel con la punta redonda y una
+       manga cortita, y en el teléfono no se leía como brazo; esto lo miran
+       niños. Antebrazo y mano son un solo contorno, sin costura en la
+       muñeca; su arranque queda debajo del puño. */
+    el('path', { class: 'ce-brazo', 'data-brazo': '', d: 'M 48 18 Q 72 19.2 96 22.5 Q 100 21.6 101.9 20.3 L 108.2 12.2 A 2.7 2.7 0 0 1 112.5 15.5 L 106.1 23.7 Q 110.5 23.2 114.8 19.8 L 128.8 16.8 A 2.15 2.15 0 0 1 129.7 21 L 115.6 24 Q 114 24.8 116.3 25.5 L 132.1 24.7 A 2.2 2.2 0 0 1 132.3 29.1 L 116.5 29.9 Q 114.7 30.6 116.3 31.4 L 130.5 33.1 A 2.15 2.15 0 0 1 130 37.4 L 115.7 35.6 Q 112.8 36.3 114.4 37 L 124.9 40.2 A 2.05 2.05 0 0 1 123.7 44.2 L 113.2 41 Q 106 43.5 96 37.5 Q 72 40.8 48 42 Z' }, svg);
+    el('path', { class: 'ce-manga', d: 'M -2 10.5 Q 22 12 46 15.5 L 46 44.5 Q 22 48 -2 49.5 Z' }, svg);
+    el('path', { class: 'ce-puno', d: 'M 43 14 Q 48.5 13.2 54 14.6 Q 56.6 30 54 45.4 Q 48.5 46.8 43 46 Q 40.8 30 43 14 Z' }, svg);
+    el('path', { class: 'ce-pliegue', d: 'M 48.6 13.6 Q 51 30 48.6 46.4' }, svg);
+    /* El corte y su recuadro van sobre la piel del antebrazo, entre el
+       puño y la muñeca. */
+    P.corte = el('path', { class: 'ce-corte am-fuera', 'data-corte': '', d: 'M 62 24.5 L 78 35.5' }, svg);
+    el('rect', { class: 'ce-lupa', 'data-lupa': '', x: 56, y: 20, width: 28, height: 20, rx: 3 }, svg);
     texto(svg, { class: 'am-rotulo', 'data-rotulo': 'brazo', x: 153, y: 25, 'font-size': 11 }, 'el brazo de don Tulio');
     texto(svg, { class: 'am-rotulo', 'data-rotulo': 'cerca', x: 153, y: 39, 'font-size': 11 }, 'y abajo, su piel de muy cerca');
     /* Del recuadro a la piel de cerca: dos rayas cortadas. */
-    el('line', { class: 'ce-lupa-raya', 'data-lupa-raya': 'a', x1: 52, y1: 40, x2: 8, y2: 66 }, svg);
-    el('line', { class: 'ce-lupa-raya', 'data-lupa-raya': 'b', x1: 80, y1: 40, x2: 312, y2: 66 }, svg);
+    el('line', { class: 'ce-lupa-raya', 'data-lupa-raya': 'a', x1: 56, y1: 40, x2: 8, y2: 66 }, svg);
+    el('line', { class: 'ce-lupa-raya', 'data-lupa-raya': 'b', x1: 84, y1: 40, x2: 312, y2: 66 }, svg);
     el('rect', { class: 'ce-piel', 'data-piel': '', x: 8, y: 66, width: 304, height: 172, rx: 8 }, svg);
 
     /* ── Las células que ya estaban ── */
