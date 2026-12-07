@@ -11,7 +11,8 @@
    ► UNA TABLA, NO UNA SONDA POR MISIÓN. Las misiones que ya estrenaron
      la sección están en MISIONES, abajo: su carpeta, su página, su
      llave, su variable de datos, su contenedor, su guion propio, sus
-     temas, sus normas (con la lista de Recursos que declara cada una),
+     temas, sus normas (con la lista de Recursos que declara cada una
+     y con su modelo de cita: por artículos o por puntos y numerales),
      lo que tiene pendiente de fuente y sus dibujos. Todo lo que es de
      una misión se comprueba para cada una; lo que es del motor, una
      vez. Para pasar otra misión se añade su fila: no se copia la sonda.
@@ -26,14 +27,22 @@
       no cuadran se lanza un error y no se pinta nada.
    2. LOS DATOS DE CADA MISIÓN: una actividad por tipo, en dos tandas
       de ocho, cada ítem con su porqué, cada actividad con su tema.
-   3. ⚠️ CADA PORQUÉ LLEVA SU NORMA, y los artículos que se citan (en
-      los datos y en los dibujos) son de los que la misión ya usa: los
-      que lista su pestaña Recursos, norma por norma. Lo pendiente de
-      fuente oficial solo sale en la pantalla de información, marcado
-      como no afirmado.
+   3. ⚠️ CADA PORQUÉ LLEVA SU NORMA, y lo que se cita (en los datos y
+      en los dibujos) es de lo que la misión ya usa: lo que lista su
+      pestaña Recursos. Cada misión dice su modelo de cita. Con
+      reglamentos se cita por artículo («Reglamento, art. 77») y se
+      exige que el artículo esté en la lista de su norma. Con un
+      acuerdo, que no tiene artículos, se cita por punto, letra,
+      numeral y página («Acuerdo 0158-SE-2025, TERCERO, B, numeral 2,
+      pág. 4») y se exige que el punto esté en la lista, el numeral
+      dentro de su rango y las páginas dentro de las de su línea. Lo
+      pendiente de fuente oficial solo sale en la pantalla de
+      información, marcado como no afirmado.
    4. ⚠️ SIN NOTA. Los textos fijos del motor no llevan cifras,
       porcentajes ni palabras que califiquen; los datos no felicitan ni
       regañan. Tampoco hay rayas largas, ni marcas de grado, ni tuteo.
+      El nombre de un nivel de desempeño («Excelente») no es un elogio:
+      pasa solo en la misión que lo declara y solo entre comillas.
    5. LA SOPA Y EL CRUCIGRAMA SON COHERENTES: cada palabra en su sitio,
       cada palabra de la sopa una sola vez, y en el crucigrama toda
       corrida de dos letras o más es una palabra de la lista.
@@ -85,6 +94,16 @@ const COMPARTIDOS = ['js/motor-mision.js', 'js/motor-interactivo.js'];
 
    · normas: el nombre con que la misión cita cada norma y el id de la
      lista de su pestaña Recursos que dice qué artículos usa de ella.
+     Es el modelo de cita por artículos.
+   · acuerdo: el otro modelo, para una norma que no tiene artículos.
+     Lleva el nombre con que se cita, el id de la lista de Recursos
+     que trae sus puntos, numerales y páginas, y `aparte`: lo que se
+     cita sin ser un punto (la orden de transcripción), que solo vale
+     si una línea de esa lista lo nombra. Una misión lleva `normas` o
+     lleva `acuerdo`, no las dos cosas.
+   · nombresDeNivel: palabras que en esa misión son el nombre de un
+     nivel de desempeño y no un elogio. Solo pasan entre « y »; sin
+     comillas, o en otra misión, siguen saliendo rojas.
    · pendiente: lo que no tiene fuente oficial; solo puede salir en el
      bloque «pendiente» de la pantalla de información.
    · avisados: ⚠️ AVISADOS, NO CORREGIDOS. Los datos se copian tal
@@ -141,9 +160,37 @@ const MISIONES = [
         'd08-a-centro.svg', 'd08-a-distrito.svg', 'd08-a-departamento.svg', 'd08-a-central.svg'],
       dice: 'el mural y el estante de 360 por 300, diez dibujos de 96 por 96 sin texto y el retrato'
     }
+  },
+  {
+    id: 'D14', carpeta: 'directiva-d14-evaluacion-0158', pagina: 'd14-evaluacion-0158.html', propio: 'd14-evaluacion-0158-propio.js',
+    llave: 'afianza_d14_v1', datos: 'AFIANZA_D14', caja: 'afianzaD14',
+    temas: ['base', 'preb', 'basi', 'medi'],
+    acuerdo: { nombre: 'Acuerdo 0158-SE-2025', lista: 'paginas-acuerdo', aparte: ['transcripción'] },
+    /* «instructivo» no es pendiente: el acuerdo sí dice que se emite en
+       marzo. Lo pendiente es su texto, que nadie afirma. */
+    pendiente: /2027|temario|cu[aá]ntos parciales|(?:dos|tres|cuatro|cinco|seis|\d+) parciales|con decimales|nota se registra|sigue vigente/i,
+    pendienteDice: 'el temario de 2027, cuántos parciales hay, las notas con decimales, qué nota se registra después de la recuperación y si sigue vigente',
+    nombresDeNivel: ['Excelente'],
+    avisados: {},
+    tolerancia: {
+      dice: '«70» y «setenta» valen y «60» y «700» no; «una vez» vale y «dos veces» no; «20», «veinte semanas» y «6 meses» valen y «21» no; «formatiba», «termino», «final», «sertificar», «autoevalue» y «recuperasion» valen y «sumativa», «inicio» y «reforzamiento» no',
+      vale: [['70', 0, true], ['setenta', 0, true], ['Setenta puntos', 0, true], ['setnta', 0, true], ['60', 0, false], ['700', 0, false], ['', 0, false],
+        ['una vez', 1, true], ['1', 1, true], ['Una vez al finalizar el año', 1, true], ['dos', 1, false], ['2', 1, false], ['dos veces', 1, false],
+        ['20', 2, true], ['veinte semanas', 2, true], ['6 meses', 2, true], ['seis meces', 2, true], ['21', 2, false], ['anual', 2, false], ['', 2, false]],
+      hueco: [['formatiba', '1', true], ['Formativa.', '1', true], ['sumativa', '1', false], ['termino', '2', true], ['final', '2', true], ['inicio', '2', false],
+        ['sertificar', '3', true], ['autoevalue', '4', true], ['recuperasion', '5', true], ['reforzamiento', '5', false], ['', '1', false]]
+    },
+    dibujos: {
+      grandes: ['d14-cartelera.svg', 'd14-archivo.svg'], retrato: 'd14-marta.svg', retratoDe: ['D01', 'd01-marta.svg'], etiquetados: true, campos: true,
+      chicos: ['d14-m-inicio.svg', 'd14-m-proceso.svg', 'd14-m-logro.svg', 'd14-m-inicial.svg', 'd14-m-basico.svg', 'd14-m-avanzado.svg',
+        'd14-a-registro.svg', 'd14-a-portafolio.svg', 'd14-a-dialogo.svg', 'd14-a-rubrica.svg'],
+      dice: 'la cartelera y el archivo de 360 por 300, diez dibujos de 96 por 96 sin texto y el retrato'
+    }
   }
 ];
 const mision = id => MISIONES.find(m => m.id === id);
+/* «D01, D08 y D14»: la tabla dicha de corrido. */
+const enLista = (xs, y) => xs.length > 1 ? xs.slice(0, -1).join(', ') + ' ' + y + ' ' + xs[xs.length - 1] : String(xs[0] || '');
 
 /* Las dos rayas que no se escriben en lo que se lee. Van por su número
    para que este archivo tampoco las lleve. */
@@ -234,6 +281,106 @@ function declarados(pagina, normas) {
   });
   return out;
 }
+
+/* ══════════════════════════════════════════════════════════════
+   EL OTRO MODELO DE CITA: UNA NORMA SIN ARTÍCULOS. Un acuerdo no se
+   cita por artículo sino por punto (PRIMERO… SÉPTIMO), letra, numeral
+   y página: «Acuerdo 0158-SE-2025, TERCERO, B, numeral 2, pág. 4»,
+   «…, SEGUNDO, págs. 2 y 3», «…, CONSIDERANDO (2), pág. 1», y varias
+   seguidas con punto y coma. Lo permitido sale de la lista de Recursos
+   de la misión, que trae una línea por punto con su rango de numerales
+   y sus páginas («TERCERO, B, numerales 1 a 10, págs. 4 y 5»).
+   ══════════════════════════════════════════════════════════════ */
+/* «pág. 4», «págs. 2 y 3» o «págs. 5 a 7». Devuelve null si el singular
+   o el plural no cuadran con las páginas que siguen. */
+function paginas(forma, a, une, b) {
+  if ((forma === 'págs') !== (b !== undefined)) return null;
+  if (b === undefined) return [+a];
+  if (+b <= +a) return null;
+  return une === 'a' ? rango(+a, +b) : [+a, +b];
+}
+/* Las líneas de la lista de Recursos. Una línea puede traer dos tramos
+   («CONSIDERANDO (1) a (5), págs. 1 y 2, y POR TANTO, pág. 2») o dos
+   puntos con las mismas páginas («SEXTO y SÉPTIMO, pág. 8»). `cuerpo`
+   es lo que la línea dice después: ahí se nombra lo que va aparte. */
+function lineasDelAcuerdo(pagina, idLista) {
+  const ul = bloque(pagina, idLista, 'ul') || '', lineas = [];
+  (ul.match(/<li>[\s\S]*?<\/li>/g) || []).forEach(li => {
+    const cab = /<strong>([^<]*):<\/strong>/.exec(li);
+    if (!cab) { lineas.push({ mal: sinEtiquetas(li).slice(0, 40) }); return; }
+    const cuerpo = sinEtiquetas(li.slice(cab.index + cab[0].length));
+    cab[1].split(', y ').forEach(tramo => {
+      const m = /^([A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÑáéíóúñ ]*?)(?:, ([A-Z]))?(?:, numerales? (\d+)(?: (y|a) (\d+))?| \((\d+)\) a \((\d+)\))?, (págs?)\. (\d+)(?: (y|a) (\d+))?$/.exec(tramo.trim());
+      const pags = m && paginas(m[8], m[9], m[10], m[11]);
+      if (!pags) { lineas.push({ mal: tramo.trim() }); return; }
+      const numerales = m[3] ? (m[5] ? (m[4] === 'a' ? rango(+m[3], +m[5]) : [+m[3], +m[5]]) : [+m[3]]) : m[6] ? rango(+m[6], +m[7]) : null;
+      lineas.push({ puntos: m[1].split(' y '), letra: m[2] || null, numerales, entreParentesis: !!m[6], paginas: pags, cuerpo });
+    });
+  });
+  return lineas;
+}
+/* Las citas de un texto: desde el nombre de la norma, una pieza detrás
+   de otra separadas por punto y coma. Lo que empieza como cita y no se
+   deja leer entero sale como `mal`: una cita a medias no es una cita. */
+const PIEZA = /([A-Za-zÁÉÍÓÚÑáéíóúñ]+(?: [A-ZÁÉÍÓÚÑ]+)*)(?:, ([A-Z]))?(?:, numeral (\d+)| \((\d+)\))?, (págs?)\. (\d+)(?: (y|a) (\d+))?/y;
+function citasDeAcuerdo(texto, nombre) {
+  const out = [], marca = nombre + ', ';
+  texto = String(texto);
+  let i = texto.indexOf(marca);
+  while (i >= 0) {
+    let p = i + marca.length;
+    for (;;) {
+      PIEZA.lastIndex = p;
+      const m = PIEZA.exec(texto);
+      if (!m) { out.push({ mal: texto.slice(p, p + 40) }); break; }
+      out.push({ punto: m[1], letra: m[2] || null, numeral: m[3] ? +m[3] : m[4] ? +m[4] : null, entreParentesis: !!m[4], paginas: paginas(m[5], m[6], m[7], m[8]), dice: m[0] });
+      p = PIEZA.lastIndex;
+      if (texto.slice(p, p + 2) === '; ') { p += 2; continue; }
+      /* Tras la última pieza se cierra el paréntesis o se acaba el texto. */
+      if (p < texto.length && texto[p] !== ')') out.push({ mal: texto.slice(Math.max(0, p - 24), p + 16) });
+      break;
+    }
+    i = texto.indexOf(marca, p);
+  }
+  return out;
+}
+/* En un dibujo la cita va partida en renglones y sin el nombre de la
+   norma: «SEGUNDO» y debajo «págs. 2 y 3», o «B, numeral 7» y debajo
+   «pág. 5». La letra sola es de un punto si solo uno de la lista lleva
+   letras. Una página sin punto ni letra no dice de dónde es. */
+function citasDeDibujo(texto, lineas) {
+  const puntos = [...new Set([].concat.apply([], lineas.map(l => l.puntos)))].sort((a, b) => b.length - a.length), out = [];
+  const re = new RegExp('(?:(' + puntos.join('|') + '),? )?(?:\\b([A-Z]), )?(?:numeral (\\d+),? )?(págs?)\\. (\\d+)(?: (y|a) (\\d+))?', 'g');
+  let m;
+  while ((m = re.exec(String(texto)))) {
+    const conLetra = [...new Set(lineas.filter(l => l.letra && l.letra === m[2]).map(l => l.puntos[0]))];
+    const punto = m[1] || (conLetra.length === 1 ? conLetra[0] : null);
+    if (!punto) { out.push({ mal: m[0] + ' (una página sin su punto)' }); continue; }
+    out.push({ punto, letra: m[2] || null, numeral: m[3] ? +m[3] : null, entreParentesis: false, paginas: paginas(m[4], m[5], m[6], m[7]), dice: m[0] });
+  }
+  return out;
+}
+/* Por qué una cita no cuadra con la lista de Recursos; '' si cuadra. */
+function fueraDelAcuerdo(c, lineas, aparte) {
+  if (c.mal) return 'cita mal escrita: «' + c.mal + '»';
+  if (!c.paginas) return c.dice + ': «pág.» y «págs.» no cuadran con las páginas que nombra';
+  let suyas = lineas.filter(l => l.puntos.indexOf(c.punto) >= 0);
+  /* Lo que va aparte no es un punto: vale si una línea lo nombra, y con
+     las páginas de esa línea. No lleva letra ni numeral. */
+  if (!suyas.length && aparte.indexOf(c.punto) >= 0 && !c.letra && c.numeral === null) suyas = lineas.filter(l => l.cuerpo.indexOf(c.punto) >= 0);
+  if (!suyas.length) return c.dice + ': ese punto no está en la lista';
+  if (c.letra) { suyas = suyas.filter(l => l.letra === c.letra); if (!suyas.length) return c.dice + ': esa letra no está en la lista'; }
+  if (c.numeral !== null) {
+    /* Con numeral hace falta la letra donde el punto las lleva: «TERCERO,
+       numeral 2» no dice de qué nivel es. */
+    suyas = suyas.filter(l => l.numerales && l.entreParentesis === c.entreParentesis && l.numerales.indexOf(c.numeral) >= 0 && (c.letra || !l.letra));
+    if (!suyas.length) return c.dice + ': ese numeral no está en el rango de su línea';
+  }
+  const pags = new Set([].concat.apply([], suyas.map(l => l.paginas)));
+  if (!c.paginas.every(n => pags.has(n))) return c.dice + ': esa página no es de las de su línea';
+  return '';
+}
+
 /* Los dibujos que piden los datos: el de los puzzles y la exploración,
    los de las tarjetas de la memoria, los de la primera columna de la
    asociación, la escena de la identificación y el retrato. */
@@ -351,6 +498,60 @@ function montaMotor(a, m) {
   return { caja, piezas, errores, guardado, M: caja.MetasAfianza, Tol: caja.MetasAfianzaTolerancia, acts: Array.isArray(caja[m.datos]) ? caja[m.datos] : [], meta: caja[m.datos + '_META'] || {} };
 }
 
+/* La parte 3 para una misión que cita un acuerdo. Lo que comprueba es
+   lo mismo que con artículos (cada porqué con su norma, y todo lo
+   citado dentro de lo que Recursos declara), leído con su modelo. */
+function revisaAcuerdo(x, m, filas) {
+  const acts = x.acts, N = m.acuerdo, aparte = N.aparte || [];
+  const todasLasLineas = lineasDelAcuerdo(x.pagina, N.lista), lineas = todasLasLineas.filter(l => !l.mal);
+  const lleva = t => String(t).indexOf(N.nombre + ', ') >= 0 && citasDeAcuerdo(t, N.nombre).some(c => !c.mal && c.paginas);
+  const sinNorma = [];
+  acts.forEach(act => {
+    itemsDe(act).forEach(id => {
+      /* En una secuencia cada paso trae el suyo, y cada uno dice su norma. */
+      const trozos = act.tipo === 'ordenar-elementos' ? porquesDe(act, id) : [normaDe(act, id)];
+      if (!trozos.every(lleva)) sinNorma.push(act.tipo + ' · ' + id);
+    });
+    /* En las dos de solo mirar la cita va en la fuente de cada tarjeta:
+       cada una lleva la suya, no basta con que la lleve la de al lado. */
+    if (act.tipo === 'exploracion') (act.items.puntos || []).forEach(p => { if (!lleva(p.fuente || '')) sinNorma.push('exploracion · la fuente de «' + p.id + '»'); });
+    if (act.tipo === 'pantalla-informacion') (act.items.bloques || []).forEach((b, i) => { if (b.pendiente !== true && !lleva(b.fuente || '')) sinNorma.push('pantalla-informacion · la fuente del bloque ' + (i + 1)); });
+  });
+  x.ok(acts.length && !sinNorma.length, 'cada porqué lleva «' + N.nombre + ', » con su punto y su página, y también la fuente de cada punto de la exploración y de cada bloque firme de la pantalla de información', sinNorma);
+  /* La lista de Recursos da las páginas de la línea entera («TERCERO, B,
+     numerales 1 a 10, págs. 4 y 5»), no las de cada numeral. Eso lo dice
+     la misión en cada pregunta de contenido.js («TERCERO, B, numeral 2,
+     pág. 4»): un numeral citado aquí lleva la misma página que allí. */
+  const yaDichas = {}, clave = c => [c.punto, c.letra || '', c.entreParentesis ? '(' + c.numeral + ')' : c.numeral].join(', '), otraPagina = [];
+  citasDeAcuerdo(x.d.contenido, N.nombre).forEach(c => { if (!c.mal && c.paginas && c.numeral !== null) (yaDichas[clave(c)] = yaDichas[clave(c)] || new Set()).add(c.paginas.join(' y ')); });
+  const suPagina = y => {
+    if (y.mal || !y.paginas || y.numeral === null) return;
+    const dadas = yaDichas[clave(y)];
+    if (!dadas || !dadas.has(y.paginas.join(' y '))) otraPagina.push(y.dice + (dadas ? ': la misión le da la página ' + [...dadas].join(' o ') : ': la misión no cita ese numeral en sus preguntas'));
+  };
+  const fuera = new Set();
+  let citadas = 0;
+  cadenas(acts, '').forEach(c => {
+    const suyas = citasDeAcuerdo(c.txt, N.nombre);
+    suyas.forEach(y => { citadas++; const f = fueraDelAcuerdo(y, lineas, aparte); if (f) fuera.add(f); else suPagina(y); });
+    /* Una página no anda suelta: o va en una cita, o no va. */
+    if ((c.txt.match(/págs?\./g) || []).length !== suyas.filter(y => !y.mal).length) fuera.add((c.ruta || 'datos') + ': nombra una página fuera de una cita del acuerdo');
+  });
+  /* Los dibujos también hablan: un puzzle lleva su numeral y su página. */
+  Object.keys(x.d.svg).forEach(n => citasDeDibujo(sinEtiquetas(x.d.svg[n]), lineas).forEach(y => { citadas++; const f = fueraDelAcuerdo(y, lineas, aparte); if (f) fuera.add(n + ' · ' + f); else suPagina(y); }));
+  const sinNombrar = aparte.filter(w => !lineas.some(l => l.cuerpo.indexOf(w) >= 0)).map(w => '«' + w + '»: ninguna línea de la lista lo nombra');
+  const nuevos = [...fuera].filter(y => !m.avisados[y]).concat(todasLasLineas.filter(l => l.mal).map(l => 'una línea de Recursos no se deja leer: «' + l.mal + '»'), sinNombrar);
+  const yaNo = Object.keys(m.avisados).filter(y => !fuera.has(y));
+  x.ok(lineas.length >= 8 && citadas > 40 && !nuevos.length, 'todas las citas de las actividades y de sus dibujos nombran un punto (y letra) de la lista de Recursos de ' + m.id + ', con el numeral dentro de su rango y las páginas dentro de las de su línea' + (fuera.size - [...fuera].filter(y => !m.avisados[y]).length ? ' (menos ' + (fuera.size - [...fuera].filter(y => !m.avisados[y]).length) + ' ya avisado, abajo)' : ''), nuevos.length ? nuevos : citadas);
+  x.ok(Object.keys(yaDichas).length >= 12 && !otraPagina.length, 'y cada numeral lleva la página que ' + m.id + ' ya le da en sus preguntas: la lista de Recursos solo da las de la línea entera', otraPagina.length ? otraPagina : Object.keys(yaDichas).length);
+  x.ok(!yaNo.length, 'la lista de lo avisado y sin corregir solo trae lo que sigue pendiente', yaNo);
+  Object.keys(m.avisados).filter(y => fuera.has(y)).forEach(y => filas.push({ aviso: m.id + ' · ' + y + ': ' + m.avisados[y] }));
+  /* El acuerdo no tiene artículos: un «art.» aquí es una cita de otra
+     norma que se coló, o una copia de otra misión. */
+  const conArt = cadenas([acts, x.meta], '').filter(c => /\barts?\./i.test(c.txt)).map(c => c.ruta).concat(Object.keys(x.d.svg).filter(n => /\barts?\./i.test(x.d.svg[n])));
+  x.ok(!conArt.length, 'y en ' + m.id + ' no aparece «art.», ni en los datos ni en los dibujos: el acuerdo no tiene artículos', conArt);
+}
+
 /* ══════════════════════════════════════════════════════════════
    La revisión. Recibe los textos (los de verdad, o una copia rota en el
    ensayo) y devuelve la lista de lo que comprobó, con su resultado.
@@ -387,7 +588,7 @@ function revisa(a) {
   ok(!K.errores.length && M && typeof M.registrar === 'function' && typeof M.montar === 'function', 'el motor carga sin errores y ofrece MetasAfianza.registrar y MetasAfianza.montar', K.errores);
   const malRegistradas = TIPOS.filter(t => !K.piezas[t] || K.piezas[t].archivo !== t + '.js' || typeof K.piezas[t].pieza.montar !== 'function' || typeof K.piezas[t].pieza.validar !== 'function');
   ok(!malRegistradas.length && Object.keys(K.piezas).length === TIPOS.length && M && M.tipos().length === TIPOS.length, 'cada tipo tiene su pieza registrada, y cada pieza está en el archivo de su nombre', malRegistradas);
-  const sabe = Object.keys(codigo).filter(f => /d0\d|directiva|reglamento|estatuto|concurso|marta|pinares|afianza_d/i.test(codigo[f]) || /\b(PEC|POA|PCC)\b/.test(codigo[f]));
+  const sabe = Object.keys(codigo).filter(f => /d[01]\d|directiva|reglamento|estatuto|acuerdo|gaceta|concurso|marta|pinares|afianza_d/i.test(codigo[f]) || /\b(PEC|POA|PCC)\b/.test(codigo[f]));
   ok(!sabe.length, 'el motor no sabe nada de ninguna misión ni de leyes: todo eso llega en los datos', sabe);
   /* Con datos que no cuadran: error, y ni una sola cosa pintada. */
   cada(x => {
@@ -431,9 +632,18 @@ function revisa(a) {
   });
 
   /* ── 3 · normas y artículos ────────────────────────────────── */
-  titulo('3 · Cada porqué con su norma, y solo artículos que la misión ya usa');
+  titulo('3 · Cada porqué con su norma, y solo lo que la misión ya usa: artículos, o puntos y numerales');
   cada((x, m) => {
-    const acts = x.acts, nombres = Object.keys(m.normas), hayNorma = new RegExp(nombres.join('|'));
+    const acts = x.acts;
+    /* Cada misión, con su modelo de cita. Lo pendiente, abajo, es igual
+       para las dos: solo cambia cómo se sabe que un texto cita la norma. */
+    let citaLaNorma;
+    if (m.acuerdo) {
+      revisaAcuerdo(x, m, filas);
+      citaLaNorma = t => String(t).indexOf(m.acuerdo.nombre) >= 0;
+    } else {
+    const nombres = Object.keys(m.normas), hayNorma = new RegExp(nombres.join('|'));
+    citaLaNorma = t => citas(t, nombres).length > 0;
     const sinNorma = [];
     acts.forEach(act => itemsDe(act).forEach(id => {
       /* En una secuencia cada paso trae el suyo, y cada uno dice su norma. */
@@ -455,13 +665,14 @@ function revisa(a) {
     x.ok(nombres.every(nb => usa[nb].size > 0) && declaradosEnTotal > 20 && citadas > 40 && !nuevos.length, 'todos los artículos que citan las actividades y sus dibujos están entre los que la pestaña Recursos dice que usa ' + m.id + (fuera.size - nuevos.length ? ' (menos ' + (fuera.size - nuevos.length) + ' ya avisado, abajo)' : ''), nuevos);
     x.ok(!yaNo.length, 'la lista de lo avisado y sin corregir solo trae lo que sigue pendiente', yaNo);
     Object.keys(m.avisados).filter(y => fuera.has(y)).forEach(y => filas.push({ aviso: m.id + ' · ' + y + ': ' + m.avisados[y] }));
+    }
     /* Lo que no tiene fuente oficial: solo en la pantalla de información. */
     const info = x.de('pantalla-informacion'), bloques = info && info.items ? info.items.bloques || [] : [];
     const afirmado = [];
     acts.forEach(act => visibles(act).forEach(c => { if (m.pendiente.test(c.txt)) afirmado.push(c.ruta); }));
     const pendientes = bloques.filter(b => b.pendiente === true);
     const soloAhi = afirmado.every(r => { const p = /^pantalla-informacion\.items\.bloques\[(\d+)\]/.exec(r); return p && bloques[+p[1]] && bloques[+p[1]].pendiente === true; });
-    x.ok(pendientes.length >= 1 && afirmado.length >= 1 && soloAhi && pendientes.every(b => /^Pendiente de fuente oficial$/.test(b.fuente) && !citas(b.fuente, nombres).length),
+    x.ok(pendientes.length >= 1 && afirmado.length >= 1 && soloAhi && pendientes.every(b => /^Pendiente de fuente oficial$/.test(b.fuente) && !citaLaNorma(b.fuente)),
       'lo pendiente de fuente oficial (' + m.pendienteDice + ') solo sale en la pantalla de información, en un bloque marcado como pendiente', afirmado);
   });
   ok(/noAfirmado: 'No afirmado'/.test(codigo['pantalla-informacion.js'] || '') && /pendiente/.test(codigo['pantalla-informacion.js'] || '') && /T\.noAfirmado/.test(codigo['pantalla-informacion.js'] || ''), 'y la pieza le pone a ese bloque el sello «No afirmado»');
@@ -479,11 +690,16 @@ function revisa(a) {
      lo mira, tocando, verifica-afianza-navegador. */
   const cuentaEnPantalla = Object.keys(codigo).filter(f => f !== 'nucleo.js').filter(f => /aciertos_max\s*\+\s*['"]|['"]\s*\+\s*(?:act\.)?aciertos_max|st\.resueltos\)\.length\s*\+\s*['"]/.test(codigo[f]));
   ok(!cuentaEnPantalla.length, 'y ninguna pieza escribe en la pantalla cuántos ítems salieron', cuentaEnPantalla);
-  cada(x => {
+  cada((x, m) => {
     const acts = x.acts, per = x.per;
     const vis = [].concat.apply([], acts.map(visibles)).concat(cadenas({ tandas: x.tandas, nombre: per.nombre, presentacion: per.presentacion, aviso: per.aviso }, 'meta'));
-    const elogios = vis.filter(c => ELOGIO.test(c.txt)).map(c => c.ruta);
-    x.ok(vis.length > 200 && !elogios.length, 'los textos de las actividades no felicitan ni regañan: explican', elogios.length ? elogios : vis.length);
+    /* El nombre de un nivel de desempeño no califica a quien estudia. Se
+       deja pasar solo en la misión que lo declara y solo entre « y »:
+       sin comillas vuelve a ser un elogio, y sale rojo. Si la misión
+       deja de nombrarlo, la excepción sobra y también se dice. */
+    const niveles = m.nombresDeNivel || [], sinNiveles = t => niveles.reduce((s, n) => s.split('«' + n + '»').join('«»'), t);
+    const elogios = vis.filter(c => ELOGIO.test(sinNiveles(c.txt))).map(c => c.ruta).concat(niveles.filter(n => !vis.some(c => c.txt.indexOf('«' + n + '»') >= 0)).map(n => 'ya no se nombra «' + n + '»: su excepción sobra'));
+    x.ok(vis.length > 200 && !elogios.length, 'los textos de las actividades no felicitan ni regañan: explican' + (niveles.length ? ' (' + niveles.map(n => '«' + n + '»').join(', ') + ' solo pasa entre comillas: es el nombre de un nivel de desempeño)' : ''), elogios.length ? elogios : vis.length);
     const conRaya = cadenas([acts, x.meta], '').concat(fijos).filter(c => RAYAS.test(c.txt)).map(c => c.ruta);
     const rayaEnDibujo = Object.keys(x.d.svg).filter(n => RAYAS.test(x.d.svg[n]));
     x.ok(!conRaya.length && !rayaEnDibujo.length, 'ni una raya larga ni una semirraya, en los datos, en el motor ni en los dibujos', conRaya.concat(rayaEnDibujo));
@@ -699,7 +915,7 @@ function revisa(a) {
   });
 
   /* ── 11 · en cada misión que la estrena, al final, y solo ahí ─ */
-  titulo('11 · La sección está al final de ' + MISIONES.map(m => m.id).join(' y de ') + ', y en ninguna otra misión');
+  titulo('11 · La sección está al final de ' + enLista(MISIONES.map(m => m.id), 'y de') + ', y en ninguna otra misión');
   cada((x, m) => {
     const pagina = x.pagina, propio = x.propio, pestanas = x.pestanas;
     const guiones = (pagina.match(/<script src="[^"]+"/g) || []).map(s => s.slice(13, -1));
@@ -721,7 +937,7 @@ function revisa(a) {
   });
   const CON_AFIANZA = MISIONES.map(m => m.carpeta);
   const cargan = Object.keys(a.misiones).filter(c => /js\/afianza\/|css\/afianza\.css|afianza-datos/.test(a.misiones[c])).sort();
-  ok(Object.keys(a.misiones).length > 60 && cargan.join() === CON_AFIANZA.slice().sort().join(), 'ninguna otra misión carga la sección: son ' + MISIONES.map(m => m.id).join(' y ') + ', y las demás del concurso se pasan después, una por una', cargan);
+  ok(Object.keys(a.misiones).length > 60 && cargan.join() === CON_AFIANZA.slice().sort().join(), 'ninguna otra misión carga la sección: son ' + enLista(MISIONES.map(m => m.id), 'y') + ', y las demás del concurso se pasan después, una por una', cargan);
   const metido = Object.keys(a.compartidos).filter(f => /afianza/i.test(a.compartidos[f]));
   ok(Object.keys(a.compartidos).length === COMPARTIDOS.length && !metido.length, 'el motor compartido (motor-mision y motor-interactivo) no sabe de la sección', metido);
   /* Y en la rama: un cambio que toca la sección no toca además el motor
@@ -899,14 +1115,76 @@ const ENSAYOS = [
   ['D08 deja de cargar una pieza', /D08 · carga la tolerancia/, (a, d) => { d.pagina = cambia(d.pagina, /<script src="\.\.\/\.\.\/js\/afianza\/memoria\.js\?v=\d+"><\/script>/, ''); }, 'D08'],
   ['D08 carga sus datos después de su guion', /D08 · carga la tolerancia/, (a, d) => { const s = /  <script src="js\/afianza-datos\.js\?v=\d+"><\/script>\n/.exec(d.pagina); d.pagina = cambia(d.pagina, s[0], '').replace(/(  <script src="js\/d08-pec-poa-pcc-propio\.js\?v=\d+"><\/script>\n)/, '$1' + s[0]); }, 'D08'],
   ['D08 monta la sección en la caja de D01', /el guion de D08 la monta/, (a, d) => { d.propio = cambia(d.propio, "getElementById('afianzaD08')", "getElementById('afianzaD01')"); }, 'D08'],
-  ['D08 pierde la sección y sigue en la tabla', /ninguna otra misión carga la sección/, a => { a.misiones['directiva-d08-pec-poa-pcc'] = 'sin nada'; }]
+  ['D08 pierde la sección y sigue en la tabla', /ninguna otra misión carga la sección/, a => { a.misiones['directiva-d08-pec-poa-pcc'] = 'sin nada'; }],
+  /* ── D14: las citas por punto, numeral y página, y «Excelente» ── */
+  ['D14 cita un numeral que no existe', /nombran un punto \(y letra\) de la lista de Recursos de D14/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo manda el acuerdo. (Acuerdo 0158-SE-2025, TERCERO, B, numeral 11, pág. 5)';"); }, 'D14'],
+  ['D14 cita una página que no es la de su punto', /nombran un punto \(y letra\) de la lista de Recursos de D14/, (a, d) => { enDatos(d, "de('memoria').porque[3] = 'Así lo manda el acuerdo. (Acuerdo 0158-SE-2025, CUARTO, pág. 3)';"); }, 'D14'],
+  ['D14 cita un punto que el acuerdo no tiene', /nombran un punto \(y letra\) de la lista de Recursos de D14/, (a, d) => { enDatos(d, "de('memoria').porque[3] = 'Así lo manda el acuerdo. (Acuerdo 0158-SE-2025, OCTAVO, pág. 8)';"); }, 'D14'],
+  ['D14 cita una letra que el punto TERCERO no tiene', /nombran un punto \(y letra\) de la lista de Recursos de D14/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo manda el acuerdo. (Acuerdo 0158-SE-2025, TERCERO, D, numeral 1, pág. 7)';"); }, 'D14'],
+  ['D14 cita un numeral del punto TERCERO sin decir la letra', /nombran un punto \(y letra\) de la lista de Recursos de D14/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo manda el acuerdo. (Acuerdo 0158-SE-2025, TERCERO, numeral 3, pág. 4)';"); }, 'D14'],
+  ['D14 cita un considerando que no existe', /nombran un punto \(y letra\) de la lista de Recursos de D14/, (a, d) => { enDatos(d, "de('rellenar-huecos').porque['5'] = 'Lo dice un considerando. (Acuerdo 0158-SE-2025, CONSIDERANDO (6), pág. 2)';"); }, 'D14'],
+  ['en D14 la segunda cita de una fila no cuadra', /nombran un punto \(y letra\) de la lista de Recursos de D14/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo manda el acuerdo. (Acuerdo 0158-SE-2025, TERCERO, A, numeral 3, pág. 4; TERCERO, C, numeral 3, pág. 9)';"); }, 'D14'],
+  ['D14 escribe «pág.» con dos páginas', /nombran un punto \(y letra\) de la lista de Recursos de D14/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo manda el acuerdo. (Acuerdo 0158-SE-2025, SEGUNDO, pág. 2 y 3)';"); }, 'D14'],
+  ['D14 nombra una página fuera de una cita', /nombran un punto \(y letra\) de la lista de Recursos de D14/, (a, d) => { enDatos(d, "de('memoria').porque[0] += ' Véase también la pág. 6.';"); }, 'D14'],
+  ['la orden de transcripción se cita en una página que no es la suya', /nombran un punto \(y letra\) de la lista de Recursos de D14/, (a, d) => { enDatos(d, "de('exploracion').items.puntos[5].fuente = 'Acuerdo 0158-SE-2025, SÉPTIMO, pág. 8; transcripción, pág. 7';"); }, 'D14'],
+  ['Recursos de D14 deja de nombrar la orden de transcripción', /nombran un punto \(y letra\) de la lista de Recursos de D14/, (a, d) => { d.pagina = cambia(d.pagina, 'la orden de transcripción y las firmas', 'las firmas'); }, 'D14'],
+  ['Recursos de D14 deja de listar un numeral que se cita', /nombran un punto \(y letra\) de la lista de Recursos de D14/, (a, d) => { d.pagina = cambia(d.pagina, '<li><strong>TERCERO, B, numerales 1 a 10, págs. 4 y 5:</strong>', '<li><strong>TERCERO, B, numerales 1 a 8, págs. 4 y 5:</strong>'); }, 'D14'],
+  ['Recursos de D14 cambia la página de un punto', /nombran un punto \(y letra\) de la lista de Recursos de D14/, (a, d) => { d.pagina = cambia(d.pagina, '<li><strong>CUARTO, pág. 7:</strong>', '<li><strong>CUARTO, pág. 6:</strong>'); }, 'D14'],
+  ['un dibujo de D14 lleva una página que no es la de su numeral', /nombran un punto \(y letra\) de la lista de Recursos de D14/, (a, d) => { d.svg['d14-puzzle-tablas.svg'] = cambia(d.svg['d14-puzzle-tablas.svg'], '>pág. 5<', '>pág. 7<'); }, 'D14'],
+  ['un dibujo de D14 lleva un numeral que no existe', /nombran un punto \(y letra\) de la lista de Recursos de D14/, (a, d) => { d.svg['d14-puzzle-tablas.svg'] = cambia(d.svg['d14-puzzle-tablas.svg'], '>B, numeral 7<', '>B, numeral 12<'); }, 'D14'],
+  ['un dibujo de D14 lleva una página sin su punto', /nombran un punto \(y letra\) de la lista de Recursos de D14/, (a, d) => { d.svg['d14-puzzle-funciones.svg'] = cambia(d.svg['d14-puzzle-funciones.svg'], '>SEGUNDO</text>', '>Así</text>'); }, 'D14'],
+  ['D14 le cambia la página a un numeral sin salirse de su línea', /cada numeral lleva la página que D14 ya le da/, (a, d) => { enDatos(d, "de('completar-texto').porque['1'] = 'Setenta puntos. (Acuerdo 0158-SE-2025, TERCERO, B, numeral 2, pág. 5)';"); }, 'D14'],
+  ['un dibujo de D14 le cambia la página a un numeral sin salirse de su línea', /cada numeral lleva la página que D14 ya le da/, (a, d) => { d.svg['d14-puzzle-tablas.svg'] = cambia(d.svg['d14-puzzle-tablas.svg'], '>pág. 5<', '>pág. 4<'); }, 'D14'],
+  ['D14 cita un numeral que sus preguntas no usan', /cada numeral lleva la página que D14 ya le da/, (a, d) => { d.contenido = cambia(d.contenido, /TERCERO, C, numeral 8, pág\. 7/g, 'TERCERO, C, pág. 7'); }, 'D14'],
+  ['un porqué de D14 va sin «Acuerdo 0158-SE-2025»', /D14 · cada porqué lleva «Acuerdo 0158-SE-2025, »/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Porque así se evalúa en el jardín de niños, y así se ha hecho siempre.';"); }, 'D14'],
+  ['un porqué de D14 nombra el acuerdo sin punto ni página', /D14 · cada porqué lleva «Acuerdo 0158-SE-2025, »/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Lo dice el Acuerdo 0158-SE-2025, en su parte de Prebásica.';"); }, 'D14'],
+  ['un paso de la secuencia de D14 pierde su cita', /D14 · cada porqué lleva «Acuerdo 0158-SE-2025, »/, (a, d) => { enDatos(d, "de('ordenar-elementos').porque[1][2] = 'TERCERO: disposiciones específicas por nivel.';"); }, 'D14'],
+  ['un punto de la exploración de D14 pierde su fuente', /D14 · cada porqué lleva «Acuerdo 0158-SE-2025, »/, (a, d) => { enDatos(d, "de('exploracion').items.puntos[2].fuente = 'El punto PRIMERO';"); }, 'D14'],
+  ['un bloque firme de la pantalla de D14 pierde su fuente', /D14 · cada porqué lleva «Acuerdo 0158-SE-2025, »/, (a, d) => { enDatos(d, "de('pantalla-informacion').items.bloques[1].fuente = 'Las tablas del acuerdo';"); }, 'D14'],
+  ['en D14 se cuela una cita por artículo', /en D14 no aparece «art\.»/, (a, d) => { enDatos(d, "de('memoria').porque[0] += ' Véase el Reglamento General, art. 137.';"); }, 'D14'],
+  ['un dibujo de D14 nombra un artículo', /en D14 no aparece «art\.»/, (a, d) => { d.svg['d14-puzzle-funciones.svg'] = cambia(d.svg['d14-puzzle-funciones.svg'], '>SEGUNDO</text>', '>SEGUNDO, art. 2</text>'); }, 'D14'],
+  ['en D14 se afirma cuántos parciales hay', /D14 · lo pendiente de fuente oficial/, (a, d) => { enDatos(d, "de('memoria').cierre = 'Marta ya lo sabe: hay tres parciales.';"); }, 'D14'],
+  ['en D14 se da por vigente después de 2025', /D14 · lo pendiente de fuente oficial/, (a, d) => { enDatos(d, "de('sopa-letras').cierre = 'Marta cierra la sopa: el acuerdo sigue vigente en 2026.';"); }, 'D14'],
+  ['en D14 un porqué dice qué nota se registra tras la recuperación', /D14 · lo pendiente de fuente oficial/, (a, d) => { enDatos(d, "de('identificacion').porque.G += ' Después, la nota se registra tal cual.';"); }, 'D14'],
+  ['el bloque pendiente de D14 pasa por dato firme', /D14 · lo pendiente de fuente oficial/, (a, d) => { enDatos(d, "de('pantalla-informacion').items.bloques[3].pendiente = false;"); }, 'D14'],
+  ['el bloque pendiente de D14 cita el acuerdo como fuente', /D14 · lo pendiente de fuente oficial/, (a, d) => { enDatos(d, "de('pantalla-informacion').items.bloques[3].fuente = 'Acuerdo 0158-SE-2025, QUINTO, numeral 1, pág. 7';"); }, 'D14'],
+  ['en D14 «Excelente» va sin comillas en un porqué', /D14 · los textos de las actividades no felicitan ni regañan/, (a, d) => { enDatos(d, "var p = de('ordenar-elementos').porque[0]; p[3] = p[3].replace('«Excelente»: de 91', 'Excelente: de 91');"); }, 'D14'],
+  ['en D14 un cierre felicita con «Excelente» sin comillas', /D14 · los textos de las actividades no felicitan ni regañan/, (a, d) => { enDatos(d, "de('memoria').cierre = '¡Excelente! Encontró las seis parejas.';"); }, 'D14'],
+  ['D14 deja de nombrar el nivel «Excelente» y conserva su excepción', /D14 · los textos de las actividades no felicitan ni regañan/, (a, d) => { enDatos(d, "A.forEach(function (x) { var t = JSON.parse(JSON.stringify(x).split('«Excelente»').join('«Alto»')); Object.keys(t).forEach(function (k) { x[k] = t[k]; }); });"); }, 'D14'],
+  ['otra misión usa «Excelente» entre comillas', /D08 · los textos de las actividades no felicitan ni regañan/, (a, d) => { enDatos(d, "de('memoria').cierre = 'Marta llegó al nivel «Excelente».';"); }, 'D08'],
+  ['una llave de XP de D14 lleva el nombre de D08', /ninguna es de las que ya usa D14/, (a, d) => { enDatos(d, "de('memoria').xp_clave = 'afianza_d08_memoria';"); }, 'D14'],
+  ['D14 guarda en la llave de D08', /D14 · guarda en afianza_d14_v1/, (a, d) => { d.propio = cambia(d.propio, "'afianza_d14_v1'", "'afianza_d08_v1'"); }, 'D14'],
+  ['el total de secciones de D14 se queda en el de antes', /D14 cuenta la nueva/, (a, d) => { d.contenido = cambia(d.contenido, /const TOTAL_SECTIONS=\d+;/, 'const TOTAL_SECTIONS=14;'); }, 'D14'],
+  ['la tolerancia de D14 acepta «700» por «70»', /D14 · las pruebas del encargo/, (a, d) => { enDatos(d, "de('respuesta-escrita').items[0].claves.push(['700']);"); }, 'D14'],
+  ['D14 deja de rechazar «60»', /D14 · las pruebas del encargo/, (a, d) => { enDatos(d, "de('respuesta-escrita').items[0].rechaza = []; de('respuesta-escrita').items[0].claves.push(['60']);"); }, 'D14'],
+  ['un hueco de D14 acepta «inicio» por «término»', /D14 · un hueco perdona una falta/, (a, d) => { enDatos(d, "de('rellenar-huecos').respuestas.huecos['2'].push('inicio');"); }, 'D14'],
+  ['un dibujo pequeño de D14 lleva texto', /los dibujos de D14 son propios/, (a, d) => { d.svg['d14-m-logro.svg'] = cambia(d.svg['d14-m-logro.svg'], '</svg>', '<text x="8" y="90" font-size="11" font-family="Arial, Helvetica, sans-serif">Logro</text></svg>'); }, 'D14'],
+  ['la cartelera de D14 cambia de medida', /los dibujos de D14 son propios/, (a, d) => { d.svg['d14-cartelera.svg'] = cambia(d.svg['d14-cartelera.svg'], 'viewBox="0 0 360 300"', 'viewBox="0 0 360 280"'); }, 'D14'],
+  ['un puzzle de D14 pierde una celda', /los dibujos de D14 son propios/, (a, d) => { d.svg['d14-puzzle-tabla.svg'] = cambia(d.svg['d14-puzzle-tabla.svg'], 'width="114" height="114" rx="14"', 'width="110" height="110" rx="14"'); }, 'D14'],
+  ['un dibujo de D14 pierde su aria-label', /los dibujos de D14 son propios/, (a, d) => { d.svg['d14-archivo.svg'] = cambia(d.svg['d14-archivo.svg'], / aria-label="[^"]*"/, ''); }, 'D14'],
+  ['un dibujo de D14 trae letra de 9 px', /los dibujos de D14 son propios/, (a, d) => { d.svg['d14-archivo.svg'] = cambia(d.svg['d14-archivo.svg'], 'font-size="11"', 'font-size="9"'); }, 'D14'],
+  ['un dibujo de D14 cambia de letra', /los dibujos de D14 son propios/, (a, d) => { d.svg['d14-cartelera.svg'] = cambia(d.svg['d14-cartelera.svg'], 'font-family="Arial, Helvetica, sans-serif"', 'font-family="Georgia, serif"'); }, 'D14'],
+  ['el retrato de Marta en D14 deja de ser el de D01', /los dibujos de D14 son propios/, (a, d) => { d.svg['d14-marta.svg'] = cambia(d.svg['d14-marta.svg'], '</svg>', '<circle cx="4" cy="4" r="2"/></svg>'); }, 'D14'],
+  ['D14 pide un dibujo que no está en su carpeta', /D14 · los dibujos que piden los datos/, (a, d) => { delete d.svg['d14-a-rubrica.svg']; }, 'D14'],
+  ['D14 deja de usar los dibujos de la asociación', /D14 · usa los tres/, (a, d) => { enDatos(d, "delete de('asociacion-simple').items.imagenes_izquierda;"); }, 'D14'],
+  ['una carpeta del archivo de D14 lleva una letra que no es de ninguna tarjeta', /D14 · cada letra del dibujo de la escena/, (a, d) => { d.svg['d14-archivo.svg'] = cambia(d.svg['d14-archivo.svg'], '>H</text>', '>J</text>'); }, 'D14'],
+  ['una nota de la cartelera de D14 se corre de su punto', /D14 · cada punto de la exploración cae/, (a, d) => { d.svg['d14-cartelera.svg'] = cambia(d.svg['d14-cartelera.svg'], '<rect x="12" y="58" width="100" height="94"', '<rect x="12" y="59" width="100" height="94"'); }, 'D14'],
+  ['una nota de la cartelera de D14 cambia de nombre', /D14 · cada punto de la exploración cae/, (a, d) => { d.svg['d14-cartelera.svg'] = cambia(d.svg['d14-cartelera.svg'], '>Deroga</text>', '>Anula</text>'); }, 'D14'],
+  ['D14 deja de cargar una pieza', /D14 · carga la tolerancia/, (a, d) => { d.pagina = cambia(d.pagina, /<script src="\.\.\/\.\.\/js\/afianza\/memoria\.js\?v=\d+"><\/script>/, ''); }, 'D14'],
+  ['D14 carga sus datos después de su guion', /D14 · carga la tolerancia/, (a, d) => { const s = /  <script src="js\/afianza-datos\.js\?v=\d+"><\/script>\n/.exec(d.pagina); d.pagina = cambia(d.pagina, s[0], '').replace(/(  <script src="js\/d14-evaluacion-0158-propio\.js\?v=\d+"><\/script>\n)/, '$1' + s[0]); }, 'D14'],
+  ['la pestaña de Afianza de D14 no va después de Evaluación', /D14 · la sección «Afianza lo aprendido» va después de Evaluación/, (a, d) => { const b = /  <button class="nav-t"[^\n]*data-s="s-afianza"[^\n]*\n/.exec(d.pagina); d.pagina = cambia(d.pagina, b[0], '').replace(/(  <button class="nav-t"[^\n]*data-s="s-tareas"[^\n]*\n)/, b[0] + '$1'); }, 'D14'],
+  ['la flecha de Evaluación de D14 se salta la sección', /D14 · la flecha del final de Evaluación lleva a ella/, (a, d) => { d.pagina = cambia(d.pagina, /onclick="go\('s-afianza'\)">\s*<span class="nsb-icon">/, t => t.replace("go('s-afianza')", 'openDiploma()')); }, 'D14'],
+  ['D14 monta la sección en la caja de D08', /el guion de D14 la monta/, (a, d) => { d.propio = cambia(d.propio, "getElementById('afianzaD14')", "getElementById('afianzaD08')"); }, 'D14'],
+  ['el panel de D14 deja de usar el resumen', /D14 lo usa para decir qué tema repasar/, (a, d) => { d.propio = cambia(d.propio, /MetasAfianza\.resumenPorTema\(/g, 'MetasAfianza.leer('); }, 'D14'],
+  ['D14 pierde la sección y sigue en la tabla', /ninguna otra misión carga la sección/, a => { a.misiones['directiva-d14-evaluacion-0158'] = 'sin nada'; }],
+  ['el motor aprende el nombre de un acuerdo', /no sabe nada de ninguna misión ni de leyes/, a => { a.motor['nucleo.js'] = cambia(a.motor['nucleo.js'], "si: 'Así es.'", "si: 'Así es, dice el Acuerdo.'"); }]
 ];
 
 /* ── a correr ────────────────────────────────────────────────── */
 const real = deVerdad();
 const filas = revisa(real);
 let fallos = 0;
-const NOMBRES = MISIONES.map(m => m.id).join(' y ');
+const NOMBRES = enLista(MISIONES.map(m => m.id), 'y');
 console.log('\n════════ AFIANZA LO APRENDIDO · el motor y los datos de ' + NOMBRES + ' ════════');
 filas.forEach(f => {
   if (f.titulo) { console.log('\n── ' + f.titulo + ' ──'); return; }
@@ -936,4 +1214,4 @@ if (fallos || ciegos) {
   console.log('\n❌ ' + (fallos ? fallos + ' fallo(s) en la sección' : '') + (fallos && ciegos ? ' y ' : '') + (ciegos ? ciegos + ' regla(s) que no se ponen rojas cuando deben' : '') + '.\n');
   process.exit(1);
 }
-console.log('\n✅ TODO EN VERDE: los 16 tipos tienen su pieza, cada ítem su porqué y su norma, no hay nota ni rayas, la sopa y el crucigrama cuadran, el puzzle de agujero siempre se arma, los dibujos opcionales se validan y la sección está solo en ' + NOMBRES + '.\n');
+console.log('\n✅ TODO EN VERDE: los 16 tipos tienen su pieza, cada ítem su porqué y su norma (por artículo o por punto, numeral y página), no hay nota ni rayas, la sopa y el crucigrama cuadran, el puzzle de agujero siempre se arma, los dibujos opcionales se validan y la sección está solo en ' + NOMBRES + '.\n');

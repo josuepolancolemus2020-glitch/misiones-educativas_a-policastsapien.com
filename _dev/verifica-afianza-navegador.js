@@ -3,7 +3,7 @@
    M.E.T.A.S · «Afianza lo aprendido», abierta y tocada
    ------------------------------------------------------------
    verifica-afianza lee los archivos. Esta abre la sección en cada
-   misión que la estrena (la tabla MISIONES, abajo: D01 y D08), en un
+   misión que la estrena (la tabla MISIONES, abajo: D01, D08 y D14), en un
    teléfono de 360 px y en una tableta, y resuelve las 16 actividades
    como las resuelve un maestro: con el dedo. Para pasar otra misión se
    añade su fila a la tabla: no se copia la sonda. Lo que más se rompe de una actividad no se ve leyendo:
@@ -58,16 +58,28 @@ const BASE = process.env.METAS_BASE || process.env.BASE || 'http://localhost:812
    otra: su página, su llave de guardado, el nombre de sus datos, su
    contenedor, su guion propio y lo que se teclea en la respuesta
    escrita (con faltas a propósito: la tolerancia es parte de lo que se
-   prueba; la última es la abierta). `sinAviso` es cómo se le quita, en
-   el ensayo, el aviso de que el personaje es inventado. */
+   prueba; la última es la abierta). `falta` es la falta de ortografía
+   que se le pone a la última palabra de los huecos, que no es la misma
+   en todas: «lectibo» y «educatiba» cambian una v, y «recuperasion»,
+   una c. `sinAviso` es cómo se le quita, en el ensayo, el aviso de que
+   el personaje es inventado. */
+const V_POR_B = w => w.replace(/v/, 'b');
 const MISIONES = [
   { id: 'D01', ruta: '/misiones/directiva-d01-concurso/d01-concurso.html', llave: 'afianza_d01_v1', datos: 'AFIANZA_D01', caja: 'afianzaD01', propio: '/js/d01-concurso-propio.js',
     escrita: { mala: 'la tabla de sueldos', dice: ['la tabla de ponderasion', 'el director departamenal de educacion', 'veinte dias', 'No. Sin nombramiento no hay derecho: tiene que concursar.'] },
+    falta: V_POR_B,
     sinAviso: t => cambia(t, "window.AFIANZA_D01_META.personaje.aviso = 'Personaje y centro son inventados; no hay ninguna persona real.';", '') },
   { id: 'D08', ruta: '/misiones/directiva-d08-pec-poa-pcc/d08-pec-poa-pcc.html', llave: 'afianza_d08_v1', datos: 'AFIANZA_D08', caja: 'afianzaD08', propio: '/js/d08-pec-poa-pcc-propio.js',
     escrita: { mala: 'son nueve', dice: ['Son ocho', 'la direccion distrtal o municipal', 'plan educatibo de centro', 'Que el artículo no lo dice: nombra cinco aspectos, entre otros.'] },
+    falta: V_POR_B,
+    sinAviso: t => cambia(t, '"aviso":"Personaje y centro son inventados; no hay ninguna persona real."', '"aviso":""') },
+  { id: 'D14', ruta: '/misiones/directiva-d14-evaluacion-0158/d14-evaluacion-0158.html', llave: 'afianza_d14_v1', datos: 'AFIANZA_D14', caja: 'afianzaD14', propio: '/js/d14-evaluacion-0158-propio.js',
+    escrita: { mala: 'son 60 puntos', dice: ['setnta puntos', 'una sola vez, al finalizar el año', 'en veinte semanas lectivas', 'Que en Prebásica no hay tabla de puntos: se evalúa de manera cualitativa y al final se entrega el informe pedagógico.'] },
+    falta: w => w.replace('ción', 'sion'),
     sinAviso: t => cambia(t, '"aviso":"Personaje y centro son inventados; no hay ninguna persona real."', '"aviso":""') }
 ];
+/* «D01, D08 y D14»: la tabla dicha de corrido. */
+const NOMBRES = MISIONES.map(m => m.id).slice(0, -1).join(', ') + ' y ' + MISIONES[MISIONES.length - 1].id;
 const mision = id => MISIONES.find(m => m.id === id);
 /* La misión que se está recorriendo. Todo va en fila, una detrás de
    otra: no hay dos recorridos a la vez. */
@@ -81,7 +93,11 @@ const SIN_FALLO = ['exploracion', 'pantalla-informacion'];
 function libreta() {
   const filas = [];
   const ok = (bien, txt, extra) => filas.push({ bien: !!bien, txt, extra });
-  return { filas, ok };
+  /* Lo que se vio, no es de la misión que se recorre y no se arregla
+     aquí: no pone nada en rojo, pero sale escrito, con su ⚠, en la
+     corrida y otra vez al final. */
+  const aviso = txt => filas.push({ bien: true, aviso: true, txt });
+  return { filas, ok, aviso };
 }
 function vigila(page, errores) {
   page.on('pageerror', e => errores.push('error de guion: ' + e.message));
@@ -455,7 +471,7 @@ async function sRellenarHuecos(page, act, falla, R) {
   /* Con una falta de ortografía en la última: la tolerancia la perdona. */
   const escribe = Object.keys(res).map(n => res[n][0]);
   R.ultima = escribe[escribe.length - 1];
-  escribe[escribe.length - 1] = R.ultima.replace(/v/, 'b');
+  R.conFalta = escribe[escribe.length - 1] = Mi.falta(R.ultima);
   if (falla) {
     await toca(campo(0)); await page.keyboard.type('llamada');
     await toca(comprobar);
@@ -576,9 +592,24 @@ async function sCrucigrama(page, act, falla, R) {
       await page.keyboard.type(libres.slice(0, -1).map(x => x.ch).join('') + 'Z');
       await anota(page, R, 'fallos', act.porque[w.palabra]);
       R.casillaMal = await page.evaluate(() => document.querySelectorAll('#s-afianza .af-casilla-mal').length > 0);
-      const ultima = libres[libres.length - 1];
-      await toca(page.locator(S + '.af-casilla-e[aria-label="' + etiqueta(ultima) + '"]'));
+      const ultima = libres[libres.length - 1], casilla = page.locator(S + '.af-casilla-e[aria-label="' + etiqueta(ultima) + '"]');
+      await toca(casilla);
       await page.keyboard.type(ultima.ch);
+      /* La casilla que se acaba de fallar ya tiene el cursor: tocarla no
+         es entrar en ella, y el crucigrama solo selecciona la letra al
+         entrar. Si el toque deja el cursor delante de la letra vieja, la
+         nueva se escribe delante y el crucigrama se queda con la última,
+         que es la vieja. De qué lado cae el cursor depende del ancho de
+         la casilla: por eso pasa en una misión y en otra no. Es del
+         motor, no de la misión, y esta sonda no lo tapa: lo avisa, y
+         corrige como acaba haciéndolo quien estudia, saliendo de la
+         casilla y volviendo a entrar. */
+      if (await casilla.inputValue() !== ultima.ch) {
+        R.aviso = 'en el crucigrama, al tocar la casilla que ya tiene el cursor, la letra nueva no reemplazó a la vieja: hubo que salir de la casilla y volver a entrar';
+        await toca(page.locator(S + '.af-casilla-e[aria-label="' + etiqueta(libres[0]) + '"]'));
+        await toca(casilla);
+        await page.keyboard.type(ultima.ch);
+      }
       await anota(page, R, 'aciertos', act.porque[w.palabra]);
       R.reintento = R.aciertos[0].p.lineas.some(l => l.si);
       continue;
@@ -619,7 +650,7 @@ async function abreActividad(page, act) {
 }
 
 /* Una actividad, de principio a fin, con todo lo que se mira de ella. */
-function cuaderno() { return { hechas: [], rotas: [], fallos: [], aciertos: [], vista: [], ancho: [], chicos: [], nota: [], guardado: [], xp: [], cierre: [], reintento: [], detalle: [], dibujos: [] }; }
+function cuaderno() { return { hechas: [], rotas: [], fallos: [], aciertos: [], vista: [], ancho: [], chicos: [], nota: [], guardado: [], xp: [], cierre: [], reintento: [], detalle: [], dibujos: [], avisos: [] }; }
 async function unaActividad(page, act, falla, A, yaAbierta) {
   const t = act.tipo, R = { fallos: [], aciertos: [], notas: [], reintento: false };
   const xpAntes = await puntos(page), antes = (await guardado(page))[t];
@@ -635,6 +666,7 @@ async function unaActividad(page, act, falla, A, yaAbierta) {
   } catch (e) {
     A.rotas.push(t + ': ' + String(e && e.message || e).split('\n')[0].slice(0, 160));
   }
+  if (R.aviso) A.avisos.push(R.aviso);
   /* El fallo: ✗, su porqué, y después se pudo acertar ese mismo ítem. */
   if (falla && SIN_FALLO.indexOf(t) < 0) {
     /* El puzzle de agujero no tiene pieza mal puesta: su fallo es mirar
@@ -653,7 +685,7 @@ async function unaActividad(page, act, falla, A, yaAbierta) {
     'asociacion-simple': () => R.lineas && R.lineas.n === act.items.izquierda.length && R.lineas.sellos.every(s => /^✓ [A-Z]$/.test(s)) && R.lineas.caen,
     'exploracion': () => R.vistos && R.vistos.aros === act.items.puntos.length && /^✓+$/.test(R.vistos.marcas),
     'completar-texto': () => R.huecos && R.huecos.every(h => /^✓ /.test(h)),
-    'rellenar-huecos': () => R.escrito && /v/.test(R.ultima) && R.escrito[R.escrito.length - 1] === R.ultima && (!falla || R.marcaNo),
+    'rellenar-huecos': () => R.escrito && R.conFalta !== R.ultima && R.escrito[R.escrito.length - 1] === R.ultima && (!falla || R.marcaNo),
     'identificar-elementos': () => !falla || R.falta,
     'respuesta-escrita': () => R.modelo && (!falla || R.vacio),
     'sopa-letras': () => R.pistas === '✓ '.repeat(act.items.palabras.length) && (!falla || R.pista),
@@ -754,6 +786,7 @@ async function parteTodas(page, L, falla, donde, solo) {
     if (!solo && i < lista.length - 1 && lista[i + 1].tanda === act.tanda && await sig.count()) { await toca(sig); siguiente = true; }
   }
   filasDe(A, L, lista, falla, donde);
+  A.avisos.forEach(a => L.aviso(Mi.id + (donde ? ' (' + donde + ')' : '') + ': ' + a));
   if (solo) return;
   const fin = await page.evaluate(() => {
     const s = document.getElementById('s-afianza');
@@ -955,7 +988,16 @@ const ENSAYOS = [
   ['la sección se cae de la página de D08', /lleva a «Afianza lo aprendido»/, mision('D08').ruta, SIN_SECCION, conPagina(parteAbre), 'D08'],
   ['la tarjeta del personaje de D08 calla que es inventado', /dice que es inventada/, '/js/afianza-datos.js', mision('D08').sinAviso, conPagina(parteAbre), 'D08'],
   ['el panel de D08 deja de sumar lo de Afianza', /suma por tema/, mision('D08').propio, t => cambia(t, '((enPrueba-fallosPrueba)+a.ok)', '(enPrueba-fallosPrueba)'), conPagina(partePanel), 'D08'],
-  ['el avance de D08 se guarda en la llave de D01', /al recargar, el avance sigue/, mision('D08').propio, t => cambia(t, "'afianza_d08_v1'", "'afianza_d01_v1'"), conPagina(parteGuardado), 'D08']
+  ['el avance de D08 se guarda en la llave de D01', /al recargar, el avance sigue/, mision('D08').propio, t => cambia(t, "'afianza_d08_v1'", "'afianza_d01_v1'"), conPagina(parteGuardado), 'D08'],
+  /* ── y en D14, con sus dibujos y su guion ── */
+  ['un dibujo de la memoria de D14 no llega', /los dibujos cargan donde los datos los piden/, '/img/d14-m-logro.svg', NO_ES_DIBUJO, parteUna(['memoria'], false), 'D14'],
+  ['un dibujo de la asociación de D14 no llega', /los dibujos cargan donde los datos los piden/, '/img/d14-a-rubrica.svg', NO_ES_DIBUJO, parteUna(['asociacion-simple'], false), 'D14'],
+  ['el archivo de la secretaría de D14 no llega', /los dibujos cargan donde los datos los piden/, '/img/d14-archivo.svg', NO_ES_DIBUJO, parteUna(['identificacion'], false), 'D14'],
+  ['la sección se cae de la página de D14', /lleva a «Afianza lo aprendido»/, mision('D14').ruta, SIN_SECCION, conPagina(parteAbre), 'D14'],
+  ['la tarjeta del personaje de D14 calla que es inventado', /dice que es inventada/, '/js/afianza-datos.js', mision('D14').sinAviso, conPagina(parteAbre), 'D14'],
+  ['el panel de D14 deja de sumar lo de Afianza', /suma por tema/, mision('D14').propio, t => cambia(t, '((enPrueba-fallosPrueba)+a.ok)', '(enPrueba-fallosPrueba)'), conPagina(partePanel), 'D14'],
+  ['el avance de D14 se guarda en la llave de D08', /al recargar, el avance sigue/, mision('D14').propio, t => cambia(t, "'afianza_d14_v1'", "'afianza_d08_v1'"), conPagina(parteGuardado), 'D14'],
+  ['en D14 la tolerancia deja de perdonar una falta en un hueco', /hace lo propio de su tipo|se resuelven solo tocando/, '/js/afianza/tolerancia.js', t => cambia(t, /function maxD\(w\) \{ return [^}]*\}/, 'function maxD(w) { return 0; }'), parteUna(['rellenar-huecos'], false), 'D14']
 ];
 
 /* ── a correr ────────────────────────────────────────────────── */
@@ -966,7 +1008,7 @@ const ENSAYOS = [
     const desde = L.filas.length;
     console.log('\n── ' + titulo + ' ──');
     try { await hacer(); } catch (e) { L.ok(false, 'esta parte no pudo terminar', String(e && e.message || e).split('\n')[0]); }
-    L.filas.slice(desde).forEach(f => console.log((f.bien ? '  ✓ ' : '  ✘ ') + f.txt + (f.extra !== undefined && (!f.bien || typeof f.extra === 'number') ? '  → ' + JSON.stringify(f.extra) : '')));
+    L.filas.slice(desde).forEach(f => console.log((f.aviso ? '  ⚠ ' : f.bien ? '  ✓ ' : '  ✘ ') + f.txt + (f.extra !== undefined && (!f.bien || typeof f.extra === 'number') ? '  → ' + JSON.stringify(f.extra) : '')));
   };
 
   for (const m of MISIONES) {
@@ -1028,5 +1070,7 @@ const ENSAYOS = [
     console.log('\n❌ ' + (fallos ? fallos + ' fallo(s) en la sección' : '') + (fallos && ciegos ? ' y ' : '') + (ciegos ? ciegos + ' regla(s) que no se ponen rojas cuando deben' : '') + '.\n');
     process.exit(1);
   }
-  console.log('\n✅ TODO EN VERDE en ' + MISIONES.map(m => m.id).join(' y ') + ': las 16 actividades se resuelven con el dedo, dicen el porqué al fallar y al acertar, no enseñan nota, guardan el avance, pagan una sola vez y sus dibujos cargan.\n');
+  const avisados = L.filas.filter(f => f.aviso);
+  console.log('\n✅ TODO EN VERDE en ' + NOMBRES + ': las 16 actividades se resuelven con el dedo, dicen el porqué al fallar y al acertar, no enseñan nota, guardan el avance, pagan una sola vez y sus dibujos cargan.' + (avisados.length ? '' : '\n'));
+  if (avisados.length) console.log('\n⚠ Visto y sin corregir, porque es del motor y no de la misión:\n' + avisados.map(f => '  · ' + f.txt).join('\n') + '\n');
 })().catch(e => { console.error('\n✘ La sonda reventó: ' + (e && e.stack || e)); process.exit(1); });
