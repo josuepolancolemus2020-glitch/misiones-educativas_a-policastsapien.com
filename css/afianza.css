@@ -1,0 +1,306 @@
+/* ============================================================
+   M.E.T.A.S · Afianza lo aprendido · la hoja del motor
+   ------------------------------------------------------------
+   Viste lo que pinta js/afianza/ (el núcleo y sus 16 piezas). Es de
+   todas las misiones que monten la sección: aquí no hay nada de
+   ninguna misión.
+
+   ► Los colores salen de las variables de la misión (--card, --dark,
+     --border, --pri…) con un respaldo, así que la sección se ve bien
+     en claro y en oscuro sin que la misión añada nada. Lo que la
+     misión no trae (el verde y el rojo que se leen bien sobre fondo
+     claro Y sobre fondo oscuro) se define aquí, dos veces.
+
+   ► Nada se dice solo con color: lo acertado lleva ✓, lo fallado ✗,
+     lo elegido un borde más grueso, lo pendiente una raya cortada.
+
+   ► Un dedo acierta a partir de 44 px: todo lo que se toca los tiene.
+     La excepción es la de siempre en el proyecto, las letras de la
+     sopa y las casillas del crucigrama, que dependen del ancho del
+     teléfono; el crucigrama, además, se maneja desde sus pistas.
+
+   ► La letra. Las misiones abren con `body.letra-grande`, que agranda
+     párrafos, listas y <span> al 125 % con !important, una vez por
+     cada nivel: un <span> dentro de un párrafo saldría al 156 %. Aquí
+     dentro esa regla se apaga y la medida se pone una sola vez, en
+     .af-raiz: lo que se lee (enunciado, porqué, textos) crece con la
+     letra grande; los tableros (cartas, fichas, casillas) no, porque
+     en 360 px no caben más grandes.
+
+   El <link> va DESPUÉS del CSS de la misión.
+   ============================================================ */
+
+.af-raiz{
+  --af-texto: var(--dark, #16211f);
+  --af-suave: var(--gray, #636e72);
+  --af-fondo: var(--card, #ffffff);
+  --af-fondo2: var(--bg, #eef5f4);
+  --af-borde: var(--border, #cde3df);
+  --af-pri: var(--pri, #6d28d9);
+  --af-pri-gl: var(--pri-gl, rgba(109,40,217,0.10));
+  --af-pri-t: var(--pri, #6d28d9);
+  --af-ok: #0b5f43;  --af-ok-f: #e2f6ee;  --af-ok-b: #0a7a54;  --af-ok-sobre: #ffffff;
+  --af-no: #9f1c1c;  --af-no-f: #fdecea;  --af-no-b: #c62828;
+  --af-nota: #6b4a08; --af-nota-f: #fff6da; --af-nota-b: #a86a0a;
+  --af-foco: #1d4ed8;
+  color: var(--af-texto);
+  font-size: 1rem;
+  line-height: 1.5;
+  min-width: 0;
+  overflow-wrap: break-word;
+  text-align: left;
+  /* --af-tope lo pone el núcleo: el alto de la barra que la misión
+     tenga pegada arriba (cero si no tiene). */
+  scroll-margin-top: calc(var(--af-tope, 0px) + 8px);
+}
+[data-theme="dark"] .af-raiz{
+  --af-pri-t: var(--pri-lt, #c4b5fd);
+  --af-ok: #8be8c6;  --af-ok-f: #10362b;  --af-ok-b: #3fc297;  --af-ok-sobre: #06281d;
+  --af-no: #ffb4ad;  --af-no-f: #3d1b1a;  --af-no-b: #ff7b72;
+  --af-nota: #f5d68a; --af-nota-f: #33290f; --af-nota-b: #e0b050;
+  --af-foco: #ffd866;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .af-raiz{
+    --af-pri-t: var(--pri-lt, #c4b5fd);
+    --af-ok: #8be8c6;  --af-ok-f: #10362b;  --af-ok-b: #3fc297;  --af-ok-sobre: #06281d;
+    --af-no: #ffb4ad;  --af-no-f: #3d1b1a;  --af-no-b: #ff7b72;
+    --af-nota: #f5d68a; --af-nota-f: #33290f; --af-nota-b: #e0b050;
+    --af-foco: #ffd866;
+  }
+}
+body.letra-grande .af-raiz{ font-size: 1.2rem; }
+
+.af-raiz, .af-raiz *{ box-sizing: border-box; }
+.af-raiz [hidden]{ display: none !important; }
+/* La regla de letra grande de la misión se apaga aquí dentro (ver la
+   cabecera). Lleva `html body` para ganarle sin depender del orden. */
+html body .af-raiz p, html body .af-raiz span, html body .af-raiz li,
+html body .af-raiz h3{ font-size: inherit !important; line-height: inherit; }
+.af-raiz p{ margin: 0; }
+.af-raiz button, .af-raiz input, .af-raiz textarea{ font-family: inherit; color: inherit; }
+.af-raiz button{ cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.af-raiz button[aria-disabled="true"], .af-raiz button:disabled{ cursor: default; }
+/* Solo para quien oye la pantalla. */
+.af-raiz .af-oculto{ position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+/* La tarjeta que la misión le pone a la sección. Sin `overflow:hidden`:
+   con él, el porqué no podría quedarse pegado abajo mientras se juega. */
+.card.af-marco{ overflow: visible; }
+@media (max-width: 480px){ .card.af-marco{ padding: 1rem 0.75rem; } }
+
+/* ── el personaje ─────────────────────────────────────────── */
+.af-raiz .af-personaje{ display: flex; gap: 0.7rem; align-items: center; padding: 0.7rem 0.8rem; border: 2px solid var(--af-borde); border-radius: 16px; background: var(--af-pri-gl); }
+.af-raiz .af-retrato{ flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; overflow: hidden; background: var(--af-fondo); border: 2px solid var(--af-borde); color: var(--af-pri-t); font-weight: 800; font-size: 1.1rem !important; line-height: 1; }
+.af-raiz .af-personaje .af-retrato{ width: 60px; height: 60px; }
+.af-raiz .af-retrato img{ display: block; width: 100%; height: 100%; object-fit: cover; }
+.af-raiz .af-quien{ min-width: 0; }
+.af-raiz .af-nombre{ font-weight: 800; }
+.af-raiz .af-presenta{ font-size: 0.9em !important; margin-top: 0.15rem; }
+.af-raiz .af-aviso{ font-size: 0.8em !important; margin-top: 0.15rem; color: var(--af-suave); font-style: italic; }
+
+.af-raiz .af-globo{ display: flex; gap: 0.6rem; align-items: flex-start; margin: 0.7rem 0; }
+.af-raiz .af-dicho{ flex: 1; min-width: 0; padding: 0.6rem 0.8rem; background: var(--af-fondo2); border: 1.5px solid var(--af-borde); border-radius: 4px 14px 14px 14px; color: var(--af-texto); }
+
+/* ── la barra de avance, las tandas y la lista ────────────── */
+.af-raiz .af-avance{ margin: 0.9rem 0 0.7rem; }
+.af-raiz .af-avance-t{ font-size: 0.85em !important; font-weight: 800; color: var(--af-suave); margin-bottom: 0.3rem; }
+.af-raiz .af-barra{ list-style: none; display: flex; gap: 2px; margin: 0; padding: 0; }
+.af-raiz .af-tramo{ flex: 1 1 0; min-width: 0; height: 20px; border: 1.5px solid var(--af-borde); border-radius: 5px; background: var(--af-fondo2); color: var(--af-ok-sobre); font-size: 11px !important; line-height: 17px; font-weight: 800; text-align: center; overflow: hidden; }
+.af-raiz .af-tramo-si{ background: var(--af-ok-b); border-color: var(--af-ok-b); }
+
+.af-raiz .af-tandas{ display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.7rem 0; }
+.af-raiz .af-tanda{ flex: 1 1 140px; min-height: 48px; padding: 0.45rem 0.7rem; border: 2px solid var(--af-borde); border-radius: 12px; background: var(--af-fondo); font-weight: 800; font-size: 0.92rem; line-height: 1.25; }
+.af-raiz .af-tanda[aria-pressed="true"]{ border-color: var(--af-pri); background: var(--af-pri-gl); box-shadow: inset 0 -5px 0 var(--af-pri); }
+
+.af-raiz .af-lista{ list-style: none; display: grid; grid-template-columns: minmax(0,1fr); gap: 0.5rem; margin: 0; padding: 0; }
+.af-raiz .af-item{ width: 100%; min-height: 52px; display: flex; align-items: center; gap: 0.6rem; padding: 0.5rem 0.7rem; border: 2px solid var(--af-borde); border-radius: 14px; background: var(--af-fondo); text-align: left; font-size: 1rem; line-height: 1.3; }
+.af-raiz .af-item:hover{ border-color: var(--af-pri); }
+.af-raiz .af-item-ico{ flex: none; font-size: 1.4rem !important; line-height: 1; }
+.af-raiz .af-item-t{ flex: 1; min-width: 0; font-weight: 700; }
+.af-raiz .af-item-e{ flex: none; font-size: 0.78rem !important; font-weight: 800; color: var(--af-ok); border: 1.5px solid var(--af-ok-b); background: var(--af-ok-f); border-radius: 999px; padding: 0.1rem 0.5rem; white-space: nowrap; }
+.af-raiz .af-item-si{ border-style: dashed; }
+.af-raiz .af-repaso{ margin: 0.6rem 0; padding: 0.5rem 0.7rem; font-size: 0.9em !important; border-radius: 10px; border-left: 5px solid var(--af-nota-b); background: var(--af-nota-f); color: var(--af-nota); }
+
+/* ── una actividad ────────────────────────────────────────── */
+.af-raiz .af-caja{ margin-top: 0.6rem; }
+.af-raiz .af-titulo{ margin: 0.2rem 0 0.4rem; font-size: 1.15em !important; line-height: 1.3; color: var(--af-texto); }
+.af-raiz .af-titulo:focus, .af-raiz .af-consigna:focus{ outline: none; }
+.af-raiz .af-zona{ margin: 0.6rem 0; min-width: 0; }
+.af-raiz .af-ayuda{ font-size: 0.88em !important; color: var(--af-suave); margin: 0.3rem 0; }
+.af-raiz .af-rotulo{ font-size: 0.85em !important; font-weight: 800; color: var(--af-suave); margin: 0 0 0.3rem; }
+.af-raiz .af-consigna{ display: block; margin: 0.6rem 0 0.5rem; font-weight: 800; line-height: 1.4; }
+
+.af-raiz .af-botones{ display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.7rem; }
+.af-raiz .af-btn{ min-height: 44px; padding: 0.55rem 1.1rem; border: 2px solid transparent; border-radius: 12px; background: var(--af-pri); color: #ffffff; font-size: 0.95rem; font-weight: 800; line-height: 1.25; }
+.af-raiz .af-btn-sec{ background: var(--af-fondo); color: var(--af-pri-t); border-color: currentColor; }
+.af-raiz .af-volver{ margin-bottom: 0.2rem; }
+
+/* El porqué: se queda pegado abajo mientras se juega, para leerlo sin
+   bajar. Si es largo, se desplaza por dentro y no tapa media pantalla. */
+.af-raiz .af-porque{ position: sticky; bottom: 0.5rem; z-index: 3; margin-top: 0.8rem; padding: 0.35rem 0.5rem; max-height: 34vh; overflow-y: auto; background: var(--af-fondo); border: 2px solid var(--af-borde); border-radius: 14px; box-shadow: 0 6px 24px rgba(0,0,0,0.22); }
+.af-raiz .af-linea{ margin: 0.3rem 0; padding: 0.45rem 0.6rem; border-left: 5px solid var(--af-nota-b); border-radius: 8px; background: var(--af-nota-f); color: var(--af-nota); font-size: 0.92em !important; line-height: 1.45; }
+.af-raiz .af-si{ border-left-color: var(--af-ok-b); background: var(--af-ok-f); color: var(--af-ok); }
+.af-raiz .af-no{ border-left-color: var(--af-no-b); border-left-style: dashed; background: var(--af-no-f); color: var(--af-no); }
+.af-raiz .af-marca{ font-weight: 800; }
+.af-raiz .af-otra{ font-weight: 800; }
+.af-raiz .af-cierre{ margin-top: 0.9rem; padding-top: 0.5rem; border-top: 2px dashed var(--af-borde); }
+
+/* ── los puzzles ──────────────────────────────────────────── */
+.af-raiz .af-doble{ display: flex; flex-direction: column; gap: 0.9rem; }
+.af-raiz .af-cuadro{ flex: 1; min-width: 0; }
+.af-raiz .af-tablero{ display: grid; gap: 3px; width: 100%; max-width: 420px; margin: 0 auto; }
+.af-raiz .af-pieza, .af-raiz .af-hueco-pieza{ position: relative; min-width: 0; min-height: 44px; padding: 0; border: 2px solid var(--af-borde); border-radius: 10px; overflow: hidden; }
+.af-raiz .af-pieza{ background-color: #f4f6fb; background-repeat: no-repeat; color: #1f2a44; }
+.af-raiz .af-pieza[aria-pressed="true"]{ border-color: var(--af-pri); box-shadow: 0 0 0 4px var(--af-pri); transform: scale(0.93); z-index: 1; }
+.af-raiz .af-hueco-pieza{ border-style: dashed; border-color: var(--af-suave); background: var(--af-fondo2); }
+.af-raiz .af-puesta{ border-color: var(--af-ok-b); }
+.af-raiz .af-ida{ border-style: dashed; background: transparent !important; opacity: 0.55; }
+.af-raiz .af-agujero{ border-style: dashed; border-color: var(--af-suave); background-color: var(--af-fondo2); }
+.af-raiz .af-sello{ position: absolute; right: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #0a7a54; color: #ffffff; font-size: 13px !important; line-height: 20px; font-weight: 800; text-align: center; }
+/* La etiqueta de la pieza ya va en su nombre accesible; escrita solo
+   se enseña si el dibujo no cargó. */
+.af-raiz .af-pieza-t{ display: none; }
+.af-raiz .af-sin-imagen .af-pieza-t{ display: flex; align-items: center; justify-content: center; height: 100%; padding: 0.2rem; font-size: 0.72rem !important; line-height: 1.2; font-weight: 700; text-align: center; overflow-wrap: anywhere; }
+.af-raiz .af-modelo{ margin-top: 0.6rem; }
+.af-raiz .af-modelo img{ display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto; border: 2px solid var(--af-borde); border-radius: 10px; }
+
+/* ── las asociaciones ─────────────────────────────────────── */
+.af-raiz .af-asoc{ position: relative; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 0.5rem 26px; align-items: start; }
+.af-raiz .af-col{ display: grid; gap: 0.5rem; min-width: 0; }
+.af-raiz .af-lineas{ position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.af-raiz .af-lineas line{ stroke: var(--af-ok-b); stroke-width: 3; stroke-linecap: round; }
+.af-raiz .af-ficha{ width: 100%; min-width: 0; min-height: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 0.15rem 0.4rem; padding: 0.45rem 0.55rem; border: 2px solid var(--af-borde); border-radius: 12px; background: var(--af-fondo); text-align: left; font-size: 0.85rem; line-height: 1.3; }
+.af-raiz .af-ficha[aria-pressed="true"]{ border-color: var(--af-pri); background: var(--af-pri-gl); box-shadow: 0 0 0 3px var(--af-pri); }
+.af-raiz .af-ficha-t{ min-width: 0; flex: 1 1 100%; }
+.af-raiz .af-unida{ border-color: var(--af-ok-b); background: var(--af-ok-f); color: var(--af-ok); }
+.af-raiz .af-sello-fila{ flex: none; font-weight: 800; white-space: nowrap; }
+
+.af-raiz .af-destinos{ display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 0.5rem; margin-bottom: 0.9rem; }
+.af-raiz .af-destino{ min-width: 0; padding: 0.3rem; border: 2px solid var(--af-borde); border-radius: 12px; background: var(--af-fondo2); }
+.af-raiz .af-destino-b{ width: 100%; min-height: 44px; padding: 0.3rem 0.4rem; border: 2px solid transparent; border-radius: 8px; background: transparent; text-align: left; font-size: 0.85rem; font-weight: 800; line-height: 1.25; }
+.af-raiz .af-asignados{ list-style: none; display: grid; gap: 0.2rem; margin: 0.2rem 0 0; padding: 0; }
+.af-raiz .af-asignados li{ padding: 0.2rem 0.35rem; border-radius: 6px; background: var(--af-ok-f); color: var(--af-ok); font-size: 0.78rem !important; line-height: 1.25; }
+.af-raiz .af-asignados .af-vacio{ background: transparent; color: var(--af-suave); font-style: italic; }
+.af-raiz .af-origenes{ display: grid; gap: 0.45rem; }
+.af-raiz .af-origen{ min-width: 0; }
+.af-raiz .af-origen .af-ficha{ font-size: 0.95rem; }
+.af-raiz .af-selector{ display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 0.4rem; margin: 0.4rem 0 0.2rem; padding: 0.6rem; border: 2px solid var(--af-pri); border-radius: 12px; background: var(--af-pri-gl); }
+.af-raiz .af-selector-t{ grid-column: 1 / -1; font-size: 0.88em !important; font-weight: 800; }
+.af-raiz .af-opcion{ min-width: 0; min-height: 44px; padding: 0.4rem 0.5rem; border: 2px solid var(--af-borde); border-radius: 10px; background: var(--af-fondo); font-size: 0.85rem; font-weight: 700; line-height: 1.25; }
+
+/* ── la memoria ───────────────────────────────────────────── */
+.af-raiz .af-memoria{ display: grid; gap: 6px; max-width: 480px; margin: 0 auto; }
+.af-raiz .af-carta{ position: relative; min-width: 0; min-height: 92px; padding: 0.3rem; border: 2px solid var(--af-pri); border-radius: 12px; background: var(--af-pri); color: #ffffff; font-size: 0.8rem; line-height: 1.2; font-weight: 700; overflow-wrap: anywhere; -webkit-hyphens: auto; hyphens: auto; }
+.af-raiz .af-carta-t{ display: block; font-size: 1.6rem !important; line-height: 1.2; }
+.af-raiz .af-carta-arriba{ background: var(--af-fondo); color: var(--af-texto); border-style: double; border-width: 4px; }
+.af-raiz .af-carta-arriba .af-carta-t{ font-size: 0.8rem !important; }
+.af-raiz .af-carta-ok{ background: var(--af-ok-f); color: var(--af-ok); border: 2px solid var(--af-ok-b); }
+
+/* ── los textos con huecos, las frases y el orden ─────────── */
+.af-raiz .af-texto{ margin: 0.4rem 0; padding: 0.7rem 0.8rem; background: var(--af-fondo2); border: 1.5px solid var(--af-borde); border-radius: 12px; line-height: 1.9; color: var(--af-texto); }
+.af-raiz .af-hueco, .af-raiz .af-frase{ display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; margin: 0.12rem 0.05rem; padding: 0.1rem 0.5rem; vertical-align: middle; border: 2px dashed var(--af-pri); border-radius: 10px; background: var(--af-fondo); font-size: inherit; font-weight: 700; line-height: 1.25; text-align: left; }
+.af-raiz .af-hueco[aria-pressed="true"], .af-raiz .af-frase[aria-pressed="true"]{ border-style: solid; background: var(--af-pri-gl); box-shadow: 0 0 0 3px var(--af-pri); }
+.af-raiz .af-hueco-ok, .af-raiz .af-frase-ok{ border: 2px solid var(--af-ok-b); background: var(--af-ok-f); color: var(--af-ok); opacity: 1; }
+.af-raiz .af-banco{ display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.8rem; }
+.af-raiz .af-palabra{ min-height: 44px; min-width: 44px; padding: 0.4rem 0.8rem; border: 2px solid var(--af-borde); border-radius: 999px; background: var(--af-fondo); font-size: 0.95rem; font-weight: 700; line-height: 1.25; text-align: left; }
+.af-raiz .af-palabra:hover{ border-color: var(--af-pri); }
+.af-raiz .af-palabra:disabled{ opacity: 0.5; text-decoration: line-through; }
+.af-raiz .af-palabra-vista{ border-color: var(--af-ok-b); background: var(--af-ok-f); color: var(--af-ok); }
+
+.af-raiz .af-campo{ display: inline-flex; align-items: center; gap: 0.2rem; vertical-align: middle; margin: 0.15rem 0.1rem; }
+.af-raiz .af-entrada{ min-height: 44px; max-width: 100%; padding: 0.4rem 0.6rem; border: 2px solid var(--af-suave); border-radius: 10px; background: var(--af-fondo); color: var(--af-texto); font-size: 16px; line-height: 1.3; }
+.af-raiz .af-campo .af-entrada{ width: 8.2em; }
+.af-raiz .af-entrada-ancha, .af-raiz .af-entrada-larga{ display: block; width: 100%; }
+.af-raiz .af-entrada-larga{ min-height: 96px; resize: vertical; }
+.af-raiz .af-campo-ok .af-entrada, .af-raiz .af-entrada-ok{ border-color: var(--af-ok-b); background: var(--af-ok-f); color: var(--af-ok); }
+.af-raiz .af-campo-no .af-entrada{ border-color: var(--af-no-b); border-style: dashed; }
+.af-raiz .af-campo-marca{ font-weight: 800; }
+.af-raiz .af-campo-ok .af-campo-marca{ color: var(--af-ok); }
+.af-raiz .af-campo-no .af-campo-marca{ color: var(--af-no); }
+.af-raiz .af-modelo-escrito{ margin-top: 0.6rem; padding: 0.6rem 0.8rem; border: 2px solid var(--af-borde); border-left: 6px solid var(--af-pri); border-radius: 10px; background: var(--af-fondo2); }
+
+.af-raiz .af-orden{ display: grid; gap: 0.35rem; min-height: 56px; margin: 0; padding: 0.6rem 0.6rem 0.6rem 2rem; border: 2px dashed var(--af-borde); border-radius: 12px; background: var(--af-fondo2); }
+.af-raiz .af-orden li{ padding: 0.3rem 0.5rem; border-radius: 8px; }
+.af-raiz .af-orden .af-orden-ok{ background: var(--af-ok-f); color: var(--af-ok); font-weight: 700; }
+.af-raiz .af-orden .af-vacio{ list-style: none; margin-left: -1.4rem; color: var(--af-suave); font-style: italic; }
+
+/* ── la sopa de letras ────────────────────────────────────── */
+.af-raiz .af-pistas{ list-style: none; display: grid; grid-template-columns: minmax(0,1fr); gap: 0.3rem; margin: 0.4rem 0 0.7rem; padding: 0; }
+.af-raiz .af-pista{ padding: 0.35rem 0.55rem; border-left: 4px solid var(--af-borde); border-radius: 6px; background: var(--af-fondo2); font-size: 0.88em !important; line-height: 1.4; }
+.af-raiz .af-pista-ok{ border-left-color: var(--af-ok-b); background: var(--af-ok-f); color: var(--af-ok); }
+.af-raiz .af-sopa{ display: grid; gap: 1px; width: 100%; max-width: 480px; margin: 0 auto; }
+.af-raiz .af-letra{ aspect-ratio: 1; min-width: 0; padding: 0; border: 1px solid var(--af-borde); border-radius: 4px; background: var(--af-fondo); font-family: ui-monospace, Menlo, Consolas, monospace; font-size: clamp(0.8rem, 3.7vw, 1.15rem); font-weight: 700; line-height: 1; }
+.af-raiz .af-letra[aria-pressed="true"]{ background: var(--af-pri); border-color: var(--af-pri); color: #ffffff; box-shadow: 0 0 0 2px var(--af-pri); z-index: 1; }
+.af-raiz .af-letra-ok{ background: var(--af-ok-f); border-color: var(--af-ok-b); color: var(--af-ok); text-decoration: underline; }
+.af-raiz .af-letra-pista{ background: var(--af-nota-f); color: var(--af-nota); outline: 3px dashed var(--af-nota-b); outline-offset: -3px; }
+
+/* ── el crucigrama ────────────────────────────────────────── */
+.af-raiz .af-pista-activa{ position: sticky; top: calc(var(--af-tope, 0px) + 4px); z-index: 2; min-height: 44px; margin: 0.4rem 0 0.6rem; padding: 0.5rem 0.7rem; border: 2px solid var(--af-pri); border-radius: 10px; background: var(--af-fondo); color: var(--af-texto); font-size: 0.95em !important; line-height: 1.35; }
+.af-raiz .af-cruci{ display: grid; gap: 2px; width: 100%; max-width: 440px; margin: 0 auto; }
+.af-raiz .af-negra{ aspect-ratio: 1; min-width: 0; }
+.af-raiz .af-casilla{ position: relative; display: block; aspect-ratio: 1; min-width: 0; border: 2px solid var(--af-suave); border-radius: 4px; background: var(--af-fondo); color: var(--af-texto); }
+.af-raiz .af-casilla-e{ display: block; width: 100%; height: 100%; padding: 0; border: 0; border-radius: 2px; background: transparent; text-align: center; text-transform: uppercase; font-size: 16px; font-weight: 800; line-height: 1; }
+.af-raiz .af-casilla-n{ position: absolute; top: 0; left: 2px; font-size: 10px !important; line-height: 1.1; font-weight: 700; color: var(--af-suave); pointer-events: none; }
+.af-raiz .af-casilla-activa{ border-color: var(--af-pri); background: var(--af-pri-gl); }
+.af-raiz .af-casilla-mal{ border-color: var(--af-no-b); border-style: dashed; background: var(--af-no-f); color: var(--af-no); }
+.af-raiz .af-casilla-ok{ border-color: var(--af-ok-b); background: var(--af-ok-f); color: var(--af-ok); }
+.af-raiz .af-casilla-mal::after, .af-raiz .af-casilla-ok::after{ position: absolute; right: 1px; bottom: 0; font-size: 9px; line-height: 1; font-weight: 800; pointer-events: none; }
+.af-raiz .af-casilla-mal::after{ content: '✗'; }
+.af-raiz .af-casilla-ok::after{ content: '✓'; }
+.af-raiz .af-cruci-pistas{ display: grid; grid-template-columns: minmax(0,1fr); gap: 0.8rem; margin-top: 0.9rem; }
+.af-raiz .af-cruci-col{ display: grid; gap: 0.4rem; align-content: start; min-width: 0; }
+.af-raiz .af-pista-b{ display: block; font-size: 0.92rem; }
+
+/* ── la exploración ───────────────────────────────────────── */
+.af-raiz .af-explora{ position: relative; width: 100%; max-width: 420px; margin: 0 auto 0.6rem; }
+.af-raiz .af-explora img{ display: block; width: 100%; height: 100%; border: 2px solid var(--af-borde); border-radius: 12px; }
+/* El punto es un aro, no un disco: el objeto del dibujo se sigue viendo
+   debajo. La marca (? o ✓) va en una esquina del aro. */
+.af-raiz .af-punto{ position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; border: 3px solid #5b21b6; border-radius: 50%; background: rgba(255,255,255,0.18); box-shadow: 0 0 0 2px rgba(255,255,255,0.9); animation: af-late 1.8s ease-in-out infinite; }
+.af-raiz .af-punto span{ position: absolute; right: -7px; top: -7px; width: 20px; height: 20px; border-radius: 50%; background: #5b21b6; color: #ffffff; font-size: 13px !important; line-height: 20px; font-weight: 800; text-align: center; }
+.af-raiz .af-punto-visto{ border-color: #0a7a54; border-style: double; border-width: 5px; animation: none; }
+.af-raiz .af-punto-visto span{ background: #0a7a54; }
+@keyframes af-late{ 0%, 100%{ box-shadow: 0 0 0 2px rgba(255,255,255,0.9), 0 0 0 2px rgba(91,33,182,0.5); } 50%{ box-shadow: 0 0 0 2px rgba(255,255,255,0.9), 0 0 0 9px rgba(91,33,182,0); } }
+
+/* ── la identificación ────────────────────────────────────── */
+.af-raiz .af-panel{ display: grid; grid-template-columns: minmax(0,1fr); gap: 0.5rem; }
+.af-raiz .af-tarjeta{ width: 100%; min-width: 0; min-height: 52px; display: flex; align-items: flex-start; gap: 0.5rem; padding: 0.55rem 0.65rem; border: 2px solid var(--af-borde); border-radius: 12px; background: var(--af-fondo); text-align: left; font-size: 0.95rem; line-height: 1.35; }
+.af-raiz .af-tarjeta:hover{ border-color: var(--af-pri); }
+.af-raiz .af-tarjeta-id{ flex: none; width: 1.7rem; height: 1.7rem; display: grid; place-items: center; border-radius: 50%; background: var(--af-pri); color: #ffffff; font-size: 0.9rem !important; font-weight: 800; line-height: 1; }
+.af-raiz .af-tarjeta-t{ flex: 1; min-width: 0; }
+.af-raiz .af-tarjeta-ok{ border-color: var(--af-ok-b); background: var(--af-ok-f); color: var(--af-ok); }
+
+/* ── la pantalla de información ───────────────────────────── */
+.af-raiz .af-info-titulo{ margin: 0.3rem 0 0.6rem; font-size: 1.05em; line-height: 1.3; }
+.af-raiz .af-info{ margin: 0.6rem 0; padding: 0.7rem 0.8rem; border: 2px solid var(--af-borde); border-left: 6px solid var(--af-pri); border-radius: 12px; background: var(--af-fondo); }
+.af-raiz .af-info-t{ margin: 0 0 0.3rem; font-size: 1em; line-height: 1.3; }
+.af-raiz .af-info-x{ line-height: 1.55; }
+.af-raiz .af-info-f{ margin-top: 0.4rem; font-size: 0.85em !important; color: var(--af-suave); font-style: italic; }
+.af-raiz .af-info-pendiente{ border-style: dashed; border-color: var(--af-nota-b); background: var(--af-nota-f); color: var(--af-nota); }
+.af-raiz .af-info-pendiente .af-info-f{ color: var(--af-nota); }
+.af-raiz .af-info-sello{ display: inline-block; margin-bottom: 0.3rem; padding: 0.05rem 0.5rem; border: 2px dashed var(--af-nota-b); border-radius: 8px; font-size: 0.85em !important; font-weight: 800; }
+
+/* ── pantalla ancha: lado a lado ──────────────────────────── */
+/* En teléfono los dos cuadros del puzzle doble van uno encima del
+   otro, y la pieza lo dice con esta ayuda; en tableta van lado a lado
+   y la ayuda sobra. */
+@media (min-width: 700px){
+  .af-raiz .af-solo-angosto{ display: none; }
+  .af-raiz .af-doble{ flex-direction: row; }
+  .af-raiz .af-lista, .af-raiz .af-pistas, .af-raiz .af-panel, .af-raiz .af-cruci-pistas{ grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+  .af-raiz .af-destinos{ grid-template-columns: repeat(4, minmax(0,1fr)); }
+  .af-raiz .af-asoc{ column-gap: 60px; }
+  .af-raiz .af-ficha{ font-size: 0.95rem; }
+  .af-raiz .af-carta{ min-height: 104px; font-size: 0.95rem; }
+  .af-raiz .af-carta-arriba .af-carta-t{ font-size: 0.95rem !important; }
+}
+
+/* ── foco y movimiento ────────────────────────────────────── */
+.af-raiz :focus-visible{ outline: 3px solid var(--af-foco); outline-offset: 2px; }
+.af-raiz .af-casilla-e:focus-visible{ outline-offset: 0; }
+@media (prefers-reduced-motion: reduce){
+  .af-raiz *, .af-raiz *::before, .af-raiz *::after{ animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .af-raiz .af-pieza[aria-pressed="true"]{ transform: none; }
+}
+@media print{ .af-raiz{ display: none !important; } }
