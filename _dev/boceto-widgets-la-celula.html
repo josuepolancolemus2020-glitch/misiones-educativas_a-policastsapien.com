@@ -425,7 +425,8 @@
       st.elegido = st.elegido === i ? null : i;
       svg.classList.toggle('wc-elige', st.elegido !== null);
       pPista.textContent = '';
-      pPaso.textContent = st.elegido === null ? 'Elige un organelo abajo.' : '¿Dónde va ' + pares[i].trans.toLowerCase() + '? Toca su lugar.';
+      if (st.elegido === null) pPaso.textContent = 'Elige un organelo abajo.';
+      else pPaso.textContent = '¿Dónde va {x}? Toca su lugar.'.replace('{x}', pares[i].trans.toLowerCase());
     }
 
     function poner(lugar, g) {

@@ -613,12 +613,15 @@
       /* La vieja se queda a la vista, como antes. */
       nueva.hidden = true;
       nueva.innerHTML = '';
+      nueva.classList.remove('card');
       vieja.hidden = false;
       if (window.console) console.warn('[La Célula] se queda la tarjeta vieja (' + idVieja + '):', e && e.message);
     }
     try {
       if (!window.MetasInteractivo) throw new Error('el motor no cargó');
       montar(nueva, respaldo);
+      /* Recién ahora es tarjeta: ver el comentario en la-celula.html. */
+      nueva.classList.add('card');
       nueva.hidden = false;
       vieja.hidden = true;
     } catch (e) { respaldo(e); }

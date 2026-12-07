@@ -94,7 +94,8 @@ MISIONES.forEach(M => {
   ok('carga el motor y sus datos', !!tagMotor && !!tagDatos);
   ok('los carga DESPUÉS de su propio archivo', !!tagMotor && tagPropio > -1 && html.indexOf(tagMotor[0]) > tagPropio && html.indexOf(tagDatos[0]) > html.indexOf(tagMotor[0]));
   ok('motor y datos con el mismo sello', !!tagMotor && !!tagDatos && tagMotor[1] === tagDatos[1], [tagMotor && tagMotor[1], tagDatos && tagDatos[1]]);
-  ok('la tarjeta nueva empieza escondida', new RegExp('<div class="card[^"]*" id="' + M.nueva + '" hidden><\\/div>').test(html));
+  /* En La Célula la nueva no lleva la clase card hasta montarse. */
+  ok('la tarjeta nueva empieza escondida', new RegExp('<div class="[^"]*" id="' + M.nueva + '" hidden><\\/div>').test(html));
   ok('Ordena sigue en la página como respaldo', html.includes('id="' + M.vieja + '"') && /id="routeList"/.test(html) && /onclick="checkRoute\(\)"/.test(html));
 
   /* Los pasos de routeSets contra los dibujos. Se corre el archivo de la
@@ -105,8 +106,10 @@ MISIONES.forEach(M => {
   ok('la misión tiene routeSets', !!rs);
   if (!rs) return;
   const routeSets = vm.runInNewContext('(' + rs[1] + ')');
+  /* La Célula le pone la clase card a la tarjeta al montarla. */
+  function clases() { const c = new Set(); return { add: x => c.add(x), remove: x => c.delete(x), contains: x => c.has(x) }; }
   let recibido = null, error = null;
-  const tarjeta = { hidden: true, innerHTML: '' }, ordena = { hidden: false };
+  const tarjeta = { hidden: true, innerHTML: '', classList: clases() }, ordena = { hidden: false };
   /* validar() pide SVG de verdad: se le da uno de mentira con lo justo. */
   function Ruta() { }
   Ruta.prototype.getTotalLength = () => 0;
@@ -131,14 +134,14 @@ MISIONES.forEach(M => {
   }
 
   /* Y el respaldo: con un paso de más en routeSets, Ordena vuelve. */
-  const t2 = { hidden: true, innerHTML: '' }, o2 = { hidden: true };
+  const t2 = { hidden: true, innerHTML: '', classList: clases() }, o2 = { hidden: true };
   const rsMal = JSON.parse(JSON.stringify(routeSets)); rsMal[0].steps.push('Paso nuevo sin dibujo');
   vm.runInNewContext(leer(path.join(dir, M.datos)), Object.assign({}, ctxDatos, {
     routeSets: rsMal, console: { warn: () => { } },
     document: { readyState: 'complete', getElementById: id => id === M.nueva ? t2 : id === M.vieja ? o2 : null }
   }));
   ok('si routeSets cambia sin dibujo, Ordena vuelve sola', t2.hidden === true && o2.hidden === false);
-  const t3 = { hidden: true, innerHTML: '' }, o3 = { hidden: true };
+  const t3 = { hidden: true, innerHTML: '', classList: clases() }, o3 = { hidden: true };
   vm.runInNewContext(leer(path.join(dir, M.datos)), {
     routeSets, console: { warn: () => { } }, window: {},
     document: { readyState: 'complete', getElementById: id => id === M.nueva ? t3 : id === M.vieja ? o3 : null }

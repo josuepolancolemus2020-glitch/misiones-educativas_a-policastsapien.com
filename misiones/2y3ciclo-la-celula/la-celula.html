@@ -518,8 +518,11 @@
   <!-- «Sigue el camino», «Arma la célula» y «¿Animal o vegetal?»
        (js/interactivo.js) reemplazan a Ordena, Empareja y «¿En qué célula
        se encuentra?». Las viejas se quedan como respaldo: vuelven solas
-       si el motor no carga o si los datos cambian sin su dibujo. -->
-  <div class="card ac-teal" id="caminoCard" hidden></div>
+       si el motor no carga o si los datos cambian sin su dibujo. Las
+       nuevas no llevan la clase card hasta montarse: si a la misión le
+       faltan los datos, el motor esconde la pestaña cuando TODAS sus
+       tarjetas (.card) quedan sin datos, y un recuadro vacío no cuenta. -->
+  <div class="ac-teal" id="caminoCard" hidden></div>
 
   <div class="card ac-teal" id="ordenaCard">
     <h2>🔗 Ordena la secuencia</h2>
@@ -545,7 +548,7 @@
     </div>
   </div>
 
-  <div class="card ac-jade" id="armaCard" hidden></div>
+  <div class="ac-jade" id="armaCard" hidden></div>
 
   <div class="card ac-jade" id="emparejaCard">
     <h2>🔗 Empareja: Organelo → Función</h2>
@@ -559,7 +562,7 @@
     </div>
   </div>
 
-  <div class="card ac-purple" id="dondeCard" hidden></div>
+  <div class="ac-purple" id="dondeCard" hidden></div>
 
   <div class="card ac-purple" id="situacionCard">
     <h2>🧫 ¿En qué célula se encuentra?</h2>
@@ -792,9 +795,9 @@
   <!-- La misión ya no trae todo en un archivo. El motor compartido hace lo
        que toda misión hace; contenido.js es lo que esta dice y pregunta; y
        la-celula-propio.js, lo que es solo suyo (su laboratorio). En ese orden. -->
-  <script src="../../js/motor-mision.js?v=586"></script>
+  <script src="../../js/motor-mision.js?v=617"></script>
   <script src="js/contenido.js?v=617"></script>
-  <script src="js/la-celula-propio.js?v=586"></script>
+  <script src="js/la-celula-propio.js?v=617"></script>
   <script src="../../js/motor-interactivo.js?v=617"></script>
   <script src="js/interactivo.js?v=617"></script>
   <!-- Registro local de evidencia de aprendizaje (panel: registro.html) -->

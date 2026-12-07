@@ -58,7 +58,9 @@ ok('los lugares de la célula se tocan y también se eligen con teclado', /role'
 
 console.log('\n📄 La página');
 ok('«Arma la célula» y «¿Animal o vegetal?» empiezan escondidas y vacías',
-  /<div class="card[^"]*" id="armaCard" hidden><\/div>/.test(HTML) && /<div class="card[^"]*" id="dondeCard" hidden><\/div>/.test(HTML));
+  /<div class="(?!card)[^"]*" id="armaCard" hidden><\/div>/.test(HTML) && /<div class="(?!card)[^"]*" id="dondeCard" hidden><\/div>/.test(HTML));
+ok('y sin la clase card hasta montarse (si faltan datos, la pestaña se esconde igual)',
+  !/class="card[^"]*" id="(camino|arma|donde)Card"/.test(HTML) && /nueva\.classList\.add\('card'\)/.test(JS));
 ok('Empareja sigue en la página como respaldo, con sus ids y su botón',
   /id="emparejaCard"/.test(HTML) && /id="neuroTrans"/.test(HTML) && /id="neuroOpts"/.test(HTML) && /id="fbNeuro"/.test(HTML) && /onclick="resetNeuro\(\)"/.test(HTML));
 ok('«¿En qué célula se encuentra?» sigue como respaldo, con sus ids y su botón',
