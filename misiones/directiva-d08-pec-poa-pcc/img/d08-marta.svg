@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="Retrato dibujado de la profesora Marta, personaje inventado">
+<rect width="96" height="96" fill="#e8f3ff"/>
+<path d="M14 96 q4 -26 34 -26 q30 0 34 26 z" fill="#14a3a3"/>
+<path d="M40 70 l8 9 l8 -9 z" fill="#ffffff"/>
+<rect x="42" y="56" width="12" height="16" rx="5" fill="#c98d6b"/>
+<path d="M22 44 q0 -30 26 -30 q26 0 26 30 q0 14 -6 22 l-4 -18 q-16 -2 -24 -12 q-4 8 -8 12 l-4 18 q-6 -8 -6 -22 z" fill="#3b2a26"/>
+<ellipse cx="48" cy="46" rx="17" ry="20" fill="#d9a07c"/>
+<path d="M31 40 q4 -14 17 -14 q13 0 17 14 q-10 -2 -18 -10 q-6 8 -16 10 z" fill="#3b2a26"/>
+<circle cx="41" cy="46" r="2.2" fill="#1f2a44"/><circle cx="55" cy="46" r="2.2" fill="#1f2a44"/>
+<rect x="35" y="41" width="12" height="10" rx="4" fill="none" stroke="#1f2a44" stroke-width="1.6"/><rect x="49" y="41" width="12" height="10" rx="4" fill="none" stroke="#1f2a44" stroke-width="1.6"/><line x1="47" y1="45" x2="49" y2="45" stroke="#1f2a44" stroke-width="1.6"/>
+<path d="M41 56 q7 6 14 0" fill="none" stroke="#8a3b2e" stroke-width="2.2" stroke-linecap="round"/>
+</svg>
