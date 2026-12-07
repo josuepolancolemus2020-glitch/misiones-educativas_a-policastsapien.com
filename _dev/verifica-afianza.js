@@ -97,7 +97,8 @@ const COMPARTIDOS = ['js/motor-mision.js', 'js/motor-interactivo.js'];
      «hueco», lo escrito, el número del hueco y si debe valer.
    · dibujos: los de 360 por 300, los de 96 por 96 sin texto y el
      retrato. Con `etiquetados`, cada dibujo lleva role="img" y su
-     aria-label; con `campos`, la misión usa los tres campos de dibujo.
+     aria-label; con `campos`, la misión usa los tres campos de dibujo;
+     con `retratoDe`, el retrato es copia exacta del de esa misión.
    ══════════════════════════════════════════════════════════════ */
 const MISIONES = [
   {
@@ -135,7 +136,7 @@ const MISIONES = [
         ['educatiba', '5', true], ['factible', '1', false], ['educacion', '5', false], ['', '1', false]]
     },
     dibujos: {
-      grandes: ['d08-mural.svg', 'd08-estante.svg'], retrato: 'd08-marta.svg', etiquetados: true, campos: true,
+      grandes: ['d08-mural.svg', 'd08-estante.svg'], retrato: 'd08-marta.svg', retratoDe: ['D01', 'd01-marta.svg'], etiquetados: true, campos: true,
       chicos: ['d08-m-principios.svg', 'd08-m-recursos.svg', 'd08-m-estrategia.svg', 'd08-m-reglamento.svg', 'd08-m-gestion.svg', 'd08-m-cfe.svg',
         'd08-a-centro.svg', 'd08-a-distrito.svg', 'd08-a-departamento.svg', 'd08-a-central.svg'],
       dice: 'el mural y el estante de 360 por 300, diez dibujos de 96 por 96 sin texto y el retrato'
@@ -630,6 +631,11 @@ function revisa(a) {
       const s = svg[n];
       if (/<script|href="https?:|url\(\s*['"]?https?:|<image/.test(s)) malDibujo.push(n + ': trae algo de fuera');
       (s.match(/font-size="[\d.]+"/g) || []).forEach(p => { if (parseFloat(p.slice(11)) < 11) malDibujo.push(n + ': letra de ' + p.slice(11, -1) + ' px'); });
+      /* La letra del aparato, sin bajar ninguna: Arial, y que lo diga
+         cada texto. Y ligero: un dibujo de 15 KB ya no lo es. */
+      const letras = (s.match(/<text\b[^>]*>/g) || []);
+      if (letras.some(t => !/font-family="Arial\b/.test(t)) && !/<svg [^>]*font-family="Arial\b/.test(s)) malDibujo.push(n + ': un texto no va en Arial');
+      if (Buffer.byteLength(s) >= 15 * 1024) malDibujo.push(n + ': pesa 15 KB o más');
       if (/puzzle/.test(n)) {
         if (!/viewBox="0 0 360 240"/.test(s)) malDibujo.push(n + ': no mide 360 por 240');
         const celdas = (s.match(/<rect [^>]*width="114" height="114" rx="14"[^>]*stroke-width="3"/g) || []).length;
@@ -641,7 +647,10 @@ function revisa(a) {
     D.grandes.forEach(n => { if (!/viewBox="0 0 360 300"/.test(svg[n] || '')) malDibujo.push(n + ': falta o no mide 360 por 300'); });
     D.chicos.forEach(n => { const s = svg[n] || ''; if (!/viewBox="0 0 96 96"/.test(s) || /<text/.test(s) || Buffer.byteLength(s) >= 1024) malDibujo.push(n + ': falta, no mide 96 por 96, lleva texto o pesa 1 KB o más'); });
     if (!svg[D.retrato]) malDibujo.push(D.retrato + ': falta el retrato');
-    x.ok(Object.keys(svg).filter(n => /puzzle/.test(n)).length === 3 && !malDibujo.length, 'los dibujos de ' + m.id + ' son propios: tres puzzles de 360 por 240 con seis celdas, ' + D.dice + ', y ninguna letra de menos de 11 px', malDibujo);
+    /* El personaje es el mismo en las misiones que lo comparten: su
+       retrato no se redibuja, se copia. */
+    if (D.retratoDe && svg[D.retrato] !== X[D.retratoDe[0]].d.svg[D.retratoDe[1]]) malDibujo.push(D.retrato + ': no es copia exacta de ' + D.retratoDe[1]);
+    x.ok(Object.keys(svg).filter(n => /puzzle/.test(n)).length === 3 && !malDibujo.length, 'los dibujos de ' + m.id + ' son propios: tres puzzles de 360 por 240 con seis celdas, ' + D.dice + ', todos ligeros y con su letra en Arial de 11 px o más', malDibujo);
   });
 
   /* ── 10 · los tres campos de dibujo ────────────────────────── */
@@ -837,7 +846,7 @@ const ENSAYOS = [
   ['se quita el modo oscuro', /tiene modo oscuro/, (a, d) => { a.hoja = cambia(a.hoja, /\[data-theme="dark"\]/g, '[data-theme="noche"]'); }],
   ['se quita el movimiento reducido', /movimiento reducido/, (a, d) => { a.hoja = cambia(a.hoja, '@media (prefers-reduced-motion: reduce)', '@media (min-width: 9999px)'); }],
   ['una regla de la hoja se escapa a toda la misión', /ninguna se escapa/, (a, d) => { a.hoja += '\nbutton { min-height: 60px; }'; }],
-  ['un dibujo trae letra de 9 px', /ninguna letra de menos de 11 px/, (a, d) => { d.svg['d01-puzzle-camino.svg'] = cambia(d.svg['d01-puzzle-camino.svg'], 'font-size="12"', 'font-size="9"'); }],
+  ['un dibujo trae letra de 9 px', /su letra en Arial de 11 px o más/, (a, d) => { d.svg['d01-puzzle-camino.svg'] = cambia(d.svg['d01-puzzle-camino.svg'], 'font-size="12"', 'font-size="9"'); }],
   ['un puzzle pierde una celda', /seis celdas/, (a, d) => { d.svg['d01-puzzle-juntas.svg'] = cambia(d.svg['d01-puzzle-juntas.svg'], 'width="114" height="114" rx="14"', 'width="110" height="110" rx="14"'); }],
   ['los datos se cargan antes que el motor', /en ese orden/, (a, d) => { const s = /<script src="js\/afianza-datos\.js\?v=\d+"><\/script>\n?/.exec(d.pagina); d.pagina = cambia(d.pagina, s[0], '').replace(/(<script src="js\/contenido\.js\?v=\d+"><\/script>)/, s[0] + '$1'); }],
   ['D01 no carga una pieza', /en ese orden/, (a, d) => { d.pagina = cambia(d.pagina, /<script src="\.\.\/\.\.\/js\/afianza\/crucigrama\.js\?v=\d+"><\/script>/, ''); }],
@@ -884,6 +893,9 @@ const ENSAYOS = [
   ['un dibujo de D08 pierde su aria-label', /los dibujos de D08 son propios/, (a, d) => { d.svg['d08-estante.svg'] = cambia(d.svg['d08-estante.svg'], / aria-label="[^"]*"/, ''); }, 'D08'],
   ['un dibujo de D08 trae una letra de fuera', /los dibujos de D08 son propios/, (a, d) => { d.svg['d08-mural.svg'] = cambia(d.svg['d08-mural.svg'], '</svg>', '<style>@import url("https://fonts.googleapis.com/css2?family=Nunito");</style></svg>'); }, 'D08'],
   ['falta el retrato de Marta en D08', /los dibujos de D08 son propios/, (a, d) => { delete d.svg['d08-marta.svg']; }, 'D08'],
+  ['el retrato de Marta en D08 deja de ser el de D01', /los dibujos de D08 son propios/, (a, d) => { d.svg['d08-marta.svg'] = cambia(d.svg['d08-marta.svg'], '</svg>', '<circle cx="4" cy="4" r="2"/></svg>'); }, 'D08'],
+  ['un dibujo de D08 cambia de letra', /los dibujos de D08 son propios/, (a, d) => { d.svg['d08-mural.svg'] = cambia(d.svg['d08-mural.svg'], 'font-family="Arial, Helvetica, sans-serif"', 'font-family="Georgia, serif"'); }, 'D08'],
+  ['un dibujo de D08 engorda hasta 15 KB', /los dibujos de D08 son propios/, (a, d) => { d.svg['d08-estante.svg'] = cambia(d.svg['d08-estante.svg'], '</svg>', '<!-- ' + 'relleno '.repeat(1400) + '--></svg>'); }, 'D08'],
   ['D08 deja de cargar una pieza', /D08 · carga la tolerancia/, (a, d) => { d.pagina = cambia(d.pagina, /<script src="\.\.\/\.\.\/js\/afianza\/memoria\.js\?v=\d+"><\/script>/, ''); }, 'D08'],
   ['D08 carga sus datos después de su guion', /D08 · carga la tolerancia/, (a, d) => { const s = /  <script src="js\/afianza-datos\.js\?v=\d+"><\/script>\n/.exec(d.pagina); d.pagina = cambia(d.pagina, s[0], '').replace(/(  <script src="js\/d08-pec-poa-pcc-propio\.js\?v=\d+"><\/script>\n)/, '$1' + s[0]); }, 'D08'],
   ['D08 monta la sección en la caja de D01', /el guion de D08 la monta/, (a, d) => { d.propio = cambia(d.propio, "getElementById('afianzaD08')", "getElementById('afianzaD01')"); }, 'D08'],
