@@ -15,7 +15,7 @@
    2. SE LLEGA DESDE «MISIONES DEL MAESTRO», por el área «Concurso de
       Directiva Docente», después de D01, de D08, de la Guía del PEC de
       2008 y de D14, y el alumno no la encuentra en la portada.
-   3. LAS QUINCE PESTAÑAS ABREN CON EL DEDO, y cada actividad se pinta
+   3. LAS DIECISÉIS PESTAÑAS ABREN CON EL DEDO, y cada actividad se pinta
       con lo de esta misión: las tarjetas, el quiz, clasifica,
       identifica, completar, los widgets, el reto, la sopa y las tareas.
       Clasifica y la sopa se resuelven tocando, sin arrastrar.
@@ -118,7 +118,7 @@ const DATOS_DE_LA_MISION = ['TEXTOS', 'ACHIEVEMENTS', 'lvls', 'fcData', 'qzData'
   'identifyTaskDB', 'classifyTaskDB', 'completeTaskDB', 'explainQuestions', 'evalTFBank', 'evalMCBank', 'evalCPBank', 'evalPRBank', 'evalTFBankNuevo', 'evalMCBankNuevo', 'evalCPBankNuevo', 'evalPRBankNuevo',
   'critTextos', 'critCaseBank', 'critCaseQuestions', 'critCaseGuides', 'critErrorBank', 'critDecisionBank', 'critDecisionGuide', 'critCompareBank', 'critCauseBank', 'critEffectBank',
   'temasDirectiva', 'diagnosticoBanco', 'laboratorioDirector'];
-const PESTANAS = ['s-diagnostico', 's-aprende', 's-estructura', 's-lab', 's-flash', 's-quiz', 's-clasifica', 's-identifica', 's-completa', 's-widgets', 's-reto', 's-sopa', 's-tareas', 's-evaluacion', 's-recursos'];
+const PESTANAS = ['s-diagnostico', 's-aprende', 's-estructura', 's-lab', 's-flash', 's-quiz', 's-clasifica', 's-identifica', 's-completa', 's-widgets', 's-reto', 's-sopa', 's-tareas', 's-evaluacion', 's-afianza', 's-recursos'];
 
 /* Una corrida junta sus filas; el ensayo las lee para saber qué se puso
    rojo. `deFicha` marca lo que depende de la ficha imprimible, que se
@@ -1096,5 +1096,5 @@ const ENSAYOS = [
     console.log('\n❌ ' + partes.join('; ') + '.\n');
     process.exit(1);
   }
-  console.log('\n✅ TODO EN VERDE: la misión solo abre con cuenta, sus quince pestañas abren y caben en el teléfono, el laboratorio y el diagnóstico se resuelven con el dedo, al calificar se dice qué falta para el 100 %, cada dato dice si es de la Ley o del Reglamento, y ninguna oración le pone la destitución al artículo 141.\n');
+  console.log('\n✅ TODO EN VERDE: la misión solo abre con cuenta, sus dieciséis pestañas abren y caben en el teléfono, el laboratorio y el diagnóstico se resuelven con el dedo, al calificar se dice qué falta para el 100 %, cada dato dice si es de la Ley o del Reglamento, y ninguna oración le pone la destitución al artículo 141.\n');
 })().catch(e => { console.error('\n✘ La sonda reventó: ' + (e && e.stack || e)); process.exit(1); });

@@ -3,7 +3,7 @@
    M.E.T.A.S · «Afianza lo aprendido», abierta y tocada
    ------------------------------------------------------------
    verifica-afianza lee los archivos. Esta abre la sección en cada
-   misión que la estrena (la tabla MISIONES, abajo: D01, D08 y D14), en un
+   misión que la estrena (la tabla MISIONES, abajo: D01, D03, D08 y D14), en un
    teléfono de 360 px y en una tableta, y resuelve las 16 actividades
    como las resuelve un maestro: con el dedo. Para pasar otra misión se
    añade su fila a la tabla: no se copia la sonda. Lo que más se rompe de una actividad no se ve leyendo:
@@ -40,7 +40,10 @@
       la memoria con la tarjeta boca arriba (boca abajo no hay dibujo),
       en los botones de la primera columna de la asociación (y las
       líneas siguen cayendo en su botón) y en la escena de la
-      identificación, arriba de la consigna y sin pasar de su caja.
+      identificación, arriba de la consigna y sin pasar de su caja. Y
+      el dibujo de los tres puzzles (que va de fondo de sus piezas) y
+      el de la exploración llegaron de verdad: sin ellos, un puzzle son
+      cuadros en blanco.
 
    AL FINAL SE ENSAYA, Y EN EL NAVEGADOR DE VERDAD: se intercepta un
    archivo, se le rompe una regla y se vuelve a recorrer la parte que
@@ -60,8 +63,8 @@ const BASE = process.env.METAS_BASE || process.env.BASE || 'http://localhost:812
    escrita (con faltas a propósito: la tolerancia es parte de lo que se
    prueba; la última es la abierta). `falta` es la falta de ortografía
    que se le pone a la última palabra de los huecos, que no es la misma
-   en todas: «lectibo» y «educatiba» cambian una v, y «recuperasion»,
-   una c. `sinAviso` es cómo se le quita, en el ensayo, el aviso de que
+   en todas: «lectibo» y «educatiba» cambian una v, «recuperasion», una
+   c, y «akuerdo», otra. `sinAviso` es cómo se le quita, en el ensayo, el aviso de que
    el personaje es inventado. */
 const V_POR_B = w => w.replace(/v/, 'b');
 const MISIONES = [
@@ -69,6 +72,10 @@ const MISIONES = [
     escrita: { mala: 'la tabla de sueldos', dice: ['la tabla de ponderasion', 'el director departamenal de educacion', 'veinte dias', 'No. Sin nombramiento no hay derecho: tiene que concursar.'] },
     falta: V_POR_B,
     sinAviso: t => cambia(t, "window.AFIANZA_D01_META.personaje.aviso = 'Personaje y centro son inventados; no hay ninguna persona real.';", '') },
+  { id: 'D03', ruta: '/misiones/directiva-d03-estatuto/d03-estatuto.html', llave: 'afianza_d03_v1', datos: 'AFIANZA_D03', caja: 'afianzaD03', propio: '/js/d03-estatuto-propio.js',
+    escrita: { mala: 'son 31 días', dice: ['hasta trenta días', 'en nobenta días', 'nuebe días calendario', 'Que la suspensión es sanción de falta grave o muy grave, que no la impone el centro y que antes va la audiencia de descargos.'] },
+    falta: w => w.replace('c', 'k'),
+    sinAviso: t => cambia(t, '"aviso":"Personaje y centro son inventados; no hay ninguna persona real."', '"aviso":""') },
   { id: 'D08', ruta: '/misiones/directiva-d08-pec-poa-pcc/d08-pec-poa-pcc.html', llave: 'afianza_d08_v1', datos: 'AFIANZA_D08', caja: 'afianzaD08', propio: '/js/d08-pec-poa-pcc-propio.js',
     escrita: { mala: 'son nueve', dice: ['Son ocho', 'la direccion distrtal o municipal', 'plan educatibo de centro', 'Que el artículo no lo dice: nombra cinco aspectos, entre otros.'] },
     falta: V_POR_B,
@@ -78,7 +85,7 @@ const MISIONES = [
     falta: w => w.replace('ción', 'sion'),
     sinAviso: t => cambia(t, '"aviso":"Personaje y centro son inventados; no hay ninguna persona real."', '"aviso":""') }
 ];
-/* «D01, D08 y D14»: la tabla dicha de corrido. */
+/* «D01, D03, D08 y D14»: la tabla dicha de corrido. */
 const NOMBRES = MISIONES.map(m => m.id).slice(0, -1).join(', ') + ' y ' + MISIONES[MISIONES.length - 1].id;
 const mision = id => MISIONES.find(m => m.id === id);
 /* La misión que se está recorriendo. Todo va en fila, una detrás de
@@ -139,6 +146,18 @@ const porTexto = (page, sel, texto) => page.locator(S + sel).filter({ hasText: n
 
 /* Los dibujos de la sección, ya resueltos: llegaron o se sabe que no. */
 const llegan = page => page.waitForFunction(() => [...document.querySelectorAll('#s-afianza img')].every(im => im.complete), null, { timeout: 5000 }).catch(() => {});
+
+/* El dibujo de un puzzle va de fondo de sus piezas, cortado en celdas, y
+   el de la exploración es una imagen con sus puntos encima. De las dos
+   maneras tiene que haber llegado: se vuelve a pedir (sale de la caché)
+   y se mira que mida algo. Sin piezas con fondo, tampoco llegó. */
+const CON_DIBUJO_DE_FONDO = ['puzzle-doble', 'puzzle-intercambio', 'puzzle-agujero'];
+const dibujoLlego = (page, tipo) => page.evaluate(async t => {
+  const carga = url => new Promise(r => { const im = new Image(); im.onload = () => r(im.naturalWidth > 0); im.onerror = () => r(false); im.src = url; });
+  if (t === 'exploracion') { const im = document.querySelector('#s-afianza .af-explora img'); return !!im && await carga(im.src); }
+  const fondos = [...new Set([...document.querySelectorAll('#s-afianza .af-pieza')].map(b => getComputedStyle(b).backgroundImage).filter(f => /^url\(/.test(f)).map(f => f.slice(5, -2)))];
+  return fondos.length > 0 && (await Promise.all(fondos.map(carga))).every(Boolean);
+}, tipo);
 
 /* El porqué, como lo ve quien estudia: si está, qué dice, con qué marca
    y si cae dentro de la pantalla (entre la barra de arriba y el borde). */
@@ -650,13 +669,14 @@ async function abreActividad(page, act) {
 }
 
 /* Una actividad, de principio a fin, con todo lo que se mira de ella. */
-function cuaderno() { return { hechas: [], rotas: [], fallos: [], aciertos: [], vista: [], ancho: [], chicos: [], nota: [], guardado: [], xp: [], cierre: [], reintento: [], detalle: [], dibujos: [], avisos: [] }; }
+function cuaderno() { return { hechas: [], rotas: [], fallos: [], aciertos: [], vista: [], ancho: [], chicos: [], nota: [], guardado: [], xp: [], cierre: [], reintento: [], detalle: [], dibujos: [], fondos: [], avisos: [] }; }
 async function unaActividad(page, act, falla, A, yaAbierta) {
   const t = act.tipo, R = { fallos: [], aciertos: [], notas: [], reintento: false };
   const xpAntes = await puntos(page), antes = (await guardado(page))[t];
   try {
     if (!yaAbierta) await abreActividad(page, act);
     const a0 = await fuera(page), c0 = await chicos(page);
+    if ((CON_DIBUJO_DE_FONDO.indexOf(t) >= 0 || t === 'exploracion') && !(await dibujoLlego(page, t))) A.fondos.push(t);
     await RESUELVE[t](page, act, falla, R);
     await page.waitForSelector(S + '.af-cierre:not([hidden])', { timeout: 4000 });
     A.hechas.push(t);
@@ -735,6 +755,8 @@ function filasDe(A, L, acts, falla, donde) {
   L.ok(!A.cierre.length && !A.detalle.length, 'cada una termina con el cierre del personaje y hace lo propio de su tipo' + de, A.cierre.concat(A.detalle));
   if (acts.some(a => ['memoria', 'asociacion-simple', 'identificacion'].indexOf(a.tipo) >= 0))
     L.ok(!A.dibujos.length, 'los dibujos cargan donde los datos los piden, y solo ahí: en la memoria con la tarjeta boca arriba, en los botones de la asociación y en la escena de la identificación' + de, A.dibujos);
+  if (acts.some(a => CON_DIBUJO_DE_FONDO.indexOf(a.tipo) >= 0 || a.tipo === 'exploracion'))
+    L.ok(!A.fondos.length, 'el dibujo de los puzzles y el de la exploración llegaron: las piezas traen su trozo y los puntos caen sobre algo' + de, A.fondos);
   L.ok(!A.ancho.length, 'nada se sale a lo ancho' + de, A.ancho);
   L.ok(!A.chicos.length, 'todo lo que se toca mide 44 px' + de, A.chicos);
   L.ok(!A.nota.length, 'ninguna pantalla enseña número, porcentaje ni palabra de calificación' + de, A.nota);
@@ -997,7 +1019,21 @@ const ENSAYOS = [
   ['la tarjeta del personaje de D14 calla que es inventado', /dice que es inventada/, '/js/afianza-datos.js', mision('D14').sinAviso, conPagina(parteAbre), 'D14'],
   ['el panel de D14 deja de sumar lo de Afianza', /suma por tema/, mision('D14').propio, t => cambia(t, '((enPrueba-fallosPrueba)+a.ok)', '(enPrueba-fallosPrueba)'), conPagina(partePanel), 'D14'],
   ['el avance de D14 se guarda en la llave de D08', /al recargar, el avance sigue/, mision('D14').propio, t => cambia(t, "'afianza_d14_v1'", "'afianza_d08_v1'"), conPagina(parteGuardado), 'D14'],
-  ['en D14 la tolerancia deja de perdonar una falta en un hueco', /hace lo propio de su tipo|se resuelven solo tocando/, '/js/afianza/tolerancia.js', t => cambia(t, /function maxD\(w\) \{ return [^}]*\}/, 'function maxD(w) { return 0; }'), parteUna(['rellenar-huecos'], false), 'D14']
+  ['en D14 la tolerancia deja de perdonar una falta en un hueco', /hace lo propio de su tipo|se resuelven solo tocando/, '/js/afianza/tolerancia.js', t => cambia(t, /function maxD\(w\) \{ return [^}]*\}/, 'function maxD(w) { return 0; }'), parteUna(['rellenar-huecos'], false), 'D14'],
+  /* ── y en D03, con sus dibujos, su guion y sus dos normas ── */
+  ['un dibujo de la memoria de D03 no llega', /los dibujos cargan donde los datos los piden/, '/img/d03-m-revision.svg', NO_ES_DIBUJO, parteUna(['memoria'], false), 'D03'],
+  ['un dibujo de la asociación de D03 no llega', /los dibujos cargan donde los datos los piden/, '/img/d03-a-tecnica.svg', NO_ES_DIBUJO, parteUna(['asociacion-simple'], false), 'D03'],
+  ['el tablero de las faltas de D03 no llega', /los dibujos cargan donde los datos los piden/, '/img/d03-tablero.svg', NO_ES_DIBUJO, parteUna(['identificacion'], false), 'D03'],
+  ['el dibujo de un puzzle de D03 no llega', /el dibujo de los puzzles y el de la exploración llegaron/, '/img/d03-puzzle-permisos.svg', NO_ES_DIBUJO, parteUna(['puzzle-intercambio'], false), 'D03'],
+  ['la cartelera de D03 no llega', /el dibujo de los puzzles y el de la exploración llegaron/, '/img/d03-cartelera.svg', NO_ES_DIBUJO, parteUna(['exploracion'], false), 'D03'],
+  ['las piezas de un puzzle se quedan sin su trozo de dibujo', /el dibujo de los puzzles y el de la exploración llegaron/, NUCLEO, t => cambia(t, "el.style.backgroundImage = 'url(\"' + url + '\")';", ''), parteUna(['puzzle-doble'], false), 'D03'],
+  ['la sección se cae de la página de D03', /lleva a «Afianza lo aprendido»/, mision('D03').ruta, SIN_SECCION, conPagina(parteAbre), 'D03'],
+  ['la tarjeta del personaje de D03 calla que es inventado', /dice que es inventada/, '/js/afianza-datos.js', mision('D03').sinAviso, conPagina(parteAbre), 'D03'],
+  ['el panel de D03 deja de sumar lo de Afianza', /suma por tema/, mision('D03').propio, t => cambia(t, '((enPrueba-fallosPrueba)+a.ok)', '(enPrueba-fallosPrueba)'), conPagina(partePanel), 'D03'],
+  ['el panel de D03 calla qué tema repasar', /qué tema repasar primero/, mision('D03').propio, t => cambia(t, "'Tema para repasar primero: '", "'Repase: '"), conPagina(partePanel), 'D03'],
+  ['el avance de D03 se guarda en la llave de D14', /al recargar, el avance sigue/, mision('D03').propio, t => cambia(t, "'afianza_d03_v1'", "'afianza_d14_v1'"), conPagina(parteGuardado), 'D03'],
+  ['en D03 la tolerancia deja de perdonar una falta en un hueco', /hace lo propio de su tipo|se resuelven solo tocando/, '/js/afianza/tolerancia.js', t => cambia(t, /function maxD\(w\) \{ return [^}]*\}/, 'function maxD(w) { return 0; }'), parteUna(['rellenar-huecos'], false), 'D03'],
+  ['en D03 la respuesta escrita acepta «31» por «30»', /al fallar sale ✗ con el porqué/, '/js/afianza-datos.js', t => cambia(t, '"claves":[["30"],["treinta"]]', '"claves":[["30"],["31"],["treinta"]]'), parteUna(['respuesta-escrita']), 'D03']
 ];
 
 /* ── a correr ────────────────────────────────────────────────── */
@@ -1049,10 +1085,16 @@ const ENSAYOS = [
     roto.newContext = async o => {
       const c = await nav.newContext(o);
       await c.route(u => u.pathname.endsWith(archivo), async ruta => {
-        const r = await ruta.fetch();
-        let cuerpo = await r.text();
-        try { cuerpo = rompe(cuerpo); } catch (e) { nota = e.message; }
-        await ruta.fulfill({ response: r, body: cuerpo });
+        /* Un dibujo roto no se queda en la caché: la página lo vuelve a
+           pedir cada vez que lo pinta, y la última petición puede quedar
+           a medias cuando el ensayo ya terminó y cerró su contexto. Ahí
+           no hay a quién contestarle, y no es un fallo de la sonda. */
+        try {
+          const r = await ruta.fetch();
+          let cuerpo = await r.text();
+          try { cuerpo = rompe(cuerpo); } catch (e) { nota = e.message; }
+          await ruta.fulfill({ response: r, body: cuerpo });
+        } catch (e) { if (!/disposed|closed/i.test(String(e && e.message))) throw e; }
       });
       return c;
     };
