@@ -2,14 +2,15 @@
 /* ============================================================
    M.E.T.A.S · «Afianza lo aprendido», abierta y tocada
    ------------------------------------------------------------
-   verifica-afianza lee los archivos. Esta abre la sección en la misión
-   D01 (la primera que la estrena), en un teléfono de 360 px y en una
-   tableta, y resuelve las 16 actividades como las resuelve un maestro:
-   con el dedo. Lo que más se rompe de una actividad no se ve leyendo:
+   verifica-afianza lee los archivos. Esta abre la sección en cada
+   misión que la estrena (la tabla MISIONES, abajo: D01 y D08), en un
+   teléfono de 360 px y en una tableta, y resuelve las 16 actividades
+   como las resuelve un maestro: con el dedo. Para pasar otra misión se
+   añade su fila a la tabla: no se copia la sonda. Lo que más se rompe de una actividad no se ve leyendo:
    una pieza que solo responde al arrastre, un porqué que queda debajo
    de la pantalla, un botón de 30 px.
 
-   1. LA SECCIÓN ESTÁ AL FINAL DE D01: se llega por su pestaña y por la
+   1. LA SECCIÓN ESTÁ AL FINAL DE LA MISIÓN: se llega por su pestaña y por la
       flecha de Evaluación, con la tarjeta del personaje (que dice que
       es inventado), la barra vacía y las dos tandas de ocho.
    2. ⚠️ LAS 16 SE RESUELVEN SOLO TOCANDO. Aquí no se arrastra nada: la
@@ -34,7 +35,12 @@
       a lo de la prueba y dice qué tema repasar.
    9. TECLADO, MOVIMIENTO Y OSCURO: el foco se ve, la sopa se recorre
       con flechas, con «movimiento reducido» nada late y en oscuro el
-      porqué se sigue leyendo.
+      porqué se sigue leyendo. Es del motor: se mira en la primera.
+  10. ⚠️ LOS DIBUJOS CARGAN donde los datos los piden, y solo ahí: en
+      la memoria con la tarjeta boca arriba (boca abajo no hay dibujo),
+      en los botones de la primera columna de la asociación (y las
+      líneas siguen cayendo en su botón) y en la escena de la
+      identificación, arriba de la consigna y sin pasar de su caja.
 
    AL FINAL SE ENSAYA, Y EN EL NAVEGADOR DE VERDAD: se intercepta un
    archivo, se le rompe una regla y se vuelve a recorrer la parte que
@@ -48,9 +54,24 @@
 const { abrir, SIN_SW } = require('./lib-navegador');
 
 const BASE = process.env.METAS_BASE || process.env.BASE || 'http://localhost:8123';
-const RUTA_MISION = '/misiones/directiva-d01-concurso/d01-concurso.html';
-const URL_MISION = BASE + RUTA_MISION;
-const LLAVE = 'afianza_d01_v1';
+/* Las misiones que ya estrenaron la sección, con lo que cambia de una a
+   otra: su página, su llave de guardado, el nombre de sus datos, su
+   contenedor, su guion propio y lo que se teclea en la respuesta
+   escrita (con faltas a propósito: la tolerancia es parte de lo que se
+   prueba; la última es la abierta). `sinAviso` es cómo se le quita, en
+   el ensayo, el aviso de que el personaje es inventado. */
+const MISIONES = [
+  { id: 'D01', ruta: '/misiones/directiva-d01-concurso/d01-concurso.html', llave: 'afianza_d01_v1', datos: 'AFIANZA_D01', caja: 'afianzaD01', propio: '/js/d01-concurso-propio.js',
+    escrita: { mala: 'la tabla de sueldos', dice: ['la tabla de ponderasion', 'el director departamenal de educacion', 'veinte dias', 'No. Sin nombramiento no hay derecho: tiene que concursar.'] },
+    sinAviso: t => cambia(t, "window.AFIANZA_D01_META.personaje.aviso = 'Personaje y centro son inventados; no hay ninguna persona real.';", '') },
+  { id: 'D08', ruta: '/misiones/directiva-d08-pec-poa-pcc/d08-pec-poa-pcc.html', llave: 'afianza_d08_v1', datos: 'AFIANZA_D08', caja: 'afianzaD08', propio: '/js/d08-pec-poa-pcc-propio.js',
+    escrita: { mala: 'son nueve', dice: ['Son ocho', 'la direccion distrtal o municipal', 'plan educatibo de centro', 'Que el artículo no lo dice: nombra cinco aspectos, entre otros.'] },
+    sinAviso: t => cambia(t, '"aviso":"Personaje y centro son inventados; no hay ninguna persona real."', '"aviso":""') }
+];
+const mision = id => MISIONES.find(m => m.id === id);
+/* La misión que se está recorriendo. Todo va en fila, una detrás de
+   otra: no hay dos recorridos a la vez. */
+let Mi = MISIONES[0];
 const TELEFONO = { ...SIN_SW, viewport: { width: 360, height: 760 }, hasTouch: true };
 const TABLETA = { ...SIN_SW, viewport: { width: 768, height: 1024 }, hasTouch: true };
 const S = '#s-afianza ';
@@ -72,15 +93,15 @@ const quitaAviso = page => page.evaluate(() => { const a = document.getElementBy
 async function abreMision(contexto, errores) {
   const page = await contexto.newPage();
   if (errores) vigila(page, errores);
-  await page.goto(URL_MISION, { waitUntil: 'load' });
-  await page.waitForFunction(() => typeof go === 'function' && Array.isArray(window.AFIANZA_D01) && !!document.querySelector('#afianzaD01 > *'));
+  await page.goto(BASE + Mi.ruta, { waitUntil: 'load' });
+  await page.waitForFunction(m => typeof go === 'function' && Array.isArray(window[m.datos]) && !!document.querySelector('#' + m.caja + ' > *'), { datos: Mi.datos, caja: Mi.caja });
   await quitaAviso(page);
   return page;
 }
 const ve = async (page, id) => { await page.evaluate(s => go(s), id); await page.waitForSelector('#' + id + '.active'); await quitaAviso(page); };
-const datos = page => page.evaluate(() => ({ acts: window.AFIANZA_D01, meta: window.AFIANZA_D01_META }));
+const datos = page => page.evaluate(v => ({ acts: window[v], meta: window[v + '_META'] }), Mi.datos);
 const estrella = page => page.evaluate(() => { const b = document.querySelector('[data-s="s-afianza"]'); return !!b && b.classList.contains('done'); });
-const guardado = page => page.evaluate(k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } }, LLAVE);
+const guardado = page => page.evaluate(k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } }, Mi.llave);
 const puntos = page => page.evaluate(() => xp);
 
 /* Un toque de dedo. Se centra antes: la misión lleva su barra pegada
@@ -99,6 +120,9 @@ async function toca(loc) {
   ultimo = { x: c.x, y: c.y, t: Date.now() };
 }
 const porTexto = (page, sel, texto) => page.locator(S + sel).filter({ hasText: new RegExp('^(✓ )?' + texto.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$') }).first();
+
+/* Los dibujos de la sección, ya resueltos: llegaron o se sabe que no. */
+const llegan = page => page.waitForFunction(() => [...document.querySelectorAll('#s-afianza img')].every(im => im.complete), null, { timeout: 5000 }).catch(() => {});
 
 /* El porqué, como lo ve quien estudia: si está, qué dice, con qué marca
    y si cae dentro de la pantalla (entre la barra de arriba y el borde). */
@@ -138,13 +162,13 @@ const fuera = page => page.evaluate(() => {
    de los datos de la misión. Ahí no puede haber ni un número, ni un
    porcentaje, ni una palabra que califique. Los números de las pistas del
    crucigrama no cuentan: son el nombre de la pista. */
-const sobra = (page, tipo) => page.evaluate(t => {
-  const act = window.AFIANZA_D01.find(a => a.tipo === t), cadenas = [];
+const sobra = (page, tipo) => page.evaluate(([t, v]) => {
+  const act = window[v].find(a => a.tipo === t), cadenas = [];
   (function junta(x) {
     if (typeof x === 'string') x.split(/\{\d+\}/).forEach(s => { s = s.replace(/\s+/g, ' ').trim(); if (s.length > 1) cadenas.push(s); });
     else if (Array.isArray(x)) x.forEach(junta);
     else if (x && typeof x === 'object') Object.keys(x).forEach(k => junta(x[k]));
-  })([act, window.AFIANZA_D01_META, window.AFIANZA_D01.map(a => a.titulo)]);
+  })([act, window[v + '_META'], window[v].map(a => a.titulo)]);
   cadenas.sort((a, b) => b.length - a.length);
   const raiz = document.querySelector('#s-afianza .af-raiz').cloneNode(true);
   raiz.querySelectorAll('.af-casilla-n, .af-pista-b > strong, .af-pista-activa > strong').forEach(e => e.remove());
@@ -156,7 +180,7 @@ const sobra = (page, tipo) => page.evaluate(t => {
   const w = txt.match(/(^|[^a-záéíóúñ])(notas?|calificaci[oó]n|calificad[oa]|puntajes?|punteo|puntos?|aciertos?|acert[oó]|correctas?|incorrectas?|aprobad[oa]|reprobad[oa]|excelente|sobresaliente|insuficiente|deficiente|muy bien|perfecto)(?![a-záéíóúñ])/i);
   if (w) mal.push('palabra: «' + w[2] + '»');
   return mal;
-}, tipo);
+}, [tipo, Mi.datos]);
 
 /* ══════════════════════════════════════════════════════════════
    Un resolvedor por pieza. Solo tocan (y teclean donde se escribe).
@@ -205,7 +229,11 @@ async function sPuzzleIntercambio(page, act, falla, R) {
     }
     await toca(celda(l)); await toca(celda(p.lugar));
     await anota(page, R, 'aciertos', act.porque[p.id]);
-    if (p.id === fallada) R.reintento = R.aciertos[R.aciertos.length - 1].p.lineas.some(x => x.si);
+    /* La pieza que se falló puede llegar a su sitio porque se la lleva
+       ahí, o «de paso», al cambiarla por la que va donde ella estaba.
+       De las dos maneras tiene que salir con su ✓. */
+    if (fallada !== null && !R.reintento && (await leer()).map(e => porEtiqueta[e]).some((q, k) => q.id === fallada && q.lugar === k))
+      R.reintento = R.aciertos[R.aciertos.length - 1].p.lineas.some(x => x.si && x.txt.indexOf(act.porque[fallada]) >= 0);
   }
   throw new Error('el puzzle de intercambio no se armó en 30 cambios');
 }
@@ -259,6 +287,20 @@ async function sAsociacionSimple(page, act, falla, R) {
     if (falla && i === 0) R.reintento = R.aciertos[0].p.lineas.some(l => l.si);
   }
   R.lineas = await page.evaluate(() => ({ n: document.querySelectorAll('#s-afianza .af-lineas line').length, sellos: [...document.querySelectorAll('#s-afianza .af-sello-fila')].map(s => s.textContent) }));
+  /* Cada línea sale del medio de un botón de la izquierda y llega al
+     medio de uno de la derecha: con dibujo o sin él, el suyo. */
+  const caen = await page.evaluate(() => {
+    const svg = document.querySelector('#s-afianza .af-lineas'), r = svg.parentElement.getBoundingClientRect(), cols = document.querySelectorAll('#s-afianza .af-col');
+    const medio = b => { const q = b.getBoundingClientRect(); return q.top + q.height / 2 - r.top; };
+    const izq = [...cols[0].querySelectorAll('.af-ficha')].map(medio), der = [...cols[1].querySelectorAll('.af-ficha')].map(b => ({ y: medio(b), t: b.querySelector('.af-ficha-t').textContent }));
+    return [...svg.querySelectorAll('line')].map(l => { const d = der.find(q => Math.abs(q.y - l.getAttribute('y2')) < 2); return { i: izq.findIndex(y => Math.abs(y - l.getAttribute('y1')) < 2), t: d ? d.t : null }; });
+  });
+  await llegan(page);
+  R.lineas.caen = caen.length === act.items.izquierda.length && caen.every(l => l.i >= 0 && act.items.derecha.indexOf(l.t) === parejaDe[l.i]);
+  R.botones = await page.evaluate(() => [...document.querySelectorAll('#s-afianza .af-col:first-child .af-ficha')].map(b => {
+    const im = b.querySelector('img'), t = b.querySelector('.af-ficha-t');
+    return { hay: !!im, carga: !!im && im.naturalWidth > 0, alt: im ? im.getAttribute('alt') : null, antes: !!im && !!(im.compareDocumentPosition(t) & 4), lado: im ? Math.round(im.getBoundingClientRect().width) : 0 };
+  }));
 }
 
 async function sAsociacionCompleja(page, act, falla, R) {
@@ -281,6 +323,13 @@ async function sMemoria(page, act, falla, R) {
   const parDe = {}; act.items.pares.forEach((p, i) => { parDe[p.a] = i; parDe[p.b] = i; });
   const carta = k => page.locator(S + '.af-carta').nth(k);
   const estado = () => page.evaluate(() => [...document.querySelectorAll('#s-afianza .af-carta')].map(b => ({ arriba: b.classList.contains('af-carta-arriba'), ok: b.classList.contains('af-carta-ok'), txt: (b.getAttribute('aria-label') || '').replace(/ \(pareja encontrada\)$/, '') })));
+  /* Los dibujos de las tarjetas: cuáles hay pintados, si cargaron y si
+     alguna tarjeta boca abajo se quedó con el suyo. */
+  const pintados = () => page.evaluate(() => [...document.querySelectorAll('#s-afianza .af-carta')].map(b => {
+    const im = b.querySelector('img'), t = b.querySelector('.af-carta-t');
+    return { arriba: b.classList.contains('af-carta-arriba'), hay: !!im, carga: !!im && im.naturalWidth > 0, alt: im ? im.getAttribute('alt') : null, antes: !!im && !!t && !!(im.compareDocumentPosition(t) & 4), txt: (b.getAttribute('aria-label') || '').replace(/ \(pareja encontrada\)$/, '') };
+  }));
+  R.cartas = { antes: await pintados(), abajo: 0, despues: null };
   const visto = {};
   /* Las dos que no coincidieron siguen a la vista hasta el siguiente
      toque; si ese toque cae en una de ellas, solo las esconde. */
@@ -296,7 +345,8 @@ async function sMemoria(page, act, falla, R) {
   let fallo = !falla;
   for (let vuelta = 0; vuelta < 60; vuelta++) {
     const e = await estado();
-    if (e.every(c => c.ok)) return;
+    R.cartas.abajo += (await pintados()).filter(c => !c.arriba && c.hay).length;
+    if (e.every(c => c.ok)) { await llegan(page); R.cartas.despues = await pintados(); return; }
     const libres = e.map((c, i) => c.ok ? -1 : i).filter(i => i >= 0);
     /* Una pareja de la que ya se vieron las dos cartas. */
     let a = -1, b = -1;
@@ -322,6 +372,18 @@ async function sMemoria(page, act, falla, R) {
     if (nueva === undefined) throw new Error('la memoria se quedó sin cartas que descubrir');
     await voltea(nueva);
     const pareja = libres.find(z => z !== nueva && visto[z] && parDe[visto[z]] === parDe[visto[nueva]]);
+    if (pareja !== undefined && !fallo) {
+      /* Lo mismo que arriba, por el otro camino: ya se vio dónde está su
+         pareja y se toca otra. Sin esto, con las tarjetas barajadas de
+         cierta manera no se llegaba a fallar nunca. */
+      const c = libres.find(z => z !== nueva && z !== pareja && visto[z]);
+      if (c !== undefined) {
+        await voltea(c);
+        await anota(page, R, 'fallos', act.porque[parDe[visto[nueva]]]);
+        fallo = true;
+        continue;
+      }
+    }
     if (pareja !== undefined) { await voltea(pareja); await anota(page, R, 'aciertos', act.porque[parDe[visto[nueva]]]); continue; }
     const otra = libres.find(z => z !== nueva && !visto[z]);
     await voltea(otra);
@@ -343,6 +405,16 @@ async function sExploracion(page, act, falla, R) {
 
 async function sIdentificacion(page, act, falla, R) {
   const tarjeta = id => page.locator(S + '.af-tarjeta').nth(act.items.tarjetas.findIndex(t => t.id === id));
+  /* El dibujo de la escena, si la actividad lo trae: cargado, con su
+     texto, arriba de la consigna y sin pasar de su caja. */
+  await llegan(page);
+  R.escena = await page.evaluate(() => {
+    const e = document.querySelector('#s-afianza .af-escena'), im = e && e.querySelector('img'), c = document.querySelector('#s-afianza .af-consigna');
+    if (!e) return null;
+    if (!im) return { carga: false };
+    const r = im.getBoundingClientRect();
+    return { carga: im.naturalWidth > 0, alt: im.getAttribute('alt'), ancho: r.width, caja: e.parentElement.clientWidth, arriba: r.bottom <= c.getBoundingClientRect().top + 1 };
+  });
   for (const [c, con] of act.items.consignas.entries()) {
     const dice = await page.locator(S + '.af-consigna').innerText();
     if (dice !== con.texto) throw new Error('la consigna ' + (c + 1) + ' no es la que toca: ' + dice);
@@ -382,7 +454,8 @@ async function sRellenarHuecos(page, act, falla, R) {
   const comprobar = page.locator(S + '.af-zona .af-btn', { hasText: 'Comprobar' });
   /* Con una falta de ortografía en la última: la tolerancia la perdona. */
   const escribe = Object.keys(res).map(n => res[n][0]);
-  escribe[escribe.length - 1] = escribe[escribe.length - 1].replace(/v/, 'b');
+  R.ultima = escribe[escribe.length - 1];
+  escribe[escribe.length - 1] = R.ultima.replace(/v/, 'b');
   if (falla) {
     await toca(campo(0)); await page.keyboard.type('llamada');
     await toca(comprobar);
@@ -442,13 +515,13 @@ async function sOrdenarElementos(page, act, falla, R) {
 
 async function sRespuestaEscrita(page, act, falla, R) {
   /* Con faltas a propósito: la tolerancia es parte de lo que se prueba. */
-  const DICE = ['la tabla de ponderasion', 'el director departamenal de educacion', 'veinte dias', 'No. Sin nombramiento no hay derecho: tiene que concursar.'];
+  const DICE = Mi.escrita.dice;
   const campo = page.locator(S + '.af-zona .af-entrada'), boton = t => page.locator(S + '.af-zona .af-btn', { hasText: t });
   for (const [i, q] of act.items.entries()) {
     if (falla && i === 0) {
       await toca(boton('Comprobar'));
       R.vacio = /Escriba su respuesta/.test((await porque(page)).txt);
-      await toca(campo); await page.keyboard.type('la tabla de sueldos');
+      await toca(campo); await page.keyboard.type(Mi.escrita.mala);
       await toca(boton('Comprobar'));
       await anota(page, R, 'fallos', act.porque[0]);
       await campo.fill('');
@@ -529,10 +602,13 @@ const RESUELVE = {
   'rellenar-huecos': sRellenarHuecos, 'identificar-elementos': sIdentificarElementos, 'ordenar-elementos': sOrdenarElementos,
   'respuesta-escrita': sRespuestaEscrita, 'sopa-letras': sSopaLetras, 'crucigrama': sCrucigrama, 'pantalla-informacion': sPantallaInformacion
 };
-/* Cuántos ítems dejan de contar con el fallo a propósito de cada resolvedor. */
+/* Cuántos ítems dejan de contar con el fallo a propósito de cada
+   resolvedor. En «identificar elementos» el fallo es tocar una que no es:
+   ahí dejan de contar todas las de esa ronda, que son las que haya. */
 const PIERDE = { 'puzzle-doble': 1, 'puzzle-intercambio': 1, 'puzzle-agujero': 1, 'asociacion-simple': 1, 'asociacion-compleja': 1, 'memoria': 1,
-  'exploracion': 0, 'identificacion': 1, 'completar-texto': 1, 'rellenar-huecos': 1, 'identificar-elementos': 4, 'ordenar-elementos': 1,
+  'exploracion': 0, 'identificacion': 1, 'completar-texto': 1, 'rellenar-huecos': 1, 'ordenar-elementos': 1,
   'respuesta-escrita': 1, 'sopa-letras': 1, 'crucigrama': 1, 'pantalla-informacion': 0 };
+const pierde = act => act.tipo === 'identificar-elementos' ? act.items.texto.filter(x => typeof x === 'object' && x.k === act.items.rondas[0].objetivo).length : PIERDE[act.tipo];
 
 /* Abre una actividad desde la lista de su tanda, tocando. */
 async function abreActividad(page, act) {
@@ -543,7 +619,7 @@ async function abreActividad(page, act) {
 }
 
 /* Una actividad, de principio a fin, con todo lo que se mira de ella. */
-function cuaderno() { return { hechas: [], rotas: [], fallos: [], aciertos: [], vista: [], ancho: [], chicos: [], nota: [], guardado: [], xp: [], cierre: [], reintento: [], detalle: [] }; }
+function cuaderno() { return { hechas: [], rotas: [], fallos: [], aciertos: [], vista: [], ancho: [], chicos: [], nota: [], guardado: [], xp: [], cierre: [], reintento: [], detalle: [], dibujos: [] }; }
 async function unaActividad(page, act, falla, A, yaAbierta) {
   const t = act.tipo, R = { fallos: [], aciertos: [], notas: [], reintento: false };
   const xpAntes = await puntos(page), antes = (await guardado(page))[t];
@@ -574,10 +650,10 @@ async function unaActividad(page, act, falla, A, yaAbierta) {
   /* Lo propio de cada pieza, que no entra en las reglas comunes. */
   const propio = {
     'puzzle-agujero': () => !falla || (R.modelo && R.lejos),
-    'asociacion-simple': () => R.lineas && R.lineas.n === act.items.izquierda.length && R.lineas.sellos.every(s => /^✓ [A-Z]$/.test(s)),
+    'asociacion-simple': () => R.lineas && R.lineas.n === act.items.izquierda.length && R.lineas.sellos.every(s => /^✓ [A-Z]$/.test(s)) && R.lineas.caen,
     'exploracion': () => R.vistos && R.vistos.aros === act.items.puntos.length && /^✓+$/.test(R.vistos.marcas),
     'completar-texto': () => R.huecos && R.huecos.every(h => /^✓ /.test(h)),
-    'rellenar-huecos': () => R.escrito && R.escrito[R.escrito.length - 1] === 'lectivo' && (!falla || R.marcaNo),
+    'rellenar-huecos': () => R.escrito && /v/.test(R.ultima) && R.escrito[R.escrito.length - 1] === R.ultima && (!falla || R.marcaNo),
     'identificar-elementos': () => !falla || R.falta,
     'respuesta-escrita': () => R.modelo && (!falla || R.vacio),
     'sopa-letras': () => R.pistas === '✓ '.repeat(act.items.palabras.length) && (!falla || R.pista),
@@ -585,13 +661,32 @@ async function unaActividad(page, act, falla, A, yaAbierta) {
     'pantalla-informacion': () => R.info && R.info.bloques === act.items.bloques.length && /No afirmado/.test(R.info.pendiente) && /Pendiente de fuente oficial/.test(R.info.pendiente)
   }[t];
   if (propio && A.hechas.indexOf(t) >= 0 && !propio()) A.detalle.push(t);
+  /* Los dibujos: donde los datos los piden, cargados y en su sitio; y
+     donde no los piden, ninguno (así se ve que sin ellos nada cambia). */
+  const dibujo = {
+    'memoria': () => {
+      const con = {}, C = R.cartas || {};
+      act.items.pares.forEach(p => { if (p.ia) con[p.a] = true; if (p.ib) con[p.b] = true; });
+      return C.antes && C.antes.every(c => !c.hay) && C.abajo === 0 && C.despues && C.despues.length === act.items.pares.length * 2
+        && C.despues.every(c => con[c.txt] ? c.hay && c.carga && c.alt === '' && c.antes : !c.hay);
+    },
+    'asociacion-simple': () => {
+      const im = act.items.imagenes_izquierda || [];
+      return R.botones && R.botones.length === act.items.izquierda.length && R.botones.every((b, i) => im[i] ? b.hay && b.carga && b.alt === '' && b.antes && b.lado === 44 : !b.hay);
+    },
+    'identificacion': () => {
+      const es = act.items.escena, E = R.escena;
+      return es ? !!E && E.carga && E.alt === es.alt && E.arriba && E.ancho <= E.caja + 0.5 && Math.abs(E.ancho - Math.min(E.caja, es.ancho)) < 2 : E === null;
+    }
+  }[t];
+  if (dibujo && A.hechas.indexOf(t) >= 0 && !dibujo()) A.dibujos.push(t + ': ' + JSON.stringify(t === 'memoria' ? { abajo: (R.cartas || {}).abajo, sin: ((R.cartas || {}).despues || []).filter(c => !c.carga).length } : t === 'identificacion' ? R.escena : R.botones).slice(0, 200));
   if (A.hechas.indexOf(t) < 0) return;
   const cierre = await page.locator(S + '.af-cierre').innerText();
   if (cierre.indexOf(act.cierre) < 0) A.cierre.push(t);
   const n = await sobra(page, t);
   if (n.length) A.nota.push(t + ': ' + n.join(', '));
   const g = (await guardado(page))[t], total = act.cuenta ? act.aciertos_max : 0;
-  const debe = Math.max(antes && antes.hecha ? antes.ok : 0, falla ? Math.max(0, total - PIERDE[t]) : total);
+  const debe = Math.max(antes && antes.hecha ? antes.ok : 0, falla ? Math.max(0, total - pierde(act)) : total);
   if (!g || g.hecha !== true || g.total !== total || g.ok !== debe) A.guardado.push(t + ': guardó ' + JSON.stringify(g) + ' y debía ser ' + debe + ' de ' + total);
   const pago = await puntos(page) - xpAntes;
   if (pago !== (antes && antes.hecha ? 0 : 2)) A.xp.push(t + ': pagó ' + pago);
@@ -606,6 +701,8 @@ function filasDe(A, L, acts, falla, donde) {
   L.ok(!A.aciertos.length, 'al acertar sale ✓ con el porqué de ese ítem' + de, A.aciertos);
   L.ok(!A.vista.length, 'el porqué queda a la vista, sin bajar a buscarlo' + de, A.vista);
   L.ok(!A.cierre.length && !A.detalle.length, 'cada una termina con el cierre del personaje y hace lo propio de su tipo' + de, A.cierre.concat(A.detalle));
+  if (acts.some(a => ['memoria', 'asociacion-simple', 'identificacion'].indexOf(a.tipo) >= 0))
+    L.ok(!A.dibujos.length, 'los dibujos cargan donde los datos los piden, y solo ahí: en la memoria con la tarjeta boca arriba, en los botones de la asociación y en la escena de la identificación' + de, A.dibujos);
   L.ok(!A.ancho.length, 'nada se sale a lo ancho' + de, A.ancho);
   L.ok(!A.chicos.length, 'todo lo que se toca mide 44 px' + de, A.chicos);
   L.ok(!A.nota.length, 'ninguna pantalla enseña número, porcentaje ni palabra de calificación' + de, A.nota);
@@ -613,7 +710,7 @@ function filasDe(A, L, acts, falla, donde) {
   L.ok(!A.xp.length, 'y paga sus puntos al terminarla' + de, A.xp);
 }
 
-/* ── 1 · la sección está al final de D01 ─────────────────────── */
+/* ── 1 · la sección está al final de la misión ───────────────── */
 async function parteAbre(page, L) {
   await toca(page.locator('.nav-t[data-s="s-evaluacion"]'));
   await page.waitForSelector('#s-evaluacion.active');
@@ -683,15 +780,16 @@ async function parteGuardado(page, L) {
   L.ok(!estrellaPronto && !(await estrella(page)), 'con dos actividades la sección todavía no tiene estrella');
 
   await page.reload({ waitUntil: 'load' });
-  await page.waitForFunction(() => typeof go === 'function' && !!document.querySelector('#afianzaD01 > *'));
+  await page.waitForFunction(c => typeof go === 'function' && !!document.querySelector('#' + c + ' > *'), Mi.caja);
   await quitaAviso(page);
   await ve(page, 's-afianza');
-  const v = await page.evaluate(k => {
+  const tope = de('completar-texto').aciertos_max;
+  const v = await page.evaluate(([k, d]) => {
     const s = document.getElementById('s-afianza');
     return { llenos: [...s.querySelectorAll('.af-tramo-si')].map(li => li.textContent).join(''), nombres: [...s.querySelectorAll('.af-tramo-si')].map(li => li.getAttribute('aria-label')),
-      xp: xp, llaves: window.AFIANZA_D01.filter(a => xpTracker.wgt.has(a.xp_clave)).map(a => a.tipo).sort(), g: JSON.parse(localStorage.getItem(k) || '{}') };
-  }, LLAVE);
-  L.ok(v.llenos === '✓✓' && v.nombres.every(n => /: terminada$/.test(n)) && v.g['completar-texto'] && v.g['completar-texto'].ok === 3, 'al recargar, el avance sigue: los dos tramos llenos con su ✓ y lo guardado en su sitio', v);
+      xp: xp, llaves: window[d].filter(a => xpTracker.wgt.has(a.xp_clave)).map(a => a.tipo).sort(), g: JSON.parse(localStorage.getItem(k) || '{}') };
+  }, [Mi.llave, Mi.datos]);
+  L.ok(v.llenos === '✓✓' && v.nombres.every(n => /: terminada$/.test(n)) && v.g['completar-texto'] && v.g['completar-texto'].ok === tope - 1, 'al recargar, el avance sigue: los dos tramos llenos con su ✓ y lo guardado en su sitio', v);
   await toca(page.locator(S + '.af-tanda').nth(1));
   const hechas = await page.evaluate(() => [...document.querySelectorAll('#s-afianza .af-item-si')].map(b => b.dataset.tipo + ':' + b.querySelector('.af-item-e').innerText));
   L.ok(hechas.sort().join() === 'completar-texto:✓ Hecha,pantalla-informacion:✓ Hecha', 'y la lista dice cuáles están hechas con palabras, no solo con color', hechas);
@@ -705,17 +803,21 @@ async function parteGuardado(page, L) {
   L.ok(repaso, 'al abrirla otra vez dice que ya la terminó y que puede repetirla');
   await unaActividad(page, de('completar-texto'), true, B);
   const g3 = (await guardado(page))['completar-texto'];
-  L.ok(g2 && g2.ok === 4 && g3 && g3.ok === 4, 'se queda el mejor intento: repetirla limpia sube lo guardado y repetirla peor no lo baja', { limpia: g2, peor: g3 });
+  L.ok(g2 && g2.ok === tope && g3 && g3.ok === tope, 'se queda el mejor intento: repetirla limpia sube lo guardado y repetirla peor no lo baja', { limpia: g2, peor: g3 });
 }
 
 /* ── 8 · el panel de «qué falta para el 100 %» ───────────────── */
 async function partePanel(page, L) {
   const { acts } = await datos(page), de = t => acts.find(a => a.tipo === t), A = cuaderno();
+  /* Una con un fallo y otra limpia: lo que debe sumar cada tema sale de
+     los datos de la misión, sea el mismo tema o sean dos. */
+  const floja = de('completar-texto'), limpia = de('ordenar-elementos'), suma = {};
+  [[floja, floja.aciertos_max - 1], [limpia, limpia.aciertos_max]].forEach(([act, bien]) => { const s = suma[act.tema] = suma[act.tema] || { ok: 0, total: 0 }; s.ok += bien; s.total += act.aciertos_max; });
   await ve(page, 's-afianza');
-  await unaActividad(page, de('completar-texto'), true, A);
-  await unaActividad(page, de('ordenar-elementos'), false, A);
+  await unaActividad(page, floja, true, A);
+  await unaActividad(page, limpia, false, A);
   await ve(page, 's-evaluacion');
-  /* La forma 3 con un fallo, como en la sonda de D01. */
+  /* La forma 3 con un fallo, como en la sonda de la misión. */
   const prueba = await page.evaluate(() => {
     evalFormNum = 3; genEval();
     const d = window._evalPrintData;
@@ -730,13 +832,14 @@ async function partePanel(page, L) {
   const p = await page.evaluate(() => { const x = document.getElementById('faltaPanel'); return { txt: x.innerText, temas: [...x.querySelectorAll('.dg-tema')].map(d => ({ id: d.dataset.tema, txt: d.innerText })) }; });
   const tema = id => (p.temas.find(t => t.id === id) || { txt: '' }).txt;
   const falloEn = id => prueba.temaFallo === id ? 1 : 0;
-  const clases = (prueba.porTema.clases || 0), adj = (prueba.porTema.adjudicacion || 0);
-  const debeClases = 'Sumando esta prueba y «Afianza lo aprendido»: ' + (clases - falloEn('clases') + 3) + ' de ' + (clases + 4) + ' a la primera.';
-  const debeAdj = 'Sumando esta prueba y «Afianza lo aprendido»: ' + (adj - falloEn('adjudicacion') + 2) + ' de ' + (adj + 2) + ' a la primera.';
-  L.ok(A.hechas.length === 2 && p.temas.length === 4 && tema('clases').indexOf(debeClases) >= 0 && tema('adjudicacion').indexOf(debeAdj) >= 0,
-    'el panel suma por tema lo acertado a la primera en Afianza a lo de la prueba', { debeClases, debeAdj, clases: tema('clases').slice(-260), adj: tema('adjudicacion').slice(-200) });
-  L.ok(tema('clases').indexOf('Conviene repetir: «' + de('completar-texto').titulo + '»') >= 0 && tema('clases').indexOf('«' + de('memoria').titulo + '»') >= 0 && /Le quedan por hacer/.test(tema('clases'))
-    && /todavía no ha hecho las actividades de este tema/.test(tema('juntas')), 'dice qué actividad conviene repetir y cuáles quedan por hacer en cada tema', tema('clases').slice(-300));
+  const debe = id => 'Sumando esta prueba y «Afianza lo aprendido»: ' + ((prueba.porTema[id] || 0) - falloEn(id) + suma[id].ok) + ' de ' + ((prueba.porTema[id] || 0) + suma[id].total) + ' a la primera.';
+  const sumados = Object.keys(suma);
+  L.ok(A.hechas.length === 2 && p.temas.length === 4 && sumados.every(id => tema(id).indexOf(debe(id)) >= 0),
+    'el panel suma por tema lo acertado a la primera en Afianza a lo de la prueba', sumados.map(id => ({ debe: debe(id), dice: tema(id).slice(-260) })));
+  /* Otra del tema de la floja que sigue sin hacer, y un tema sin nada hecho. */
+  const sinHacer = acts.find(a => a.tema === floja.tema && a.tipo !== floja.tipo && a.tipo !== limpia.tipo), vacio = acts.map(a => a.tema).find(id => !suma[id]);
+  L.ok(tema(floja.tema).indexOf('Conviene repetir: «' + floja.titulo + '»') >= 0 && tema(floja.tema).indexOf('«' + sinHacer.titulo + '»') >= 0 && /Le quedan por hacer/.test(tema(floja.tema))
+    && /todavía no ha hecho las actividades de este tema/.test(tema(vacio)), 'dice qué actividad conviene repetir y cuáles quedan por hacer en cada tema', tema(floja.tema).slice(-300));
   L.ok(/Tema para repasar primero: /.test(p.txt) && /Sacó 95 de 100/.test(p.txt) && !/undefined|NaN|\[object/.test(p.txt) && !/[—–]/.test(p.txt), 'y dice qué tema repasar primero, sin nada a medio pintar', (p.txt.match(/Tema para repasar primero[^\n]*/) || [''])[0]);
   const b = page.locator('#faltaPanel button', { hasText: 'Ir a Afianza lo aprendido' });
   const alto = await b.evaluate(e => e.offsetHeight);
@@ -804,7 +907,12 @@ function cambia(txt, de, a) {
   if (typeof de === 'string' ? !txt.includes(de) : !de.test(txt)) throw new Error('el ensayo no encontró qué romper: ' + de);
   return txt.replace(de, a);
 }
-const NUCLEO = '/js/afianza/nucleo.js', HOJA = '/css/afianza.css', PROPIO = '/js/d01-concurso-propio.js';
+const NUCLEO = '/js/afianza/nucleo.js', HOJA = '/css/afianza.css', PROPIO = MISIONES[0].propio;
+const SIN_SECCION = t => cambia(t, 'onclick="go(\'s-afianza\')">\n    <span class="nsb-icon">🎯</span>', 'onclick="openDiploma()">\n    <span class="nsb-icon">🎯</span>');
+const NO_ES_DIBUJO = () => 'esto no es un dibujo';
+/* Cada ensayo: qué se rompe, la fila que debe ponerse roja, el archivo
+   que se intercepta, cómo se rompe y la parte que lo vigila. Se corre
+   en la primera misión de la tabla si no se dice otra en el sexto lugar. */
 const ENSAYOS = [
   ['el puzzle doble solo responde al arrastre', /se resuelven solo tocando/, '/js/afianza/puzzle-doble.js', t => cambia(t, "s.addEventListener('click'", "s.addEventListener('drop'"), parteUna(['puzzle-doble'])],
   ['la sopa pide deslizar el dedo', /se resuelven solo tocando/, '/js/afianza/sopa-letras.js', t => cambia(t, "b.addEventListener('click', function () { tocar(f, c); });", "b.addEventListener('pointermove', function () { tocar(f, c); });"), parteUna(['sopa-letras'])],
@@ -832,8 +940,22 @@ const ENSAYOS = [
   ['el foco deja de verse', /el foco se ve/, HOJA, t => t + '\n.af-raiz :focus-visible{outline:none !important}', conPagina(parteTeclado)],
   ['en oscuro el acierto se pinta con el verde de claro', /en modo oscuro el porqué se sigue leyendo/, HOJA, t => cambia(t, /--af-ok: #8be8c6;/g, '--af-ok: #0b5f43;'), conPagina(parteTeclado)],
   ['los puntos laten aunque se pida movimiento reducido', /dejan de latir/, HOJA, t => cambia(t, '@media (prefers-reduced-motion: reduce)', '@media (min-width: 99999px)'), parteQuieto],
-  ['la sección se cae de la página', /lleva a «Afianza lo aprendido»/, RUTA_MISION, t => cambia(t, 'onclick="go(\'s-afianza\')">\n    <span class="nsb-icon">🎯</span>', 'onclick="openDiploma()">\n    <span class="nsb-icon">🎯</span>'), conPagina(parteAbre)],
-  ['la tarjeta del personaje calla que es inventado', /dice que es inventada/, '/js/afianza-datos.js', t => cambia(t, "window.AFIANZA_D01_META.personaje.aviso = 'Personaje y centro son inventados; no hay ninguna persona real.';", ''), conPagina(parteAbre)]
+  ['la sección se cae de la página', /lleva a «Afianza lo aprendido»/, MISIONES[0].ruta, SIN_SECCION, conPagina(parteAbre)],
+  ['la tarjeta del personaje calla que es inventado', /dice que es inventada/, '/js/afianza-datos.js', MISIONES[0].sinAviso, conPagina(parteAbre)],
+  /* ── los dibujos, en D08, que es la que los estrena ── */
+  ['en D08 el dibujo se queda en la tarjeta boca abajo', /los dibujos cargan donde los datos los piden/, '/js/afianza/memoria.js', t => cambia(t, 'if (si) c.b.insertBefore(c.im, t); else if (c.im.parentNode) c.im.parentNode.removeChild(c.im);', 'c.b.insertBefore(c.im, t);'), parteUna(['memoria']), 'D08'],
+  ['un dibujo de la memoria de D08 no llega', /los dibujos cargan donde los datos los piden/, '/img/d08-m-gestion.svg', NO_ES_DIBUJO, parteUna(['memoria'], false), 'D08'],
+  ['los botones de la asociación de D08 se quedan sin dibujo', /los dibujos cargan donde los datos los piden/, '/js/afianza/asociacion-simple.js', t => cambia(t, 'b.appendChild(im);', ''), parteUna(['asociacion-simple'], false), 'D08'],
+  ['un dibujo de la asociación de D08 no llega', /los dibujos cargan donde los datos los piden/, '/img/d08-a-distrito.svg', NO_ES_DIBUJO, parteUna(['asociacion-simple'], false), 'D08'],
+  ['con dibujos, las líneas dejan de caer en su botón', /hace lo propio de su tipo/, '/js/afianza/asociacion-simple.js', t => cambia(t, "l.setAttribute('y2', b.top + b.height / 2 - r.top);", "l.setAttribute('y2', b.top - r.top);"), parteUna(['asociacion-simple'], false), 'D08'],
+  ['la escena de D08 no llega', /los dibujos cargan donde los datos los piden/, '/img/d08-estante.svg', NO_ES_DIBUJO, parteUna(['identificacion'], false), 'D08'],
+  ['la escena de D08 se pinta debajo de la consigna', /los dibujos cargan donde los datos los piden/, '/js/afianza/identificacion.js', t => cambia(t, 'zona.appendChild(escena);', 'setTimeout(function () { zona.appendChild(escena); }, 0);'), parteUna(['identificacion'], false), 'D08'],
+  ['la escena de D08 se sale de su caja', /nada se sale a lo ancho/, HOJA, t => t + '\n.af-raiz .af-escena{max-width:none !important;width:560px !important}', parteUna(['identificacion'], false), 'D08'],
+  ['el dibujo de un botón de D08 deja de medir 44 px', /los dibujos cargan donde los datos los piden/, HOJA, t => t + '\n.af-raiz .af-ficha-dibujo{width:260px !important;height:60px !important}', parteUna(['asociacion-simple'], false), 'D08'],
+  ['la sección se cae de la página de D08', /lleva a «Afianza lo aprendido»/, mision('D08').ruta, SIN_SECCION, conPagina(parteAbre), 'D08'],
+  ['la tarjeta del personaje de D08 calla que es inventado', /dice que es inventada/, '/js/afianza-datos.js', mision('D08').sinAviso, conPagina(parteAbre), 'D08'],
+  ['el panel de D08 deja de sumar lo de Afianza', /suma por tema/, mision('D08').propio, t => cambia(t, '((enPrueba-fallosPrueba)+a.ok)', '(enPrueba-fallosPrueba)'), conPagina(partePanel), 'D08'],
+  ['el avance de D08 se guarda en la llave de D01', /al recargar, el avance sigue/, mision('D08').propio, t => cambia(t, "'afianza_d08_v1'", "'afianza_d01_v1'"), conPagina(parteGuardado), 'D08']
 ];
 
 /* ── a correr ────────────────────────────────────────────────── */
@@ -847,32 +969,38 @@ const ENSAYOS = [
     L.filas.slice(desde).forEach(f => console.log((f.bien ? '  ✓ ' : '  ✘ ') + f.txt + (f.extra !== undefined && (!f.bien || typeof f.extra === 'number') ? '  → ' + JSON.stringify(f.extra) : '')));
   };
 
-  console.log('\n════════ AFIANZA LO APRENDIDO · D01 · navegador ════════');
-  const errores = [];
-  const contexto = await nav.newContext(TELEFONO);
-  const page = await abreMision(contexto, errores);
-  await paso('1 · La sección está al final de D01', () => parteAbre(page, L));
-  await paso('2 a 7 · Las 16 actividades en el teléfono, con un fallo a propósito en cada una', () => parteTodas(page, L, true, 'teléfono'));
-  await contexto.close();
-  const tableta = await nav.newContext(TABLETA);
-  const grande = await abreMision(tableta, errores);
-  await paso('2 a 7 · Las 16 actividades en la tableta, limpias', async () => {
-    await parteTodas(grande, L, false, 'tableta');
-    await abreActividad(grande, (await datos(grande)).acts.find(a => a.tipo === 'puzzle-doble'));
-    const lado = await grande.evaluate(() => { const c = [...document.querySelectorAll('#s-afianza .af-cuadro')].map(x => x.getBoundingClientRect()); const ay = document.querySelector('#s-afianza .af-solo-angosto'); return { juntos: c.length === 2 && Math.abs(c[0].top - c[1].top) < 2 && c[0].right <= c[1].left, ayuda: !!ay && ay.offsetParent !== null }; });
-    L.ok(lado.juntos && !lado.ayuda, 'en la tableta los dos cuadros del puzzle doble van lado a lado, como dice el enunciado', lado);
-  });
-  await tableta.close();
-  await paso('6 y 7 · Lo que se guarda y lo que se paga', async () => { const c = await nav.newContext(TELEFONO); const p = await abreMision(c, errores); await parteGuardado(p, L); await c.close(); });
-  await paso('8 · El panel de «qué falta para el 100 %»', async () => { const c = await nav.newContext(TELEFONO); const p = await abreMision(c, errores); await partePanel(p, L); await c.close(); });
-  await paso('9 · Teclado, movimiento reducido y modo oscuro', async () => { const c = await nav.newContext(TELEFONO); const p = await abreMision(c, errores); await parteTeclado(p, L); await c.close(); await parteQuieto(nav, L); });
-  L.ok(!errores.length, 'en todo el recorrido no hubo errores de guion ni archivos que no llegaran', errores.slice(0, 6));
-  console.log((errores.length ? '  ✘ ' : '  ✓ ') + 'en todo el recorrido no hubo errores de guion ni archivos que no llegaran' + (errores.length ? '  → ' + JSON.stringify(errores.slice(0, 6)) : ''));
+  for (const m of MISIONES) {
+    Mi = m;
+    console.log('\n════════ AFIANZA LO APRENDIDO · ' + m.id + ' · navegador ════════');
+    const errores = [];
+    const contexto = await nav.newContext(TELEFONO);
+    const page = await abreMision(contexto, errores);
+    await paso(m.id + ' · 1 · La sección está al final de la misión', () => parteAbre(page, L));
+    await paso(m.id + ' · 2 a 7 y 10 · Las 16 actividades en el teléfono, con un fallo a propósito en cada una', () => parteTodas(page, L, true, 'teléfono'));
+    await contexto.close();
+    const tableta = await nav.newContext(TABLETA);
+    const grande = await abreMision(tableta, errores);
+    await paso(m.id + ' · 2 a 7 y 10 · Las 16 actividades en la tableta, limpias', async () => {
+      await parteTodas(grande, L, false, 'tableta');
+      await abreActividad(grande, (await datos(grande)).acts.find(a => a.tipo === 'puzzle-doble'));
+      const lado = await grande.evaluate(() => { const c = [...document.querySelectorAll('#s-afianza .af-cuadro')].map(x => x.getBoundingClientRect()); const ay = document.querySelector('#s-afianza .af-solo-angosto'); return { juntos: c.length === 2 && Math.abs(c[0].top - c[1].top) < 2 && c[0].right <= c[1].left, ayuda: !!ay && ay.offsetParent !== null }; });
+      L.ok(lado.juntos && !lado.ayuda, 'en la tableta los dos cuadros del puzzle doble van lado a lado, como dice el enunciado', lado);
+    });
+    await tableta.close();
+    await paso(m.id + ' · 6 y 7 · Lo que se guarda y lo que se paga', async () => { const c = await nav.newContext(TELEFONO); const p = await abreMision(c, errores); await parteGuardado(p, L); await c.close(); });
+    await paso(m.id + ' · 8 · El panel de «qué falta para el 100 %»', async () => { const c = await nav.newContext(TELEFONO); const p = await abreMision(c, errores); await partePanel(p, L); await c.close(); });
+    /* El teclado, el movimiento y el modo oscuro son del motor y de su
+       hoja: con mirarlos en la primera misión basta. */
+    if (m === MISIONES[0]) await paso(m.id + ' · 9 · Teclado, movimiento reducido y modo oscuro', async () => { const c = await nav.newContext(TELEFONO); const p = await abreMision(c, errores); await parteTeclado(p, L); await c.close(); await parteQuieto(nav, L); });
+    L.ok(!errores.length, 'en todo el recorrido de ' + m.id + ' no hubo errores de guion ni archivos que no llegaran', errores.slice(0, 6));
+    console.log((errores.length ? '  ✘ ' : '  ✓ ') + 'en todo el recorrido de ' + m.id + ' no hubo errores de guion ni archivos que no llegaran' + (errores.length ? '  → ' + JSON.stringify(errores.slice(0, 6)) : ''));
+  }
   const fallos = L.filas.filter(f => !f.bien).length;
 
   console.log('\n── Ensayo: cada regla, rota de verdad en el navegador ──');
   let ciegos = 0;
-  for (const [que, debe, archivo, rompe, parte] of ENSAYOS) {
+  for (const [que, debe, archivo, rompe, parte, id] of ENSAYOS) {
+    Mi = id ? mision(id) : MISIONES[0];
     const E = libreta();
     let nota = '';
     const roto = Object.create(nav);
@@ -900,5 +1028,5 @@ const ENSAYOS = [
     console.log('\n❌ ' + (fallos ? fallos + ' fallo(s) en la sección' : '') + (fallos && ciegos ? ' y ' : '') + (ciegos ? ciegos + ' regla(s) que no se ponen rojas cuando deben' : '') + '.\n');
     process.exit(1);
   }
-  console.log('\n✅ TODO EN VERDE: las 16 actividades se resuelven con el dedo, dicen el porqué al fallar y al acertar, no enseñan nota, guardan el avance y pagan una sola vez.\n');
+  console.log('\n✅ TODO EN VERDE en ' + MISIONES.map(m => m.id).join(' y ') + ': las 16 actividades se resuelven con el dedo, dicen el porqué al fallar y al acertar, no enseñan nota, guardan el avance, pagan una sola vez y sus dibujos cargan.\n');
 })().catch(e => { console.error('\n✘ La sonda reventó: ' + (e && e.stack || e)); process.exit(1); });
