@@ -11,6 +11,13 @@
    Datos: items { izquierda:[], derecha:[] }, respuestas.pares
    [[i, j]…] y porque[i] por cada elemento de la izquierda.
    Cuenta un acierto por pareja hecha a la primera.
+
+   La primera columna puede llevar dibujos: items.imagenes_izquierda,
+   del mismo largo que `izquierda`, con la ruta a un .svg (o null) por
+   elemento. El dibujo va dentro del botón, antes del texto y con alt
+   vacío: el texto sigue ahí y es él quien nombra el elemento. Si el
+   dibujo no carga, queda el texto. Sin ese campo, todo se pinta igual
+   que siempre.
    ============================================================ */
 (function () {
   'use strict';
@@ -34,6 +41,8 @@
         exigir(Array.isArray(p) && p[0] >= 0 && p[0] < n && p[1] >= 0 && p[1] < n && !a[p[0]] && !b[p[1]], 'asociacion-simple: una pareja se repite o no existe');
         a[p[0]] = 1; b[p[1]] = 1;
       });
+      var im = it.imagenes_izquierda;
+      exigir(im == null || (Array.isArray(im) && im.length === n && im.every(function (x) { return x == null || (typeof x === 'string' && /\.svg$/.test(x)); })), 'asociacion-simple: los dibujos de la primera columna no son uno por elemento, o alguno no es un .svg');
       exigir(Array.isArray(act.porque) && act.porque.length === n && act.porque.every(function (x) { return typeof x === 'string' && x; }), 'asociacion-simple: falta el porqué de algún elemento');
       return n;
     },
@@ -51,13 +60,21 @@
       zona.appendChild(caja);
 
       var bI = [], bD = [];
-      function boton(texto, lado, i) {
-        var b = h('button', { type: 'button', 'class': 'af-ficha', 'aria-pressed': 'false' });
+      function boton(texto, lado, i, dibujo) {
+        var b = h('button', { type: 'button', 'class': 'af-ficha' + (dibujo ? ' af-ficha-con-dibujo' : ''), 'aria-pressed': 'false' });
+        if (dibujo) {
+          var im = h('img', { 'class': 'af-ficha-dibujo', src: ctx.ruta(dibujo), alt: '', width: '44', height: '44' });
+          /* Sin el dibujo queda el texto; el botón cambia de alto y las
+             líneas ya unidas se vuelven a medir. */
+          im.onerror = function () { if (im.parentNode) im.parentNode.removeChild(im); b.classList.remove('af-ficha-con-dibujo'); trazar(); };
+          b.appendChild(im);
+        }
         b.appendChild(h('span', { 'class': 'af-ficha-t' }, texto));
         b.addEventListener('click', function () { tocar(lado, i); });
         return b;
       }
-      it.izquierda.forEach(function (t, i) { bI[i] = boton(t, 'izq', i); colI.appendChild(bI[i]); });
+      var dibujos = it.imagenes_izquierda || [];
+      it.izquierda.forEach(function (t, i) { bI[i] = boton(t, 'izq', i, dibujos[i]); colI.appendChild(bI[i]); });
       /* La segunda columna se revuelve: en el orden de los datos, la
          posición acabaría diciendo la respuesta de una visita a otra. */
       ctx.desordenar(n).forEach(function (j) { bD[j] = boton(it.derecha[j], 'der', j); colD.appendChild(bD[j]); });

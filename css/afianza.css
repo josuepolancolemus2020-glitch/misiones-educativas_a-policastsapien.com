@@ -271,6 +271,25 @@ html body .af-raiz h3{ font-size: inherit !important; line-height: inherit; }
 .af-raiz .af-tarjeta-t{ flex: 1; min-width: 0; }
 .af-raiz .af-tarjeta-ok{ border-color: var(--af-ok-b); background: var(--af-ok-f); color: var(--af-ok); }
 
+/* ── los dibujos que acompañan al texto ───────────────────── */
+/* Tres piezas pueden llevar dibujo si la misión lo trae: la tarjeta de
+   memoria boca arriba, el botón de la primera columna de la asociación
+   y la escena de la identificación. El dibujo nunca va solo: el texto
+   sigue al lado o debajo. Cada dibujo trae su propio fondo claro, así
+   que en oscuro se le baja un poco la luz para que no deslumbre sobre
+   la tarjeta oscura, sin cambiarle los colores. */
+.af-raiz .af-carta-dibujo{ display: block; width: 48px; height: 48px; margin: 0 auto 0.25rem; border-radius: 10px; }
+.af-raiz .af-ficha-dibujo{ flex: none; display: block; width: 44px; height: 44px; border-radius: 10px; }
+/* Con dibujo, el texto se pone al lado si le queda sitio para leerse y,
+   si no (teléfono), baja a su propio renglón. */
+.af-raiz .af-ficha-con-dibujo .af-ficha-t{ flex: 1 1 7.5em; }
+.af-raiz .af-escena{ width: 100%; margin: 0 auto 0.7rem; }
+.af-raiz .af-escena img{ display: block; width: 100%; height: auto; border: 2px solid var(--af-borde); border-radius: 12px; }
+[data-theme="dark"] .af-raiz .af-carta-dibujo, [data-theme="dark"] .af-raiz .af-ficha-dibujo, [data-theme="dark"] .af-raiz .af-escena img{ filter: brightness(0.9); }
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .af-raiz .af-carta-dibujo, :root:not([data-theme="light"]) .af-raiz .af-ficha-dibujo, :root:not([data-theme="light"]) .af-raiz .af-escena img{ filter: brightness(0.9); }
+}
+
 /* ── la pantalla de información ───────────────────────────── */
 .af-raiz .af-info-titulo{ margin: 0.3rem 0 0.6rem; font-size: 1.05em; line-height: 1.3; }
 .af-raiz .af-info{ margin: 0.6rem 0; padding: 0.7rem 0.8rem; border: 2px solid var(--af-borde); border-left: 6px solid var(--af-pri); border-radius: 12px; background: var(--af-fondo); }
