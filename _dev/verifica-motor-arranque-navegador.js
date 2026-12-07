@@ -53,6 +53,12 @@ const HTML = fs.readFileSync(path.join(DIR, A.PAGINA), 'utf8');
     const errores = [];
     page.on('pageerror', e => errores.push(String(e.message || e)));
     page.on('console', m => { if (m.type() === 'error' && !/favicon|Failed to load resource/.test(m.text())) errores.push(m.text()); });
+    /* La Célula tapa Ordena, Empareja y Situación con sus tres widgets
+       ilustrados (js/interactivo.js). Esta sonda mide el motor de siempre,
+       así que se carga sin ellos: las tarjetas viejas vuelven solas, que es
+       justo el respaldo que tienen que dar. Los widgets nuevos los prueba
+       verifica-widgets-la-celula-navegador. */
+    await page.route(u => /\/misiones\/[^/]+\/js\/interactivo\.js$/.test(u.pathname), r => r.abort());
     await page.route(/\/js\/contenido\.js(\?.*)?$/, r => r.fulfill({ status: 200, contentType: 'text/javascript; charset=utf-8', body: contenido }));
     if (html) await page.route(u => u.pathname.endsWith('/' + A.PAGINA), r => r.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: html }));
     await page.goto(URL_MISION, { waitUntil: 'load' });
