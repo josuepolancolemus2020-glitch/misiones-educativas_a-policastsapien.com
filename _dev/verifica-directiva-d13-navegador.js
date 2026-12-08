@@ -15,10 +15,15 @@
    2. SE LLEGA DESDE «MISIONES DEL MAESTRO», por el área «Concurso de
       Directiva Docente», después de D04, y el alumno no la encuentra
       en la portada.
-   3. LAS QUINCE PESTAÑAS ABREN CON EL DEDO, y cada actividad se pinta
-      con lo de esta misión: las tarjetas, el quiz, clasifica,
+   3. LAS DIECISÉIS PESTAÑAS ABREN CON EL DEDO, y cada actividad se
+      pinta con lo de esta misión: las tarjetas, el quiz, clasifica,
       identifica, completar, los widgets, el reto, la sopa y las tareas.
-      Clasifica y la sopa se resuelven tocando, sin arrastrar.
+      Clasifica y la sopa se resuelven tocando, sin arrastrar. La
+      pestaña «Afianza» va entre «Evaluación» y «Constancia» y abre su
+      sección ya montada; la Constancia sigue abriendo la suya, desde
+      la barra y desde el botón con que termina «Afianza lo aprendido».
+      Lo de dentro de cada actividad de Afianza lo recorre
+      verifica-afianza-navegador-mixta-1.
    4. ⚠️ EL LABORATORIO SE RESUELVE ENTERO, CASO POR CASO: es aplicar el
       CNB en un centro inventado, y lo dice; cada caso se resuelve con
       un apartado. Con cada decisión equivocada sale un ✗ que dice por
@@ -157,7 +162,7 @@ const DATOS_DE_LA_MISION = ['TEXTOS', 'ACHIEVEMENTS', 'lvls', 'fcData', 'qzData'
   'identifyTaskDB', 'classifyTaskDB', 'completeTaskDB', 'explainQuestions', 'evalTFBank', 'evalMCBank', 'evalCPBank', 'evalPRBank', 'evalTFBankNuevo', 'evalMCBankNuevo', 'evalCPBankNuevo', 'evalPRBankNuevo',
   'critTextos', 'critCaseBank', 'critCaseQuestions', 'critCaseGuides', 'critErrorBank', 'critDecisionBank', 'critDecisionGuide', 'critCompareBank', 'critCauseBank', 'critEffectBank',
   'temasDirectiva', 'diagnosticoBanco', 'laboratorioDirector'];
-const PESTANAS = ['s-diagnostico', 's-aprende', 's-estructura', 's-lab', 's-flash', 's-quiz', 's-clasifica', 's-identifica', 's-completa', 's-widgets', 's-reto', 's-sopa', 's-tareas', 's-evaluacion', 's-recursos'];
+const PESTANAS = ['s-diagnostico', 's-aprende', 's-estructura', 's-lab', 's-flash', 's-quiz', 's-clasifica', 's-identifica', 's-completa', 's-widgets', 's-reto', 's-sopa', 's-tareas', 's-evaluacion', 's-afianza', 's-recursos'];
 
 /* Una corrida junta sus filas; el ensayo las lee para saber qué se puso
    rojo. `deFicha` marca lo que depende de la ficha imprimible, que se
@@ -321,6 +326,27 @@ async function partePestanas(page, L) {
   L.ok(!mal.length, 'las ' + PESTANAS.length + ' pestañas abren con el dedo, de una en una, y la barra dice cuál está abierta', mal);
   const bajas = hay.filter(h => h.alto < 44).map(h => h.s + ' ' + h.alto + 'px');
   L.ok(!bajas.length, 'cada pestaña de la barra mide 44 px o más', bajas);
+  /* La pestaña nueva: «Afianza lo aprendido» va entre Evaluación y la
+     Constancia, abre su sección ya montada (la tarjeta de Marta, las dos
+     tandas, la primera con sus ocho actividades) y termina en el botón de
+     la Constancia. Lo que pasa dentro de cada actividad lo recorre
+     verifica-afianza-navegador (la parte mixta-1), con D13 en su tabla. */
+  await toca(page.locator('.nav .nav-t[data-s="s-afianza"]'));
+  await page.waitForSelector('#s-afianza.active', { timeout: 3000 }).catch(() => {});
+  const af = await page.evaluate(() => {
+    const s = document.getElementById('s-afianza'), barra = [...document.querySelectorAll('.nav .nav-t')].map(b => b.dataset.s || (b.getAttribute('aria-haspopup') === 'dialog' ? 'constancia' : '?'));
+    const n = barra.indexOf('s-evaluacion');
+    return { abierta: !!s && s.classList.contains('active'), orden: barra.slice(n, n + 4), personaje: ((s && s.querySelector('.af-personaje')) || {}).innerText || '', retrato: ((s && s.querySelector('.af-personaje img')) || {}).naturalWidth || 0,
+      tandas: s ? s.querySelectorAll('.af-tanda').length : 0, actividades: s ? s.querySelectorAll('.af-item').length : 0, constancia: !!(s && s.querySelector(':scope > .next-sec-btn[onclick="openDiploma()"]')),
+      noCargo: /Esta sección no cargó/.test(s ? s.innerText : ''), ancho: document.documentElement.scrollWidth <= innerWidth + 1, secciones: typeof TOTAL_SECTIONS === 'number' ? TOTAL_SECTIONS : null };
+  });
+  L.ok(af.abierta && af.orden.join() === 's-evaluacion,s-afianza,constancia,s-recursos', 'la pestaña «Afianza» va entre «Evaluación» y «Constancia», y abre su sección', af.orden);
+  L.ok(af.abierta && !af.noCargo && /profesora Marta/.test(af.personaje) && /inventados/.test(af.personaje) && af.retrato > 0 && af.tandas === 2 && af.actividades === 8 && af.constancia && af.ancho && af.secciones === 15,
+    '«Afianza lo aprendido» abre montada: la tarjeta de Marta (que dice que es inventada) con su retrato, las dos tandas, las ocho actividades de la primera y, al final, el botón de la Constancia; la misión cuenta quince secciones', { ...af, personaje: af.personaje.slice(0, 60) });
+  await toca(page.locator('#s-afianza > .next-sec-btn'));
+  await page.waitForTimeout(300);
+  const desdeAfianza = await page.evaluate(() => { const o = document.getElementById('diplomaOverlay'); const abierta = o.classList.contains('open') && o.offsetHeight > 0; closeDiploma(); return abierta; });
+  L.ok(desdeAfianza, 'y el botón con que termina «Afianza lo aprendido» abre la Constancia');
   await toca(page.locator('.nav .nav-t[aria-haspopup="dialog"]'));
   await page.waitForTimeout(300);
   const dip = await page.evaluate(() => { const o = document.getElementById('diplomaOverlay'); return { abierta: o.classList.contains('open') && o.offsetHeight > 0, txt: o.innerText, botones: [...o.querySelectorAll('button')].map(b => b.offsetHeight), ancho: document.documentElement.scrollWidth <= innerWidth + 1 }; });
@@ -988,6 +1014,13 @@ const ENSAYOS = [
   ['la misión se adelanta a D04 en el área', /va después de D04/, PORTADA, t => { const m = /\{ t: 'D13 · [\s\S]*?d13-cnb\.html' \},?/.exec(t); if (!m) throw new Error('el ensayo no encontró qué romper: el tema D13'); return cambia(t.replace(m[0], ''), "{ t: 'D04 · ", m[0].replace(/,?$/, ',') + "\n      { t: 'D04 · "); }, partePortada],
   /* pestañas y actividades */
   ['la pestaña de la sopa deja de abrir', /pestañas abren con el dedo/, RUTA_MISION, t => cambia(t, 'data-s="s-sopa" onclick="go(\'s-sopa\')"', 'data-s="s-sopa" onclick=""'), conPagina(partePestanas)],
+  ['la pestaña de Afianza deja de abrir', /la pestaña «Afianza» va entre «Evaluación» y «Constancia», y abre su sección/, RUTA_MISION, t => cambia(t, 'data-s="s-afianza" onclick="go(\'s-afianza\')"', 'data-s="s-afianza" onclick=""'), conPagina(partePestanas)],
+  ['la pestaña de Afianza se va detrás de la Constancia', /la pestaña «Afianza» va entre «Evaluación» y «Constancia», y abre su sección/, RUTA_MISION, t => { const b = /  <button class="nav-t"[^\n]*data-s="s-afianza"[^\n]*\n/.exec(t); if (!b) throw new Error('el ensayo no encontró qué romper: la pestaña'); return cambia(t.replace(b[0], ''), /(  <button class="nav-t"[^\n]*data-s="s-recursos"[^\n]*\n)/, b[0] + '$1'); }, conPagina(partePestanas)],
+  ['los datos de Afianza no llegan y la sección queda sin montar', /«Afianza lo aprendido» abre montada/, RUTA_MISION, t => cambia(t, /  <script src="js\/afianza-datos\.js\?v=\d+"><\/script>\n/, ''), conPagina(partePestanas)],
+  ['el retrato de Marta no llega', /«Afianza lo aprendido» abre montada/, '/img/d13-marta.svg', () => 'esto no es un dibujo', conPagina(partePestanas)],
+  ['el botón del final de Afianza deja de abrir la Constancia', /«Afianza lo aprendido» abre montada|abre la Constancia$/, RUTA_MISION, t => { const i = t.indexOf('<div id="afianzaD13"></div>'); if (i < 0) throw new Error('el ensayo no encontró qué romper: la caja'); return t.slice(0, i) + cambia(t.slice(i), 'onclick="openDiploma()"', 'onclick="go(\'s-recursos\')"'); }, conPagina(partePestanas)],
+  ['el botón de la Constancia de la barra deja de abrirla', /la Constancia abre, nombra la misión/, RUTA_MISION, t => cambia(t, '<button class="nav-t" role="button" onclick="openDiploma()"', '<button class="nav-t" role="button" onclick=""'), conPagina(partePestanas)],
+  ['el total de secciones se queda en catorce', /la misión cuenta quince secciones/, DATOS, t => cambia(t, 'const TOTAL_SECTIONS=15;', 'const TOTAL_SECTIONS=14;'), conPagina(partePestanas)],
   ['una pestaña de la barra se achica', /cada pestaña de la barra mide 44 px/, CSS, t => t + '\n.nav .nav-t{min-height:30px !important;height:30px !important;padding:0 6px !important;font-size:10px !important}', conPagina(partePestanas)],
   ['«Siguiente» deja de pasar de tarjeta', /«Siguiente» pasa de tarjeta/, RUTA_MISION, t => cambia(t, 'onclick="nextFC()"', 'onclick=""'), conPagina(parteActividades)],
   ['las letras de la sopa dejan de responder al dedo', /se marca tocando su primera letra/, CSS, t => t + '\n#sopaGrid{pointer-events:none !important}', conPagina(parteActividades)],
@@ -1184,5 +1217,5 @@ const ENSAYOS = [
     console.log('\n❌ ' + partes.join('; ') + '.\n');
     process.exit(1);
   }
-  console.log('\n✅ TODO EN VERDE: la misión solo abre con cuenta, sus quince pestañas abren y caben en el teléfono y en la tableta, el laboratorio y el diagnóstico se resuelven con el dedo, al calificar se dice qué falta para el 100 %, las citas van sin página y en Recursos cada hoja es la impresa más uno, las listas del CNB se leen completas, el fundamento legal lleva a la vista el aviso de la ley derogada, «Vygoysky» va como está impreso y el CNB escribe «La Dirección del centro educativo» y no «el director».\n');
+  console.log('\n✅ TODO EN VERDE: la misión solo abre con cuenta, sus dieciséis pestañas abren y caben en el teléfono y en la tableta, el laboratorio y el diagnóstico se resuelven con el dedo, al calificar se dice qué falta para el 100 %, las citas van sin página y en Recursos cada hoja es la impresa más uno, las listas del CNB se leen completas, el fundamento legal lleva a la vista el aviso de la ley derogada, «Vygoysky» va como está impreso y el CNB escribe «La Dirección del centro educativo» y no «el director».\n');
 })().catch(e => { console.error('\n✘ La sonda reventó: ' + (e && e.stack || e)); process.exit(1); });
