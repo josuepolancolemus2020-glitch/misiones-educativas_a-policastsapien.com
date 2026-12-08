@@ -381,9 +381,19 @@ function citaMal(c) {
    citas separadas por punto y coma, cada una con su fuente. Sin página: una
    `norma` que la trae está mal escrita. Devuelve por qué está mal, o ''. */
 const UNA_CITA = new RegExp('^(Ley|Reglamento), (?:(encabezado|firmas)|(arts?)\\. (' + LA + ')(?:, (numeral(?:es)?) (' + LA + '))?)$');
+/* Una cita puede juntar varias piezas de su misma fuente: «Ley, encabezado
+   y firmas», «Ley, art. 13, numeral 8, y arts. 7 y 16». Se parte donde
+   empieza otra pieza, y cada una se lee como una cita sola. */
+const RE_OTRA_PIEZA = /(?:, y |, | y )(?=(?:arts?\. |encabezado|firmas))/;
+function piezasDe(s) {
+  return String(s || '').split('; ').map(trozo => {
+    const n = /^(Ley|Reglamento), /.exec(trozo);
+    return n ? trozo.slice(n[0].length).split(RE_OTRA_PIEZA).map(p => n[0] + p) : [trozo];
+  }).reduce((x, y) => x.concat(y), []);
+}
 function normaMal(s) {
   if (typeof s !== 'string' || !s) return 'no trae cita';
-  for (const trozo of s.split('; ')) {
+  for (const trozo of piezasDe(s)) {
     const m = UNA_CITA.exec(trozo);
     if (!m) return 'mal escrita: «' + trozo + '»';
     const mal = citaMal({ fuente: m[1], parte: m[2], artPalabra: m[3], arts: m[4] ? numeros(m[4]) : null, numPalabra: m[5], nums: m[6] ? numeros(m[6]) : null });
@@ -391,7 +401,7 @@ function normaMal(s) {
   }
   return '';
 }
-const citasDeNorma = s => String(s || '').split('; ').map(t => UNA_CITA.exec(t)).filter(Boolean).map(m => m[1] + ', ' + (m[2] || 'art. ' + numeros(m[4]).join(', ')));
+const citasDeNorma = s => piezasDe(s).map(t => UNA_CITA.exec(t)).filter(Boolean).map(m => m[1] + ', ' + (m[2] || 'art. ' + numeros(m[4]).join(', ')));
 
 /* Las citas de un texto corrido.
    · Las que traen página (solo quedan en Recursos) se resuelven como antes:
@@ -985,13 +995,14 @@ const ENSAYOS = [
   ['una pregunta calla si es de la Ley o del Reglamento', /dice si es de la Ley o del Reglamento y su artículo/, a => { a.contenido = cambia(a.contenido, MC_ESCRITO, "k:'mc-escrito-escalafon',tema:'ingr',norma:'art. 7, numeral 5'"); }],
   ['una pregunta cita un artículo de la Ley que no se leyó', /dice si es de la Ley o del Reglamento y su artículo/, a => { a.contenido = cambia(a.contenido, MC_ESCRITO, "k:'mc-escrito-escalafon',tema:'ingr',norma:'Ley, art. 50, numeral 5'"); }],
   ['una pregunta le pone a la Ley un artículo del Reglamento', /dice si es de la Ley o del Reglamento y su artículo/, a => { a.contenido = cambia(a.contenido, "k:'mc-graves-distrital',fuente:'Guía (Aprende): Quién aplica la sanción',tema:'disc',norma:'Reglamento, art. 143'", "k:'mc-graves-distrital',fuente:'Guía (Aprende): Quién aplica la sanción',tema:'disc',norma:'Ley, art. 143'"); }],
-  ['un caso del laboratorio cita un artículo que no se leyó', /dice si es de la Ley o del Reglamento y su artículo/, a => { a.contenido = cambia(a.contenido, "],norma:'Reglamento, art. 107; Reglamento, art. 114'}", "],norma:'Reglamento, art. 107; Reglamento, art. 180'}"); }],
+  ['un caso del laboratorio cita un artículo que no se leyó', /dice si es de la Ley o del Reglamento y su artículo/, a => { a.contenido = cambia(a.contenido, "],norma:'Reglamento, arts. 107 y 114'}", "],norma:'Reglamento, arts. 107 y 180'}"); }],
   ['un dato le pone al Reglamento el artículo 38 de la Ley', /ningún dato cita un artículo que no se leyó/, a => { a.contenido = cambia(a.contenido, 'Reglamento, art. 141; Ley, art. 38.</em>', 'Reglamento, art. 141; Reglamento, art. 38.</em>'); }],
   ['un dato cita un artículo sin decir de qué texto es', /ningún dato cita un artículo que no se leyó/, a => { a.contenido = cambia(a.contenido, "{w:'Ingreso a la carrera docente',a:'", "{w:'Ingreso a la carrera docente',a:'Véase el art. 7. "); }],
   ['un dato cita un numeral que su artículo no tiene', /ningún dato cita un artículo que no se leyó/, a => { a.contenido = cambia(a.contenido, "{w:'Ingreso a la carrera docente',a:'", "{w:'Ingreso a la carrera docente',a:'Véase la Ley, art. 13, numeral 30. "); }],
   ['la pantalla le pone a la Ley el artículo 63 del Reglamento', /^ni la pantalla$/, dice('La Directiva Docente del centro está en la Ley, art. 63.')],
   ['la pantalla nombra un artículo que no se leyó en la imagen', /^ni la pantalla$/, dice('Véase también el Reglamento, art. 200: otras disposiciones.')],
   ['la pantalla cita un numeral que el artículo no tiene', /^ni la pantalla$/, dice('Es una prohibición (Reglamento, art. 23, numeral 19).')],
+  ['una cita juntada de una tarjeta lleva un artículo que no se leyó', /termina con su texto y su artículo/, a => { a.pagina = cambia(a.pagina, '📜 Ley, encabezado y firmas; Reglamento, encabezado.', '📜 Ley, encabezado y art. 50; Reglamento, encabezado.'); }],
   ['una tarjeta de Aprende pierde su fuente', /termina con su texto y su artículo/, a => { a.pagina = cambia(a.pagina, '<p class="fuente-guia">📜 Reglamento, art. 138.</p>', ''); }],
   ['una tarjeta de Aprende calla de qué texto es su fuente', /termina con su texto y su artículo/, a => { a.pagina = cambia(a.pagina, '<p class="fuente-guia">📜 Reglamento, art. 138.</p>', '<p class="fuente-guia">📜 art. 138.</p>'); }],
   ['una tarjeta de Aprende vuelve a citar la página del PDF', /termina con su texto y su artículo/, a => { a.pagina = cambia(a.pagina, '<p class="fuente-guia">📜 Reglamento, art. 138.</p>', '<p class="fuente-guia">📜 Reglamento, art. 138, pág. 27 del PDF.</p>'); }],

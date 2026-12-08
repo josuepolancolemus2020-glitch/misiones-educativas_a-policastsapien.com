@@ -567,7 +567,7 @@ const diagnosticoBanco=[
   {k:'dg-a-04',tema:'ingr',tipo:'sel',q:'¿Qué debe formular quien es seleccionado para un puesto de Directiva Docente?',o:['Un reglamento interno','Un presupuesto anual','Un informe de matrícula','Un proyecto de mejoras de calidad de los servicios'],a:3,norma:'Ley, art. 23'},
   {k:'dg-a-05',tema:'ingr',tipo:'vf',q:'Los docentes de otra nacionalidad pueden ingresar a la carrera docente si en su país de origen existe reciprocidad con los docentes hondureños.',a:true,norma:'Ley, art. 8'},
   {k:'dg-a-06',tema:'ingr',tipo:'vf',q:'El concurso general tiene validez por cuatro años.',a:false,norma:'Ley, art. 19'},
-  {k:'dg-a-07',tema:'ingr',tipo:'vf',q:'Los Directores Distritales forman parte de la Directiva Docente del centro.',a:false,norma:'Reglamento, art. 63; Reglamento, art. 65'},
+  {k:'dg-a-07',tema:'ingr',tipo:'vf',q:'Los Directores Distritales forman parte de la Directiva Docente del centro.',a:false,norma:'Reglamento, arts. 63 y 65'},
   {k:'dg-a-08',tema:'ingr',tipo:'comp',q:'Los concursos generales se efectúan cada ___.',a:'año',acc:['año','ano','un año','1 año'],norma:'Ley, art. 18'},
   {k:'dg-a-09',tema:'ingr',tipo:'comp',q:'Quien ingresó legalmente a un puesto y lo ocupó ___ meses consecutivos como mínimo tiene derecho a ocupar en propiedad un puesto de igual nivel.',a:'seis',acc:['seis','6'],norma:'Ley, art. 20'},
   {k:'dg-a-10',tema:'ingr',tipo:'comp',q:'El numeral 5 del artículo 7 de la Ley está impreso así: «Estar ___ en el Escalafón de la carrera docente».',a:'escrito',acc:['escrito'],norma:'Ley, art. 7, numeral 5'},
@@ -636,7 +636,7 @@ const laboratorioDirector={
        {t:'Le explico que, con seis meses consecutivos como mínimo, tiene derecho a ocupar en propiedad un puesto de igual nivel sin cumplir nuevamente los requisitos de selección.',ok:true,porque:'Es el artículo 20 de la Ley, con esas palabras.'},
        {t:'Le confirmo lo del compañero: la propiedad siempre exige repetir la selección.',ok:false,porque:'El artículo 20 dice lo contrario: sin cumplir nuevamente los requisitos de selección.'},
        {t:'Le digo que la propiedad se la doy yo, con una constancia del centro.',ok:false,porque:'El nombramiento no lo hace el centro: lo efectúa la Dirección Departamental de Educación o la subgerencia de Recursos Humanos Docentes, según el caso (Ley, art. 24).'}
-     ],norma:'Ley, art. 20; Ley, art. 24'},
+     ],norma:'Ley, arts. 20 y 24'},
     {k:'lab-directiva-centro',tema:'ingr',titulo:'Reglamento, art. 63 · ¿Quiénes son la Directiva Docente?',
      situacion:'En una reunión, un padre de familia dice que el Director Distrital «es parte de la directiva docente de esta escuela» y que por eso debe firmar las actas del centro.',
      pregunta:'¿Qué hace usted?',
@@ -644,7 +644,7 @@ const laboratorioDirector={
        {t:'Le doy la razón: el Director Distrital integra la Directiva Docente del centro.',ok:false,porque:'Los Directores Distritales están en la lista de la Directiva Departamental (Reglamento, art. 65), no en la del centro.'},
        {t:'Le digo que la Directiva Docente del centro soy solo yo.',ok:false,porque:'El artículo 63 enumera tres: Director, Sub-Director y Secretario.'},
        {t:'Aclaro que la Directiva Docente en un centro educativo la constituyen el Director, el Sub-Director y el Secretario, y que la Directiva Departamental es otra.',ok:true,porque:'Es el artículo 63 del Reglamento, que los numera 4, 5 y 6. La Directiva Departamental está en el artículo 65.'}
-     ],norma:'Reglamento, art. 63; Reglamento, art. 65'},
+     ],norma:'Reglamento, arts. 63 y 65'},
     {k:'lab-proyecto-mejoras',tema:'ingr',titulo:'Ley, art. 23 · El proyecto de mejoras',
      situacion:'Usted acaba de ingresar al puesto de Director. Un colega le dice que el proyecto de mejoras «es un papel que nadie revisa» y que puede dejarlo para después.',
      pregunta:'¿Qué hace usted?',
@@ -700,7 +700,7 @@ const laboratorioDirector={
        {t:'Firmo la nota junto con el director del otro centro y que empiecen.',ok:false,porque:'El artículo 107 no da esa autorización a los directores de los centros: la da el Director Departamental de Educación.'},
        {t:'Les digo que las permutas están prohibidas.',ok:false,porque:'La permuta es un derecho de los docentes (Ley, art. 13, numeral 11) y la Ley la define como un intercambio voluntario de empleos de igual nivel (art. 27).'},
        {t:'Les explico que, por ser del mismo departamento, la permuta la autoriza el Director Departamental de Educación, y que todo movimiento requiere la emisión del acuerdo respectivo.',ok:true,porque:'Reglamento, art. 107: será autorizada por el Director Departamental de Educación. Art. 105: toda permuta se realiza previo dictamen y aprobación de la autoridad competente. Art. 114: requiere la emisión del acuerdo respectivo.'}
-     ],norma:'Reglamento, art. 107; Reglamento, art. 114'},
+     ],norma:'Reglamento, arts. 107 y 114'},
     {k:'lab-evaluacion',tema:'movi',titulo:'Reglamento, arts. 116 y 117 · Las dos partes',
      situacion:'Llega el momento de evaluar al personal. Un docente le dice: «Al final, la nota la pone usted solo».',
      pregunta:'¿Qué hace usted?',
@@ -740,7 +740,7 @@ const laboratorioDirector={
        {t:'Pido que se sancione ahora mismo.',ok:false,porque:'Las faltas y sanciones prescriben en noventa (90) días a partir del conocimiento por la autoridad competente.'},
        {t:'Guardo el papel para usarlo cuando convenga.',ok:false,porque:'El plazo corre desde el conocimiento por la autoridad competente y ya pasó: no se guarda para después.'},
        {t:'Reconozco que la falta prescribió a los noventa días del conocimiento por la autoridad competente, y recuerdo que dejar de aplicar el trámite a sabiendas trae responsabilidad administrativa.',ok:true,porque:'Ley, art. 41: prescriben en noventa (90) días, excepto cuando tengan anexa responsabilidad civil, penal o especial. Ley, art. 42: quien a sabiendas deja de aplicar el trámite incurre en responsabilidad administrativa. El Reglamento, art. 159, da a la autoridad nominadora treinta (30) días hábiles: con cualquiera de los dos plazos, cinco meses ya pasaron.'}
-     ],norma:'Ley, art. 41; Ley, art. 42; Reglamento, art. 159'},
+     ],norma:'Ley, arts. 41 y 42; Reglamento, art. 159'},
     {k:'lab-dos-141',tema:'disc',titulo:'Ley, art. 38, y Reglamento, art. 141 · Las muy graves',
      situacion:'En el círculo de estudio para el concurso, un compañero asegura que las tres sanciones de las faltas muy graves «están completas en el artículo 141 del Reglamento».',
      pregunta:'¿Qué hace usted?',

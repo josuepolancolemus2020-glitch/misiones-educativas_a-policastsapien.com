@@ -110,7 +110,7 @@ const FICHA = {
       { objetivos: true },
       { h2: '📜 1. Las dos fuentes: la Ley y su Reglamento' },
       { html: `<div class="dos">
-        <div><b>📘 La Ley</b>Estatuto del Docente Hondureño. Poder Legislativo, Decreto No 136-97. Dado en el Congreso Nacional a los once días del mes de septiembre de 1997; el «Ejecútese» es del 29 de septiembre de 1997. <span class="norma">(Ley, encabezado; Ley, firmas)</span></div>
+        <div><b>📘 La Ley</b>Estatuto del Docente Hondureño. Poder Legislativo, Decreto No 136-97. Dado en el Congreso Nacional a los once días del mes de septiembre de 1997; el «Ejecútese» es del 29 de septiembre de 1997. <span class="norma">(Ley, encabezado y firmas)</span></div>
         <div><b>📗 El Reglamento</b>Reglamento General del Estatuto del Docente Hondureño. Acuerdo Ejecutivo No. 0760-SE-99, del 11 de noviembre de 1999. Publicado en La Gaceta No. 29,026 del sábado 20 de noviembre de 1999. <span class="norma">(Reglamento, encabezado)</span></div>
       </div>` },
       { p: 'El Reglamento desarrolla la Ley. En varios lugares <strong>no dicen lo mismo</strong>; entre ellos, la permuta temporal, las sanciones de las faltas muy graves, quién aplica la sanción y el plazo de la prescripción. Esta ficha le da las dos redacciones y no escoge una. Esta ficha no dice si los dos textos tuvieron reformas después: confírmelo con la convocatoria del concurso.' },
