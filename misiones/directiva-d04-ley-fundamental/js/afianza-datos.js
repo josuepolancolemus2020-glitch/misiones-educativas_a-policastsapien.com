@@ -29,8 +29,9 @@
      cita dice siempre su norma: «Ley, art. 16», «Reglamento de Centros,
      arts. 9 y 10», «Reglamento de Centros, art. 7, numeral 2»,
      «Reglamento de Centros, art. 7, numerales 1 a 7», «Reglamento
-     General, art. 140, inciso c)» o «Ley, encabezado», y varias seguidas
-     van con punto y coma, repitiendo la norma en cada una. La sonda
+     General, art. 140, inciso c)» o «Ley, encabezado»; las de una misma
+     norma se juntan («Ley, arts. 15 y 20») y las de normas distintas van
+     con punto y coma, cada una con su norma. La sonda
      `_dev/verifica-afianza.js` comprueba que cada artículo citado aquí
      esté en un tramo de la lista de SU norma en la pestaña Recursos;
      que cada numeral exista (del 1 al 7 en el artículo 7 del Reglamento

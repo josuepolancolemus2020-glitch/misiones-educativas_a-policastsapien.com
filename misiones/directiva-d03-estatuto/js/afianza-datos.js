@@ -22,9 +22,10 @@
        en La Gaceta No. 29,026 del 20 de noviembre de 1999 (un PDF de
        45 páginas).
      Las copias están en `_dev/leyes/`. Una cita se escribe «Ley, art.
-     36», «Reglamento, art. 48» o «Ley, art. 13, numeral 6», y varias
-     seguidas van con punto y coma, repitiendo «Ley, » o «Reglamento, »
-     en cada una. La sonda `_dev/verifica-afianza.js` comprueba que cada
+     36», «Reglamento, art. 48» o «Ley, art. 13, numeral 6»; las de un
+     mismo texto se juntan («Ley, arts. 37 y 38») y las de textos
+     distintos van con punto y coma, cada una con su «Ley, » o su
+     «Reglamento, ». La sonda `_dev/verifica-afianza.js` comprueba que cada
      artículo citado aquí esté en un tramo de la lista de su texto en la
      pestaña Recursos («Artículos y páginas de la Ley» y «Artículos y
      páginas del Reglamento») y que ninguna cita lleve página.
