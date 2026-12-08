@@ -19,8 +19,8 @@
      en La Gaceta núm. 36,777 del jueves 27 de febrero de 2025, que está
      en `_dev/leyes/acuerdo-0158-se-2025-evaluacion-ponderacion.pdf`. Se
      leyó en la imagen de cada página, porque sus tablas son imágenes y
-     el texto que se copia del PDF las pierde. Cada dato lleva su punto,
-     su numeral y su página de La Gaceta. Lo que el acuerdo no trae no
+     el texto que se copia del PDF las pierde. Cada dato lleva su punto
+     y su numeral, sin número de página. Lo que el acuerdo no trae no
      se afirma ni se pregunta: va en la sección 17.
 
    ► LA TABLA DE LA FORMACIÓN ESPECÍFICA ES 60, 10, 10 Y 20. Valores y
@@ -92,17 +92,17 @@ const FICHA = {
     'Explicar las <strong>tres funciones</strong> de la evaluación: diagnóstica, formativa y sumativa.',
     'Distinguir la evaluación <strong>cualitativa de Prebásica</strong> de las <strong>tablas de puntos</strong> de Básica y Media.',
     'Aplicar la <strong>nota mínima, la recuperación, la materia retrasada</strong> y los requisitos de egreso.',
-    'Citar cada dato con <strong>su numeral y su página</strong>, sin mezclar las dos escalas.'
+    'Citar cada dato con <strong>su punto y su numeral</strong>, sin mezclar las dos escalas.'
   ],
 
   hojas: [
     /* ───────── Hoja 1 ───────── */
     [
       { objetivos: true },
-      { caja: 'idea', html: '📜 <b>Una sola fuente.</b> Todo sale del Acuerdo No. 0158-SE-2025 de la Secretaría de Educación, publicado en el Diario Oficial La Gaceta núm. 36,777 del jueves 27 de febrero de 2025. Aquí lo llamamos «el acuerdo». Cada dato lleva su punto, su numeral y su página de La Gaceta, para que usted lo compruebe.' },
+      { caja: 'idea', html: '📜 <b>Una sola fuente.</b> Todo sale del Acuerdo No. 0158-SE-2025 de la Secretaría de Educación, publicado en el Diario Oficial La Gaceta núm. 36,777 del jueves 27 de febrero de 2025. Aquí lo llamamos «el acuerdo». Cada dato lleva su punto y su numeral, para que usted lo compruebe.' },
       { h2: '📜 1. Qué aprueba el acuerdo' },
-      { html: '<div class="cita">«Aprobar la EVALUACIÓN Y PONDERACIÓN PROGRESIVA DE LOS APRENDIZAJES PARA LOS NIVELES DE EDUCACIÓN PREBÁSICA, BÁSICA Y MEDIA EN SUS DIFERENTES MODALIDADES DE ENTREGA Y CENTROS EDUCATIVOS <b>GUBERNAMENTALES Y NO GUBERNAMENTALES</b> del Sistema Nacional de Educación de Honduras, de <b>cumplimiento obligatorio para el año escolar 2025</b>.» <span class="norma">(PRIMERO, pág. 2)</span></div>' },
-      { p: 'Lo emite el Secretario de Estado en el Despacho de Educación. Lleva dos fechas: el acuerdo es del <strong>06 de febrero de 2025</strong> y La Gaceta que lo publica es del <strong>jueves 27 de febrero de 2025</strong> <span class="norma">(encabezado, pág. 1)</span>.' },
+      { html: '<div class="cita">«Aprobar la EVALUACIÓN Y PONDERACIÓN PROGRESIVA DE LOS APRENDIZAJES PARA LOS NIVELES DE EDUCACIÓN PREBÁSICA, BÁSICA Y MEDIA EN SUS DIFERENTES MODALIDADES DE ENTREGA Y CENTROS EDUCATIVOS <b>GUBERNAMENTALES Y NO GUBERNAMENTALES</b> del Sistema Nacional de Educación de Honduras, de <b>cumplimiento obligatorio para el año escolar 2025</b>.» <span class="norma">(PRIMERO)</span></div>' },
+      { p: 'Lo emite el Secretario de Estado en el Despacho de Educación. Lleva dos fechas: el acuerdo es del <strong>06 de febrero de 2025</strong> y La Gaceta que lo publica es del <strong>jueves 27 de febrero de 2025</strong> <span class="norma">(encabezado)</span>.' },
       { caja: 'regla', html: '📅 <b>Ojo con el año.</b> El acuerdo dice «para el año escolar 2025». Estúdielo así. Esta ficha no dice si sigue vigente después: confírmelo con la convocatoria del concurso.' },
       { h2: '🧭 El acuerdo de un vistazo' },
       { tabla: { cab: ['Punto', 'De qué trata', 'Pág.'], k: 'normal', filas: [
@@ -126,9 +126,9 @@ const FICHA = {
         ['(4)', 'Artículo 39, inciso c), del Reglamento de la Secretaría', 'La Dirección General de Currículo y Evaluación diseña los lineamientos generales y los somete a la aprobación del nivel de Dirección Superior.', '2'],
         ['(5)', 'El proceso de actualización curricular', 'Iniciado en el año 2022 en Prebásica, Básica y Media; «conlleva cambios en la evaluación de los aprendizajes».', '2']
       ] } },
-      { p: 'El considerando (2) añade que la evaluación «debe funcionar directamente vinculada a mecanismos correctivos y de recuperación de <strong>reacción inmediata</strong>» y que, para los educandos con necesidades educativas especiales, se realiza «de acuerdo a las <strong>adaptaciones curriculares</strong> correspondientes» <span class="norma">(CONSIDERANDO (2), pág. 1)</span>. El acuerdo se emite «en aplicación del <strong>Decreto 266-2013</strong>, que reforma el artículo 28 de la Ley General de la Administración Pública» <span class="norma">(POR TANTO, pág. 2)</span>.' },
+      { p: 'El considerando (2) añade que la evaluación «debe funcionar directamente vinculada a mecanismos correctivos y de recuperación de <strong>reacción inmediata</strong>» y que, para los educandos con necesidades educativas especiales, se realiza «de acuerdo a las <strong>adaptaciones curriculares</strong> correspondientes» <span class="norma">(CONSIDERANDO (2))</span>. El acuerdo se emite «en aplicación del <strong>Decreto 266-2013</strong>, que reforma el artículo 28 de la Ley General de la Administración Pública» <span class="norma">(POR TANTO)</span>.' },
       { h2: '🔁 3. Las tres funciones de la evaluación' },
-      { p: 'La evaluación de los aprendizajes en Prebásica, Básica y Media «se realizará con fundamento en las funciones <strong>Diagnóstica, Formativa y Sumativa</strong>» <span class="norma">(SEGUNDO, pág. 2)</span>.' },
+      { p: 'La evaluación de los aprendizajes en Prebásica, Básica y Media «se realizará con fundamento en las funciones <strong>Diagnóstica, Formativa y Sumativa</strong>» <span class="norma">(SEGUNDO)</span>.' },
       { tabla: { cab: ['Función', 'Cuándo', 'Para qué', 'Pág.'], k: 'normal', filas: [
         ['Diagnóstica', 'Al inicio y durante el proceso de desarrollo de actividades educativas.', 'Indaga acerca de los conocimientos previos y factores asociados al aprendizaje, para articularlos con los nuevos y asegurar aprendizajes significativos.', '2'],
         ['Formativa', 'Continuamente, a lo largo del proceso enseñanza-aprendizaje.', 'Contribuye a la adaptación de los procesos didácticos según los progresos y necesidades que se observan. Se espera que el educando se autoevalúe.', '2 y 3'],
@@ -139,10 +139,10 @@ const FICHA = {
     /* ───────── Hoja 3 ───────── */
     [
       { h2: '🧒 4. Prebásica: se evalúa de manera cualitativa', pegado: true },
-      { html: '<div class="cita">«Evaluar de manera <b>cualitativa</b>, integrando criterios pedagógicos de las tres áreas de desarrollo: <b>Personal y social, relación con el entorno, la comunicación y la representación</b>, con el propósito de verificar y favorecer el desarrollo integral de niños y niñas.» <span class="norma">(TERCERO, A, numeral 1, pág. 3)</span></div>' },
+      { html: '<div class="cita">«Evaluar de manera <b>cualitativa</b>, integrando criterios pedagógicos de las tres áreas de desarrollo: <b>Personal y social, relación con el entorno, la comunicación y la representación</b>, con el propósito de verificar y favorecer el desarrollo integral de niños y niñas.» <span class="norma">(TERCERO, A, numeral 1)</span></div>' },
       { p: 'Para Prebásica el acuerdo <strong>no trae tabla de puntos ni nota mínima</strong>: eso es de Básica y Media.' },
       { h2: '🧰 5. Prebásica: técnicas e instrumentos' },
-      { tabla: { cab: ['Técnica e instrumento', 'Descripción del acuerdo (TERCERO, A, numeral 2, pág. 3)'], k: 'normal', filas: [
+      { tabla: { cab: ['Técnica e instrumento', 'Descripción del acuerdo (TERCERO, A, numeral 2)'], k: 'normal', filas: [
         ['Cuaderno de trabajo', 'Se registra las acciones de comportamiento de la niña y el niño ante situaciones o durante algún momento especial.'],
         ['Registro anecdótico', 'Registro de textos escritos o grabados con breves descripciones de incidentes, anécdotas, ocurridas en el aula, en grupo o individual.'],
         ['Observación en actividades de seguimiento', 'Para obtener información acerca de cómo se desenvuelven los niños y las niñas en distintas situaciones a lo largo de la jornada pedagógica.'],
@@ -152,13 +152,13 @@ const FICHA = {
         ['Rúbrica', 'Describe los criterios a evaluar en cada actividad de aprendizaje.']
       ] } },
       { h2: '🪜 6. Prebásica: la escala de valoración y el informe' },
-      { p: 'El docente elabora una <strong>rúbrica de verificación de aprendizajes</strong> para registrar los logros alcanzados, con esta escala de valoración del nivel de desarrollo <span class="norma">(TERCERO, A, numeral 3, pág. 4)</span>:' },
+      { p: 'El docente elabora una <strong>rúbrica de verificación de aprendizajes</strong> para registrar los logros alcanzados, con esta escala de valoración del nivel de desarrollo <span class="norma">(TERCERO, A, numeral 3)</span>:' },
       { tabla: { cab: ['Nivel de desarrollo', 'Descripción'], k: 'normal', filas: [
         ['En inicio', 'Están empezando a desarrollar los aprendizajes previstos o evidencia dificultades. Requiere una atención personalizada por el docente o educadora y la familia durante el tiempo que sea necesario.'],
         ['En proceso', 'Evidencia avances en el logro de los aprendizajes previstos. Requiere una atención personalizada por el docente o educadora y la familia durante el tiempo que sea necesario.'],
         ['Logro previsto', 'Evidencia el logro de los aprendizajes previstos en el tiempo programado.']
       ] } },
-      { p: '<strong>El informe pedagógico.</strong> «Al finalizar el año escolar <strong>para cada grado</strong>, el docente elabora y entrega, <strong>al padre, madre o tutor</strong> el informe pedagógico que describa las competencias, habilidades, destrezas y conocimientos de las áreas de desarrollo logradas por el educando» <span class="norma">(TERCERO, A, numeral 4, pág. 4)</span>.' }
+      { p: '<strong>El informe pedagógico.</strong> «Al finalizar el año escolar <strong>para cada grado</strong>, el docente elabora y entrega, <strong>al padre, madre o tutor</strong> el informe pedagógico que describa las competencias, habilidades, destrezas y conocimientos de las áreas de desarrollo logradas por el educando» <span class="norma">(TERCERO, A, numeral 4)</span>.' }
     ],
 
     /* ───────── Hoja 4 ───────── */
@@ -169,13 +169,13 @@ const FICHA = {
         ['II Ciclo: 4°, 5° y 6°', '35', '10', '10', '5', '40', '100'],
         ['III Ciclo: 7°, 8° y 9°', '25', '10', '10', '5', '50', '100']
       ] } },
-      { p: 'Las cuatro primeras columnas de puntos son el <strong>acumulativo</strong> <span class="norma">(TERCERO, B, numeral 1, pág. 4)</span>.' },
+      { p: 'Las cuatro primeras columnas de puntos son el <strong>acumulativo</strong> <span class="norma">(TERCERO, B, numeral 1)</span>.' },
       { caja: 'truco', html: '🔎 <b>Cómo se lee.</b> De un ciclo al siguiente, las actividades de aula bajan diez puntos y los exámenes suben diez. Las otras tres columnas no cambian. La cuenta es nuestra; los números son los de la tabla.' },
       { h2: '✅ 8. Básica: nota mínima y evaluación parcial' },
-      { html: '<div class="cita">«La nota mínima para aprobación de los educandos será de <b>setenta (70) puntos</b> en <b>cada una de las áreas curriculares y los campos de conocimiento</b>.» <span class="norma">(TERCERO, B, numeral 2, pág. 4)</span></div>' },
-      { p: '<strong>Evaluación parcial:</strong> los exámenes escritos y/o prácticos «son aplicables de acuerdo con la naturaleza del campo de conocimiento o área curricular (espacio curricular) y a las competencias que deben evidenciar los educandos en el grado» <span class="norma">(TERCERO, B, numeral 3, pág. 4)</span>. El acuerdo no dice cuántos parciales hay ni cuánto pesa cada uno.' },
+      { html: '<div class="cita">«La nota mínima para aprobación de los educandos será de <b>setenta (70) puntos</b> en <b>cada una de las áreas curriculares y los campos de conocimiento</b>.» <span class="norma">(TERCERO, B, numeral 2)</span></div>' },
+      { p: '<strong>Evaluación parcial:</strong> los exámenes escritos y/o prácticos «son aplicables de acuerdo con la naturaleza del campo de conocimiento o área curricular (espacio curricular) y a las competencias que deben evidenciar los educandos en el grado» <span class="norma">(TERCERO, B, numeral 3)</span>. El acuerdo no dice cuántos parciales hay ni cuánto pesa cada uno.' },
       { h2: '🧩 9. Básica: qué se evalúa en cada ciclo' },
-      { tabla: { cab: ['Ciclo', 'Lo que dice el acuerdo (TERCERO, B, numerales 4, 5 y 6, pág. 5)'], k: 'normal', filas: [
+      { tabla: { cab: ['Ciclo', 'Lo que dice el acuerdo (TERCERO, B, numerales 4, 5 y 6)'], k: 'normal', filas: [
         ['I Ciclo: inician', 'El desarrollo de las habilidades lingüísticas, números y operaciones básicas iniciales, conocimiento de su entorno y convivencia social. Es necesario desarrollarlas en su mayoría con actividades dentro del aula de clases.'],
         ['II Ciclo: continúan', 'Con el desarrollo y demostración de esas habilidades, evidenciadas mediante evaluaciones teóricas y/o prácticas.'],
         ['III Ciclo: profundizan', 'En las habilidades lingüísticas, lógico matemático, conocimiento científico, alcanzando un mayor grado de autonomía, fortaleciendo la orientación vocacional y preparándolo para el ingreso al nivel de Educación Media.']
@@ -184,28 +184,28 @@ const FICHA = {
       { tabla: { cab: ['Actividades de taller/laboratorio', 'Actividades extra aula', 'Valores y actitudes', 'Examen escrito/práctico', 'Total'], k: false, filas: [
         ['30', '10', '10', '50', '100']
       ] } },
-      { p: 'Esta tabla <strong>no trae</strong> la columna de expresiones artísticas, deportivas y humanísticas <span class="norma">(TERCERO, B, numeral 7, pág. 5)</span>. En la educación técnica, las actividades de taller/laboratorio «se realizan mediante <strong>procedimientos y proyectos</strong>, con el fin de desarrollar las competencias vocacionales» <span class="norma">(TERCERO, B, numeral 8, pág. 5)</span>.' }
+      { p: 'Esta tabla <strong>no trae</strong> la columna de expresiones artísticas, deportivas y humanísticas <span class="norma">(TERCERO, B, numeral 7)</span>. En la educación técnica, las actividades de taller/laboratorio «se realizan mediante <strong>procedimientos y proyectos</strong>, con el fin de desarrollar las competencias vocacionales» <span class="norma">(TERCERO, B, numeral 8)</span>.' }
     ],
 
     /* ───────── Hoja 5 ───────── */
     [
       { h2: '♻️ 11. Básica: recuperación y materia retrasada', pegado: true },
       { html: `<div class="dos">
-        <div><b>♻️ Recuperación</b>«Se realiza una vez (1) al finalizar el año escolar y es aplicable a los educandos que no alcanzaron la nota mínima de aprobación (70 puntos).» (TERCERO, B, numeral 9, pág. 5)</div>
-        <div><b>📚 Materia retrasada</b>«Los educandos del III ciclo, podrán cursar un área curricular o campo de conocimiento en carácter de retrasada de forma gratuita.» (TERCERO, B, numeral 10, pág. 5)</div>
+        <div><b>♻️ Recuperación</b>«Se realiza una vez (1) al finalizar el año escolar y es aplicable a los educandos que no alcanzaron la nota mínima de aprobación (70 puntos).» (TERCERO, B, numeral 9)</div>
+        <div><b>📚 Materia retrasada</b>«Los educandos del III ciclo, podrán cursar un área curricular o campo de conocimiento en carácter de retrasada de forma gratuita.» (TERCERO, B, numeral 10)</div>
       </div>` },
       { h2: '🛠️ 12. Media: las dos tablas de ponderación' },
       { tabla: { cab: ['Para qué formación', 'Actividades de aula o de taller/laboratorio', 'Extra aula', 'Valores y actitudes', 'Examen escrito/práctico', 'Total'], k: 'normal', filas: [
-        ['Formación de fundamento del Décimo y Undécimo grado de Bachillerato en Ciencias y Humanidades, y formación orientada del Bachillerato Técnico Profesional (numeral 1, págs. 5 y 6)', '35 (aula)', '10', '5', '50', '100'],
-        ['Formación específica de la jornada extendida en Décimo, Undécimo y Duodécimo grado de los Bachilleratos Técnico Profesionales, y formación específica de los Bachilleratos en Ciencias y Humanidades con orientación en Música, orientación Militar (numeral 2, pág. 6)', '60 (taller/laboratorio*)', '10', '10', '20', '100']
+        ['Formación de fundamento del Décimo y Undécimo grado de Bachillerato en Ciencias y Humanidades, y formación orientada del Bachillerato Técnico Profesional (numeral 1)', '35 (aula)', '10', '5', '50', '100'],
+        ['Formación específica de la jornada extendida en Décimo, Undécimo y Duodécimo grado de los Bachilleratos Técnico Profesionales, y formación específica de los Bachilleratos en Ciencias y Humanidades con orientación en Música, orientación Militar (numeral 2)', '60 (taller/laboratorio*)', '10', '10', '20', '100']
       ] } },
-      { caja: 'regla', html: '⚠️ <b>Dos detalles que se confunden.</b> Valores y actitudes vale 5 en la primera tabla y 10 en la segunda. El examen vale 50 en la primera y 20 en la segunda. El asterisco de «taller/laboratorio*» está en el original, sin nota al pie en la página <span class="norma">(TERCERO, C, numerales 1 y 2, págs. 5 y 6)</span>.' },
+      { caja: 'regla', html: '⚠️ <b>Dos detalles que se confunden.</b> Valores y actitudes vale 5 en la primera tabla y 10 en la segunda. El examen vale 50 en la primera y 20 en la segunda. El asterisco de «taller/laboratorio*» está en el original, sin nota al pie en la página <span class="norma">(TERCERO, C, numerales 1 y 2)</span>.' },
       { h2: '🎯 13. Media: nota mínima, competencias, recuperación y retrasada' },
       { tabla: { cab: ['Tema', 'Lo que dice el acuerdo', 'Dónde'], k: 'normal', filas: [
-        ['Nota mínima', 'Setenta (70) puntos «en cada uno de los espacios curriculares del plan de estudio».', 'C, numeral 3, pág. 6'],
-        ['Enfoque basado en competencias', 'En la educación técnica profesional, taller/laboratorio mediante procedimientos y proyectos, para garantizar al educando «su inserción al campo laboral y continuar estudios en el Nivel de Educación Superior».', 'C, numeral 4, pág. 6'],
-        ['Evaluación parcial y recuperación', 'Como en Básica: exámenes escritos y/o prácticos según la naturaleza del espacio curricular, y recuperación una vez (1) al finalizar el año escolar.', 'C, numerales 5 y 6, pág. 6'],
-        ['Materia retrasada', 'Los educandos de Media «podrán ser promovidos al grado subsiguiente con un (1) espacio curricular en carácter de retrasada de forma gratuita».', 'C, numeral 7, pág. 6']
+        ['Nota mínima', 'Setenta (70) puntos «en cada uno de los espacios curriculares del plan de estudio».', 'C, numeral 3'],
+        ['Enfoque basado en competencias', 'En la educación técnica profesional, taller/laboratorio mediante procedimientos y proyectos, para garantizar al educando «su inserción al campo laboral y continuar estudios en el Nivel de Educación Superior».', 'C, numeral 4'],
+        ['Evaluación parcial y recuperación', 'Como en Básica: exámenes escritos y/o prácticos según la naturaleza del espacio curricular, y recuperación una vez (1) al finalizar el año escolar.', 'C, numerales 5 y 6'],
+        ['Materia retrasada', 'Los educandos de Media «podrán ser promovidos al grado subsiguiente con un (1) espacio curricular en carácter de retrasada de forma gratuita».', 'C, numeral 7']
       ] } },
       { p: '<strong>Fíjese en las palabras.</strong> Básica dice <strong>áreas curriculares y campos de conocimiento</strong>; Media dice <strong>espacios curriculares del plan de estudio</strong>. En Básica la retrasada es para <strong>cursar</strong> un área o campo, solo en el III ciclo; en Media, para <strong>ser promovido</strong> con un (1) espacio curricular.' }
     ],
@@ -214,12 +214,12 @@ const FICHA = {
     [
       { h2: '🎓 14. Media: el último año y los requisitos de egreso', pegado: true },
       { html: `<div class="dos">
-        <div><b>⏳ Hasta tres (3) espacios curriculares reprobados</b>Después del proceso de recuperación, el educando del último año de Bachillerato puede completar su trayectoria educativa el año siguiente, «en un periodo de 20 semanas lectivas (6 meses)». (TERCERO, C, numeral 8, pág. 7)</div>
-        <div><b>📆 Cuatro (4) o más</b>«El educando que repruebe cuatro (4) o más espacios curriculares, deberá cursarlos de forma anual.» Vale para las modalidades de Científico Humanista y Técnico Profesional. (TERCERO, C, numeral 8, pág. 7)</div>
+        <div><b>⏳ Hasta tres (3) espacios curriculares reprobados</b>Después del proceso de recuperación, el educando del último año de Bachillerato puede completar su trayectoria educativa el año siguiente, «en un periodo de 20 semanas lectivas (6 meses)». (TERCERO, C, numeral 8)</div>
+        <div><b>📆 Cuatro (4) o más</b>«El educando que repruebe cuatro (4) o más espacios curriculares, deberá cursarlos de forma anual.» Vale para las modalidades de Científico Humanista y Técnico Profesional. (TERCERO, C, numeral 8)</div>
       </div>` },
-      { p: 'Previo a la obtención del título de cualquiera de las modalidades de bachillerato, se aprueban cinco <strong>requisitos de egreso (graduación)</strong> <span class="norma">(TERCERO, C, numeral 9, pág. 7)</span>: <strong>a.</strong> Plan de Estudio; <strong>b.</strong> Evaluación del Himno Nacional; <strong>c.</strong> Seminario-Taller de la Cátedra Morazánica; <strong>d.</strong> Trabajo Educativo Social (TES); <strong>e.</strong> Práctica Profesional (aplicable a BTP).' },
+      { p: 'Previo a la obtención del título de cualquiera de las modalidades de bachillerato, se aprueban cinco <strong>requisitos de egreso (graduación)</strong> <span class="norma">(TERCERO, C, numeral 9)</span>: <strong>a.</strong> Plan de Estudio; <strong>b.</strong> Evaluación del Himno Nacional; <strong>c.</strong> Seminario-Taller de la Cátedra Morazánica; <strong>d.</strong> Trabajo Educativo Social (TES); <strong>e.</strong> Práctica Profesional (aplicable a BTP).' },
       { h2: '🏅 15. Los niveles de desempeño en Básica y Media' },
-      { tabla: { cab: ['Ponderación (puntos)', 'Nivel de desempeño', 'Descripción (CUARTO, pág. 7)'], k: 'normal', filas: [
+      { tabla: { cab: ['Ponderación (puntos)', 'Nivel de desempeño', 'Descripción (CUARTO)'], k: 'normal', filas: [
         ['91 a 100', 'Excelente', 'Aplica los aprendizajes a situaciones variadas, propone soluciones y acciones de mejora; y supera lo esperado en el estándar o en la expectativa de logro evaluado.'],
         ['80 a 90', 'Avanzado', 'Demuestra dominio en su desempeño en los estándares o expectativas de logro evaluadas. Aplica conocimientos, se expresa con lenguaje adecuado a su edad.'],
         ['70 a 79', 'Básico', 'Demuestra un desempeño elemental de la expectativa de logro que se ha evaluado. Muestra avance en su proceso de aprendizaje.'],
@@ -331,5 +331,5 @@ const FICHA = {
 
   felicitacion: '🏅 <b>Ya conoce el acuerdo, punto por punto y página por página.</b> Sabe qué aprueba y a quién alcanza, cuáles son las tres funciones de la evaluación, cómo se evalúa en Prebásica, cuánto vale cada dimensión en Básica y en Media, con cuánto se aprueba y qué pasa con quien no llega. Las dos escalas quedaron cada una en su nivel, y lo que el acuerdo no dice quedó dicho.',
 
-  notaDocente: 'esta ficha acompaña a la misión «Evaluación de los aprendizajes y Acuerdo 0158-SE-2025», de las Misiones del maestro de M.E.T.A.S, y solo la ve el maestro registrado. Todo lo que afirma sale de una sola fuente, leída página por página en diciembre de 2026: el Acuerdo No. 0158-SE-2025 de la Secretaría de Educación, publicado en el Diario Oficial La Gaceta núm. 36,777 del jueves 27 de febrero de 2025. Las páginas que se citan son las de esa Gaceta (Sección A, de la A.1 a la A.8). El acuerdo se declara obligatorio para el año escolar 2025: esta ficha no afirma que siga vigente después. No sustituye a la convocatoria oficial ni al instructivo de evaluación, que no está entre nuestras fuentes. El centro y las personas de la práctica son inventados.'
+  notaDocente: 'esta ficha acompaña a la misión «Evaluación de los aprendizajes y Acuerdo 0158-SE-2025», de las Misiones del maestro de M.E.T.A.S, y solo la ve el maestro registrado. Todo lo que afirma sale de una sola fuente, leída página por página en diciembre de 2026: el Acuerdo No. 0158-SE-2025 de la Secretaría de Educación, publicado en el Diario Oficial La Gaceta núm. 36,777 del jueves 27 de febrero de 2025. Se citan sus puntos y sus numerales. El acuerdo se declara obligatorio para el año escolar 2025: esta ficha no afirma que siga vigente después. No sustituye a la convocatoria oficial ni al instructivo de evaluación, que no está entre nuestras fuentes. El centro y las personas de la práctica son inventados.'
 };

@@ -22,16 +22,18 @@
       lugar en la ficha. Un bloque que se enseña y no se pregunta es
       media misión.
    3. ⚠️ CADA TARJETA DICE DE DÓNDE SALE: el apartado del programa
-      entre comillas, la página impresa y la hoja del PDF. La frase
-      citada está en el currículo troceado de `_dev/dcnb/`, la hoja cae
-      dentro del tramo del trozo y la página impresa es la que le toca
-      a esa hoja (en el programa principal, hoja = impresa + 101). Las
+      entre comillas, sin página ni hoja (la página cambia entre la
+      edición impresa y la digital). La frase citada está en el
+      currículo troceado de `_dev/dcnb/`. En Recursos sí van la página
+      y la hoja: ahí la hoja cae dentro del tramo del trozo y la página
+      impresa es la que le toca a esa hoja (en el programa principal,
+      hoja = impresa + 101). Las
       tres tarjetas que AÑADE la plataforma lo dicen con todas sus
       letras: «no está en el programa oficial».
    4. CADA PREGUNTA DEL EXAMEN LLEVA SU CITA Y SU «DÓNDE SE ESTUDIA»,
       y ese sitio existe: un título de la guía, tal cual, o una
-      actividad. Las citas de las preguntas pasan por la misma cuenta
-      de páginas que las de las tarjetas. Y el «dónde se estudia» no
+      actividad. Las citas de las preguntas dicen de qué programa salen
+      y pasan por la misma prueba de frases que las de las tarjetas. Y el «dónde se estudia» no
       se queda en el archivo: al calificar, el guion de la misión se
       lo pinta al alumno bajo el examen, sin repetir la respuesta.
    5. ⚠️ NINGÚN GRADO A LA VISTA DEL ALUMNO. La otra sonda lo mira con
@@ -289,6 +291,8 @@ const entreComillas = txt => [...String(txt).matchAll(/«([^«»]+)»/g)].map(m 
    impresa, hoja M del PDF» y cada «pág. N, hoja N del PDF», y dice cuáles no
    son de ningún programa: la hoja fuera del tramo, o la página impresa que
    no le toca a esa hoja. */
+/* Una página o una hoja dicha como lugar de una cita. */
+const PAGINA_U_HOJA = /(?<![\p{L}])(?:págs?\.|p[áa]ginas?|hojas?) \d/u;
 function paginasMalas(txt, tramos) {
   const mal = [];
   const cabe = (id, h) => tramos[id] && h >= tramos[id][0] && h <= tramos[id][1];
@@ -391,22 +395,15 @@ function revisa(a) {
     const frases = entreComillas(cita);
     if (!frases.length) malCita.push(c.titulo + ': no nombra ningún apartado del programa');
     frases.forEach(f => { if (!enAlgunPrograma(f)) malCita.push(c.titulo + ': el programa no dice «' + f + '»'); });
-    if (!/pág\. \d+ impresa, hoja \d+ del PDF/.test(cita)) malCita.push(c.titulo + ': no da la página impresa y la hoja del PDF');
-    paginasMalas(cita, tramos).forEach(p => malCita.push(c.titulo + ': «' + p + '» no es de ningún programa'));
-    /* la hoja que da es la de esa frase, no la de otra */
-    const bch = PROGRAMAS[0];
-    frases.forEach(f => {
-      const suya = bch.citas.find(x => llano(x.frase) === llano(f));
-      if (!suya) return;
-      const tras = cita.slice(cita.indexOf(f));
-      const h = /hoja (\d+) del PDF/.exec(tras);
-      if (!h || Number(h[1]) !== suya.h) malCita.push(c.titulo + ': «' + f + '» está en la hoja ' + suya.h + ' y la tarjeta dice ' + (h ? h[1] : 'ninguna'));
-    });
+    /* Fuera de Recursos la cita no lleva página ni hoja: la página cambia
+       entre la edición impresa y la digital. Las páginas y las hojas de
+       cada apartado están en Recursos, en las tarjetas del docente. */
+    if (PAGINA_U_HOJA.test(cita)) malCita.push(c.titulo + ': vuelve a citar una página o una hoja');
     const esAnadida = anadidas.includes(c.titulo);
     if (esAnadida && !(/^📎 Añadido de la plataforma/.test(cita) && /no est[aá]n? en el programa oficial/.test(cita))) malCita.push(c.titulo + ': es un añadido y no lo dice');
     if (!esAnadida && !(/^📎 Programa oficial de Español/.test(cita) && /redacción nuestra/.test(cita))) malCita.push(c.titulo + ': no dice que sale del programa y que la redacción es nuestra');
   });
-  ok(!malCita.length, 'cada cita nombra un apartado que el programa sí trae, con su página impresa y su hoja, y dentro del tramo', malCita.slice(0, 6));
+  ok(!malCita.length, 'cada cita nombra un apartado que el programa sí trae, sin página ni hoja', malCita.slice(0, 6));
   ok(anadidas.length === 3, 'las tres tarjetas añadidas dicen que no están en el programa oficial', anadidas.length);
 
   /* ── 4 · cada pregunta lleva su cita y su «dónde se estudia» ── */
@@ -419,10 +416,12 @@ function revisa(a) {
   todas.forEach(q => {
     const cu = String(q.curriculo || '');
     paginasMalas(cu, tramos).forEach(p => malCurr.push(q.k + ': «' + p + '» no es de ningún programa'));
-    if (!/hoja \d+ del PDF/.test(cu)) malCurr.push(q.k + ': la cita no da ninguna hoja');
+    if (PAGINA_U_HOJA.test(cu)) malCurr.push(q.k + ': la cita vuelve a dar una página o una hoja');
+    if (!/^(?:CNB de Media, Español de 11\.º: |AÑADIDO: )/.test(cu)) malCurr.push(q.k + ': la cita no dice de qué programa sale');
+    if (!entreComillas(cu).length) malCurr.push(q.k + ': la cita no nombra ningún apartado del programa');
     entreComillas(cu).forEach(f => { if (!enAlgunPrograma(f)) malCurr.push(q.k + ': el programa no dice «' + f.slice(0, 50) + '»'); });
   });
-  ok(!malCurr.length, 'la cita de cada pregunta nombra frases que el programa trae y páginas que caen en su tramo', malCurr.slice(0, 6));
+  ok(!malCurr.length, 'la cita de cada pregunta dice de qué programa sale y nombra frases que el programa trae, sin página ni hoja', malCurr.slice(0, 6));
   const actividades = llano(sinEtiquetas(alumno));
   const hojas = (ficha.match(/<section class="pagina"|<div class="pagina"/g) || []).length;
   const sinSitio = [];
@@ -743,7 +742,7 @@ const ENSAYOS = [
   /* ⚠️ dato sin cita */
   ['una tarjeta de la guía se queda sin cita (dato sin cita)', /traen su cita/, a => { a.pagina = cambia(a.pagina, /<p class="pp-cita">📎 Programa oficial de Español: «Publicidad y propaganda»[\s\S]*?<\/p>/, ''); }],
   ['una tarjeta cita un apartado que el programa no trae', /nombra un apartado que el programa sí trae/, a => { a.pagina = cambia(a.pagina, '<p class="pp-cita">📎 Programa oficial de Español: «Publicidad y propaganda»', '<p class="pp-cita">📎 Programa oficial de Español: «Mercadeo y ventas»'); }],
-  ['una tarjeta deja de dar la página impresa', /nombra un apartado que el programa sí trae/, a => { a.pagina = cambia(a.pagina, /(«Análisis y comprensión de la información» \(contenidos actitudinales\), )pág\. 10 impresa, hoja 111 del PDF/, '$1hoja 111 del PDF'); }],
+  ['una tarjeta vuelve a dar la página impresa', /nombra un apartado que el programa sí trae/, a => { a.pagina = cambia(a.pagina, '«Análisis y comprensión de la información» (contenidos actitudinales).', '«Análisis y comprensión de la información» (contenidos actitudinales), pág. 10 impresa, hoja 111 del PDF.'); }],
   ['una tarjeta añadida deja de decir que es un añadido', /nombra un apartado que el programa sí trae/, a => { a.pagina = cambia(a.pagina, '📎 Añadido de la plataforma: las redes sociales y los influenciadores no están en el programa oficial. Amplían', '📎 Programa oficial de Español:'); }],
   ['una pregunta del examen se queda sin su cita (dato sin cita)', /sin su cita del programa/, a => { a.contenido = cambia(a.contenido, /(k:'tf-quien-paga',estudia:'[^']*',grado:'11\.º',)curriculo:'[^']*'/, "$1curriculo:''"); }],
   ['una pregunta del examen se queda sin su «dónde se estudia»', /sin su cita del programa/, a => { a.contenido = cambia(a.contenido, /(k:'cp-firma',)fuente:'[^']*',/, '$1'); }],
@@ -752,11 +751,12 @@ const ENSAYOS = [
   ['el panel de «dónde se estudia» repite la respuesta (respuesta regalada)', /no repite la respuesta/, a => { a.propio = cambia(a.propio, "'Pregunta '+f.n+'. '+String(f.texto)", "'Pregunta '+f.n+' (era '+f.it.a+'). '+String(f.texto)"); }],
   ['una pregunta manda a un título que la guía no tiene', /manda a estudiar a un título/, a => { a.contenido = cambia(a.contenido, "fuente:'Guía (Aprende): Redes sociales e influenciadores'", "fuente:'Guía (Aprende): Las redes'"); }],
   /* ⚠️ página fuera de tramo */
-  ['una tarjeta cita una hoja fuera del tramo (página fuera de tramo)', /nombra un apartado que el programa sí trae/, a => { a.pagina = cambia(a.pagina, '(contenidos procedimentales, Unidad I), pág. 10 impresa, hoja 111 del PDF', '(contenidos procedimentales, Unidad I), pág. 110 impresa, hoja 211 del PDF'); }],
-  ['una tarjeta da una página impresa que no le toca a su hoja', /nombra un apartado que el programa sí trae/, a => { a.pagina = cambia(a.pagina, '(contenidos procedimentales, Unidad I), pág. 10 impresa, hoja 111 del PDF', '(contenidos procedimentales, Unidad I), pág. 111 impresa, hoja 111 del PDF'); }],
-  ['una tarjeta le pone a un apartado la hoja de otro', /nombra un apartado que el programa sí trae/, a => { a.pagina = cambia(a.pagina, '(contenidos procedimentales, Unidad I), pág. 10 impresa, hoja 111 del PDF', '(contenidos procedimentales, Unidad I), pág. 11 impresa, hoja 112 del PDF'); }],
-  ['la cita de una pregunta da una hoja fuera del tramo (página fuera de tramo)', /páginas que caen en su tramo/, a => { a.contenido = cambia(a.contenido, /(k:'tf-quien-paga'[^\n]*?)pág\. 10 impresa, hoja 111 del PDF/, '$1pág. 99 impresa, hoja 200 del PDF'); }],
-  ['la cita de una pregunta copia el desfase viejo del segundo programa', /páginas que caen en su tramo/, a => { a.contenido = cambia(a.contenido, /(k:'tf-quien-paga'[^\n]*?)pág\. 95, hoja 95 del PDF/, '$1pág. 93, hoja 95 del PDF'); }],
+  ['una tarjeta cita un contenido que el programa no trae', /nombra un apartado que el programa sí trae/, a => { a.pagina = cambia(a.pagina, '«Elementos que se conjugan al realizar una imagen (color, sonido, mensaje)» (contenidos procedimentales, Unidad IV)', '«Elementos de la imagen publicitaria» (contenidos procedimentales, Unidad IV)'); }],
+  ['una tarjeta vuelve a dar una hoja sola', /nombra un apartado que el programa sí trae/, a => { a.pagina = cambia(a.pagina, '(contenidos procedimentales, Unidad I). La definición', '(contenidos procedimentales, Unidad I), hoja 111 del PDF. La definición'); }],
+  ['la cita de una pregunta vuelve a dar su página', /dice de qué programa sale y nombra frases/, a => { a.contenido = cambia(a.contenido, /(k:'tf-quien-paga'[^\n]*?«Análisis y comprensión de la información»)/, '$1 (pág. 10 impresa, hoja 111 del PDF)'); }],
+  ['la cita de una pregunta no dice de qué programa sale', /dice de qué programa sale y nombra frases/, a => { a.contenido = cambia(a.contenido, /(k:'tf-quien-paga'[^\n]*?curriculo:')CNB de Media, Español de 11\.º: /, '$1'); }],
+  ['la cita de una pregunta no nombra ningún apartado', /dice de qué programa sale y nombra frases/, a => { a.contenido = cambia(a.contenido, /(k:'tf-quien-paga'[^\n]*?curriculo:')[^']*'/, "$1CNB de Media, Español de 11.º: un contenido del programa'"); }],
+  ['la cita de una pregunta cambia la frase del criterio', /dice de qué programa sale y nombra frases/, a => { a.contenido = cambia(a.contenido, /(k:'tf-quien-paga'[^\n]*?)«Emite juicios críticos sobre los mensajes/, '$1«Emite opiniones sobre los mensajes'); }],
   ['la referencia del docente cita una hoja fuera del tramo (página fuera de tramo)', /la página impresa que le toca/, a => { a.pagina = cambia(a.pagina, '«La prensa», en la pág. 11 impresa, hoja 112 del PDF', '«La prensa», en la pág. 111 impresa, hoja 212 del PDF'); }],
   ['la referencia le cambia la hoja a un apartado del DCNEB', /la página impresa que le toca/, a => { a.pagina = cambia(a.pagina, 'De 8.º, pág. 134 impresa, hoja 130 del PDF: «originalidad', 'De 8.º, pág. 135 impresa, hoja 131 del PDF: «originalidad'); }],
   ['la referencia cita una frase que el programa no dice', /la página impresa que le toca/, a => { const k = PROGRAMAS[0].trozo; a.dcnb[k] = cambia(a.dcnb[k], /Propaganda política y su influencia en la sociedad/g, 'Propaganda política'); }],
@@ -857,4 +857,4 @@ if (fallos || ciegos) {
   console.log('\n❌ ' + (fallos ? fallos + ' fallo(s) en la misión' : '') + (fallos && ciegos ? ' y ' : '') + (ciegos ? ciegos + ' regla(s) que no se ponen rojas cuando deben' : '') + '.\n');
   process.exit(1);
 }
-console.log('\n✅ TODO EN VERDE: los nueve bloques están en todas partes, cada dato lleva su cita con página y hoja, ningún ejemplo es real y lo curricular vive en las tarjetas del docente.\n');
+console.log('\n✅ TODO EN VERDE: los nueve bloques están en todas partes, cada dato lleva su cita del programa, sin página fuera de Recursos, ningún ejemplo es real y lo curricular vive en las tarjetas del docente.\n');

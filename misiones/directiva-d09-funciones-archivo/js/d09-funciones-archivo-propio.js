@@ -10,7 +10,7 @@
       Casos de director: quien estudia dirige un centro inventado y
       decide qué hacer en cada situación. No se pregunta de memoria: se
       decide. Al tocar una opción, el laboratorio dice por qué sí o por
-      qué no, y cuando se acierta enseña el artículo y la página que
+      qué no, y cuando se acierta enseña la norma y el artículo que
       resuelven el caso. Si se falla no se cierra el caso: se deja
       probar otra vez, porque la razón de cada opción equivocada ya
       enseña algo. No da XP ni lo quita. La estrella de la sección se
@@ -24,8 +24,8 @@
 
    2. EL DIAGNÓSTICO DE ENTRADA. Cuarenta preguntas mixtas, diez por
       tema, salteadas para que no se sepa de qué tema es cada una. Al
-      calificar dice, tema por tema, cuántas faltan, en qué artículo,
-      inciso y página del Reglamento está cada una y dónde se
+      calificar dice, tema por tema, cuántas faltan, en qué artículo
+      e inciso del Reglamento está cada una y dónde se
       estudia. Lo que no se contesta cuenta como no sabido: en un
       diagnóstico, no saber también es un dato. Guarda solo el último
       resultado (aciertos por tema y fecha) en su propia llave, para
@@ -34,7 +34,7 @@
    3. EL PANEL DE «QUÉ FALTA PARA EL 100 %». Quien se prepara para
       ganar necesita saber qué le faltó, no solo cuánto sacó. Después
       de cada calificación de la prueba, el panel lista cada fallo con
-      su tema, su artículo y página y la tarjeta donde se estudia. En
+      su tema, su norma y su artículo y la tarjeta donde se estudia. En
       la prueba de pensamiento crítico dice qué secciones no llegaron
       a 20. Aquí no se nombra ningún listón de aprobación para quien
       estudia: el listón del concurso se estudia en la misión D01.
@@ -56,8 +56,9 @@
    del PEC de 2008, D14 y D03 (mismo laboratorio, mismo diagnóstico,
    mismo panel). Va copiado y no compartido a propósito: cada misión
    carga solo sus dos archivos y se puede corregir una sin mover la
-   otra. El campo `norma` de los datos guarda aquí el artículo, el
-   inciso y la página del PDF del Reglamento de Centros Educativos.
+   otra. El campo `norma` de los datos guarda aquí el artículo y el
+   inciso del Reglamento de Centros Educativos, sin página: la página
+   queda en Recursos.
    ============================================================ */
 
 // ===================== UTILIDADES =====================

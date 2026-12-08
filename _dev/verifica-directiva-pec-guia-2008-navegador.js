@@ -16,16 +16,16 @@
    3. ⚠️ EL LABORATORIO SE RESUELVE ENTERO, CASO POR CASO: es recorrer
       los 7 pasos de la guía en un centro inventado, y lo dice. Con la
       decisión equivocada sale un ✗ que dice por qué y NO regala ni la
-      decisión correcta ni la página; con la correcta, un ✓ con su razón
-      y su página. El botón dice si está marcado (aria-pressed), la tira
+      decisión correcta ni la cita; con la correcta, un ✓ con su razón
+      y su parte de la guía. El botón dice si está marcado (aria-pressed), la tira
       de casos lleva la cuenta y la estrella llega con el último.
    4. ⚠️ EL DIAGNÓSTICO DICE POR TEMA QUÉ FALTA. Sin contestar nada no
       regala la estrella y lo dice; contestado con tres fallos de un
-      mismo tema, ese tema los lista con su página y manda a la tarjeta
+      mismo tema, ese tema los lista con su parte de la guía y manda a la tarjeta
       de Aprende; los otros salen completos. Acepta la respuesta sin
       tilde. Al volver, recuerda el último resultado.
    5. ⚠️ AL CALIFICAR SE DICE QUÉ FALTA PARA EL 100 %. Con 90 dice que
-      faltan 10 puntos, y lista cada fallo con su número, su página de
+      faltan 10 puntos, y lista cada fallo con su número, su parte de
       la guía y dónde se estudia; con 70, que faltan 30; con 100, que no
       falta nada. No nombra ningún listón de aprobado: la guía no trae
       ninguno. Una forma nueva borra el panel. Vale igual para una forma
@@ -55,9 +55,11 @@ const RUTA_MISION = '/misiones/directiva-pec-guia-2008/pec-guia-2008.html';
 const URL_MISION = BASE + RUTA_MISION;
 const URL_FICHA = BASE + '/fichas/ficha-directiva-pec-guia-2008.html';
 const TITULO = 'Cómo se elabora el PEC, según la Guía metodológica de 2008';
-/* La única fuente, como la cita la misión: con su parte y su página impresa. */
-const NORMA = /Guía del PEC \(2008\), (paso [1-7]|Introducción|Presentación|Glosario|Anexo), págs?\. \d\d/;
-const NORMA_AL_EMPEZAR = /^Guía del PEC \(2008\), (paso [1-7]|Introducción|Presentación|Glosario|Anexo), págs?\. \d\d/;
+/* La única fuente, como la cita la misión: con su parte (el paso, la
+   Introducción, el Glosario…). La página impresa queda en Recursos: si una
+   cita la vuelve a traer, no pasa. */
+const NORMA = /Guía del PEC \(2008\), (paso [1-7](?:; paso [1-7])?|Introducción|Presentación|Glosario|Anexo)(?!\d)(?![^;\n]*págs?\. \d)/;
+const NORMA_AL_EMPEZAR = new RegExp('^' + NORMA.source);
 /* Cómo dice la pantalla dónde se estudia: el dato guarda «Guía (Aprende):
    <tarjeta>» (así lo exigen las sondas de todas las misiones) y la pantalla
    lo llama «la sección Aprende», para que «la guía» sea siempre la de 2008. */
@@ -192,16 +194,16 @@ async function parteLab(page, L) {
     const fallo = await page.evaluate(() => ({ txt: document.querySelector('#labDirector .dd-res').innerText, marcados: [...document.querySelectorAll('#labDirector .dd-op')].map(b => b.getAttribute('aria-pressed')) }));
     if (!/^✗/.test(fallo.txt.trim())) mal.push((i + 1) + ': el fallo no lleva su ✗');
     if (!fallo.txt.includes(c.ops[iMal].porque)) mal.push((i + 1) + ': el fallo no dice por qué');
-    if (fallo.txt.includes(c.ops[iBien].t) || fallo.txt.includes(c.norma)) mal.push((i + 1) + ': el fallo regala la decisión correcta o su página');
+    if (fallo.txt.includes(c.ops[iBien].t) || fallo.txt.includes(c.norma)) mal.push((i + 1) + ': el fallo regala la decisión correcta o su cita');
     if (fallo.marcados.filter(x => x === 'true').length !== 1 || fallo.marcados[iMal] !== 'true') mal.push((i + 1) + ': el botón no dice que está marcado');
     if (i === N - 1) estrellaAntes = await estrella(page, 's-lab');
     await page.locator('#labDirector .dd-op').nth(iBien).tap();
     const acierto = await page.evaluate(n => ({ txt: document.querySelector('#labDirector .dd-res').innerText, chip: document.querySelectorAll('#labDirector .dd-chip')[n].innerText,
       nombre: document.querySelectorAll('#labDirector .dd-chip')[n].getAttribute('aria-label') }), i);
-    if (!/^✓/.test(acierto.txt.trim()) || !acierto.txt.includes(c.ops[iBien].porque) || !acierto.txt.includes(c.norma)) mal.push((i + 1) + ': el acierto no trae ✓, razón y página');
+    if (!/^✓/.test(acierto.txt.trim()) || !acierto.txt.includes(c.ops[iBien].porque) || !acierto.txt.includes(c.norma)) mal.push((i + 1) + ': el acierto no trae ✓, razón y parte de la guía');
     if (!/^✓/.test(acierto.chip.trim()) || !/resuelto/.test(acierto.nombre)) mal.push((i + 1) + ': la tira no anota el caso resuelto');
   }
-  L.ok(!mal.length, 'los ' + N + ' casos se resuelven: el fallo lleva ✗ y su razón y no regala nada; el acierto lleva ✓, razón y página de la guía', mal.slice(0, 5));
+  L.ok(!mal.length, 'los ' + N + ' casos se resuelven: el fallo lleva ✗ y su razón y no regala nada; el acierto lleva ✓, razón y parte de la guía', mal.slice(0, 5));
   const fin = await page.locator('#labDirector .dd-res').innerText();
   L.ok(!estrellaAntes && fin.includes('Resolvió los ' + N + ' casos') && await estrella(page, 's-lab'), 'la estrella del laboratorio llega al resolver el último caso, no antes', [estrellaAntes, fin.slice(-80)]);
   const pequenos = await chicos(page, '#s-lab button');
@@ -223,7 +225,7 @@ async function parteDiag(page, L) {
     botones: document.querySelectorAll('#diagResultado .dg-tema .dd-estudiar').length, fb: [...document.querySelectorAll('#diagOut .dg-fb')].map(f => f.innerText.trim()) }));
   L.ok(/0 de 40/.test(vacio.res) && /sin contestar/i.test(vacio.res) && !(await estrella(page, 's-diagnostico')), 'calificado en blanco dice 0 de 40, que quedaron sin contestar, y no regala la estrella', vacio.res.slice(0, 120));
   L.ok(vacio.temas.length === 4 && vacio.temas.every(t => /0 de 10/.test(t)) && vacio.botones === 4, 'y da el resultado tema por tema, cada uno con su botón para ir a estudiarlo', vacio.temas.map(t => t.slice(0, 40)));
-  L.ok(vacio.fb.length === 40 && vacio.fb.every(t => /^✗/.test(t) && /Respuesta:/.test(t) && NORMA.test(t)), 'cada pregunta lleva su ✗, la respuesta y su página de la guía: nada se dice solo con color', vacio.fb.filter(t => !/^✗/.test(t)).slice(0, 2));
+  L.ok(vacio.fb.length === 40 && vacio.fb.every(t => /^✗/.test(t) && /Respuesta:/.test(t) && NORMA.test(t)), 'cada pregunta lleva su ✗, la respuesta y su parte de la guía: nada se dice solo con color', vacio.fb.filter(t => !/^✗/.test(t)).slice(0, 2));
 
   await page.locator('#diagReiniciar').tap();
   L.ok(await page.evaluate(() => [...document.querySelectorAll('#diagOut .dg-fb')].every(f => !f.innerText.trim()) && !document.getElementById('diagResultado').innerText.trim()), '«empezar de nuevo» lo deja limpio');
@@ -254,8 +256,8 @@ async function parteDiag(page, L) {
     return { res: document.getElementById('diagResultado').innerText, partes: t('rumbo'), otros: ['base', 'diag', 'oper'].map(t) };
   });
   L.ok(/37 de 40/.test(r.res) && /La meta aquí es 100/.test(r.res) && /Le faltan 3 preguntas para el 100 %/.test(r.res) && !/75/.test(r.res), 'con tres fallos dice 37 de 40 y que le faltan 3 para el 100 %, sin nombrar un listón de aprobado', r.res.slice(0, 160));
-  L.ok(r.partes && /7 de 10/.test(r.partes.txt) && r.partes.faltas.length === 3 && r.partes.faltas.every(f => NORMA_AL_EMPEZAR.test(f)) && r.partes.boton && /la sección Aprende, tarjeta «Paso 3: la visión»/.test(r.partes.txt) && /Páginas de la guía de 2008: paso 3, págs\. 23 a 26; paso 4, págs\. 27 a 29/.test(r.partes.txt),
-    'el tema que falló lista por tema sus tres faltas, cada una con su página, y dice en qué tarjeta de Aprende se estudia y qué páginas de la guía abarca', r.partes);
+  L.ok(r.partes && /7 de 10/.test(r.partes.txt) && r.partes.faltas.length === 3 && r.partes.faltas.every(f => NORMA_AL_EMPEZAR.test(f)) && r.partes.boton && /la sección Aprende, tarjeta «Paso 3: la visión»/.test(r.partes.txt) && /Partes de la guía de 2008: paso 3; paso 4\./.test(r.partes.txt) && !/págs?\. \d/.test(r.partes.txt),
+    'el tema que falló lista por tema sus tres faltas, cada una con su parte de la guía, y dice en qué tarjeta de Aprende se estudia y qué partes de la guía abarca, sin página', r.partes);
   L.ok(r.otros.every(o => o && /10 de 10/.test(o.txt) && /✓/.test(o.txt) && /Tema completo/.test(o.txt) && !o.boton), 'y los otros tres temas salen completos, con su ✓');
   L.ok(!!sinTilde && await page.evaluate(k => /^✓/.test(document.getElementById('dg-fb-' + k).innerText.trim()), sinTilde), 'una respuesta escrita en mayúsculas y sin tilde vale', sinTilde);
   L.ok(await estrella(page, 's-diagnostico'), 'contestadas las 40, la estrella del diagnóstico se gana aunque no sean todas correctas');
@@ -314,7 +316,7 @@ async function parteEval(page, L) {
     'con 90 dice que la meta es 100 y que faltan 10 puntos: no se queda en la nota', p.txt.slice(0, 220));
   L.ok(!/75/.test(p.txt) && !/list[óo]n/i.test(p.txt), 'y no nombra ningún listón de aprobado: la guía no trae ninguno', p.txt.slice(0, 160));
   const bienListados = dos.fallos.every(f => p.filas.some(x => x.txt.includes('Pregunta ' + f.n + '.') && NORMA_AL_EMPEZAR.test(f.norma) && x.txt.includes('Lo dice: ' + f.norma) && x.txt.includes('Se estudia en: ' + dondeSeLee(f.donde)) && x.tema === f.tema && x.boton && /^✗/.test(x.txt.trim())));
-  L.ok(p.filas.length === 2 && p.temas === 4 && bienListados, 'y lista cada fallo en su tema, con su número, su ✗, su página de la guía, dónde se estudia y un botón para ir', p.filas.map(x => x.txt.slice(0, 90)));
+  L.ok(p.filas.length === 2 && p.temas === 4 && bienListados, 'y lista cada fallo en su tema, con su número, su ✗, su parte de la guía, dónde se estudia y un botón para ir', p.filas.map(x => x.txt.slice(0, 90)));
 
   await contesta(page, 5, [['cp', 0], ['cp', 1], ['tf', 0], ['mc', 0], ['pr', 0], ['pr', 1]]);
   await calificar.tap();
@@ -334,7 +336,7 @@ async function parteEval(page, L) {
   await calificar.tap();
   p = await panel(page);
   const bienGrande = grande.fallos.every(f => /^Guía \(Aprende\): /.test(f.donde || '') && p.filas.some(x => x.txt.includes('Pregunta ' + f.n + '.') && x.txt.includes(f.norma) && x.txt.includes(dondeSeLee(f.donde))));
-  L.ok(grande.forma === 41 && /Sacó 90 de 100/.test(p.txt) && p.filas.length === 2 && bienGrande, 'en una forma del banco grande (la 41) también dice la página y la tarjeta de cada fallo', p.filas.map(x => x.txt.slice(0, 90)));
+  L.ok(grande.forma === 41 && /Sacó 90 de 100/.test(p.txt) && p.filas.length === 2 && bienGrande, 'en una forma del banco grande (la 41) también dice la parte de la guía y la tarjeta de cada fallo', p.filas.map(x => x.txt.slice(0, 90)));
   L.ok(!/undefined|NaN|\[object/.test(p.txt) && !/[—–]/.test(p.txt), 'el panel no trae nada a medio pintar ni guiones largos');
 
   const pequenos = await chicos(page, '#faltaPanel button');
@@ -428,7 +430,7 @@ function cambia(txt, de, a) {
 const PROPIO = '/js/pec-guia-2008-propio.js', DATOS = '/misiones/directiva-pec-guia-2008/js/contenido.js', CSS = '/css/pec-guia-2008.css';
 const conPagina = parte => async (nav, L) => { const c = await nav.newContext(TELEFONO); const p = await abreMision(c); await parte(p, L); };
 const ENSAYOS = [
-  ['un fallo del laboratorio regala la página', /los \d+ casos se resuelven/, PROPIO, t => cambia(t, "op.porque+' Pruebe con otra opción.'", "op.porque+' Lea '+caso.norma+'.'"), conPagina(parteLab)],
+  ['un fallo del laboratorio regala la cita', /los \d+ casos se resuelven/, PROPIO, t => cambia(t, "op.porque+' Pruebe con otra opción.'", "op.porque+' Lea '+caso.norma+'.'"), conPagina(parteLab)],
   ['el fallo del laboratorio solo cambia de color', /los \d+ casos se resuelven/, PROPIO, t => cambia(t, "ddAviso('lt-no','✗','No es lo que propone la guía. '", "ddAviso('lt-no','','No es lo que propone la guía. '"), conPagina(parteLab)],
   ['un botón del laboratorio deja de decir que está marcado', /los \d+ casos se resuelven/, PROPIO, t => cambia(t, "b.setAttribute('aria-pressed','true');", ''), conPagina(parteLab)],
   ['un caso se queda sin decisión correcta', /los \d+ casos se resuelven|estrella del laboratorio/, DATOS, t => cambia(t, /(k:'lab-motivar'[\s\S]*?),ok:true/, '$1,ok:false'), async (nav, L) => { try { await conPagina(parteLab)(nav, L); } catch (e) { L.ok(false, 'los 13 casos se resuelven (la corrida no pudo seguir)'); } }],
@@ -439,17 +441,19 @@ const ENSAYOS = [
   ['el diagnóstico regala la estrella sin contestar', /no regala la estrella/, PROPIO, t => cambia(t, "if(vacias===0)fin('s-diagnostico');", "fin('s-diagnostico');"), conPagina(parteDiag)],
   ['el diagnóstico deja de dar el resultado por tema', /tema por tema/, PROPIO, t => cambia(t, 'res.appendChild(caja);', ''), async (nav, L) => { try { await conPagina(parteDiag)(nav, L); } catch (e) { L.ok(false, 'y da el resultado tema por tema (la corrida no pudo seguir)'); } }],
   ['el diagnóstico marca el fallo solo con color', /nada se dice solo con color/, PROPIO, t => cambia(t, "fb.appendChild(ddAviso('lt-no','✗',", "fb.appendChild(ddAviso('lt-no','',"), conPagina(parteDiag)],
-  ['el diagnóstico calla la página de lo que falta', /lista por tema sus tres faltas/, PROPIO, t => cambia(t, "ul.appendChild(ddNodo('li','',q.norma+': '+q.q", "ul.appendChild(ddNodo('li','',q.q"), conPagina(parteDiag)],
+  ['el diagnóstico calla la parte de la guía de lo que falta', /lista por tema sus tres faltas/, PROPIO, t => cambia(t, "ul.appendChild(ddNodo('li','',q.norma+': '+q.q", "ul.appendChild(ddNodo('li','',q.q"), conPagina(parteDiag)],
   ['el diagnóstico exige la tilde', /sin tilde vale/, PROPIO, t => cambia(t, /function ddLlano\(s\)\{return String\(s\|\|''\)\.normalize\('NFD'\)\.replace\([^)]*\)\.toLowerCase\(\)/, "function ddLlano(s){return String(s||'')"), conPagina(parteDiag)],
   ['las opciones del diagnóstico se achican', /diagnóstico mide 44 px/, CSS, t => t + '\n.dg-op{min-height:20px !important;padding:0 !important;line-height:1 !important;font-size:11px !important}', conPagina(parteDiag)],
   ['los botones del diagnóstico vuelven a la caja del examen, que los achica', /diagnóstico mide 44 px/, RUTA_MISION, t => cambia(t, '<div class="dg-acciones">', '<div class="eval-controls">'), conPagina(parteDiag)],
   ['el diagnóstico deja de guardar el último resultado', /recuerda el último resultado/, PROPIO, t => cambia(t, 'ddGuardaDiagnostico(aciertos,orden.length,porTema);', ''), async (nav, L) => { const c = await nav.newContext(TELEFONO); const p = await abreMision(c); await parteDiag(p, libreta()); await parteDiagVuelve(p, L); }],
   ['el panel de «qué falta» no aparece al calificar', /aparece el panel/, PROPIO, t => cambia(t, "despues('gradeEval',ddPintaFalta);", ''), conPagina(parteEval)],
   ['el panel calla cuántos puntos faltan', /faltan 10 puntos/, PROPIO, t => cambia(t, "le faltan '+(100-nota)+' puntos, que son '", "revise: '"), conPagina(parteEval)],
-  ['el panel calla la página de cada fallo', /lista cada fallo en su tema/, PROPIO, t => cambia(t, "'Lo dice: '+f.it.norma+'. Se estudia en: '", "'Se estudia en: '"), conPagina(parteEval)],
+  ['el panel calla la parte de la guía de cada fallo', /lista cada fallo en su tema/, PROPIO, t => cambia(t, "'Lo dice: '+f.it.norma+'. Se estudia en: '", "'Se estudia en: '"), conPagina(parteEval)],
   ['el panel nombra un listón de 75 %', /ningún listón de aprobado/, PROPIO, t => cambia(t, "'Sacó '+nota+' de 100. La meta aquí es 100:", "'Sacó '+nota+' de 100. Pasa el 75 %. La meta aquí es 100:"), conPagina(parteEval)],
   ['el diagnóstico nombra un listón de 75 %', /sin nombrar un listón/, PROPIO, t => cambia(t, "'La meta aquí es 100. Le faltan '", "'Pasa el 75 % que se pide. La meta aquí es 100. Le faltan '"), conPagina(parteDiag)],
-  ['el diagnóstico manda a estudiar sin decir la tarjeta', /en qué tarjeta de Aprende/, PROPIO, t => cambia(t, "'Está en '+t.seccion.replace('Guía (Aprende): ','la sección Aprende, tarjeta «')+'». Páginas de la guía de 2008: '+t.normas+'.'", "'Repase el tema.'"), conPagina(parteDiag)],
+  ['el diagnóstico manda a estudiar sin decir la tarjeta', /en qué tarjeta de Aprende/, PROPIO, t => cambia(t, "'Está en '+t.seccion.replace('Guía (Aprende): ','la sección Aprende, tarjeta «')+'». Partes de la guía de 2008: '+t.normas+'.'", "'Repase el tema.'"), conPagina(parteDiag)],
+  ['una pregunta del diagnóstico vuelve a dar la página', /cada pregunta lleva su ✗, la respuesta/, DATOS, t => cambia(t, "a:1,norma:'Guía del PEC (2008), paso 1'},", "a:1,norma:'Guía del PEC (2008), paso 1, pág. 15'},"), conPagina(parteDiag)],
+  ['el diagnóstico vuelve a decir páginas en las partes de la guía', /lista por tema sus tres faltas/, DATOS, t => cambia(t, "normas:'paso 3; paso 4'", "normas:'paso 3, págs. 23 a 26; paso 4, págs. 27 a 29'"), conPagina(parteDiag)],
   ['el fallo de la evaluación solo cambia de color', /con su ✗/, PROPIO, t => cambia(t, "panel.appendChild(ddAviso('lt-no','✗',\n    'Sacó '", "panel.appendChild(ddAviso('lt-no','',\n    'Sacó '"), conPagina(parteEval)],
   ['el panel se queda en pantalla con otra forma', /el panel se borra/, PROPIO, t => cambia(t, "despues('genEval',()=>oculta('faltaPanel'));", ''), conPagina(parteEval)],
   ['la prueba crítica no dice qué falta', /qué dos secciones no llegaron/, PROPIO, t => cambia(t, "despues('calcCritTotal',ddPintaFaltaCritica);", ''), conPagina(parteCrit)],

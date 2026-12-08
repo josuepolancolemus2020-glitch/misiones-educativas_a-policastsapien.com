@@ -20,9 +20,9 @@
      páginas), que aquí solo sirve para avisar dónde cambia la
      redacción. El único apoyo de fuera es el artículo 90 de la Ley
      Fundamental de Educación (hoja 15 de su PDF), para el aviso de la
-     Ley Orgánica derogada. Cada dato lleva apartado, página impresa y
-     hoja del PDF (la hoja es el número impreso más uno), y se miró en
-     la imagen de la página. Lo que el CNB no trae no se afirma ni se
+     Ley Orgánica derogada. Cada dato lleva su documento y su apartado,
+     sin número de página (solo la misión, en Recursos, guarda las
+     páginas), y se miró en la imagen de la página. Lo que el CNB no trae no se afirma ni se
      pregunta.
 
    ► LAS PALABRAS DEL IMPRESO NO SE ARREGLAN. «Vygoysky», «Jackes
@@ -64,7 +64,7 @@ const FICHA = {
   qr: 'qr-mision-directiva-d13-cnb.png',
 
   estilos: `
-  /* El apartado, la página impresa y la hoja que respaldan cada dato: se leen, pero no le quitan el sitio al dato */
+  /* El documento y el apartado que respaldan cada dato: se leen, pero no le quitan el sitio al dato */
   .norma { font-size: 9pt; font-weight: 700; color: var(--materia-osc); }
   /* Las palabras del CNB, tal como están impresas */
   .cita { margin: 4px 0; padding: 6px 10px; border-left: 4px solid var(--materia); background: #fff; font-size: 10pt; border-radius: 0 8px 8px 0; }
@@ -82,7 +82,7 @@ const FICHA = {
     'Citar sus <strong>cuatro fines, once objetivos, doce principios y seis políticas</strong>.',
     'Explicar cómo <strong>llega hasta su centro</strong>: tres ámbitos y la adecuación curricular.',
     'Reconocer sus <strong>piezas</strong>: niveles, áreas, ejes transversales y estándares.',
-    'Citar cada dato con su <strong>apartado, su página impresa y su hoja</strong> del PDF.'
+    'Citar cada dato con su <strong>documento y su apartado</strong>.'
   ],
 
   hojas: [
@@ -90,16 +90,16 @@ const FICHA = {
     [
       { objetivos: true },
       { h2: '📘 1. El documento de esta ficha' },
-      { p: 'Esta ficha estudia <strong>un documento</strong>: el «Currículo Nacional Básico» completo. Lo firman «República de Honduras. Secretaría de Educación. Subsecretaría Técnico Pedagógica. Dirección General de Currículo.» y dice «Tegucigalpa, M.D.C. Honduras, C.A.» y «Año 2003». El PDF que guarda la plataforma tiene 69 hojas. <span class="norma">(CNB, portada interior, hoja 2 del PDF)</span>' },
-      { caja: 'truco', html: '📄 <b>Una cita completa lleva tres cosas: apartado, página impresa y hoja del PDF.</b> Por ejemplo: CNB, 2.5, pág. 17 impresa, hoja 18 del PDF. En este PDF la hoja es el número impreso más uno. No lo confunda con la <b>Versión Sintetizada</b>: es otro documento, de 15 páginas, que resume este; aquí solo se nombra para avisar dónde dice menos o cambia una palabra.' },
+      { p: 'Esta ficha estudia <strong>un documento</strong>: el «Currículo Nacional Básico» completo. Lo firman «República de Honduras. Secretaría de Educación. Subsecretaría Técnico Pedagógica. Dirección General de Currículo.» y dice «Tegucigalpa, M.D.C. Honduras, C.A.» y «Año 2003». El PDF que guarda la plataforma tiene 69 hojas. <span class="norma">(CNB, portada interior)</span>' },
+      { caja: 'truco', html: '📄 <b>Una cita completa lleva dos cosas: documento y apartado.</b> Por ejemplo: CNB, 2.5. No lo confunda con la <b>Versión Sintetizada</b>: es otro documento, de 15 páginas, que resume este; aquí solo se nombra para avisar dónde dice menos o cambia una palabra.' },
       { h2: '🧱 2. Qué es el CNB y con qué se opera' },
-      { html: '<div class="cita">«El Currículo Nacional Básico (CNB) es el <b>instrumento normativo</b> que establece las capacidades, competencias, conceptos, destrezas, habilidades y actitudes que debe lograr todo sujeto del Sistema Educativo Nacional en los niveles, ciclos y/o modalidades que rectora la Secretaría de Educación.» <span class="norma">(CNB, 2.1, pág. 13 impresa, hoja 14 del PDF)</span></div>' },
+      { html: '<div class="cita">«El Currículo Nacional Básico (CNB) es el <b>instrumento normativo</b> que establece las capacidades, competencias, conceptos, destrezas, habilidades y actitudes que debe lograr todo sujeto del Sistema Educativo Nacional en los niveles, ciclos y/o modalidades que rectora la Secretaría de Educación.» <span class="norma">(CNB, 2.1)</span></div>' },
       { p: '«El CNB se operativiza a través de los siguientes instrumentos:»' },
       { tabla: { cab: ['Instrumento', 'Lo que el CNB dice de él'], k: 'normal', filas: [
         ['a) La matriz fundamental del CNB', '«es la sección que desarrolla la estructura curricular más general de niveles y ciclos».'],
         ['b) Los planes y programas de estudio', '«de cada grado o curso de educación prebásica, básica y media: son los documentos que contienen en mayor detalle las competencias de grado, curso o ciclo por área curricular».']
       ] } },
-      { p: '✍️ El CNB completo escribe «ciclos <strong>y/o</strong> modalidades». La Versión Sintetizada escribe «ciclos y modalidades» (apartado 5, pág. 6). Cite cada una como está en su impreso.' }
+      { p: '✍️ El CNB completo escribe «ciclos <strong>y/o</strong> modalidades». La Versión Sintetizada escribe «ciclos y modalidades» (apartado 5). Cite cada una como está en su impreso.' }
     ],
 
     /* ───────── Hoja 2 ───────── */
@@ -116,25 +116,24 @@ const FICHA = {
         ['h) Sociológicos', '«un currículo en íntima relación con las necesidades sociales para no provocar ruptura entre el mundo real y la escuela».'],
         ['i) Ecológicos', '«Promueve una cultura de equilibrio entre la naturaleza, el desarrollo integral de la persona y el desarrollo de la sociedad».']
       ] } },
-      { p: '<span class="norma">(CNB, 2.2, págs. 13 a 15 impresas, hojas 14 a 16 del PDF)</span> El a) empieza en la página impresa 13 y termina en la 14; el b) y el c) están en la 14; el d) empieza en la 14 y termina en la 15; del e) al i), en la 15.' },
       { h2: '⚖️ 4. El fundamento legal, con su aviso' },
-      { html: '<div class="cita">«Los fundamentos legales del Currículo Nacional Básico están determinados por las normativas legales vigentes, establecidas en la Constitución de la República, <b>Ley Orgánica de Educación</b>, reglamentos educativos, y otras leyes nacionales e internacionales.» <span class="norma">(CNB, 2.2, inciso a), págs. 13 y 14 impresas, hojas 14 y 15 del PDF)</span></div>' },
-      { caja: 'regla', html: '⚠️ <b>Aviso obligatorio.</b> El CNB es de 2003 y llama «vigente» a la Ley Orgánica de Educación. Esa ley fue derogada después: «ARTÍCULO 90.- Quedan derogadas las siguientes Leyes y disposiciones: 1) La Ley Orgánica de Educación contenida en el Decreto No.79 del Congreso Nacional de fecha 14 de Noviembre de 1966 y sus reformas», con excepción de tres capítulos y un artículo que el mismo numeral nombra. <span class="norma">(Ley Fundamental de Educación, art. 90, numeral 1), hoja 15 del PDF)</span> En un examen, diga qué cita el CNB y diga también que esa ley ya no rige.' },
+      { html: '<div class="cita">«Los fundamentos legales del Currículo Nacional Básico están determinados por las normativas legales vigentes, establecidas en la Constitución de la República, <b>Ley Orgánica de Educación</b>, reglamentos educativos, y otras leyes nacionales e internacionales.» <span class="norma">(CNB, 2.2, inciso a))</span></div>' },
+      { caja: 'regla', html: '⚠️ <b>Aviso obligatorio.</b> El CNB es de 2003 y llama «vigente» a la Ley Orgánica de Educación. Esa ley fue derogada después: «ARTÍCULO 90.- Quedan derogadas las siguientes Leyes y disposiciones: 1) La Ley Orgánica de Educación contenida en el Decreto No.79 del Congreso Nacional de fecha 14 de Noviembre de 1966 y sus reformas», con excepción de tres capítulos y un artículo que el mismo numeral nombra. <span class="norma">(Ley Fundamental de Educación, art. 90, numeral 1))</span> En un examen, diga qué cita el CNB y diga también que esa ley ya no rige.' },
       { h2: '🧠 5. Los cuatro pilares' },
-      { html: '<div class="cita">El fundamento pedagógico basa el aprendizaje «en -los cuatro pilares de la educación propuestos por la comisión presidida por Jackes Dellors y plasmados en el documento La educación encierra un tesoro-»: el “saber conocer”, el “saber hacer”, el “saber ser”, y el “saber convivir”. <span class="norma">(CNB, 2.2, inciso e), pág. 15 impresa, hoja 16 del PDF)</span></div>' },
-      { caja: 'truco', html: '✍️ <b>Dos nombres como están impresos.</b> El fundamento psicológico habla de «Piaget, Bruner y Vygoysky» y del «concepto de andamiaje de los aprendizajes»: en una cita se copia así; con sus palabras, escriba Vygotsky. El pedagógico escribe «Jackes Dellors», y las referencias bibliográficas, «Delors Jacques. (1996)», en la hoja 68 del PDF, que no lleva número impreso.' }
+      { html: '<div class="cita">El fundamento pedagógico basa el aprendizaje «en -los cuatro pilares de la educación propuestos por la comisión presidida por Jackes Dellors y plasmados en el documento La educación encierra un tesoro-»: el “saber conocer”, el “saber hacer”, el “saber ser”, y el “saber convivir”. <span class="norma">(CNB, 2.2, inciso e))</span></div>' },
+      { caja: 'truco', html: '✍️ <b>Dos nombres como están impresos.</b> El fundamento psicológico habla de «Piaget, Bruner y Vygoysky» y del «concepto de andamiaje de los aprendizajes»: en una cita se copia así; con sus palabras, escriba Vygotsky. El pedagógico escribe «Jackes Dellors», y las referencias bibliográficas, «Delors Jacques. (1996)».' }
     ],
 
     /* ───────── Hoja 3 ───────── */
     [
       { h2: '🎯 6. Los cuatro fines de la educación nacional', pegado: true },
       { html: '<ol class="lista"><li>«Formar de manera integral al hondureño y a la hondureña, para que <b>pueda</b> realizar -por decisión propia- su proyecto de vida y contribuir a la formulación de un proyecto de país, que permita la superación de las condiciones socioeconómicas y culturales, personales, regionales y nacionales.»</li><li>«Contribuir al fortalecimiento de la democracia, al desarrollo sostenible del país y al mejoramiento de la calidad de vida de la población.»</li><li>«Fomentar una <b>cultura</b> de responsabilidad, tolerancia, solidaridad, justicia, libertad y equidad social y de género en torno a la comprensión de la diversidad de la cultura humana, y el respeto por la convivencia pacífica de y entre los pueblos.»</li><li>«Fomentar, enaltecer y conservar los valores de la hondureñidad.»</li></ol>' },
-      { p: '<span class="norma">(CNB, 2.3, pág. 16 impresa, hoja 17 del PDF)</span>' },
-      { caja: 'truco', html: '✍️ <b>Dos palabras cambian en la Versión Sintetizada.</b> En el primer fin escribe «para que puedan realizar», y en el tercero, «una cultural de responsabilidad» (apartado 2, pág. 4). El CNB completo dice «pueda» y «cultura».' },
+      { p: '<span class="norma">(CNB, 2.3)</span>' },
+      { caja: 'truco', html: '✍️ <b>Dos palabras cambian en la Versión Sintetizada.</b> En el primer fin escribe «para que puedan realizar», y en el tercero, «una cultural de responsabilidad» (apartado 2). El CNB completo dice «pueda» y «cultura».' },
       { h2: '📋 7. Los once objetivos del CNB' },
       { html: '<ol class="lista" type="a"><li>«Potenciar la formación integral de la población mediante el desarrollo de un currículo que -considerando conceptos, procedimientos y actitudes impulse la formación en el campo de la ciencia, la tecnología, los valores y el desarrollo humano.»</li><li>«Propiciar la integración y la articulación del Sistema Educativo Nacional.»</li><li>«Estimular la innovación de las prácticas pedagógicas de la escuela y del aula propiciando las acciones que favorezcan la construcción de aprendizajes significativos y relevantes.»</li><li>«Promover la equidad de género en todos los niveles educativos como factor clave del desarrollo humano.»</li><li>«Propiciar la aplicación de estrategias innovadoras para el desarrollo y formación profesional del personal docente de las diferentes modalidades educativas.»</li><li>«Fortalecer y estimular la participación de las y los diferentes actores educativos y miembros de la comunidad en los procesos educativos.»</li><li>«Optimizar la utilización de los recursos institucionales y comunitarios para apoyar el quehacer educativo.»</li><li>«Atender en forma adecuada la equidad social y de género y la eficacia para que la población adquiera un nivel educativo que le garantice, en igualdad de oportunidades, el desarrollo de sus potencialidades y habilidades.»</li><li>«Fortalecer y preservar una cultura de paz que garantice la seguridad ciudadana mediante el fomento al respeto de los derechos humanos y ciudadanos.»</li><li>«Contribuir al desarrollo de un proceso de administración y gestión educativa descentralizada y eficiente.»</li><li>«Promover el desarrollo de estrategias que fortalezcan los mecanismos institucionales de atención a la diversidad cultural.»</li></ol>' },
-      { p: '<span class="norma">(CNB, 2.4, pág. 16 impresa, hoja 17 del PDF)</span>' },
-      { caja: 'regla', html: '⚠️ <b>Once, no cuatro.</b> La Versión Sintetizada trae solo cuatro objetivos: los tres primeros de esta lista y, como su d., el que aquí es el f) (apartado 8, págs. 8 y 9). Si estudió con el resumen, le faltan siete.' }
+      { p: '<span class="norma">(CNB, 2.4)</span>' },
+      { caja: 'regla', html: '⚠️ <b>Once, no cuatro.</b> La Versión Sintetizada trae solo cuatro objetivos: los tres primeros de esta lista y, como su d., el que aquí es el f) (apartado 8). Si estudió con el resumen, le faltan siete.' }
     ],
 
     /* ───────── Hoja 4 ───────── */
@@ -154,7 +153,7 @@ const FICHA = {
         ['k) Relevancia', '«de manera que se facilite la búsqueda de soluciones a problemas reales para contribuir al desarrollo nacional».'],
         ['l) Inclusividad', '«atender con todos los servicios regulares y derechos del Sistema Educativo Nacional sin discriminación alguna, a las poblaciones en situación de vulnerabilidad, de exclusión y con necesidades educativas especiales».']
       ] } },
-      { p: '<span class="norma">(CNB, 2.5, págs. 16 y 17 impresas, hojas 17 y 18 del PDF)</span> La Versión Sintetizada nombra los doce, pero solo define cuatro: Calidad, Equidad, Identidad y Participación (apartado 7, págs. 7 y 8).' },
+      { p: '<span class="norma">(CNB, 2.5)</span> La Versión Sintetizada nombra los doce, pero solo define cuatro: Calidad, Equidad, Identidad y Participación (apartado 7).' },
       { h2: '🏛️ 9. Las seis políticas' },
       { tabla: { cab: ['Política', 'Lo que el CNB dice'], k: 'normal', filas: [
         ['2.6.1 Correlación intersectorial', '«Involucra otros servicios del Estado para el fortalecimiento y desarrollo de la educación». Nombra cinco sectores: Salud, Ambiente, Cultura, Educación Superior y Obras públicas.'],
@@ -164,7 +163,7 @@ const FICHA = {
         ['2.6.5 Desarrollo profesional docente', '«un sistema nacional de formación, profesionalización y actualización docente».'],
         ['2.6.6 Altos niveles de desempeño', '«tanto del personal docente como del alumnado».']
       ] } },
-      { p: '<span class="norma">(CNB, 2.6, págs. 18 y 19 impresas, hojas 19 y 20 del PDF)</span> Solo la 2.6.6 está en la página impresa 19. La Versión Sintetizada lista cuatro, sin la primera ni la última (apartado 3, págs. 4 y 5).' }
+      { p: '<span class="norma">(CNB, 2.6)</span> La Versión Sintetizada lista cuatro, sin la primera ni la última (apartado 3).' }
     ],
 
     /* ───────── Hoja 5 ───────── */
@@ -172,36 +171,36 @@ const FICHA = {
       { h2: '🧑‍🏫 10. El Perfil del y la Docente', pegado: true },
       { p: 'Son nueve rasgos, de la a) a la i), que «el profesorado hondureño debe evidenciar»:' },
       { html: '<ol class="lista" type="a"><li>«Posee autoridad y dominio de su área de conocimiento y la didáctica de la misma.»</li><li>«Posee una gran disponibilidad para la formación continua, y para la actualización de conocimientos, desarrollo de habilidades, destrezas y actitudes.»</li><li>«Posee un espíritu de innovación e investigación, de familiaridad con la tecnología moderna, particularmente con la informática.»</li><li>«Induce al alumnado a experimentar el gusto por aprender y disfrutar del conocimiento.»</li><li>«Ejerce influencia positiva responsable y equitativamente con las y los estudiantes y comunidad educativa mediante la facilitación de los diversos procesos educativos.»</li><li>«Posee un claro sentido ético en el ejercicio profesional y en su vida personal.»</li><li>«Cumple responsablemente con sus deberes y es consciente en el reclamo de sus derechos.»</li><li>«Posee autoestima saludable y un alto grado de profesionalismo, que le permita amar su profesión y ejercer la docencia con dignidad, orgullo y patriotismo.»</li><li>«Tiene una actitud crítica y propositiva ante la realidad económica, política, social y cultural del país.»</li></ol>' },
-      { p: '<span class="norma">(CNB, 2.8, pág. 20 impresa, hoja 21 del PDF)</span>' },
+      { p: '<span class="norma">(CNB, 2.8)</span>' },
       { h2: '🪜 11. Los tres ámbitos de concreción' },
       { tabla: { cab: ['Ámbito', 'Lo que el CNB dice'], k: 'normal', filas: [
         ['2.9.1 Nacional', '«porque aplica los elementos establecidos en el marco general del CNB en base a las normativas y regulaciones generales del Sistema Educativo Nacional».'],
         ['2.9.2 Departamental o regional', '«incorpora el tratamiento de necesidades educativas específicas del departamento (o de la región)».'],
         ['2.9.3 Local e institucional', '«porque se comparte la responsabilidad de la educación con las asociaciones de Desarrollo Educativo Local (ADEL), por medio del Proyecto Educativo de Centro y el Plan Educativo de Aula».']
       ] } },
-      { p: 'La concreción «se logra a través de la adecuación curricular». Participan el personal técnico, «el personal docente, el alumnado y la familia». <span class="norma">(CNB, 2.9, pág. 20 impresa, hoja 21 del PDF)</span>' },
+      { p: 'La concreción «se logra a través de la adecuación curricular». Participan el personal técnico, «el personal docente, el alumnado y la familia». <span class="norma">(CNB, 2.9)</span>' },
       { h2: '🧵 12. La adecuación curricular en su centro' },
       { p: 'En el ámbito local e institucional las estrategias son cinco, en este orden:' },
       { html: '<ol class="lista" type="a"><li>«Análisis de la institución educativa; para ubicarla en el contexto sociocultural.»</li><li>«Análisis del contexto sociocultural a través del diagnóstico socioeconómico y cultural de la comunidad.»</li><li>«Determinación de las necesidades, intereses y expectativas del alumnado y de la comunidad».</li><li>«Análisis de los documentos curriculares oficiales».</li><li>«Tratamiento metodológico de la información obtenida para incorporarla en el nuevo diseño curricular y el planeamiento didáctico.»</li></ol>' },
-      { p: '<span class="norma">(CNB, 2.11.2, pág. 21 impresa, hoja 22 del PDF)</span> Y cierra: «las y los docentes son actores claves en el proceso.» <span class="norma">(CNB, 2.11.2, pág. 22 impresa, hoja 23 del PDF)</span>' },
-      { p: 'En el ámbito departamental o regional, la primera estrategia es la caracterización socioeducativa, económica y cultural. <span class="norma">(CNB, 2.11.1, pág. 21 impresa, hoja 22 del PDF)</span> La participación de la comunidad va en cinco etapas, desde la «Exploración inicial de la comunidad». <span class="norma">(CNB, 2.11.3, pág. 22 impresa, hoja 23 del PDF)</span>' }
+      { p: '<span class="norma">(CNB, 2.11.2)</span> Y cierra: «las y los docentes son actores claves en el proceso.» <span class="norma">(CNB, 2.11.2)</span>' },
+      { p: 'En el ámbito departamental o regional, la primera estrategia es la caracterización socioeducativa, económica y cultural. <span class="norma">(CNB, 2.11.1)</span> La participación de la comunidad va en cinco etapas, desde la «Exploración inicial de la comunidad». <span class="norma">(CNB, 2.11.3)</span>' }
     ],
 
     /* ───────── Hoja 6 ───────── */
     [
       { h2: '🧩 13. Los cuatro elementos y la obligatoriedad', pegado: true },
-      { html: '<div class="cita">«En la estructuración del Currículo Nacional Básico se han considerado cuatro elementos importantes: los niveles educativos, las áreas curriculares, los ejes transversales y los estándares educativos.» «La obligatoriedad del CNB comprende desde el último año del II Ciclo de Educación Pre Básica y los 3 ciclos (9 años) de Educación Básica.» <span class="norma">(CNB, cap. 3, pág. 23 impresa, hoja 24 del PDF)</span></div>' },
+      { html: '<div class="cita">«En la estructuración del Currículo Nacional Básico se han considerado cuatro elementos importantes: los niveles educativos, las áreas curriculares, los ejes transversales y los estándares educativos.» «La obligatoriedad del CNB comprende desde el último año del II Ciclo de Educación Pre Básica y los 3 ciclos (9 años) de Educación Básica.» <span class="norma">(CNB, cap. 3)</span></div>' },
       { p: 'El impreso parte la palabra en dos: «Pre Básica». Lo que la Ley Fundamental de Educación dice de cada nivel es tema de la misión D04.' },
       { h2: '🏫 14. Niveles y modalidades, según el CNB completo' },
       { tabla: { cab: ['Nivel', 'Lo que dice', 'Dónde'], k: 'normal', filas: [
-        ['Educación Prebásica', 'El texto dice «compuesta por dos Ciclos (0 – 3 años Primer Ciclo y 3 – 6 el Segundo Ciclo)». El rótulo de la tabla imprime «1 a 3 Años de Edad» bajo el I Ciclo.', '3.1, pág. 23 impresa, hoja 24; 3.1.1, pág. 24 impresa, hoja 25'],
-        ['Educación Básica', '«se organiza en tres ciclos de tres años cada uno».', '3.1.2, pág. 24 impresa, hoja 25'],
-        ['Educación Media', '«Se ofrece en dos modalidades: Bachillerato Científico Humanista y Bachillerato Técnico Profesional». El primero dura dos años y el segundo, tres.', '3.1.3, pág. 25 impresa, hoja 26'],
-        ['Bachillerato Técnico Profesional', '«Tiene doble finalidad»: «el acceso al mundo laboral» y «continuar estudios en el nivel de Educación Superior».', '6.6, pág. 48 impresa, hoja 49']
+        ['Educación Prebásica', 'El texto dice «compuesta por dos Ciclos (0 – 3 años Primer Ciclo y 3 – 6 el Segundo Ciclo)». El rótulo de la tabla imprime «1 a 3 Años de Edad» bajo el I Ciclo.', '3.1; 3.1.1'],
+        ['Educación Básica', '«se organiza en tres ciclos de tres años cada uno».', '3.1.2'],
+        ['Educación Media', '«Se ofrece en dos modalidades: Bachillerato Científico Humanista y Bachillerato Técnico Profesional». El primero dura dos años y el segundo, tres.', '3.1.3'],
+        ['Bachillerato Técnico Profesional', '«Tiene doble finalidad»: «el acceso al mundo laboral» y «continuar estudios en el nivel de Educación Superior».', '6.6']
       ] } },
       { caja: 'truco', html: '✍️ <b>Dos cifras para un mismo ciclo:</b> «0 – 3» en el texto y «1 a 3» en el rótulo de la tabla. El CNB no dice cuál es la errata: cite las dos. Y cuenta «cuatro niveles», con la Educación Superior.' },
       { h2: '📚 15. Las áreas de Educación Básica' },
-      { p: '«Las áreas curriculares son un campo más amplio que la asignatura.» <span class="norma">(CNB, 3.2, pág. 26 impresa, hoja 27 del PDF)</span> El esquema las muestra por ciclo:' },
+      { p: '«Las áreas curriculares son un campo más amplio que la asignatura.» <span class="norma">(CNB, 3.2)</span> El esquema las muestra por ciclo:' },
       { tabla: { cab: ['I Ciclo', 'II Ciclo', 'III Ciclo'], k: false, filas: [
         ['Comunicación (Lengua Materna, Español, Educación Artística)', 'Comunicación (Lengua Materna, Español, Idioma Extranjero, Educación Artística)', 'Comunicación (Lengua Materna, Español, Idioma Extranjero, Educación Artística)'],
         ['Matemática (Informática)', 'Matemática (Informática)', 'Matemática (Informática)'],
@@ -210,23 +209,23 @@ const FICHA = {
         ['Educación Física', 'Educación Física', 'Educación Física'],
         ['&nbsp;', '&nbsp;', 'Tecnología, en recuadro aparte. Educación Técnica, en línea punteada']
       ] } },
-      { p: '<span class="norma">(CNB, 5.1, pág. 34 impresa, hoja 35 del PDF)</span> El esquema no explica por qué Educación Técnica va en línea punteada.' }
+      { p: '<span class="norma">(CNB, 5.1)</span> El esquema no explica por qué Educación Técnica va en línea punteada.' }
     ],
 
     /* ───────── Hoja 7 ───────── */
     [
       { h2: '🧶 16. Los ejes transversales', pegado: true },
-      { html: '<div class="cita">«Los ejes transversales representan los elementos actitudinales que orientan los aprendizajes; <b>no son áreas curriculares propiamente dichas</b>.» «El abordaje de los ejes transversales en cada una de las áreas curriculares se concretiza en el nivel más desconcentrado, es decir, en el aula, en el momento del aprendizaje». <span class="norma">(CNB, 3.3, pág. 26 impresa, hoja 27 del PDF)</span></div>' },
+      { html: '<div class="cita">«Los ejes transversales representan los elementos actitudinales que orientan los aprendizajes; <b>no son áreas curriculares propiamente dichas</b>.» «El abordaje de los ejes transversales en cada una de las áreas curriculares se concretiza en el nivel más desconcentrado, es decir, en el aula, en el momento del aprendizaje». <span class="norma">(CNB, 3.3)</span></div>' },
       { tabla: { cab: ['Eje', 'Lo que el CNB dice'], k: 'normal', filas: [
         ['3.3.1 Identidad', '«Engloba la identidad personal y familiar, tanto como la identidad nacional».'],
         ['3.3.2 Trabajo', '«eliminando la separación artificial entre el trabajo manual e intelectual, entre la teoría y la práctica».'],
         ['3.3.3 Democracia participativa', '«Entendida como cultura, como expresión de la vida cotidiana, como espacio para vivir y aprender juntos».']
       ] } },
-      { p: 'Identidad y Trabajo están en la página impresa 26, hoja 27; Democracia participativa, en la 27, hoja 28. 🪑 <strong>Desde la dirección:</strong> un eje no es un área; se pide en la planificación de cada área y se mira en el aula.' },
+      { p: '🪑 <strong>Desde la dirección:</strong> un eje no es un área; se pide en la planificación de cada área y se mira en el aula.' },
       { h2: '📏 17. Los estándares educativos, para dirigir' },
-      { html: '<div class="cita">«En educación los estándares son declaraciones claras, exigentes y consistentes sobre lo que se espera que aprendan las y los alumnos de un sistema educativo. Un estándar es tanto una meta como una medida de progreso hacia esa meta.» <span class="norma">(CNB, 3.4, pág. 27 impresa, hoja 28 del PDF)</span></div>' },
-      { p: 'El CNB enumera <strong>catorce utilidades</strong>, de la a. a la n. Dos que le hablan a quien dirige: «j. Orientan la planificación unificada de las y los docentes.» y «n. Propician prácticas de rendición de cuentas». <span class="norma">(CNB, 3.4.1, pág. 28 impresa, hoja 29 del PDF)</span>' },
-      { p: '«Las instituciones pueden usar los estándares para guiar su visión, para determinar metas de trabajo anuales y para evaluar el impacto de su labor y la de sus alumnos y alumnas en la comunidad.» <span class="norma">(CNB, 3.4.2, pág. 28 impresa, hoja 29 del PDF)</span>' },
+      { html: '<div class="cita">«En educación los estándares son declaraciones claras, exigentes y consistentes sobre lo que se espera que aprendan las y los alumnos de un sistema educativo. Un estándar es tanto una meta como una medida de progreso hacia esa meta.» <span class="norma">(CNB, 3.4)</span></div>' },
+      { p: 'El CNB enumera <strong>catorce utilidades</strong>, de la a. a la n. Dos que le hablan a quien dirige: «j. Orientan la planificación unificada de las y los docentes.» y «n. Propician prácticas de rendición de cuentas». <span class="norma">(CNB, 3.4.1)</span>' },
+      { p: '«Las instituciones pueden usar los estándares para guiar su visión, para determinar metas de trabajo anuales y para evaluar el impacto de su labor y la de sus alumnos y alumnas en la comunidad.» <span class="norma">(CNB, 3.4.2)</span>' },
       { h2: '👥 18. Quién hace qué en la ejecución curricular' },
       { tabla: { cab: ['Quién', 'Qué le toca, con las palabras del CNB'], k: 'normal', filas: [
         ['El nivel central', 'El de la Secretaría de Educación «es el responsable de establecer la normativa y orientación nacional».'],
@@ -236,7 +235,7 @@ const FICHA = {
         ['La Dirección del centro', 'Tiene «la responsabilidad directa de la gestión educativa, del liderazgo académico y del cumplimiento escolar».'],
         ['El equipo directivo y docente', 'Le toca «estructurar, desarrollar, gestionar, monitorear y controlar los diversos componentes del PEC».']
       ] } },
-      { p: '<span class="norma">(CNB, cap. 9, pág. 63 impresa, hoja 64 del PDF)</span> El CNB no escribe «el director»: escribe «La Dirección del centro educativo».' }
+      { p: '<span class="norma">(CNB, cap. 9)</span> El CNB no escribe «el director»: escribe «La Dirección del centro educativo».' }
     ],
 
     /* ───────── Hoja 8: el trabajo de quien estudia ───────── */
@@ -339,5 +338,5 @@ const FICHA = {
 
   felicitacion: '🏅 <b>Ya conoce el CNB completo con las palabras del impreso.</b> Sabe qué es, en qué se funda, a dónde apunta, cómo llega hasta su centro y con qué piezas está armado.',
 
-  notaDocente: 'esta ficha acompaña a la misión «Currículo Nacional Básico y estructura del sistema», de las Misiones del maestro de M.E.T.A.S, y solo la ve el maestro registrado. Todo lo que afirma sale de un documento, leído página por página en diciembre de 2026: el Currículo Nacional Básico (CNB) completo, de la Secretaría de Educación, que en su portada interior dice «Año 2003». Cada cita lleva el apartado, la página impresa y la hoja del PDF que guarda la plataforma; en ese PDF la hoja es el número impreso más uno. No es la Versión Sintetizada, que aquí solo se nombra para avisar dónde cambia la redacción. El único apoyo de fuera es el artículo 90 de la Ley Fundamental de Educación, para el aviso de que la Ley Orgánica de Educación que el CNB cita fue derogada. Las palabras del impreso se copiaron como están («Vygoysky», «Jackes Dellors», «Pre Básica», «y/o»). Esta ficha no dice con qué acuerdo se aprobó el CNB, ni si hay uno posterior, ni desarrolla las teorías del aprendizaje, la Constitución o el Proyecto Educativo de Centro, que tienen su propia misión. No sustituye a la convocatoria oficial del concurso. El centro y las personas de la práctica son inventados.'
+  notaDocente: 'esta ficha acompaña a la misión «Currículo Nacional Básico y estructura del sistema», de las Misiones del maestro de M.E.T.A.S, y solo la ve el maestro registrado. Todo lo que afirma sale de un documento, leído página por página en diciembre de 2026: el Currículo Nacional Básico (CNB) completo, de la Secretaría de Educación, que en su portada interior dice «Año 2003». Cada cita lleva el documento y el apartado. No es la Versión Sintetizada, que aquí solo se nombra para avisar dónde cambia la redacción. El único apoyo de fuera es el artículo 90 de la Ley Fundamental de Educación, para el aviso de que la Ley Orgánica de Educación que el CNB cita fue derogada. Las palabras del impreso se copiaron como están («Vygoysky», «Jackes Dellors», «Pre Básica», «y/o»). Esta ficha no dice con qué acuerdo se aprobó el CNB, ni si hay uno posterior, ni desarrolla las teorías del aprendizaje, la Constitución o el Proyecto Educativo de Centro, que tienen su propia misión. No sustituye a la convocatoria oficial del concurso. El centro y las personas de la práctica son inventados.'
 };

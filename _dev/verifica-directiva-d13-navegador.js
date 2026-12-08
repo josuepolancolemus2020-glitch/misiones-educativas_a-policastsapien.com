@@ -23,8 +23,7 @@
       CNB en un centro inventado, y lo dice; cada caso se resuelve con
       un apartado. Con cada decisión equivocada sale un ✗ que dice por
       qué y NO regala ni la decisión correcta ni el apartado; con la
-      correcta, un ✓ con su razón, su apartado, su página impresa y su
-      hoja.
+      correcta, un ✓ con su razón y su apartado.
    5. ⚠️ EL DIAGNÓSTICO DICE POR TEMA QUÉ FALTA. Sin contestar nada no
       regala la estrella y dice cuántas quedaron; con todo bien da 40 de
       40; con tres fallos de un mismo tema, ese tema los lista con su
@@ -32,8 +31,7 @@
       mayúsculas. Al volver, recuerda el último resultado.
    6. ⚠️ LA EVALUACIÓN: se elige la forma con el dedo, hay 50, cada una
       trae 20 preguntas (5 por sección) y cada pregunta dice su
-      apartado, su página impresa y su hoja, y LA HOJA ES LA IMPRESA MÁS
-      UNO. AL CALIFICAR SE DICE QUÉ FALTA PARA EL 100 %, sin nombrar un
+      apartado, sin página ni hoja. AL CALIFICAR SE DICE QUÉ FALTA PARA EL 100 %, sin nombrar un
       listón de aprobado, e «Ir a estudiarlo» lleva a la tarjeta de
       Aprende.
    7. LA PRUEBA DE PENSAMIENTO CRÍTICO va aparte y dice qué secciones no
@@ -87,18 +85,17 @@ const TITULO = 'Currículo Nacional Básico y estructura del sistema';
 const TITULO_D09 = 'Funciones y competencias del director; documentación y archivo escolar';
 const TITULO_AREA = 'D13 · ' + TITULO;
 
-/* Cómo cita la misión: «CNB, 2.5, inciso d), pág. 17 impresa, hoja 18 del
-   PDF». Tres cosas: el apartado, la página impresa y la hoja del PDF, que
-   es la impresa más uno. La portada interior y las referencias no llevan
-   número impreso y se citan por su hoja; la Ley Fundamental de Educación
-   solo por su artículo 90, y la Versión Sintetizada por su apartado y su
-   página. Una pregunta puede llevar varias citas, separadas por punto y
-   coma. */
+/* Cómo cita la misión: «CNB, 2.5, inciso d)». El documento y su apartado;
+   la portada interior y las referencias se citan por su nombre; la Ley
+   Fundamental de Educación solo por su artículo 90, numeral 1), y la
+   Versión Sintetizada por su apartado. Una pregunta puede llevar varias
+   citas, separadas por punto y coma. La página impresa y la hoja del PDF
+   quedan en Recursos (donde la hoja sigue siendo la impresa más uno): si
+   una cita las vuelve a traer, no pasa. */
 const AP = '(?:cap\\. \\d|\\d\\.\\d{1,2}(?:\\.\\d)?)';
 const LOC = AP + '(?: (?:a|y) ' + AP + ')?';
 const INC = '(?:, incisos? [a-n][).](?: y [a-n][).])?)?';
-const PAGS = 'págs?\\. \\d{1,2}(?: (?:y|a) \\d{1,2})? impresas?, hojas? \\d{1,2}(?: (?:y|a) \\d{1,2})? del PDF';
-const UNA_CITA = '(?:CNB, ' + LOC + INC + ', ' + PAGS + '|CNB, portada interior, hoja 2 del PDF|CNB, referencias bibliográficas, hoja 68 del PDF|Ley Fundamental de Educación, art\\. 90, numeral 1\\), hoja 15 del PDF|Versión Sintetizada, apartado \\d, págs?\\. \\d{1,2}(?: y \\d{1,2})?)';
+const UNA_CITA = '(?:CNB, ' + LOC + INC + '(?:, y referencias bibliográficas)?|CNB, portada interior|CNB, referencias bibliográficas|Ley Fundamental de Educación, art\\. 90, numeral 1\\)|Versión Sintetizada, apartado \\d)(?!\\d|\\.\\d)(?![^;]*(?:págs?\\.|hojas?) \\d)';
 const UNA_NORMA = UNA_CITA + '(?:; ' + UNA_CITA + ')*';
 const NORMA = new RegExp(UNA_NORMA);
 const NORMA_AL_EMPEZAR = new RegExp('^' + UNA_NORMA);
@@ -409,7 +406,7 @@ async function parteLab(page, L) {
   L.ok(N >= 12 && await page.locator('#labDirector .dd-chip').count() === N, 'el laboratorio pinta un botón por cada caso', N);
   const cabezaLab = await page.locator('#s-lab').innerText();
   L.ok(/aplique el CNB en su centro/i.test(cabezaLab) && /Loma de Tiza/.test(cabezaLab) && /inventado: no existe/.test(cabezaLab), 'y dice que es aplicar el CNB en un centro inventado');
-  L.ok(/Cada caso se resuelve con un apartado del CNB completo, y al responder verá cuál y en qué página está/.test(cabezaLab) && /Cuando el CNB no resuelve algo \(por ejemplo, cuál de dos cifras impresas es la errata\), la respuesta correcta lo dice así/.test(cabezaLab),
+  L.ok(/Cada caso se resuelve con un apartado del CNB completo, y al responder verá cuál\./.test(cabezaLab) && /Cuando el CNB no resuelve algo \(por ejemplo, cuál de dos cifras impresas es la errata\), la respuesta correcta lo dice así/.test(cabezaLab),
     'y avisa que cada caso se resuelve con un apartado del CNB completo, y que cuando el CNB no resuelve algo, la respuesta correcta lo dice');
   const mal = [];
   let estrellaAntes = false;
@@ -420,8 +417,7 @@ async function parteLab(page, L) {
     if (!pintado.includes('Caso ' + (i + 1) + ' de ' + N) || !pintado.includes(c.titulo)) mal.push((i + 1) + ': no pinta el caso');
     const iBien = c.ops.findIndex(o => o.ok);
     if (c.ops.filter(o => o.ok).length !== 1) mal.push((i + 1) + ': no tiene una sola decisión correcta');
-    if (!NORMA_AL_EMPEZAR.test(c.norma)) mal.push((i + 1) + ': su cita no dice apartado, página impresa y hoja');
-    if (hojasMal(c.norma).length) mal.push((i + 1) + ': la hoja no es la impresa más uno');
+    if (!NORMA_AL_EMPEZAR.test(c.norma)) mal.push((i + 1) + ': su cita no dice el CNB y su apartado, sin página ni hoja');
     /* Se prueban TODAS las equivocadas, no la primera: cada una tiene su
        propia razón, y una sola que regale el apartado ya enseña a adivinar. */
     for (let j = 0; j < c.ops.length; j++) {
@@ -441,7 +437,7 @@ async function parteLab(page, L) {
     if (!/^✓/.test(acierto.txt.trim()) || !acierto.txt.includes(c.ops[iBien].porque) || !acierto.txt.includes(c.norma)) mal.push((i + 1) + ': el acierto no trae ✓, razón y apartado');
     if (!/^✓/.test(acierto.chip.trim()) || !/resuelto/.test(acierto.nombre)) mal.push((i + 1) + ': la tira no anota el caso resuelto');
   }
-  L.ok(!mal.length, 'los ' + N + ' casos se resuelven: cada fallo lleva ✗ y su razón y no regala nada; el acierto lleva ✓, razón, apartado, página impresa y hoja', [...new Set(mal)].slice(0, 5));
+  L.ok(!mal.length, 'los ' + N + ' casos se resuelven: cada fallo lleva ✗ y su razón y no regala nada; el acierto lleva ✓, razón y apartado', [...new Set(mal)].slice(0, 5));
   const fin = await page.locator('#labDirector .dd-res').innerText();
   L.ok(!estrellaAntes && fin.includes('Resolvió los ' + N + ' casos') && await estrella(page, 's-lab'), 'la estrella del laboratorio llega al resolver el último caso, no antes', [estrellaAntes, fin.slice(-80)]);
   const pequenos = await chicos(page, '#s-lab button');
@@ -483,7 +479,7 @@ async function parteDiag(page, L) {
   L.ok(/0 de 40/.test(vacio.res) && /Dejó 40 sin contestar/.test(vacio.res) && /Le faltan 40 preguntas para el 100 %/.test(vacio.res) && !(await estrella(page, 's-diagnostico')), 'calificado en blanco dice 0 de 40, cuántas quedaron sin contestar y cuántas faltan, y no regala la estrella', vacio.res.slice(0, 160));
   L.ok(vacio.temas.length === 4 && vacio.temas.every(t => /0 de 10/.test(t)) && vacio.botones === 4 && banco.temas.every((t, i) => vacio.temas[i].includes(dondeSeLee(t.seccion)) && vacio.temas[i].includes('En el impreso: ' + t.normas)),
     'y da el resultado tema por tema, cada uno con dónde se estudia y su botón para ir', vacio.temas.map(t => t.slice(0, 40)));
-  L.ok(vacio.fb.length === 40 && vacio.fb.every(t => /^✗/.test(t) && /Respuesta:/.test(t) && NORMA.test(t) && !hojasMal(t).length), 'cada pregunta lleva su ✗, la respuesta y su apartado con su página: nada se dice solo con color', vacio.fb.filter(t => !/^✗/.test(t) || !NORMA.test(t)).slice(0, 2));
+  L.ok(vacio.fb.length === 40 && vacio.fb.every(t => /^✗/.test(t) && /Respuesta:/.test(t) && NORMA.test(t)), 'cada pregunta lleva su ✗, la respuesta y su apartado: nada se dice solo con color', vacio.fb.filter(t => !/^✗/.test(t) || !NORMA.test(t)).slice(0, 2));
 
   await page.locator('#diagReiniciar').tap();
   L.ok(await page.evaluate(() => [...document.querySelectorAll('#diagOut .dg-fb')].every(f => !f.innerText.trim()) && !document.getElementById('diagResultado').innerText.trim()), '«empezar de nuevo» lo deja limpio');
@@ -577,10 +573,10 @@ async function parteFormas(page, L) {
   L.ok(elegida.cp === 5 && elegida.tf === 5 && elegida.mc === 5 && elegida.pr === 5, 'la forma trae 20 preguntas, 5 por sección', elegida);
 
   /* Las 50, una por una: cada una con sus 20 preguntas distintas, y cada
-     pregunta con su tema, con su apartado, su página impresa y su hoja (que
-     es la impresa más uno) y con una tarjeta de Aprende que existe. */
-  const repaso = await page.evaluate(([patron, total, hoja]) => {
-    const re = new RegExp('^(?:' + patron + ')$'), reHoja = new RegExp(hoja, 'g'), titulos = [...document.querySelectorAll('#s-aprende .card h2')].map(h => h.textContent), temas = temasDirectiva.map(t => t.id), mal = [], firmas = new Set(), anchas = [];
+     pregunta con su tema, con su apartado (sin página ni hoja) y con una
+     tarjeta de Aprende que existe. */
+  const repaso = await page.evaluate(([patron, total]) => {
+    const re = new RegExp('^(?:' + patron + ')$'), titulos = [...document.querySelectorAll('#s-aprende .card h2')].map(h => h.textContent), temas = temasDirectiva.map(t => t.id), mal = [], firmas = new Set(), anchas = [];
     const tarjeta = document.querySelector('#evalConceptWrap .card');
     const nuevos = new Set([].concat(evalTFBankNuevo, evalMCBankNuevo, evalCPBankNuevo, evalPRBankNuevo).map(i => i.k));
     let conNuevas = 0;
@@ -597,16 +593,15 @@ async function parteFormas(page, L) {
       if (sobra > 1) anchas.push(f + ' (' + sobra + ' px)');
       items.forEach(it => {
         const donde = String(it.estudia || it.fuente || ''), tarjeta = donde.replace(/^Guía \(Aprende\):\s*/, '');
-        if (!re.test(it.norma || '')) mal.push('forma ' + f + ', ' + it.k + ': sin apartado, página impresa y hoja («' + (it.norma || '') + '»)');
-        for (const m of String(it.norma || '').matchAll(reHoja)) if (+m[3] !== +m[1] + 1 || (m[2] ? +m[4] !== +m[2] + 1 : m[4] !== undefined)) mal.push('forma ' + f + ', ' + it.k + ': la hoja no es la impresa más uno («' + m[0] + '»)');
+        if (!re.test(it.norma || '')) mal.push('forma ' + f + ', ' + it.k + ': sin el CNB y su apartado, o con página («' + (it.norma || '') + '»)');
         if (!/^Guía \(Aprende\): /.test(donde) || !titulos.some(t => t.indexOf(tarjeta) >= 0)) mal.push('forma ' + f + ', ' + it.k + ': manda a una tarjeta que no existe («' + donde + '»)');
         if (temas.indexOf(it.tema) < 0) mal.push('forma ' + f + ', ' + it.k + ': sin tema');
       });
     }
     temasDirectiva.forEach(t => { const tarjeta = t.seccion.replace(/^Guía \(Aprende\):\s*/, ''); if (!titulos.some(x => x.indexOf(tarjeta) >= 0)) mal.push('tema ' + t.id + ': su tarjeta no existe'); });
     return { mal: [...new Set(mal)].slice(0, 5), distintas: firmas.size, conNuevas, anchas };
-  }, [UNA_NORMA, 50, RE_HOJA]);
-  L.ok(!repaso.mal.length, 'cada pregunta de las 50 formas dice su tema, su apartado con su página impresa y su hoja (la impresa más uno), y una tarjeta de Aprende que existe', repaso.mal);
+  }, [UNA_NORMA, 50]);
+  L.ok(!repaso.mal.length, 'cada pregunta de las 50 formas dice su tema, su apartado sin página ni hoja, y una tarjeta de Aprende que existe', repaso.mal);
   L.ok(repaso.distintas === 50 && repaso.conNuevas === 20, 'las 50 formas son distintas entre sí, y de la 31 a la 50 traen preguntas del banco grande', { distintas: repaso.distintas, conNuevas: repaso.conNuevas });
   L.ok(!repaso.anchas.length, 'las 50 formas caben en el teléfono: ni los pareados ni ninguna otra sección se salen de su tarjeta', repaso.anchas.length + ' de 50 se salen: forma ' + repaso.anchas.slice(0, 6).join(', forma '));
   const pequenos = await chicos(page, '#s-evaluacion .eval-controls button, #s-evaluacion .eval-mode-btn, #evalOut .eval-cp-input, #evalOut .eval-match-select');
@@ -625,7 +620,7 @@ async function parteEval(page, L) {
     'con 90 dice que la meta es 100 y que faltan 10 puntos: no se queda en la nota', p.txt.slice(0, 220));
   L.ok(!/75/.test(p.txt) && !/list[óo]n|aprob|reprob/i.test(p.txt), 'y no nombra ningún listón de aprobado', p.txt.slice(0, 160));
   const bienListados = dos.fallos.every(f => p.filas.some(x => x.txt.includes('Pregunta ' + f.n + '.') && NORMA_AL_EMPEZAR.test(f.norma) && x.txt.includes('Lo dice: ' + f.norma) && x.txt.includes('Se estudia en: ' + dondeSeLee(f.donde)) && x.tema === f.tema && x.boton && /^✗/.test(x.txt.trim())));
-  L.ok(p.filas.length === 2 && p.temas === 4 && bienListados, 'y lista cada fallo en su tema, con su número, su ✗, su apartado con su página impresa y su hoja, dónde se estudia y un botón para ir', p.filas.map(x => x.txt.slice(0, 90)));
+  L.ok(p.filas.length === 2 && p.temas === 4 && bienListados, 'y lista cada fallo en su tema, con su número, su ✗, su apartado, dónde se estudia y un botón para ir', p.filas.map(x => x.txt.slice(0, 90)));
 
   await contesta(page, 5, [['cp', 0], ['cp', 1], ['tf', 0], ['mc', 0], ['pr', 0], ['pr', 1]]);
   await calificar.tap();
@@ -805,12 +800,15 @@ async function parteTexto(page, L) {
   const descuadre = Object.keys(cuentas).filter(k => c[k] !== cuentas[k]).map(k => k + ': ' + c[k] + ' y son ' + cuentas[k]);
   L.ok(!descuadre.length, 'las listas del CNB se leen completas: cuatro fines, once objetivos, doce principios, seis políticas, nueve fundamentos, nueve rasgos del perfil y catorce utilidades', descuadre);
   L.ok(c.queEs.includes(Y_O) && /Once, no cuatro\./.test(c.objetivosTxt), 'la definición se lee con «ciclos y/o modalidades» y la tarjeta de los objetivos avisa «Once, no cuatro»');
-  L.ok(c.legal.includes(LEGAL) && c.avisoAlto > 0 && /Aviso obligatorio\./.test(c.aviso) && c.aviso.includes(DEROGA) && /hoja 15 del PDF de la Ley, pie A\. 15, columna izquierda/.test(c.aviso),
-    'el fundamento legal se lee como está impreso y debajo lleva, a la vista, el aviso de la ley derogada: el artículo 90, numeral 1), con su hoja');
+  L.ok(c.legal.includes(LEGAL) && c.avisoAlto > 0 && /Aviso obligatorio\./.test(c.aviso) && c.aviso.includes(DEROGA) && /«ARTÍCULO 90\.- /.test(c.aviso) && !/(?<![\p{L}])(?:págs?\.|hojas?) \d/u.test(c.aviso),
+    'el fundamento legal se lee como está impreso y debajo lleva, a la vista, el aviso de la ley derogada: el artículo 90, numeral 1), sin página ni hoja');
   L.ok(c.pilares.includes(PSICOLOGICO) && /El CNB escribe «Vygoysky»: dentro de una cita se copia así; con sus propias palabras, escriba Vygotsky\./.test(c.pilares) && /«Jackes Dellors»/.test(c.pilares),
     '«Vygoysky» se lee dentro de la cita como está impreso, y la tarjeta avisa cómo se escribe fuera de ella');
-  const mismas = [t.secciones['s-aprende'], t.secciones['s-estructura'], t.secciones['s-recursos']].map(hojasMal).reduce((a, b) => a.concat(b), []);
-  L.ok(!mismas.length, 'en Aprende, en «Punto por punto» y en Recursos, cada hoja citada es la página impresa más uno', mismas.slice(0, 3));
+  /* La página impresa y la hoja del PDF solo viven en Recursos: ahí cada
+     hoja sigue siendo la impresa más uno, y fuera de Recursos no va ninguna. */
+  const conPaginaFuera = [t.secciones['s-aprende'], t.secciones['s-estructura']].map(x => (String(x).match(/(?<![\p{L}])(?:págs?\.|hojas?) \d[^\n]{0,40}/gu) || [])).reduce((a, b) => a.concat(b), []);
+  const mismas = hojasMal(t.secciones['s-recursos']);
+  L.ok(!conPaginaFuera.length && !mismas.length, 'en Aprende y en «Punto por punto» no se cita página ni hoja, y en Recursos cada hoja citada es la página impresa más uno', conPaginaFuera.concat(mismas).slice(0, 3));
 
   /* La lectura previa: al inicio, con sus dos misiones. */
   L.ok(c.previaAntes && c.enlaces.includes('../docente-cnb-dcnb-programacion/cnb-dcnb-programacion.html') && c.enlaces.includes('../docente-leer-expectativa/leer-expectativa.html') && /Solo como referencia/.test(c.previa),
@@ -948,7 +946,7 @@ async function parteFicha(nav, L) {
     return { baja: [...document.querySelectorAll('a[href]')].map(e => e.getAttribute('href')).filter(h => /\.pdf(\?|#|$)|_dev\//i.test(h)), hojas: document.querySelectorAll('.pagina').length, qr: qr ? qr.naturalWidth : 0, txt: document.body.innerText };
   }, SLUG);
   L.ok(f.hojas >= 4 && f.txt.includes(TITULO), 'la ficha abre con sus hojas y lleva el título de la misión', f.hojas, true);
-  L.ok(!f.baja.length && /«Año 2003»/.test(f.txt) && /69 hojas/.test(f.txt) && /la hoja es el número impreso más uno/i.test(f.txt) && !hojasMal(f.txt).length, 'dice su fuente («Año 2003», 69 hojas), cada hoja que cita es la impresa más uno y tampoco enlaza la carpeta de fuentes', f.baja.concat(hojasMal(f.txt)).slice(0, 3), true);
+  L.ok(!f.baja.length && /«Año 2003»/.test(f.txt) && /69 hojas/.test(f.txt) && !/págs?\. \d|hojas? \d+ del PDF/.test(f.txt), 'dice su fuente («Año 2003», 69 hojas), no cita página ni hoja del PDF y tampoco enlaza la carpeta de fuentes', f.baja.concat(f.txt.match(/[^\n]{0,40}(?:págs?\. \d|hojas? \d+ del PDF)[^\n]{0,20}/g) || []).slice(0, 3), true);
   L.ok(f.qr > 0, 'su QR se pinta', f.qr, true);
   L.ok(/Pauta de Respuestas/.test(f.txt) && /conteste primero y compare después/.test(f.txt), 'trae una pauta para corregirse solo', undefined, true);
   L.ok(!/[—–]/.test(f.txt.replace(/0 – 3|3 – 6/g, '')) && !RESTO_AJENO.test(f.txt), 'no trae guiones largos (solo las rayas de «0 – 3», que son del impreso) ni restos de D04', undefined, true);
@@ -973,8 +971,8 @@ const conPagina = parte => async (nav, L) => { const c = await nav.newContext(TE
    se anota una fila con el texto que el ensayo espera. */
 const aunqueReviente = (parte, fila) => async (nav, L) => { try { await parte(nav, L); } catch (e) { L.ok(false, fila + ' (la corrida no pudo seguir)'); } };
 const soloTelefono = (nav, L) => parteAncho(nav, L, [['en el teléfono', TELEFONO]]);
-const MC_CORRELACION = "k:'mc-correlacion',tema:'rumbo',norma:'CNB, 2.6.1, pág. 18 impresa, hoja 19 del PDF'";
-const CP_DOCE = "k:'cp-doce-principios',tema:'rumbo',norma:'CNB, 2.5, págs. 16 y 17 impresas, hojas 17 y 18 del PDF'";
+const MC_CORRELACION = "k:'mc-correlacion',tema:'rumbo',norma:'CNB, 2.6.1'";
+const CP_DOCE = "k:'cp-doce-principios',tema:'rumbo',norma:'CNB, 2.5'";
 const ENSAYOS = [
   /* abre */
   ['la página pide un archivo que no existe', /abre sin errores de guion/, RUTA_MISION, t => cambia(t, '</body>', '<script src="js/no-existe.js"></script></body>'), parteAbre],
@@ -998,11 +996,11 @@ const ENSAYOS = [
   ['un fallo del laboratorio regala el apartado', /los \d+ casos se resuelven/, PROPIO, t => cambia(t, "op.porque+' Pruebe con otra opción.'", "op.porque+' Pruebe con otra opción. Lea '+caso.norma+'.'"), conPagina(parteLab)],
   ['el fallo del laboratorio solo cambia de color', /los \d+ casos se resuelven/, PROPIO, t => cambia(t, "ddAviso('lt-no','✗','Eso no sale del CNB. '", "ddAviso('lt-no','','Eso no sale del CNB. '"), conPagina(parteLab)],
   ['un botón del laboratorio deja de decir que está marcado', /los \d+ casos se resuelven/, PROPIO, t => cambia(t, "b.setAttribute('aria-pressed','true');", ''), conPagina(parteLab)],
-  ['el acierto del laboratorio calla el apartado y la página', /los \d+ casos se resuelven/, PROPIO, t => cambia(t, "res.appendChild(ddNodo('p','dd-norma','📜 '+caso.norma));", ''), conPagina(parteLab)],
+  ['el acierto del laboratorio calla el apartado', /los \d+ casos se resuelven/, PROPIO, t => cambia(t, "res.appendChild(ddNodo('p','dd-norma','📜 '+caso.norma));", ''), conPagina(parteLab)],
   ['un caso se queda sin decisión correcta', /los \d+ casos se resuelven|estrella del laboratorio/, DATOS, t => cambia(t, /(k:'lab-instrumento'[\s\S]*?),ok:true/, '$1,ok:false'), aunqueReviente(conPagina(parteLab), 'los 20 casos se resuelven')],
   ['el laboratorio deja de decir que su centro es inventado', /centro inventado/, RUTA_MISION, t => cambia(t, 'Ese centro es inventado:', 'Ese centro queda cerca:'), conPagina(parteLab)],
   ['el laboratorio deja de decir que cada caso se resuelve con un apartado', /se resuelve con un apartado del CNB completo/, RUTA_MISION, t => cambia(t, 'Cada caso se resuelve con <strong>un apartado</strong>', 'Cada caso se resuelve con <strong>lo que usted prefiera</strong>'), conPagina(parteLab)],
-  ['un caso del laboratorio da una hoja que no es la impresa más uno', /los \d+ casos se resuelven/, DATOS, t => cambia(t, /(k:'lab-instrumento'[\s\S]*?)norma:'CNB, 2\.1, pág\. 13 impresa, hoja 14 del PDF'/, "$1norma:'CNB, 2.1, pág. 13 impresa, hoja 13 del PDF'"), conPagina(parteLab)],
+  ['un caso del laboratorio vuelve a dar la página y la hoja', /los \d+ casos se resuelven/, DATOS, t => cambia(t, /(k:'lab-instrumento'[\s\S]*?)norma:'CNB, 2\.1'/, "$1norma:'CNB, 2.1, pág. 13 impresa, hoja 14 del PDF'"), conPagina(parteLab)],
   ['la estrella del laboratorio se da con el primer caso', /estrella del laboratorio/, PROPIO, t => cambia(t, "ddResueltos[caso.k]=true;", "ddResueltos[caso.k]=true;fin('s-lab');"), conPagina(parteLab)],
   ['las decisiones del laboratorio se achican a 28 px', /laboratorio mide 44 px/, CSS, t => t + '\n.dd-op{min-height:28px !important;padding:2px 6px !important;font-size:11px !important;line-height:1 !important}', conPagina(parteLab)],
   ['la situación del laboratorio se sale de la pantalla', /laboratorio no se sale a lo ancho/, CSS, t => t + '\n.dd-situacion{white-space:nowrap !important}', conPagina(parteLab)],
@@ -1025,8 +1023,8 @@ const ENSAYOS = [
   ['la página deja de decir que hay 50 formas', /tiene 50 formas/, RUTA_MISION, t => cambia(t, 'Hay <strong>50 formas</strong> distintas.', 'Hay varias formas distintas.'), conPagina(parteFormas)],
   ['los pareados del examen dejan de partir sus renglones', /las 50 formas caben en el teléfono/, CSS, t => t + '\n.eval-match-item{white-space:nowrap !important}', conPagina(parteFormas)],
   ['una pregunta del examen pierde su apartado', /cada pregunta de las 50 formas/, DATOS, t => cambia(t, MC_CORRELACION + ",estudia:", "k:'mc-correlacion',tema:'rumbo',norma:'',estudia:"), conPagina(parteFormas)],
-  ['una pregunta cita la página impresa sin decir la hoja', /cada pregunta de las 50 formas/, DATOS, t => cambia(t, MC_CORRELACION + ",estudia:", "k:'mc-correlacion',tema:'rumbo',norma:'CNB, 2.6.1, pág. 18',estudia:"), conPagina(parteFormas)],
-  ['una pregunta da una hoja que no es la impresa más uno', /cada pregunta de las 50 formas/, DATOS, t => cambia(t, MC_CORRELACION + ",estudia:", "k:'mc-correlacion',tema:'rumbo',norma:'CNB, 2.6.1, pág. 18 impresa, hoja 18 del PDF',estudia:"), conPagina(parteFormas)],
+  ['una pregunta del examen vuelve a dar la página', /cada pregunta de las 50 formas/, DATOS, t => cambia(t, MC_CORRELACION + ",estudia:", "k:'mc-correlacion',tema:'rumbo',norma:'CNB, 2.6.1, pág. 18',estudia:"), conPagina(parteFormas)],
+  ['una pregunta cita el apartado sin decir que es del CNB', /cada pregunta de las 50 formas/, DATOS, t => cambia(t, MC_CORRELACION + ",estudia:", "k:'mc-correlacion',tema:'rumbo',norma:'2.6.1',estudia:"), conPagina(parteFormas)],
   ['una pregunta manda a una tarjeta de Aprende que no existe', /cada pregunta de las 50 formas/, DATOS, t => cambia(t, CP_DOCE + ",estudia:'Guía (Aprende): Los doce principios'", CP_DOCE + ",estudia:'Guía (Aprende): Los principios'"), conPagina(parteFormas)],
   ['el panel de «qué falta» no aparece al calificar', /aparece el panel/, PROPIO, t => cambia(t, "despues('gradeEval',ddPintaFalta);", ''), conPagina(parteEval)],
   ['el panel calla cuántos puntos faltan', /faltan 10 puntos/, PROPIO, t => cambia(t, "le faltan '+(100-nota)+' puntos, que son '", "revise: '"), conPagina(parteEval)],
@@ -1066,10 +1064,10 @@ const ENSAYOS = [
   ['a la definición se le quita el «y/o» en pantalla', /la definición se lee con «ciclos y\/o modalidades»/, RUTA_MISION, t => cambia(t, /(id="que-es"[\s\S]*?)ciclos y\/o modalidades/, '$1ciclos y modalidades'), conPagina(parteTexto)],
   ['la tarjeta de los objetivos calla el «Once, no cuatro»', /avisa «Once, no cuatro»/, RUTA_MISION, t => cambia(t, /(id="objetivos"[\s\S]*?)Once, no cuatro\./, '$1Once.'), conPagina(parteTexto)],
   ['el aviso de la ley derogada se esconde', /el aviso de la ley derogada/, CSS, t => t + '\n#aviso-ley-organica{display:none !important}', conPagina(parteTexto)],
-  ['el aviso de la ley derogada calla la hoja del artículo 90', /el aviso de la ley derogada/, RUTA_MISION, t => cambia(t, /(id="aviso-ley-organica"[\s\S]*?)pie A\. 15, columna izquierda/, '$1en la Ley'), conPagina(parteTexto)],
+  ['el aviso de la ley derogada vuelve a dar la hoja del artículo 90', /el aviso de la ley derogada/, RUTA_MISION, t => cambia(t, /(id="aviso-ley-organica"[\s\S]*?Artículo 150 de la misma Ley»\.)/, '$1 Está en la hoja 15 del PDF de la Ley.'), conPagina(parteTexto)],
   ['en la cita del fundamento psicológico se escribe «Vygotsky»', /«Vygoysky» se lee dentro de la cita/, RUTA_MISION, t => cambia(t, /(id="pilares"[\s\S]*?)Bruner y Vygoysky y a partir/, '$1Bruner y Vygotsky y a partir'), conPagina(parteTexto)],
   ['la pantalla deja de avisar cómo se escribe «Vygoysky» fuera de la cita', /«Vygoysky» se lee dentro de la cita/, RUTA_MISION, t => cambia(t, 'con sus propias palabras, escriba Vygotsky.', ''), conPagina(parteTexto)],
-  ['una tarjeta de Aprende da una hoja que no es la impresa más uno', /cada hoja citada es la página impresa más uno/, RUTA_MISION, t => cambia(t, FRASE, FRASE + ' CNB, 2.3, pág. 16 impresa, hoja 16 del PDF.'), conPagina(parteTexto)],
+  ['una tarjeta de Aprende vuelve a dar la página y la hoja', /en Aprende y en «Punto por punto» no se cita página ni hoja/, RUTA_MISION, t => cambia(t, FRASE, FRASE + ' CNB, 2.3, pág. 16 impresa, hoja 17 del PDF.'), conPagina(parteTexto)],
   ['la lectura previa pierde el enlace a «Leer una expectativa de logro»', /la lectura previa va al inicio de Aprende/, RUTA_MISION, t => cambia(t, /(id="lectura-previa"[\s\S]*?)\.\.\/docente-leer-expectativa\/leer-expectativa\.html/, '$1#'), conPagina(parteTexto)],
   ['la lectura previa se va al final de Aprende', /la lectura previa va al inicio de Aprende/, RUTA_MISION, t => { t = cambia(t, 'id="lectura-previa"', 'id="lectura-vieja"'); return cambia(t, 'id="no-esta-en-el-cnb"', 'id="no-esta-en-el-cnb"><span id="lectura-previa"><a href="../docente-cnb-dcnb-programacion/cnb-dcnb-programacion.html">a</a><a href="../docente-leer-expectativa/leer-expectativa.html">b</a> Solo como referencia</span'); }, conPagina(parteTexto)],
   ['Aprende deja de avisar que el CNB no escribe «el director»', /avisa que el CNB no escribe «el director»/, RUTA_MISION, t => cambia(t, /(id="no-esta-en-el-cnb"[\s\S]*?)No escribe «el director»\./, '$1Le habla a quien dirige.'), conPagina(parteTexto)],
@@ -1088,7 +1086,7 @@ const ENSAYOS = [
   ['las fuentes pendientes callan el acuerdo que aprobó el CNB', /el acuerdo que aprobó el CNB/, RUTA_MISION, t => cambia(t, /(id="docente-pendientes"[\s\S]*?)El acuerdo con que se aprobó el CNB de 2003\./, '$1Otra cosa.'), parteFicha],
   ['Recursos deja de enlazar D04', /las otras siete misiones del concurso/, RUTA_MISION, t => { const i = t.indexOf('id="s-recursos"'); return t.slice(0, i) + cambia(t.slice(i), /\.\.\/directiva-d04-ley-fundamental\/d04-ley-fundamental\.html/g, '#'); }, parteFicha],
   ['la ficha enlaza el PDF de la carpeta de fuentes', /tampoco enlaza la carpeta de fuentes/, FICHA, t => cambia(t, '</body>', '<a href="../_dev/dcnb-pdf/cnb-2003-completo.pdf">El CNB</a></body>'), parteFicha, true],
-  ['la ficha da una hoja que no es la impresa más uno', /cada hoja que cita es la impresa más uno/, FICHA, t => cambia(t, '</body>', '<p>CNB, 2.4, pág. 16 impresa, hoja 16 del PDF.</p></body>'), parteFicha, true],
+  ['la ficha vuelve a dar la página y la hoja', /no cita página ni hoja del PDF/, FICHA, t => cambia(t, '</body>', '<p>CNB, 2.4, pág. 16 impresa, hoja 17 del PDF.</p></body>'), parteFicha, true],
   ['el QR de la ficha apunta a una imagen que no existe', /su QR se pinta/, FICHA, t => cambia(t, 'qr-mision-' + SLUG + '.png', 'qr-mision-' + SLUG + '-x.png'), aunqueReviente(parteFicha, 'su QR se pinta'), true],
   ['la ficha manda a subir el informe al SACE', /en la ficha el CNB también escribe/, FICHA, t => cambia(t, '</body>', '<p>El informe se sube al SACE.</p></body>'), parteFicha, true],
   ['la ficha pierde el aviso de la ley derogada', /en la ficha el CNB también escribe/, FICHA, t => cambia(t, /Aviso obligatorio\./g, 'Nota.'), parteFicha, true]
@@ -1186,5 +1184,5 @@ const ENSAYOS = [
     console.log('\n❌ ' + partes.join('; ') + '.\n');
     process.exit(1);
   }
-  console.log('\n✅ TODO EN VERDE: la misión solo abre con cuenta, sus quince pestañas abren y caben en el teléfono y en la tableta, el laboratorio y el diagnóstico se resuelven con el dedo, al calificar se dice qué falta para el 100 %, cada hoja citada es la impresa más uno, las listas del CNB se leen completas, el fundamento legal lleva a la vista el aviso de la ley derogada, «Vygoysky» va como está impreso y el CNB escribe «La Dirección del centro educativo» y no «el director».\n');
+  console.log('\n✅ TODO EN VERDE: la misión solo abre con cuenta, sus quince pestañas abren y caben en el teléfono y en la tableta, el laboratorio y el diagnóstico se resuelven con el dedo, al calificar se dice qué falta para el 100 %, las citas van sin página y en Recursos cada hoja es la impresa más uno, las listas del CNB se leen completas, el fundamento legal lleva a la vista el aviso de la ley derogada, «Vygoysky» va como está impreso y el CNB escribe «La Dirección del centro educativo» y no «el director».\n');
 })().catch(e => { console.error('\n✘ La sonda reventó: ' + (e && e.stack || e)); process.exit(1); });

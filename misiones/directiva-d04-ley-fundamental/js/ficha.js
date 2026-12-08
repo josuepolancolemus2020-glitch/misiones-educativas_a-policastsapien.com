@@ -20,8 +20,9 @@
      No. 262-2011 (15 páginas, un escaneo); «el Reglamento General» es
      el Acuerdo Ejecutivo No. 1358-SE-2014 (19 páginas); «el Reglamento
      de Centros» es el Acuerdo Ejecutivo No. 1361-SE-2014 (9 páginas).
-     Los tres PDF están en `_dev/leyes/`. Cada dato lleva su norma, su
-     artículo y la hoja del PDF, y se miró en la imagen de la página.
+     Los tres PDF están en `_dev/leyes/`. Cada dato lleva su norma y su
+     artículo, sin número de página (solo la misión, en Recursos, guarda
+     las páginas), y se miró en la imagen de la página.
      Lo que estas normas no traen no se afirma ni se pregunta.
 
    ► LAS PALABRAS DEL IMPRESO NO SE ARREGLAN. «Los Centros educativos,
@@ -66,7 +67,7 @@ const FICHA = {
   qr: 'qr-mision-directiva-d04-ley-fundamental.png',
 
   estilos: `
-  /* La norma, el artículo y la página que respaldan cada dato: se leen, pero no le quitan el sitio al dato */
+  /* La norma y el artículo que respaldan cada dato: se leen, pero no le quitan el sitio al dato */
   .norma { font-size: 9pt; font-weight: 700; color: var(--materia-osc); }
   /* Las palabras de la norma, tal como están impresas */
   .cita { margin: 4px 0; padding: 6px 10px; border-left: 4px solid var(--materia); background: #fff; font-size: 10pt; border-radius: 0 8px 8px 0; }
@@ -97,40 +98,40 @@ const FICHA = {
         ['El Reglamento General', 'Reglamento General de la Ley Fundamental de Educación. Acuerdo Ejecutivo No. 1358-SE-2014.', 'La Gaceta No. 33,533, del 17 de septiembre de 2014.', '19 páginas, a dos columnas.'],
         ['El Reglamento de Centros', 'Reglamento de Centros Educativos. Acuerdo Ejecutivo No. 1361-SE-2014.', 'La misma Gaceta No. 33,533, del 17 de septiembre de 2014.', '9 páginas, a dos columnas. Pie impreso de A. 174 a A. 182.']
       ] } },
-      { p: '<span class="norma">(Ley, encabezado, pág. 1; Reglamento General, encabezado, pág. 1; Reglamento de Centros, encabezado, pág. 1)</span>' },
-      { p: 'Una cita completa lleva tres cosas: <strong>norma, artículo y página</strong>. Las páginas que citamos son las <strong>hojas del PDF</strong> que guarda la plataforma, no el pie de La Gaceta. En los dos reglamentos se lee primero la columna izquierda entera y después la derecha.' },
+      { p: '<span class="norma">(Ley, encabezado; Reglamento General, encabezado; Reglamento de Centros, encabezado)</span>' },
+      { p: 'Una cita completa lleva dos cosas: <strong>norma y artículo</strong>. En los dos reglamentos se lee primero la columna izquierda entera y después la derecha.' },
       { caja: 'truco', html: '⚠️ <b>Primero la norma, después el número.</b> Un mismo número de artículo dice cosas distintas en cada una: el artículo 7 de la Ley es la gratuidad; el artículo 7 del Reglamento de Centros es la clasificación de los centros.' }
     ],
 
     /* ───────── Hoja 2 ───────── */
     [
       { h2: '🧩 2. El sistema: tres componentes', pegado: true },
-      { html: '<div class="cita">«ARTÍCULO 15.- El Sistema Nacional de Educación está conformado por los componentes siguientes: 1) Educación Formal; 2) Educación No Formal; y, 3) Educación Informal.» «Los tres (3) componentes son <b>interdependientes</b> y ofrecen opciones formativas diferentes y complementarias». <span class="norma">(Ley, art. 15, pág. 5)</span></div>' },
+      { html: '<div class="cita">«ARTÍCULO 15.- El Sistema Nacional de Educación está conformado por los componentes siguientes: 1) Educación Formal; 2) Educación No Formal; y, 3) Educación Informal.» «Los tres (3) componentes son <b>interdependientes</b> y ofrecen opciones formativas diferentes y complementarias». <span class="norma">(Ley, art. 15)</span></div>' },
       { tabla: { cab: ['Componente', 'Lo que dice la Ley', 'Dónde'], k: 'normal', filas: [
-        ['Educación Formal', '«se organiza en una secuencia regular de niveles con sujeción a pautas curriculares progresivas, conducentes a grados y títulos».', 'Ley, art. 16, pág. 5'],
-        ['Educación No Formal', '«se orienta a satisfacer necesidades educativas específicas o diferentes a las que atiende la Educación Formal». Comprende: educación inicial; formación técnico profesional; educación vocacional; y educación para la satisfacción de las necesidades básicas.', 'Ley, art. 17, pág. 5; art. 25, pág. 6'],
-        ['Educación Informal', '«es todo conocimiento libre y espontáneamente adquirido, proveniente de la familia, personas, entidades, medios masivos de comunicación» y otros no estructurados.', 'Ley, art. 19, pág. 5']
+        ['Educación Formal', '«se organiza en una secuencia regular de niveles con sujeción a pautas curriculares progresivas, conducentes a grados y títulos».', 'Ley, art. 16'],
+        ['Educación No Formal', '«se orienta a satisfacer necesidades educativas específicas o diferentes a las que atiende la Educación Formal». Comprende: educación inicial; formación técnico profesional; educación vocacional; y educación para la satisfacción de las necesidades básicas.', 'Ley, arts. 17 y 25'],
+        ['Educación Informal', '«es todo conocimiento libre y espontáneamente adquirido, proveniente de la familia, personas, entidades, medios masivos de comunicación» y otros no estructurados.', 'Ley, art. 19']
       ] } },
       { h2: '🪜 3. Los cuatro niveles de la Educación Formal' },
       { tabla: { cab: ['Nivel', 'Lo que dice la Ley', 'Edades de referencia', 'Dónde'], k: 'normal', filas: [
-        ['Educación Pre-básica', '«es gratuita y obligatoria». Para ingresar a la básica se requiere, «donde existen condiciones de cobertura», al menos un año de pre-básica.', 'Cuatro, cinco y seis años', 'Ley, art. 21, pág. 6'],
-        ['Educación Básica', '«es gratuita y obligatoria. Consta de nueve (9) años». Tres ciclos secuenciales y continuos de tres años cada uno. Cada ciclo «será evaluado como un todo».', 'De seis a catorce años', 'Ley, art. 22, pág. 6'],
-        ['Educación Media', 'Para «incorporarse al mundo del trabajo y/o proseguir estudios en el nivel superior». «es gratuita y obligatoria».', 'De quince a diecisiete años', 'Ley, art. 23, pág. 6'],
-        ['Educación Superior', 'Se accede después de aprobar la Educación Media. «es objeto de una ley especial».', 'La Ley no las da', 'Ley, art. 24, pág. 6']
+        ['Educación Pre-básica', '«es gratuita y obligatoria». Para ingresar a la básica se requiere, «donde existen condiciones de cobertura», al menos un año de pre-básica.', 'Cuatro, cinco y seis años', 'Ley, art. 21'],
+        ['Educación Básica', '«es gratuita y obligatoria. Consta de nueve (9) años». Tres ciclos secuenciales y continuos de tres años cada uno. Cada ciclo «será evaluado como un todo».', 'De seis a catorce años', 'Ley, art. 22'],
+        ['Educación Media', 'Para «incorporarse al mundo del trabajo y/o proseguir estudios en el nivel superior». «es gratuita y obligatoria».', 'De quince a diecisiete años', 'Ley, art. 23'],
+        ['Educación Superior', 'Se accede después de aprobar la Educación Media. «es objeto de una ley especial».', 'La Ley no las da', 'Ley, art. 24']
       ] } },
-      { p: 'Los cuatro niveles están enumerados en el <strong>artículo 20</strong> <span class="norma">(Ley, art. 20, pág. 6)</span>. La obligación del Estado va «al menos desde un (1) año de educación pre-básica hasta el nivel medio» <span class="norma">(Ley, art. 8, pág. 2)</span>.' },
+      { p: 'Los cuatro niveles están enumerados en el <strong>artículo 20</strong> <span class="norma">(Ley, art. 20)</span>. La obligación del Estado va «al menos desde un (1) año de educación pre-básica hasta el nivel medio» <span class="norma">(Ley, art. 8)</span>.' },
       { h2: '🗂️ 4. Las tres palabras juntas: el Reglamento General' },
-      { html: '<div class="cita">«Artículo 23. El Sistema Nacional de Educación se organiza en: a. Componentes: Educación Formal, Educación No Formal y Educación Informal; b. Niveles: Pre básica, básica, media y superior; y, c. Modalidades: Como opciones curriculares para dar respuesta a requerimientos específicos de formación.» <span class="norma">(Reglamento General, art. 23, pág. 5)</span></div>' },
-      { p: 'El artículo 22 dice que el sistema «es integrador, flexible, articulado y permite a los educandos organizar su trayectoria educativa» <span class="norma">(Reglamento General, art. 22, pág. 5)</span>. Aquí las modalidades solo se ubican: cuáles son es otro tema del concurso.' }
+      { html: '<div class="cita">«Artículo 23. El Sistema Nacional de Educación se organiza en: a. Componentes: Educación Formal, Educación No Formal y Educación Informal; b. Niveles: Pre básica, básica, media y superior; y, c. Modalidades: Como opciones curriculares para dar respuesta a requerimientos específicos de formación.» <span class="norma">(Reglamento General, art. 23)</span></div>' },
+      { p: 'El artículo 22 dice que el sistema «es integrador, flexible, articulado y permite a los educandos organizar su trayectoria educativa» <span class="norma">(Reglamento General, art. 22)</span>. Aquí las modalidades solo se ubican: cuáles son es otro tema del concurso.' }
     ],
 
     /* ───────── Hoja 3 ───────── */
     [
       { h2: '🏫 5. El centro educativo, base del sistema', pegado: true },
-      { html: '<div class="cita">«ARTÍCULO 44.- Los Centros Educativos constituyen la base del Sistema Nacional de Educación, con la participación del personal directivo, docente, educandos, padres de familia y la comunidad en su área de influencia.» <span class="norma">(Ley, art. 44, pág. 10)</span></div>' },
-      { p: 'El Reglamento de Centros dice a qué centros alcanza: establece las normas de «los centros educativos oficiales en los niveles pre básico, básico y medio» <span class="norma">(Reglamento de Centros, art. 1, pág. 1)</span>. Los no gubernamentales y los del nivel superior no universitario «serán regulados por su respectivo reglamento» <span class="norma">(Reglamento de Centros, art. 2, pág. 1)</span>.' },
+      { html: '<div class="cita">«ARTÍCULO 44.- Los Centros Educativos constituyen la base del Sistema Nacional de Educación, con la participación del personal directivo, docente, educandos, padres de familia y la comunidad en su área de influencia.» <span class="norma">(Ley, art. 44)</span></div>' },
+      { p: 'El Reglamento de Centros dice a qué centros alcanza: establece las normas de «los centros educativos oficiales en los niveles pre básico, básico y medio» <span class="norma">(Reglamento de Centros, art. 1)</span>. Los no gubernamentales y los del nivel superior no universitario «serán regulados por su respectivo reglamento» <span class="norma">(Reglamento de Centros, art. 2)</span>.' },
       { h2: '🔢 6. El artículo 7, copiado del impreso' },
-      { html: '<div class="cita">«Artículo 7. Los Centros educativos<b>,</b> se clasifican:» <span class="norma">(Reglamento de Centros, art. 7, pág. 2)</span></div>' },
+      { html: '<div class="cita">«Artículo 7. Los Centros educativos<b>,</b> se clasifican:» <span class="norma">(Reglamento de Centros, art. 7)</span></div>' },
       { html: `<ol class="lista">
         <li><b>«Por su Administración en:»</b> a) Oficiales; y, b) No gubernamentales.</li>
         <li><b>«Por su ubicación en:»</b> a) Urbanos; b) Urbanos en zonas vulnerables; c) Rurales en zonas con facilidades de comunicación; d) Rurales en zonas aisladas; y, e) Fronterizos</li>
@@ -144,63 +145,63 @@ const FICHA = {
       { caja: 'idea', html: '🧠 <b>Los siete, en su orden</b> (el orden es del impreso; el resumen es nuestro): quién lo administra, dónde está, qué nivel atiende, qué modalidad tiene, en qué jornada trabaja, a qué educandos atiende y cómo entrega el servicio.' },
       { h2: '🏛️ 7. Oficiales y no gubernamentales' },
       { html: '<div class="cita">«Artículo 8. Son centros oficiales los sostenidos con fondos provenientes del sistema tributario nacional, en los que la educación que se imparte es gratuita. La condición de centro oficial no excluye las aportaciones financieras provenientes de las municipalidades, padres de familia, instituciones y comunidad educativa en general.»</div>' },
-      { html: '<div class="cita">«Son centros no gubernamentales los fundados y administrados por una persona natural o jurídica a quien el Estado ha conferido autorización de funcionamiento de conformidad a lo dispuesto en la Ley Fundamental de Educación, su Reglamento General y el Reglamento de Instituciones Educativas No Gubernamentales.» <span class="norma">(Reglamento de Centros, art. 8, pág. 2)</span></div>' }
+      { html: '<div class="cita">«Son centros no gubernamentales los fundados y administrados por una persona natural o jurídica a quien el Estado ha conferido autorización de funcionamiento de conformidad a lo dispuesto en la Ley Fundamental de Educación, su Reglamento General y el Reglamento de Instituciones Educativas No Gubernamentales.» <span class="norma">(Reglamento de Centros, art. 8)</span></div>' }
     ],
 
     /* ───────── Hoja 4 ───────── */
     [
       { h2: '📍 8. Por su ubicación: lo que pide cada clase', pegado: true },
       { tabla: { cab: ['Clase', 'Lo que dice el impreso', 'Dónde'], k: 'normal', filas: [
-        ['Urbano', 'En poblaciones con clasificación de ciudad, o que «Aún sin tener el título de ciudad» albergan «una población permanente mayor de veinte mil (20.000) habitantes».', 'Art. 9, pág. 2'],
-        ['Urbano en zona vulnerable', 'En la zona urbana, con pobladores en condiciones de pobreza y alto riesgo de seguridad ciudadana, que además carecen «de tres o más» de los componentes que el artículo enumera.', 'Art. 10, págs. 2 y 3'],
-        ['Rural con facilidades de comunicación', 'Se accede «por carretera pavimentada o de terracería transitable en todo tiempo».', 'Art. 11, pág. 3'],
-        ['Rural en zona aislada', 'Se accede «por caminos de terracería transitables solamente en temporada seca o por caminos de herradura».', 'Art. 12, pág. 3'],
-        ['En Zona Fronteriza', '«a una distancia máxima de diez (10) kilómetros, medidos en línea recta, de la línea fronteriza oficial».', 'Art. 13, pág. 3']
+        ['Urbano', 'En poblaciones con clasificación de ciudad, o que «Aún sin tener el título de ciudad» albergan «una población permanente mayor de veinte mil (20.000) habitantes».', 'Art. 9'],
+        ['Urbano en zona vulnerable', 'En la zona urbana, con pobladores en condiciones de pobreza y alto riesgo de seguridad ciudadana, que además carecen «de tres o más» de los componentes que el artículo enumera.', 'Art. 10'],
+        ['Rural con facilidades de comunicación', 'Se accede «por carretera pavimentada o de terracería transitable en todo tiempo».', 'Art. 11'],
+        ['Rural en zona aislada', 'Se accede «por caminos de terracería transitables solamente en temporada seca o por caminos de herradura».', 'Art. 12'],
+        ['En Zona Fronteriza', '«a una distancia máxima de diez (10) kilómetros, medidos en línea recta, de la línea fronteriza oficial».', 'Art. 13']
       ] } },
-      { p: '<span class="norma">(Reglamento de Centros, arts. 9 a 13, págs. 2 y 3)</span> El artículo 7 dice «Rurales»; los artículos 11 y 12 empiezan «Centro educativo urbano en Zona Rural». Se copia cada uno como está.' },
+      { p: '<span class="norma">(Reglamento de Centros, arts. 9 a 13)</span> El artículo 7 dice «Rurales»; los artículos 11 y 12 empiezan «Centro educativo urbano en Zona Rural». Se copia cada uno como está.' },
       { h2: '⏰ 9. Jornada, educandos y forma de entrega' },
       { tabla: { cab: ['Asunto', 'Lo que dice el impreso', 'Dónde'], k: 'normal', filas: [
-        ['Las jornadas', 'Matutina: de las seis de la mañana a las doce del medio día. Vespertina: de las doce a las seis de la tarde. Nocturna: de las cinco de la tarde a las diez de la noche. Mixta: combina horarios.', 'Art. 15, pág. 3'],
-        ['La extendida', '«los mismos educandos asisten al centro educativo en horarios de la jornada matutina y vespertina». La lista del artículo 7 dice «Jornada doble»; este artículo, «jornada doble o extendida».', 'Art. 15, pág. 3'],
-        ['Quién la aprueba', '«Las Direcciones Departamentales de Educación, aprobarán para cada centro educativo la jornada que deberá aplicar», con la propuesta de la Dirección Municipal o Distrital.', 'Art. 15, pág. 3'],
-        ['Los educandos', 'Masculino y femenino: «la unicidad del sexo de los educandos que atiende». Mixtos: «educandos de ambos sexos».', 'Art. 16, pág. 3'],
-        ['La forma de entrega', 'Presencial: ante la presencia de un docente. A distancia: con materiales de estudio, y asistiendo determinados días. En casa: en el hogar, con tutoría. Virtual: «mediante sistemas o formatos digitales».', 'Arts. 17 a 20, pág. 3']
+        ['Las jornadas', 'Matutina: de las seis de la mañana a las doce del medio día. Vespertina: de las doce a las seis de la tarde. Nocturna: de las cinco de la tarde a las diez de la noche. Mixta: combina horarios.', 'Art. 15'],
+        ['La extendida', '«los mismos educandos asisten al centro educativo en horarios de la jornada matutina y vespertina». La lista del artículo 7 dice «Jornada doble»; este artículo, «jornada doble o extendida».', 'Art. 15'],
+        ['Quién la aprueba', '«Las Direcciones Departamentales de Educación, aprobarán para cada centro educativo la jornada que deberá aplicar», con la propuesta de la Dirección Municipal o Distrital.', 'Art. 15'],
+        ['Los educandos', 'Masculino y femenino: «la unicidad del sexo de los educandos que atiende». Mixtos: «educandos de ambos sexos».', 'Art. 16'],
+        ['La forma de entrega', 'Presencial: ante la presencia de un docente. A distancia: con materiales de estudio, y asistiendo determinados días. En casa: en el hogar, con tutoría. Virtual: «mediante sistemas o formatos digitales».', 'Arts. 17 a 20']
       ] } },
-      { p: '<span class="norma">(Reglamento de Centros, arts. 15 a 20, pág. 3)</span>' }
+      { p: '<span class="norma">(Reglamento de Centros, arts. 15 a 20)</span>' }
     ],
 
     /* ───────── Hoja 5 ───────── */
     [
       { h2: '🪑 10. Quién gobierna el centro', pegado: true },
-      { html: '<div class="cita">«ARTÍCULO 45.- <b>La Dirección del centro educativo</b> es responsable de la gestión pedagógica y de los resultados de calidad de la acción educativa. Atiende acciones administrativas pertinentes así como la elaboración del presupuesto anual en base a las necesidades del centro escolar.» <span class="norma">(Ley, art. 45, pág. 10)</span></div>' },
+      { html: '<div class="cita">«ARTÍCULO 45.- <b>La Dirección del centro educativo</b> es responsable de la gestión pedagógica y de los resultados de calidad de la acción educativa. Atiende acciones administrativas pertinentes así como la elaboración del presupuesto anual en base a las necesidades del centro escolar.» <span class="norma">(Ley, art. 45)</span></div>' },
       { caja: 'truco', html: '✍️ <b>Dice «La Dirección del centro educativo». No dice «el director».</b> Cuando lo cite, cítelo con sus palabras. Las trece funciones del artículo 65 del Reglamento de Centros tienen su propia ficha (D09).' },
       { tabla: { cab: ['Quién', 'Lo que dice el impreso', 'Lo que no dice', 'Dónde'], k: 'normal', filas: [
-        ['Asociación de Padres de Familia y Consejo Escolar de Desarrollo', 'En cada centro educativo «deberá organizarse».', 'Cómo se integran ni cómo participan: lo deja para el Reglamento de Participación de la Comunidad Educativa.', 'Reglamento de Centros, art. 72, pág. 9'],
-        ['Consejo de Maestros', 'Es una vía para «el aporte de ideas y sugerencias» del docente.', 'Quiénes lo integran, cada cuánto se reúne ni qué funciones tiene.', 'Reglamento General, art. 140, inciso c), pág. 17'],
-        ['La Comunidad Educativa', 'Participa «mediante sus representantes elegidos» en la formulación y ejecución del Proyecto Educativo de Centro (PEC), con acciones de concertación y vigilancia.', 'Los pasos para formular el proyecto.', 'Reglamento General, art. 145, pág. 17'],
-        ['El Gobierno Escolar', '«deberá organizarse por cada nivel y ciclo que atienda» el centro.', 'Cómo se forma ni qué hace: lo deja para el Reglamento de los Educandos.', 'Reglamento de Centros, art. 75, pág. 9']
+        ['Asociación de Padres de Familia y Consejo Escolar de Desarrollo', 'En cada centro educativo «deberá organizarse».', 'Cómo se integran ni cómo participan: lo deja para el Reglamento de Participación de la Comunidad Educativa.', 'Reglamento de Centros, art. 72'],
+        ['Consejo de Maestros', 'Es una vía para «el aporte de ideas y sugerencias» del docente.', 'Quiénes lo integran, cada cuánto se reúne ni qué funciones tiene.', 'Reglamento General, art. 140, inciso c)'],
+        ['La Comunidad Educativa', 'Participa «mediante sus representantes elegidos» en la formulación y ejecución del Proyecto Educativo de Centro (PEC), con acciones de concertación y vigilancia.', 'Los pasos para formular el proyecto.', 'Reglamento General, art. 145'],
+        ['El Gobierno Escolar', '«deberá organizarse por cada nivel y ciclo que atienda» el centro.', 'Cómo se forma ni qué hace: lo deja para el Reglamento de los Educandos.', 'Reglamento de Centros, art. 75']
       ] } },
-      { p: 'Tres siglas del Reglamento General: <strong>CED</strong>, Consejo Escolar de Desarrollo del Centro Educativo; <strong>CODDE</strong>, Consejos Distritales de Desarrollo Educativo; <strong>COMDE</strong>, Consejo Municipal de Desarrollo Educativo <span class="norma">(Reglamento General, art. 145, pág. 17)</span>.' },
+      { p: 'Tres siglas del Reglamento General: <strong>CED</strong>, Consejo Escolar de Desarrollo del Centro Educativo; <strong>CODDE</strong>, Consejos Distritales de Desarrollo Educativo; <strong>COMDE</strong>, Consejo Municipal de Desarrollo Educativo <span class="norma">(Reglamento General, art. 145)</span>.' },
       { h2: '✍️ 11. Así está impreso' },
       { tabla: { cab: ['Dónde', 'Lo que imprime', 'Fíjese en'], k: 'normal', filas: [
-        ['Reglamento de Centros, art. 72, pág. 9', '«Consejo Escolar de Desarrollo»', 'No añade «del Centro Educativo».'],
-        ['Ley, art. 16, pág. 5', '«Consejos de Desarrollo del Centro Educativo»', 'No lleva «Escolar». Los impresos usan formas distintas.'],
-        ['Reglamento General, arts. 140 y 145, pág. 17', '«Consejo Escolar de Desarrollo del Centro Educativo (CED)»', 'Es la forma con sigla.'],
-        ['Reglamento General, art. 140, inciso c), pág. 17', '«Proyecto Educativo Institucional»', 'El artículo 145 dice «Proyecto Educativo de Centro (PEC)». No decimos si son lo mismo.'],
-        ['Reglamento de Centros, art. 75, pág. 9', 'El artículo termina en una coma.', 'No tiene punto final.']
+        ['Reglamento de Centros, art. 72', '«Consejo Escolar de Desarrollo»', 'No añade «del Centro Educativo».'],
+        ['Ley, art. 16', '«Consejos de Desarrollo del Centro Educativo»', 'No lleva «Escolar». Los impresos usan formas distintas.'],
+        ['Reglamento General, arts. 140 y 145', '«Consejo Escolar de Desarrollo del Centro Educativo (CED)»', 'Es la forma con sigla.'],
+        ['Reglamento General, art. 140, inciso c)', '«Proyecto Educativo Institucional»', 'El artículo 145 dice «Proyecto Educativo de Centro (PEC)». No decimos si son lo mismo.'],
+        ['Reglamento de Centros, art. 75', 'El artículo termina en una coma.', 'No tiene punto final.']
       ] } }
     ],
 
     /* ───────── Hoja 6 ───────── */
     [
       { h2: '💰 12. La gratuidad: dos artículos, dos frases', pegado: true },
-      { html: '<div class="cita">«ARTÍCULO 7.- DE LA GRATUIDAD DE LA EDUCACIÓN. La educación ofrecida en los establecimientos oficiales es gratuita, el Estado garantiza su financiamiento. <b>Queda prohibida cualquier exigencia de contribuciones económicas o en especie por parte de los docentes o autoridades educativas.</b> La contravención a esta norma, será sancionada de acuerdo al Reglamento respectivo.» <span class="norma">(Ley, art. 7, pág. 2)</span></div>' },
-      { html: '<div class="cita">«Son centros oficiales los sostenidos con fondos provenientes del sistema tributario nacional, en los que la educación que se imparte es gratuita. <b>La condición de centro oficial no excluye las aportaciones financieras provenientes de las municipalidades, padres de familia, instituciones y comunidad educativa en general.</b>» <span class="norma">(Reglamento de Centros, art. 8, pág. 2)</span></div>' },
+      { html: '<div class="cita">«ARTÍCULO 7.- DE LA GRATUIDAD DE LA EDUCACIÓN. La educación ofrecida en los establecimientos oficiales es gratuita, el Estado garantiza su financiamiento. <b>Queda prohibida cualquier exigencia de contribuciones económicas o en especie por parte de los docentes o autoridades educativas.</b> La contravención a esta norma, será sancionada de acuerdo al Reglamento respectivo.» <span class="norma">(Ley, art. 7)</span></div>' },
+      { html: '<div class="cita">«Son centros oficiales los sostenidos con fondos provenientes del sistema tributario nacional, en los que la educación que se imparte es gratuita. <b>La condición de centro oficial no excluye las aportaciones financieras provenientes de las municipalidades, padres de familia, instituciones y comunidad educativa en general.</b>» <span class="norma">(Reglamento de Centros, art. 8)</span></div>' },
       { caja: 'regla', html: '⚖️ <b>Una frase no borra la otra.</b> La <b>prohibición</b> está en el artículo 7 de la Ley: nadie, ni docentes ni autoridades educativas, puede <b>exigir</b>. La segunda frase del artículo 8 del Reglamento de Centros dice que ser oficial <b>«no excluye»</b> que otros <b>aporten</b>. El artículo 8 no repite la prohibición y tampoco la quita.' },
       { p: 'La Ley dice que la contravención se sanciona «de acuerdo al Reglamento respectivo», pero no dice cuál es. Es una <strong>fuente pendiente</strong>.' },
       { h2: '📅 13. Los doscientos días' },
       { html: '<div class="cita">«El año lectivo consta de, al menos, doscientos (200) días de clase u otra unidad de medida equivalente. El año lectivo no podrá darse por concluido, sino hasta completar el número de días establecidos.»</div>' },
-      { html: '<div class="cita">«Las Direcciones Municipales o Distritales de Educación, en conjunto con los Consejos de Desarrollo del Centro Educativo, están obligadas a informar mensualmente sobre la cantidad de días trabajados en su respectivo Centro Educativo, a efecto que se apliquen los correctivos y, en su caso, las sanciones correspondientes conforme al Estatuto del Docente Hondureño. Cuando las autoridades educativas, <b>omitan</b> cumplir con esta disposición incurren, en responsabilidad administrativa y civil.» <span class="norma">(Ley, art. 16, pág. 5)</span></div>' },
+      { html: '<div class="cita">«Las Direcciones Municipales o Distritales de Educación, en conjunto con los Consejos de Desarrollo del Centro Educativo, están obligadas a informar mensualmente sobre la cantidad de días trabajados en su respectivo Centro Educativo, a efecto que se apliquen los correctivos y, en su caso, las sanciones correspondientes conforme al Estatuto del Docente Hondureño. Cuando las autoridades educativas, <b>omitan</b> cumplir con esta disposición incurren, en responsabilidad administrativa y civil.» <span class="norma">(Ley, art. 16)</span></div>' },
       { tabla: { cab: ['Pregunta', 'Respuesta de la Ley'], k: 'normal', filas: [
         ['¿Cuántos días?', 'Al menos doscientos (200) días de clase, u otra unidad de medida equivalente.'],
         ['¿Cuándo termina el año?', 'No antes de completar el número de días establecidos.'],
@@ -219,7 +220,7 @@ const FICHA = {
       { p: 'Sin mirar las hojas 2 y 3, escriba lo que se pide. Después compare.' },
       { html: `<div class="renglones"><div>Los tres componentes:</div><div>Los cuatro niveles:</div><div>Los siete criterios del artículo 7, en su orden:</div><div>&nbsp;</div></div>` },
       { h2: '⏳ 16. Fuentes pendientes' },
-      { p: 'Estas tres normas nombran otros documentos que no están entre las fuentes de la plataforma: el <strong>Reglamento de Participación de la Comunidad Educativa</strong> y la <strong>Ley de Fortalecimiento a la Educación Pública y Participación Comunitaria</strong> (Reglamento de Centros, art. 72, pág. 9); el <strong>Reglamento de los Educandos</strong> (art. 75, pág. 9); y el <strong>Reglamento de Instituciones Educativas No Gubernamentales</strong> (art. 8, pág. 2). Por eso esta ficha no dice cómo se integra cada órgano.' },
+      { p: 'Estas tres normas nombran otros documentos que no están entre las fuentes de la plataforma: el <strong>Reglamento de Participación de la Comunidad Educativa</strong> y la <strong>Ley de Fortalecimiento a la Educación Pública y Participación Comunitaria</strong> (Reglamento de Centros, art. 72); el <strong>Reglamento de los Educandos</strong> (art. 75); y el <strong>Reglamento de Instituciones Educativas No Gubernamentales</strong> (art. 8). Por eso esta ficha no dice cómo se integra cada órgano.' },
       { h2: '📈 17. Mi camino al 100 %' },
       { p: 'La meta no es pasar: es que no le falte nada. Anote aquí cada intento y lo que le quedó pendiente.' },
       { tabla: { cab: ['Intento', 'Diagnóstico (de 40)', 'Esta práctica (de 40)', 'Evaluación de la misión (%)', 'El tema que me falta'], k: false, filas: [
@@ -310,5 +311,5 @@ const FICHA = {
 
   felicitacion: '🏅 <b>Ya conoce las tres normas con las palabras del impreso.</b> Sabe cómo se organiza el sistema, cómo se clasifica un centro, quién lo gobierna, qué dice la gratuidad y cuántos días tiene el año.',
 
-  notaDocente: 'esta ficha acompaña a la misión «Ley Fundamental de Educación, su Reglamento General y el Reglamento de Centros Educativos», de las Misiones del maestro de M.E.T.A.S, y solo la ve el maestro registrado. Todo lo que afirma sale de tres fuentes, leídas página por página en diciembre de 2026: la Ley Fundamental de Educación (Decreto No. 262-2011, publicado en La Gaceta No. 32,754 del 22 de febrero de 2012), su Reglamento General (Acuerdo Ejecutivo No. 1358-SE-2014) y el Reglamento de Centros Educativos (Acuerdo Ejecutivo No. 1361-SE-2014), los dos publicados en La Gaceta No. 33,533 del 17 de septiembre de 2014. Las páginas que se citan son las hojas del PDF que guarda la plataforma, no el pie de La Gaceta. Las diferencias de redacción entre los impresos se copiaron como están. La Ley no escribe «el director»: habla de la Dirección del centro educativo. Esta ficha no dice cómo se organiza el Consejo de Maestros ni cómo se forma el Gobierno Escolar, porque estas normas no lo imprimen, y no dice si tuvieron reformas después. No sustituye a la convocatoria oficial del concurso. El centro y las personas de la práctica son inventados.'
+  notaDocente: 'esta ficha acompaña a la misión «Ley Fundamental de Educación, su Reglamento General y el Reglamento de Centros Educativos», de las Misiones del maestro de M.E.T.A.S, y solo la ve el maestro registrado. Todo lo que afirma sale de tres fuentes, leídas página por página en diciembre de 2026: la Ley Fundamental de Educación (Decreto No. 262-2011, publicado en La Gaceta No. 32,754 del 22 de febrero de 2012), su Reglamento General (Acuerdo Ejecutivo No. 1358-SE-2014) y el Reglamento de Centros Educativos (Acuerdo Ejecutivo No. 1361-SE-2014), los dos publicados en La Gaceta No. 33,533 del 17 de septiembre de 2014. Las diferencias de redacción entre los impresos se copiaron como están. La Ley no escribe «el director»: habla de la Dirección del centro educativo. Esta ficha no dice cómo se organiza el Consejo de Maestros ni cómo se forma el Gobierno Escolar, porque estas normas no lo imprimen, y no dice si tuvieron reformas después. No sustituye a la convocatoria oficial del concurso. El centro y las personas de la práctica son inventados.'
 };

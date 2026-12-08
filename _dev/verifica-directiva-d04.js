@@ -23,11 +23,14 @@
       (Decreto No. 262-2011), su Reglamento General (Acuerdo Ejecutivo
       No. 1358-SE-2014) y el Reglamento de Centros Educativos (Acuerdo
       Ejecutivo No. 1361-SE-2014), que están en `_dev/leyes/`. Cada
-      dato dice su norma, su artículo y su página, y esa página es la
-      de ese artículo EN ESA NORMA (la tabla `TABLA`, que se copió al
-      leer cada página en su imagen: la Ley es un escaneo sin texto y
-      los reglamentos van a dos columnas). Un artículo que no está en
-      la tabla no se leyó: no se cita.
+      dato dice su norma y su artículo, sin número de página (la página
+      cambia entre la edición impresa y la digital, y solo la lista de
+      Recursos la guarda). El artículo, el inciso y el numeral son de
+      los que se leyeron EN ESA NORMA, y la página de Recursos es la de
+      ese artículo (la tabla `TABLA`, que se copió al leer cada página
+      en su imagen: la Ley es un escaneo sin texto y los reglamentos van
+      a dos columnas). Un artículo que no está en la tabla no se leyó:
+      no se cita.
    3. ⚠️ AL PIE DE LA LETRA, CON SUS SIGNOS. El artículo 7 del
       Reglamento de Centros va completo: «Los Centros educativos, se
       clasifican:», con su coma, y «Fronterizos» y «Especialidades»
@@ -449,17 +452,20 @@ const SIN_LETRA = '(?<![\\p{L}])';
 const NOMBRE_NORMA = '(?:Ley|Reglamento General|Reglamento de Centros)';
 /* Una pieza de una cita: el encabezado, o uno o varios artículos con sus
    incisos o sus numerales. Una cita junta varias con «y» o con coma:
-   «encabezado y arts. 22 a 25». */
+   «encabezado y arts. 22 a 25»; después de un numeral o un inciso, la «y»
+   lleva coma delante: «art. 7, numeral 5, y art. 15». */
 const PIEZA = '(?:encabezado|[Aa]rts?\\. ' + LA + '(?:, incisos? ' + LI + '|, numeral(?:es)? ' + LN + ')?)';
-const PIEZAS = PIEZA + '(?:(?: y |, )' + PIEZA + ')*';
+const PIEZAS = PIEZA + '(?:(?: y |, y |, )' + PIEZA + ')*';
 const RE_PIEZA = new RegExp('(encabezado)|([Aa]rts?)\\. (' + LA + ')(?:, (incisos?) (' + LI + ')|, (numeral(?:es)?) (' + LN + '))?', 'g');
 
-/* Una cita ya separada en su norma, lo que cita y sus páginas: ¿está mal?
-   Devuelve por qué, o ''.
+/* Una cita ya separada en su norma, lo que cita y, si las lleva, sus
+   páginas: ¿está mal? Devuelve por qué, o ''.
    · cada pieza es de las que se leyeron en la imagen DE ESA NORMA;
    · un inciso o un numeral va con UN artículo, y ese artículo lo tiene;
-   · cada página citada es de alguna de las piezas, y ninguna pieza se queda
-     sin su página: no se puede citar un artículo de relleno.
+   · si la cita lleva páginas (solo las listas de Recursos las llevan: la
+     página cambia entre la edición impresa y la digital), cada página es de
+     alguna de las piezas, y ninguna pieza se queda sin su página: no se
+     puede citar un artículo de relleno.
    Si la cita no dijo su norma (`norma` vacío), vale la que la haga buena:
    lo que no vale es que no la haga buena ninguna. */
 function citaMalEn(norma, piezas, pagPalabra, pags) {
@@ -492,6 +498,7 @@ function citaMalEn(norma, piezas, pagPalabra, pags) {
     arts.forEach(n => rangos.push({ que: 'art. ' + n, r: T[n] }));
   }
   if (!rangos.length) return 'no dice qué artículo cita';
+  if (!pagPalabra) return '';
   if ((pagPalabra === 'pág') !== (pags.length === 1)) return '«pág.» es para una página y «págs.» para varias';
   const ajenas = pags.filter(p => !rangos.some(x => p >= x.r[0] && p <= x.r[1]));
   if (ajenas.length) return 'la página ' + ajenas.join(', ') + ' no es de «' + norma + ', ' + piezas + '»';
@@ -505,17 +512,18 @@ function citaMal(norma, piezas, pagPalabra, pags) {
   return cada.some(x => !x) ? '' : 'no dice de qué norma es, y no cuadra con ninguna: ' + cada[0];
 }
 
-/* El campo `norma` de una pregunta: «Ley, art. 16, pág. 5», o varias citas
-   separadas por punto y coma. Aquí cada cita DICE su norma: una pregunta
-   suelta no tiene una frase anterior de la que heredarla. Devuelve por qué
-   está mal, o '' si está bien escrita y cada página es la suya. */
-const UNA_CITA = new RegExp('^(' + NOMBRE_NORMA + '), (' + PIEZAS + '), (págs?)\\. (' + LP + ')$');
+/* El campo `norma` de una pregunta: «Ley, art. 16», o varias citas
+   separadas por punto y coma, sin número de página. Aquí cada cita DICE su
+   norma: una pregunta suelta no tiene una frase anterior de la que
+   heredarla. Devuelve por qué está mal, o '' si está bien escrita y cada
+   artículo, inciso o numeral es de los que se leyeron en esa norma. */
+const UNA_CITA = new RegExp('^(' + NOMBRE_NORMA + '), (' + PIEZAS + ')$');
 function normaMal(s) {
   if (typeof s !== 'string' || !s) return 'no trae cita';
   for (const trozo of s.split('; ')) {
     const m = UNA_CITA.exec(trozo);
     if (!m) return 'mal escrita: «' + trozo + '»';
-    const mal = citaMal(m[1], m[2], m[3], numeros(m[4]));
+    const mal = citaMal(m[1], m[2], null, null);
     if (mal) return mal;
   }
   return '';
@@ -546,30 +554,39 @@ function normaAntes(t, hasta) {
   return !u ? '' : /^Reglamento General/.test(u) ? 'Reglamento General' : u;
 }
 
-/* Las citas de un texto corrido. Toda página que se nombra se resuelve:
-   · «Ley, art. 16, pág. 5» o, en una lista que ya dijo su norma, «art. 10,
-     págs. 2 y 3»: la cita entera, con la norma que trae o la que se venía
-     nombrando;
+/* Las citas de un texto corrido. Toda cita se resuelve:
+   · «Ley, art. 16» o, en una lista que ya dijo su norma, «art. 10»: la cita
+     entera, con la norma que trae o la que se venía nombrando. Si lleva
+     página (solo en Recursos), la página también se comprueba: «Ley, art.
+     16, pág. 5» o «art. 10, págs. 2 y 3»;
    · «El artículo 16 de la Ley está en la página 5» no lleva «pág.»: no es una
      cita, y la mira la mención del artículo;
    · «Reglamento de Centros, pág. 2»: la página es una de las que la misión
      leyó en esa norma.
    Y todo artículo que se nombra, lleve página o no, es de los que se leyeron
    en alguna de las tres normas (en la suya, si la frase la dice). */
-const RE_CITA = new RegExp(SIN_LETRA + '(?:(' + NOMBRE_NORMA + '), )?(' + PIEZAS + '), (págs?)\\. (' + LP + ')', 'gu');
+const RE_CITA = new RegExp(SIN_LETRA + '(?:(' + NOMBRE_NORMA + '), )?(' + PIEZAS + ')(?:, (págs?)\\. (' + LP + '))?(?![\\d]|(?:, | y | a )\\d)', 'gu');
 const RE_PAG = new RegExp(SIN_LETRA + '(págs?)\\. (' + LP + ')', 'gu');
 const RE_MENCION = new RegExp(SIN_LETRA + '(?:[Aa]rts?\\.|[Aa]rtículos?) (' + LA + ')(?: (?:de la|del) (' + NOMBRE_NORMA + '))?', 'gu');
 const RE_INCISO = new RegExp(SIN_LETRA + '[Ii]ncisos? (' + LI + ')', 'gu');
 const TODAS_LAS_PAGINAS = [...new Set([].concat(...NORMAS.map(n => PAGINAS_DE[n])))];
+/* Citas que ya estaban sin su norma antes de quitar las páginas, y cuya
+   norma no es la última que nombra la frase. Arreglarlas es tocar
+   contenido: van anotadas en las dudas del PR de diciembre de 2026 para
+   que las decida Josué. No se añade ninguna más. */
+const YA_SIN_NORMA = [/Gobierno Escolar \((arts\. 72 y 75)\)/g];
 function citasMal(texto, donde) {
   const out = [];
   const t = String(texto);
   const cubiertas = [];
+  const perdonadas = [];
+  YA_SIN_NORMA.forEach(re => { let x; re.lastIndex = 0; while ((x = re.exec(t))) perdonadas.push(x.index + x[0].indexOf(x[1])); });
   let m;
   RE_CITA.lastIndex = 0;
   while ((m = RE_CITA.exec(t))) {
     cubiertas.push([m.index, m.index + m[0].length]);
-    const mal = citaMal(m[1] || normaAntes(t, m.index), m[2], m[3], numeros(m[4]));
+    if (!m[1] && perdonadas.includes(m.index)) continue;
+    const mal = citaMal(m[1] || normaAntes(t, m.index), m[2], m[3] || null, m[3] ? numeros(m[4]) : null);
     if (mal) out.push(donde + ': «' + m[0] + '»: ' + mal);
   }
   RE_PAG.lastIndex = 0;
@@ -594,7 +611,11 @@ function citasMal(texto, donde) {
   }
   return out;
 }
-const cuentaCitas = t => (String(t).match(RE_PAG) || []).length;
+/* Cuántas citas con su norma lleva un texto: «Ley, art. 16», «Reglamento
+   de Centros, encabezado». Antes se contaban las páginas; ahora la página
+   ya no se cita fuera de Recursos. */
+const RE_CUENTA = new RegExp(SIN_LETRA + NOMBRE_NORMA + ', (?:encabezado|[Aa]rts?\\. \\d)', 'gu');
+const cuentaCitas = t => (String(t).match(RE_CUENTA) || []).length;
 
 /* Las citas entre comillas de un texto que empiezan como un trozo del impreso
    y después dicen otra cosa. Se parte en los puntos suspensivos, que es por
@@ -753,7 +774,7 @@ function revisa(a) {
   ok(/<meta name="viewport" content="width=device-width, initial-scale=1\.0">/.test(pagina) && !/user-scalable\s*=\s*no|maximum-scale\s*=\s*1(?:\.0)?\b/i.test(pagina), 'y no le quita el zoom a quien lo necesita');
 
   /* ── 2 · tres fuentes, por norma, artículo y página ─────────── */
-  titulo('2 · Tres fuentes, y cada dato con su norma, su artículo y su página');
+  titulo('2 · Tres fuentes, y cada dato con su norma y su artículo');
   const sinPdf = NORMAS.filter(n => !a.hayPdf[n]);
   ok(!sinPdf.length, 'las tres normas están en _dev/leyes/, que es donde se guardan las fuentes', sinPdf);
   ok(NORMAS.every(n => a.leeme.includes(path.basename(PDFS[n]))) && /misión D04/.test(a.leeme) && /escaneo|escaneada/.test(a.leeme) && /dos columnas/.test(a.leeme), 'y el README de las fuentes nombra los tres PDF, la misión y cómo se leen');
@@ -775,9 +796,9 @@ function revisa(a) {
   ok(!siglas.length, 'ni se usa un manual del SACE ni la sigla de un instrumento que es de otra misión (POA, PCC)', siglas);
 
   const sinNorma = preguntas.map(it => ({ it, mal: normaMal(it.norma) })).filter(x => x.mal).map(x => x.it.banco + ' ' + (x.it.k || x.it.q || x.it.term) + ': ' + x.mal);
-  ok(preguntas.length >= 130 && !sinNorma.length, 'cada pregunta del examen, del diagnóstico y del laboratorio dice su norma, su artículo y su página, y la página es la de ese artículo en esa norma (' + preguntas.length + ')', sinNorma.slice(0, 5));
+  ok(preguntas.length >= 130 && !sinNorma.length, 'cada pregunta del examen, del diagnóstico y del laboratorio dice su norma y su artículo, sin página, y el artículo es de los que se leyeron en esa norma (' + preguntas.length + ')', sinNorma.slice(0, 5));
   const malDatos = [...new Set([].concat(...datos.map(s => citasMal(s, 'contenido'))))];
-  ok(cuentaCitas(textoDatos) >= 150 && !malDatos.length, 'ningún dato cita una página que no es de su artículo, ni un artículo que no se leyó, ni un inciso o un numeral que el artículo no tiene', malDatos.slice(0, 5));
+  ok(cuentaCitas(textoDatos) >= 150 && !malDatos.length, 'ningún dato cita un artículo que no se leyó en su norma, ni un inciso o un numeral que el artículo no tiene', malDatos.slice(0, 5));
   const malPagina = [...new Set(citasMal(parrafosPagina, 'página'))];
   ok(cuentaCitas(textoPagina) >= 60 && !malPagina.length, 'ni la pantalla cita mal', malPagina.slice(0, 5));
   const malGuion = [...new Set(citasMal(propioTextos, 'guion'))];
@@ -796,10 +817,10 @@ function revisa(a) {
   const tarjetas = guia.split(/<h2[^>]*>/).slice(1).map(t => ({ titulo: sinEtiquetas(t.split('</h2>')[0]), cuerpo: t }));
   const queEnsenan = tarjetas.filter(t => !TARJETAS_SIN_CITA.test(t.titulo));
   const sinCita = queEnsenan.filter(t => {
-    const m = /<p class="fuente-guia">📜 ([^<]*?) del PDF\.<\/p>/.exec(t.cuerpo);
+    const m = /<p class="fuente-guia">📜 ([^<]*?)\.<\/p>/.exec(t.cuerpo);
     return !m || !new RegExp('^' + NOMBRE_NORMA + ', ').test(m[1]) || citasMal(m[1], 'tarjeta').length || !cuentaCitas(m[1]);
   }).map(t => t.titulo);
-  ok(queEnsenan.length >= 15 && tarjetas.length - queEnsenan.length === 3 && !sinCita.length, 'cada tarjeta de Aprende termina con su norma, su artículo y su página del PDF (' + queEnsenan.length + ')', sinCita);
+  ok(queEnsenan.length >= 15 && tarjetas.length - queEnsenan.length === 3 && !sinCita.length, 'cada tarjeta de Aprende termina con su norma y su artículo (' + queEnsenan.length + ')', sinCita);
   const enlaces = (pagina + fichaHtml).match(/href="[^"]*"/g) || [];
   const reparte = enlaces.filter(h => /_dev\/|\.pdf(\?|#|")/i.test(h));
   ok(!reparte.length, 'ni la misión ni la ficha enlazan la carpeta de fuentes, que no se publica', reparte);
@@ -825,7 +846,7 @@ function revisa(a) {
   ok(textoPagina.includes('1) Educación Pre-básica; 2) Educación Básica; 3) Educación Media; y, 4) Educación Superior.'), 'y los cuatro niveles del artículo 20, también');
   ok(textoPagina.includes('a. Componentes: Educación Formal, Educación No Formal y Educación Informal; b. Niveles: Pre básica, básica, media y superior; y, c. Modalidades: Como opciones curriculares para dar respuesta a requerimientos específicos de formación.'), 'el artículo 23 del Reglamento General va entero: componentes, niveles y modalidades');
   const filasNiveles = filasDe(pagina, 'tabla-niveles');
-  ok(filasNiveles.length === 4 && [21, 22, 23, 24].every((n, i) => filasNiveles[i][2] === 'Ley, art. ' + n + ', pág. 6') && /Cuatro, cinco y seis años/.test(filasNiveles[0][1]) && /seis a los catorce/.test(filasNiveles[1][1]) && /quince a los diecisiete/.test(filasNiveles[2][1]) && /La Ley no las da/.test(filasNiveles[3][1]),
+  ok(filasNiveles.length === 4 && [21, 22, 23, 24].every((n, i) => filasNiveles[i][2] === 'Ley, art. ' + n) && /Cuatro, cinco y seis años/.test(filasNiveles[0][1]) && /seis a los catorce/.test(filasNiveles[1][1]) && /quince a los diecisiete/.test(filasNiveles[2][1]) && /La Ley no las da/.test(filasNiveles[3][1]),
     'la tabla de los niveles da a cada uno su artículo y sus edades de referencia, y dice que la Ley no da las de la Educación Superior', filasNiveles.map(f => f[2]));
   /* En la ficha se miran los renglones enteros: «Fronterizos;» contiene
      «Fronterizos», y un `includes` no vería el signo añadido. */
@@ -862,7 +883,7 @@ function revisa(a) {
     'la pantalla lo dice: del Consejo de Maestros solo se afirma que es una vía de aporte, y su organización no se enseña porque sería inventada');
   const labMaestros = lab.find(c => c.k === 'lab-consejo-maestros') || { opciones: [] };
   const buenaMaestros = labMaestros.opciones.find(o => o.ok) || {};
-  ok(/Reglamento General, art\. 140, inciso c\), pág\. 17/.test(labMaestros.norma || '') && /(?<![\p{L}])no(?![\p{L}])/iu.test(String(buenaMaestros.t) + ' ' + String(buenaMaestros.porque)) && labMaestros.opciones.some(o => !o.ok && /integra|preside|reún/i.test(o.t)),
+  ok(/^Reglamento General, art\. 140, inciso c\)(?:;|$)/.test(labMaestros.norma || '') && /(?<![\p{L}])no(?![\p{L}])/iu.test(String(buenaMaestros.t) + ' ' + String(buenaMaestros.porque)) && labMaestros.opciones.some(o => !o.ok && /integra|preside|reún/i.test(o.t)),
     'el laboratorio tiene un caso del Consejo de Maestros en que inventarle una organización es la decisión equivocada', labMaestros.opciones.map(o => o.t.slice(0, 40)));
   const desarrolla = queDicen(/Gobierno Escolar/, NIEGA_O_PREGUNTA, null, true).map(([k, l]) => [k, l.filter(o => /(?<![\p{L}])(?:elecci\p{L}*|votaci\p{L}*|president\p{L}*|integra\p{L}*|cargos?|campaña\p{L}*|planilla\p{L}*|se elige\p{L}*)(?![\p{L}])/iu.test(o) && !/Reglamento de los Educandos/.test(o))]).filter(x => x[1].length);
   ok(!deMision(desarrolla).length, 'el Gobierno Escolar del artículo 75 no se desarrolla: nadie afirma cómo se elige ni quién lo integra', deMision(desarrolla));
@@ -899,9 +920,9 @@ function revisa(a) {
   ok(!deMision(voluntarias).length, 'nadie le añade a las aportaciones la palabra «voluntarias», que no está impresa', deMision(voluntarias));
   okF(textoFicha.length > 2000 && !deFicha(voluntarias).length && textoFicha.includes('Queda prohibida cualquier exigencia de contribuciones económicas o en especie por parte de los docentes o autoridades educativas') && textoFicha.includes('La condición de centro oficial no excluye las aportaciones financieras provenientes de las municipalidades, padres de familia, instituciones y comunidad educativa en general'),
     'la ficha copia las dos frases como están, y tampoco dice «voluntarias»', deFicha(voluntarias));
-  const delArt7 = examen.filter(it => /Ley, art\. 7,/.test(it.norma || '')), delArt8 = preguntas.filter(it => /Reglamento de Centros, art\. 8,/.test(it.norma || ''));
+  const delArt7 = examen.filter(it => /Ley, art\. 7(?:;|$)/.test(it.norma || '')), delArt8 = preguntas.filter(it => /Reglamento de Centros, art\. 8(?:;|$)/.test(it.norma || ''));
   const noExcluye = examen.find(it => it.k === 'tf-8-no-excluye') || {};
-  ok(delArt7.length >= 4 && delArt8.length >= 5 && noExcluye.a === false && lab.some(c => c.k === 'lab-cobro' && /Ley, art\. 7,/.test(c.norma)) && lab.some(c => c.k === 'lab-aporte' && /Reglamento de Centros, art\. 8,/.test(c.norma)),
+  ok(delArt7.length >= 4 && delArt8.length >= 5 && noExcluye.a === false && lab.some(c => c.k === 'lab-cobro' && /Ley, art\. 7(?:;|$)/.test(c.norma)) && lab.some(c => c.k === 'lab-aporte' && /Reglamento de Centros, art\. 8(?:;|$)/.test(c.norma)),
     'el examen, el diagnóstico y el laboratorio preguntan por las dos: la prohibición del artículo 7 de la Ley y el «no excluye» del artículo 8 del Reglamento de Centros', [delArt7.length, delArt8.length]);
 
   /* ── 7 · los doscientos días ───────────────────────────────── */
@@ -945,7 +966,7 @@ function revisa(a) {
   const temasD = C.temasDirectiva || [];
   const titulos = titulosGuia(pagina);
   const temasMal = temasD.filter(t => !t.nombre || normaMal(t.normas) || !titulos.includes(sitio(t.seccion))).map(t => t.id + ': ' + (normaMal(t.normas) || t.seccion));
-  ok(temasD.map(t => t.id).join() === TEMAS.join() && !temasMal.length, 'los cuatro temas dicen su nombre, sus artículos con sus páginas y una tarjeta de Aprende que existe', temasMal);
+  ok(temasD.map(t => t.id).join() === TEMAS.join() && !temasMal.length, 'los cuatro temas dicen su nombre, sus artículos con su norma y una tarjeta de Aprende que existe', temasMal);
   ok(/id="s-diagnostico"/.test(pagina) && /id="invita-diagnostico"/.test(pagina) && /La meta aquí es 100\./.test(propio) && !/\b75\b/.test(propio), 'tiene su pestaña, se invita desde la primera tarjeta, dice que la meta es 100 y no nombra un listón de aprobado');
 
   /* ── 10 · el laboratorio ───────────────────────────────────── */
@@ -1086,7 +1107,7 @@ function revisa(a) {
   const seccion = iAf > 0 && iRec > iAf ? pagina.slice(iAf, iRec) : '';
   ok(iEval > 0 && iAf > iEval && iRec > iAf && /<div class="card ac-purple af-marco">/.test(seccion) && /<h2>🎯 Afianza lo aprendido<\/h2>/.test(seccion) && /<div id="afianzaD04"><\/div>/.test(seccion) && /onclick="openDiploma\(\)"/.test(seccion),
     'la sección s-afianza va entre Evaluación y Recursos, con su tarjeta, su caja y, al final, el botón de la Constancia');
-  ok(/con su texto, su norma, su artículo, su numeral o inciso si lo tiene y su página del PDF/.test(sinEtiquetas(seccion)), 'y dice qué lleva cada porqué: su texto, su norma, su artículo, su numeral o inciso si lo tiene y su página del PDF');
+  ok(/con su texto, su norma, su artículo y su numeral o inciso si lo tiene,/.test(sinEtiquetas(seccion)), 'y dice qué lleva cada porqué: su texto, su norma, su artículo y su numeral o inciso si lo tiene');
   /* La barra, en su orden: las pestañas con sección y, entre ellas, el
      botón de la Constancia, que abre un diálogo y no una sección. */
   const barra = (/<nav\b[\s\S]*?<\/nav>/.exec(pagina) || [''])[0];
@@ -1199,8 +1220,8 @@ const dice = frase => a => { a.pagina = cambia(a.pagina, H2_SIETE, H2_SIETE + '<
 const diceFicha = frase => a => { a.ficha = cambia(a.ficha, H2_PRACTICA, '<p>' + frase + '</p>' + H2_PRACTICA); };
 const TARJETA = "{w:'Las tres normas de esta misión',a:'";
 const diceDato = frase => a => { a.contenido = cambia(a.contenido, TARJETA, TARJETA + frase + ' '); };
-const TF_OMITAN = "k:'tf-omitan',tema:'grat',norma:'Ley, art. 16, pág. 5'";
-const MC_72 = "k:'mc-72-asociacion',tema:'gob',norma:'Reglamento de Centros, art. 72, pág. 9'";
+const TF_OMITAN = "k:'tf-omitan',tema:'grat',norma:'Ley, art. 16'";
+const MC_72 = "k:'mc-72-asociacion',tema:'gob',norma:'Reglamento de Centros, art. 72'";
 const URL_D09 = 'misiones/directiva-d09-funciones-archivo/d09-funciones-archivo.html';
 const FICHA_SI = true;
 /* Cambia un trozo dentro del elemento con ese id: lo primero que encuentre
@@ -1234,20 +1255,25 @@ const ENSAYOS = [
   ['la lista de páginas pone un artículo en otra hoja', /lista, norma por norma/, a => { a.pagina = cambia(a.pagina, 'Ley, arts. 44 y 45, pág. 10:', 'Ley, arts. 44 y 45, pág. 9:'); }],
   ['se cita un acuerdo de otra misión', /ningún otro decreto ni acuerdo/, dice('El Acuerdo Ejecutivo No. 1370-SE-2014 dice lo mismo.')],
   ['un dato se apoya en un manual del SACE', /manual del SACE/, diceDato('Según el manual del SACE, así se registra.')],
-  ['una pregunta cita la página de otro artículo', /cada pregunta del examen, del diagnóstico y del laboratorio/, a => { a.contenido = cambia(a.contenido, TF_OMITAN, "k:'tf-omitan',tema:'grat',norma:'Ley, art. 16, pág. 6'"); }],
-  ['una pregunta le da el artículo a otra norma', /cada pregunta del examen, del diagnóstico y del laboratorio/, a => { a.contenido = cambia(a.contenido, MC_72, "k:'mc-72-asociacion',tema:'gob',norma:'Ley, art. 72, pág. 9'"); }],
+  ['una pregunta cita un artículo que no se leyó', /cada pregunta del examen, del diagnóstico y del laboratorio/, a => { a.contenido = cambia(a.contenido, TF_OMITAN, "k:'tf-omitan',tema:'grat',norma:'Ley, art. 30'"); }],
+  ['una pregunta vuelve a llevar el número de página', /cada pregunta del examen, del diagnóstico y del laboratorio/, a => { a.contenido = cambia(a.contenido, TF_OMITAN, "k:'tf-omitan',tema:'grat',norma:'Ley, art. 16, pág. 5'"); }],
+  ['una pregunta le da el artículo a otra norma', /cada pregunta del examen, del diagnóstico y del laboratorio/, a => { a.contenido = cambia(a.contenido, MC_72, "k:'mc-72-asociacion',tema:'gob',norma:'Ley, art. 72'"); }],
+  ['una cita juntada de una pregunta lleva un artículo que no se leyó', /cada pregunta del examen, del diagnóstico y del laboratorio/, a => { a.contenido = cambia(a.contenido, "norma:'Reglamento de Centros, art. 7, numeral 5, y art. 15'", "norma:'Reglamento de Centros, art. 7, numeral 5, y art. 50'"); }],
+  ['una pregunta cita el artículo sin su norma', /cada pregunta del examen, del diagnóstico y del laboratorio/, a => { a.contenido = cambia(a.contenido, MC_72, "k:'mc-72-asociacion',tema:'gob',norma:'art. 72'"); }],
   ['una pregunta se queda sin su cita', /cada pregunta del examen, del diagnóstico y del laboratorio/, a => { a.contenido = cambia(a.contenido, MC_72, "k:'mc-72-asociacion',tema:'gob',norma:''"); }],
-  ['una pregunta cita un numeral que el artículo 7 no tiene', /cada pregunta del examen, del diagnóstico y del laboratorio/, a => { a.contenido = cambia(a.contenido, "norma:'Reglamento de Centros, art. 7, numeral 2, pág. 2'", "norma:'Reglamento de Centros, art. 7, numeral 9, pág. 2'"); }],
-  ['un dato cita una página que no es de su artículo', /ningún dato cita una página/, diceDato('(Ley, art. 16, pág. 6)')],
-  ['un dato nombra un artículo que no se leyó', /ningún dato cita una página/, diceDato('El artículo 30 de la Ley lo repite.')],
-  ['la pantalla cita el artículo 140 en la hoja 5', /^ni la pantalla cita mal$/, dice('Reglamento General, art. 140, inciso c), pág. 5.')],
-  ['la pantalla cita un inciso que el artículo 140 no tiene', /^ni la pantalla cita mal$/, dice('Reglamento General, art. 140, inciso f), pág. 17.')],
-  ['la pantalla cita el artículo 72 como si fuera de la Ley', /^ni la pantalla cita mal$/, dice('Ley, art. 72, pág. 9.')],
-  ['el guion cita una hoja que no es', /^ni el guion de la misión cita mal$/, a => { a.propio += "\nconst ddPrueba='Ley, art. 16, pág. 9';"; }],
-  ['la ficha cita una hoja que no es', /^ni la ficha cita mal$/, diceFicha('Ley, art. 7, pág. 5.'), FICHA_SI],
+  ['una pregunta cita un numeral que el artículo 7 no tiene', /cada pregunta del examen, del diagnóstico y del laboratorio/, a => { a.contenido = cambia(a.contenido, "norma:'Reglamento de Centros, art. 7, numeral 2'", "norma:'Reglamento de Centros, art. 7, numeral 9'"); }],
+  ['un dato le da el artículo 16 de la Ley al Reglamento General', /ningún dato cita un artículo/, diceDato('(Reglamento General, art. 16)')],
+  ['un dato nombra un artículo que no se leyó', /ningún dato cita un artículo/, diceDato('El artículo 30 de la Ley lo repite.')],
+  ['la pantalla cita un numeral que el artículo 20 de la Ley no tiene', /^ni la pantalla cita mal$/, dice('Ley, art. 20, numeral 6.')],
+  ['la pantalla cita un inciso que el artículo 140 no tiene', /^ni la pantalla cita mal$/, dice('Reglamento General, art. 140, inciso f).')],
+  ['la pantalla cita el artículo 72 como si fuera de la Ley', /^ni la pantalla cita mal$/, dice('Ley, art. 72.')],
+  ['la pantalla cita un artículo sin su norma y la que se venía nombrando no lo tiene', /^ni la pantalla cita mal$/, dice('La Ley lo dice (art. 72).')],
+  ['el guion cita un artículo que no se leyó', /^ni el guion de la misión cita mal$/, a => { a.propio += "\nconst ddPrueba='Ley, art. 30';"; }],
+  ['la ficha le da un artículo a otra norma', /^ni la ficha cita mal$/, diceFicha('Reglamento General, art. 7.'), FICHA_SI],
   ['se nombra un pie de página que el recorte no tiene', /pie impreso del Reglamento de Centros/, dice('El pie impreso dice A. 190.')],
-  ['una tarjeta de Aprende pierde su cita', /cada tarjeta de Aprende termina/, a => { a.pagina = cambia(a.pagina, '<p class="fuente-guia">📜 Ley, art. 16, pág. 5 del PDF.</p>', ''); }],
-  ['una tarjeta de Aprende cita otra hoja', /cada tarjeta de Aprende termina/, a => { a.pagina = cambia(a.pagina, '📜 Ley, art. 16, pág. 5 del PDF.', '📜 Ley, art. 16, pág. 6 del PDF.'); }],
+  ['una tarjeta de Aprende pierde su cita', /cada tarjeta de Aprende termina/, a => { a.pagina = cambia(a.pagina, '<p class="fuente-guia">📜 Ley, art. 16.</p>', ''); }],
+  ['una tarjeta de Aprende le da el artículo a otra norma', /cada tarjeta de Aprende termina/, a => { a.pagina = cambia(a.pagina, '📜 Ley, art. 16.', '📜 Reglamento General, art. 16.'); }],
+  ['una tarjeta de Aprende cita sin norma', /cada tarjeta de Aprende termina/, a => { a.pagina = cambia(a.pagina, '📜 Ley, art. 16.', '📜 art. 16.'); }],
   ['la misión enlaza el PDF de la carpeta de fuentes', /carpeta de fuentes/, dice('<a href="../../_dev/leyes/ley.pdf">PDF</a>')],
   /* 3 */
   ['al artículo 7 se le quita la coma', /empieza como el impreso, con su coma/, enId('articulo-7', '«Los Centros educativos, se clasifican:»', '«Los Centros educativos se clasifican:»')],
@@ -1318,7 +1344,7 @@ const ENSAYOS = [
   ['un caso tiene dos decisiones correctas', /una sola decisión correcta y la razón/, enCaso('lab-cobro', 'ok:false', 'ok:true')],
   ['un caso pregunta qué «debe» hacerse', /una sola decisión correcta y la razón/, enCaso('lab-cobro', "pregunta:'¿Qué hace usted\\?'", "pregunta:'¿Qué debe hacer?'")],
   ['un tema se queda sin casos', /cuatro casos o más de cada tema/, a => { a.contenido = cambia(a.contenido, /tema:'grat',titulo:/g, "tema:'gob',titulo:"); }],
-  ['un caso cita un artículo que su razón no nombra', /la razón de la decisión correcta nombra ese artículo/, enCaso('lab-cobro', "norma:'Ley, art\\. 7, pág\\. 2'", "norma:'Ley, art. 8, pág. 2'")],
+  ['un caso cita un artículo que su razón no nombra', /la razón de la decisión correcta nombra ese artículo/, enCaso('lab-cobro', "norma:'Ley, art\\. 7'", "norma:'Ley, art. 8'")],
   ['el título de un caso nombra otra norma', /el título de cada caso empieza por la norma/, a => { a.contenido = cambia(a.contenido, "titulo:'Ley, art. 7 · La cuota que se exige'", "titulo:'Reglamento General, art. 7 · La cuota que se exige'"); }],
   ['la razón de un caso cambia las palabras del impreso', /lo que la razón cita entre comillas/, enCaso('lab-gobierno-escolar', '«En cada centro educativo deberá organizarse por cada nivel y ciclo que atienda,»', '«En cada centro educativo deberá organizarse por cada grado,»')],
   ['el laboratorio pierde el caso del informe mensual', /están los casos de los cinco bloques/, a => { a.contenido = cambia(a.contenido, "k:'lab-informe'", "k:'lab-otro'"); }],
@@ -1336,7 +1362,7 @@ const ENSAYOS = [
   /* 12 */
   ['la página pierde la pestaña del laboratorio', /cada una con su pestaña/, a => { a.pagina = cambia(a.pagina, /data-s="s-lab"/, 'data-s="s-otra"'); }],
   ['«así está impreso» calla el «omitan»', /junta las palabras y los signos/, enId('asi-esta-impreso', '«omitan cumplir»(?:<[^>]+>)*, con «o»', '«cumplir»')],
-  ['«así está impreso» cita mal una página', /junta las palabras y los signos/, enId('asi-esta-impreso', 'art\\. 75, pág\\. 9', 'art. 75, pág. 8')],
+  ['«así está impreso» le da el artículo 75 a la Ley', /junta las palabras y los signos/, enId('asi-esta-impreso', 'Reglamento de Centros, art\\. 75\\.', 'Ley, art. 75.')],
   ['Recursos calla la coma del artículo 7', /Recursos anota las diferencias de redacción/, enId('docente-erratas', ', con coma\\.', '.')],
   ['Recursos afirma que los dos proyectos son lo mismo', /Recursos anota las diferencias de redacción/, a => { a.pagina = cambia(a.pagina, 'No se cambia ninguna de las dos, y la misión no dice si son lo mismo.', 'Son lo mismo.'); }],
   ['Recursos deja de anotar que falta el Reglamento de Participación de la Comunidad Educativa', /y las fuentes pendientes/, enId('docente-pendientes', 'Reglamento de Participación de la Comunidad Educativa', 'otro reglamento')],
@@ -1377,8 +1403,8 @@ const ENSAYOS = [
   ['la sección de Afianza se va detrás de Recursos', /s-afianza va entre Evaluación y Recursos/, a => { const i = a.pagina.indexOf('<div class="sec" id="s-afianza"'), j = a.pagina.indexOf('<!-- ===== RECURSOS ===== -->'), k = a.pagina.indexOf('<nav '); if (i < 0 || j < i || k < j) throw new Error('el ensayo no encontró qué romper: la sección'); a.pagina = a.pagina.slice(0, i) + a.pagina.slice(j, k) + a.pagina.slice(i, j) + a.pagina.slice(k); }],
   ['la sección de Afianza pierde su caja', /s-afianza va entre Evaluación y Recursos/, a => { a.pagina = cambia(a.pagina, '<div id="afianzaD04"></div>', ''); }],
   ['la sección de Afianza pierde el botón de la Constancia', /s-afianza va entre Evaluación y Recursos/, a => { const i = a.pagina.indexOf('<div id="afianzaD04"></div>'); a.pagina = a.pagina.slice(0, i) + cambia(a.pagina.slice(i), 'onclick="openDiploma()"', 'onclick="go(\'s-recursos\')"'); }],
-  ['la sección deja de decir que el porqué lleva su norma', /su norma, su artículo, su numeral o inciso si lo tiene y su página del PDF$/, a => { a.pagina = cambia(a.pagina, 'con su texto, su norma, su artículo,', 'con su texto, su artículo,'); }],
-  ['la sección deja de decir que el porqué lleva su numeral o inciso', /su numeral o inciso si lo tiene y su página del PDF$/, a => { a.pagina = cambia(a.pagina, 'su artículo, su numeral o inciso si lo tiene y su página del PDF', 'su artículo y su página del PDF'); }],
+  ['la sección deja de decir que el porqué lleva su norma', /su norma, su artículo y su numeral o inciso si lo tiene$/, a => { a.pagina = cambia(a.pagina, 'con su texto, su norma, su artículo y', 'con su texto, su artículo y'); }],
+  ['la sección deja de decir que el porqué lleva su numeral o inciso', /su artículo y su numeral o inciso si lo tiene$/, a => { a.pagina = cambia(a.pagina, 'su artículo y su numeral o inciso si lo tiene,', 'su artículo,'); }],
   ['la pestaña de Afianza se va delante de Evaluación', /justo después de «Evaluación» y antes de «Constancia»/, a => { const b = BOTON_AFIANZA.exec(a.pagina); a.pagina = cambia(a.pagina, b[0], '').replace(/(  <button class="nav-t"[^\n]*data-s="s-tareas"[^\n]*\n)/, b[0] + '$1'); }],
   ['la pestaña de Afianza se va detrás de la Constancia', /justo después de «Evaluación» y antes de «Constancia»/, a => { const b = BOTON_AFIANZA.exec(a.pagina); a.pagina = cambia(a.pagina, b[0], '').replace(/(  <button class="nav-t"[^\n]*data-s="s-recursos"[^\n]*\n)/, b[0] + '$1'); }],
   ['la misión pierde la pestaña de Afianza', /cada una con su pestaña/, a => { a.pagina = cambia(a.pagina, BOTON_AFIANZA, ''); }],
@@ -1398,12 +1424,12 @@ const ENSAYOS = [
   ['el retrato de Marta deja de ser el de D01', /la carpeta img\/ trae los 16 dibujos/, a => { a.svg['d04-marta.svg'] = cambia(a.svg['d04-marta.svg'], '</svg>', '<circle cx="4" cy="4" r="2"/></svg>'); }],
   ['los datos de Afianza no se dejan leer', /pasó por las reglas de texto de la misión/, a => { a.afianza = 'window.AFIANZA_D04 = [;'; }],
   /* 16 · las reglas de texto de la misión, sobre lo que se lee en Afianza */
-  ['Afianza cita un artículo con la página de otro', /ni «Afianza lo aprendido» cita mal/, diceAfianza('Así lo dice. (Ley, art. 16, pág. 6)')],
-  ['Afianza le da un artículo a otra norma', /ni «Afianza lo aprendido» cita mal/, diceAfianza('Así lo dice. (Reglamento General, art. 72, pág. 9)')],
-  ['Afianza cita un numeral que el artículo 7 no tiene', /ni «Afianza lo aprendido» cita mal/, diceAfianza('Así lo dice. (Reglamento de Centros, art. 7, numeral 8, pág. 2)')],
-  ['Afianza cita un inciso que el artículo 140 no tiene', /ni «Afianza lo aprendido» cita mal/, diceAfianza('Así lo dice. (Reglamento General, art. 140, inciso d), pág. 17)')],
+  ['Afianza cita un artículo sin su norma y la que se venía nombrando no lo tiene', /ni «Afianza lo aprendido» cita mal/, diceAfianza('La Ley así lo dice. (art. 72)')],
+  ['Afianza le da un artículo a otra norma', /ni «Afianza lo aprendido» cita mal/, diceAfianza('Así lo dice. (Reglamento General, art. 72)')],
+  ['Afianza cita un numeral que el artículo 7 no tiene', /ni «Afianza lo aprendido» cita mal/, diceAfianza('Así lo dice. (Reglamento de Centros, art. 7, numeral 8)')],
+  ['Afianza cita un inciso que el artículo 140 no tiene', /ni «Afianza lo aprendido» cita mal/, diceAfianza('Así lo dice. (Reglamento General, art. 140, inciso d))')],
   ['Afianza nombra un artículo que no se leyó', /ni «Afianza lo aprendido» cita mal/, diceAfianza('Lo repite el artículo 30 de la Ley.')],
-  ['un dibujo de Afianza lleva otra página', /ni «Afianza lo aprendido» cita mal/, a => { a.svg['d04-puzzle-gobierno.svg'] = cambia(a.svg['d04-puzzle-gobierno.svg'], '>pág. 10<', '>pág. 9<'); }],
+  ['un dibujo de Afianza le da a la Ley el artículo 72 del Reglamento de Centros', /ni «Afianza lo aprendido» cita mal/, a => { a.svg['d04-puzzle-gobierno.svg'] = cambia(a.svg['d04-puzzle-gobierno.svg'], '>art. 45<', '>art. 72<'); }],
   ['Afianza cita otro acuerdo', /ningún otro decreto ni acuerdo/, diceAfianza('Lo confirma el Acuerdo 1370-SE-2014.')],
   ['Afianza escribe la sigla de una plataforma', /manual del SACE/, diceAfianza('La matrícula se registra en el SACE.')],
   ['Afianza copia el artículo 7 sin su coma', /un signo o una palabra «arreglados»/, diceAfianza('El artículo dice «Los Centros educativos se clasifican» así.')],
@@ -1465,5 +1491,5 @@ const ENSAYOS = [
     console.log('\n❌ ' + partes.join(', ') + '.\n');
     process.exit(1);
   }
-  console.log('\n✅ TODO EN VERDE: la misión es solo del maestro; sale de tres fuentes y cada dato dice su norma, su artículo y su página; el artículo 7 del Reglamento de Centros va completo, con su coma y sus líneas sin signo; cada forma del consejo va con su artículo y el inciso c) del 140 dice «Proyecto Educativo Institucional»; no se inventa la organización del Consejo de Maestros ni se desarrolla el Gobierno Escolar; la gratuidad lleva sus dos frases como están; el artículo 16 dice «omitan»; el diagnóstico, el laboratorio, el panel del 100 % y la ficha cumplen lo pedido; y «Afianza lo aprendido» está en su sitio y pasa las mismas reglas de texto.\n');
+  console.log('\n✅ TODO EN VERDE: la misión es solo del maestro; sale de tres fuentes y cada dato dice su norma y su artículo; el artículo 7 del Reglamento de Centros va completo, con su coma y sus líneas sin signo; cada forma del consejo va con su artículo y el inciso c) del 140 dice «Proyecto Educativo Institucional»; no se inventa la organización del Consejo de Maestros ni se desarrolla el Gobierno Escolar; la gratuidad lleva sus dos frases como están; el artículo 16 dice «omitan»; el diagnóstico, el laboratorio, el panel del 100 % y la ficha cumplen lo pedido; y «Afianza lo aprendido» está en su sitio y pasa las mismas reglas de texto.\n');
 }
