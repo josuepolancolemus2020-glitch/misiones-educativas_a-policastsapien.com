@@ -65,7 +65,19 @@
       hoja llevan una marca de grado.
   13. LA FICHA es del maestro: candado, QR, su fuente y las mismas
       reglas de cita y de letra que la pantalla.
-  14. EL SELLO de los tres guiones de la misión es uno solo.
+  14. EL SELLO de los guiones de la misión es uno solo: el motor, el
+      contenido, el guion propio y todo lo de «Afianza lo aprendido».
+  15. ⚠️ «AFIANZA LO APRENDIDO» ES DE LA MISIÓN Y CUMPLE SUS REGLAS. La
+      sección va entre Evaluación y Recursos, su pestaña entre
+      Evaluación y Constancia, y la misión cuenta quince secciones. Lo
+      que se lee en sus 16 actividades y en sus dibujos pasa por las
+      mismas reglas de texto de arriba (la 2 a la 6 y la 12), como una
+      fuente más al lado de la pantalla, los datos y el guion: ni «el
+      director» fuera de comillas, ni siglas, ni libros con nombre, ni
+      competencias afirmadas, ni un perfil sin el artículo 71, ni una
+      cita con otra página. Lo que el motor de la sección exige (las
+      16 piezas, los porqués, la tolerancia, los dibujos) lo mira
+      verifica-afianza, con D09 en su tabla.
 
    Al final se ensaya: se rompe cada regla a propósito sobre una copia
    en memoria y se comprueba que sale roja. Una sonda que no se pone
@@ -85,6 +97,15 @@ const CARPETA = 'misiones/' + SLUG;
 const PAGINA = CARPETA + '/d09-funciones-archivo.html';
 const PROPIO = CARPETA + '/js/d09-funciones-archivo-propio.js';
 const HOJA_CSS = CARPETA + '/css/d09-funciones-archivo.css';
+const AFIANZA = CARPETA + '/js/afianza-datos.js';
+const IMG = CARPETA + '/img';
+/* El retrato de Marta no se redibuja en cada misión: es el de D01. */
+const RETRATO_D01 = 'misiones/directiva-d01-concurso/img/d01-marta.svg';
+/* Lo que la página carga de «Afianza lo aprendido», en su orden: la
+   tolerancia, el núcleo, una pieza por tipo y, al final, los datos. */
+const PIEZAS_AFIANZA = ['tolerancia', 'nucleo', 'puzzle-doble', 'puzzle-intercambio', 'puzzle-agujero', 'asociacion-simple', 'asociacion-compleja', 'memoria',
+  'completar-texto', 'rellenar-huecos', 'identificar-elementos', 'ordenar-elementos', 'respuesta-escrita', 'sopa-letras', 'crucigrama', 'exploracion', 'identificacion', 'pantalla-informacion'];
+const GUIONES_AFIANZA = PIEZAS_AFIANZA.map(p => '../../js/afianza/' + p + '.js').concat(['js/afianza-datos.js']);
 const FICHA = 'fichas/ficha-' + SLUG + '.html';
 const QR = 'img/qr-mision-' + SLUG + '.png';
 const PDF = '_dev/leyes/reglamento-centros-educativos-acuerdo-1361-se-2014.pdf';
@@ -161,7 +182,29 @@ const BANCOS_VIEJOS = ['evalTFBank', 'evalMCBank', 'evalCPBank', 'evalPRBank'];
 const BANCOS_NUEVOS = BANCOS_VIEJOS.map(b => b + 'Nuevo');
 /* Los seis bancos de la prueba de Pensamiento Crítico que pidió el encargo. */
 const BANCOS_CRITICOS = { caso: 'critCaseBank', error: 'critErrorBank', 'decisión': 'critDecisionBank', 'comparación': 'critCompareBank', causa: 'critCauseBank', efecto: 'critEffectBank' };
-const SECCIONES = ['s-aprende', 's-estructura', 's-diagnostico', 's-lab', 's-flash', 's-quiz', 's-clasifica', 's-identifica', 's-completa', 's-widgets', 's-reto', 's-sopa', 's-tareas', 's-evaluacion', 's-recursos'];
+const SECCIONES = ['s-aprende', 's-estructura', 's-diagnostico', 's-lab', 's-flash', 's-quiz', 's-clasifica', 's-identifica', 's-completa', 's-widgets', 's-reto', 's-sopa', 's-tareas', 's-evaluacion', 's-afianza', 's-recursos'];
+
+/* ⚠️ AVISADO, NO CORREGIDO. Los datos de «Afianza lo aprendido» se
+   copian tal cual, y el encargo pide no aflojar una regla de esta sonda
+   si tumba uno de ellos, sino avisarlo. La regla de «archivo» (el
+   artículo 65 no usa esa palabra: solo va entre comillas) busca la raíz
+   «archiv», y en la escena de Marta hay un mueble: el «archivero» de la
+   dirección. La regla no se toca y vale igual para todo lo demás. Aquí
+   van, una por una, las frases que la tropiezan, para que la sonda las
+   diga en cada corrida en vez de callarlas. Esta lista solo baja: una
+   frase nueva con esa raíz sale roja, y si una de estas se arregla, la
+   sonda pide quitar su línea. */
+const ARCHIVERO_AVISADO = 'dice «archivero» fuera de comillas: es el mueble de la escena de Marta, y la regla de «archivo» lo marca';
+const AVISADOS_ARCHIVO = [
+  'Al empezar el año, la profesora Marta ordena el archivero de la dirección del Centro Básico «».',
+  'Marta cierra el archivero: el j) para los datos, el k) para los papeles y el l) para los bienes.',
+  'Explore el archivero de la dirección',
+  'Marta rotuló los seis cajones del archivero de la dirección con lo que más se olvida del Reglamento de Centros Educativos.',
+  'Marta mira el archivero: una fuente, la página 8, los datos, los papeles, los bienes y lo que queda para otro documento.',
+  'Archivero de la dirección con seis cajones: la fuente, la página 8, información electrónica, libros y documentación, inventario y bienes, y otros documentos',
+  /* Los letreros del dibujo de la exploración, seguidos. */
+  'El archivero de la dirección La fuente 8 La página 8 Información electrónica Libros y documentación Inventario y bienes Otros documentos'
+];
 
 /* Las páginas y los datos que abre el alumno o la familia: en ninguno
    puede asomar esta misión. Además se miran todos los `js/data/*.js`. */
@@ -256,6 +299,40 @@ function carga(src) {
   const caja = vm.createContext({ window: {}, document: { getElementById: () => null, querySelector: () => null, addEventListener() {} } });
   vm.runInContext(src.replace(/^(const|let) /gm, 'var '), caja);
   return caja;
+}
+
+/* Los datos de «Afianza lo aprendido»: se cuelgan de window. Si el archivo
+   falta o no se deja leer, no hay actividades y las filas lo dicen. */
+function cargaAfianza(src) {
+  try {
+    const caja = carga(src);
+    return { acts: Array.isArray(caja.window.AFIANZA_D09) ? caja.window.AFIANZA_D09 : [], meta: caja.window.AFIANZA_D09_META || {} };
+  } catch (e) { return { acts: [], meta: {} }; }
+}
+/* Lo que se LEE de «Afianza lo aprendido», cadena por cadena: el título,
+   el enunciado, los ítems, los porqués y el cierre de cada actividad; la
+   tarjeta del personaje y las dos tandas; y lo que dicen los dibujos (sus
+   letreros y el texto que los describe a quien no los ve). No entra lo
+   que no se pinta: la ruta de un dibujo, la nota de dónde salió cada
+   dato (`fuente` de la actividad), las notas de las respuestas, la llave
+   de los puntos, ni las notas de META para quien mantiene la misión. */
+function vistoEnAfianza(AF, svg) {
+  const out = [];
+  const anda = (v, llave) => {
+    if (typeof v === 'string') { out.push(v); return; }
+    if (Array.isArray(v)) { v.forEach(x => anda(x, llave)); return; }
+    if (v && typeof v === 'object') Object.keys(v).filter(k => !/^(imagen|imagenes_izquierda|ia|ib|mezcla|k|direccion)$/.test(k)).forEach(k => anda(v[k], k));
+  };
+  AF.acts.forEach(act => anda({ titulo: act.titulo, enunciado: act.enunciado, items: act.items, porque: act.porque, cierre: act.cierre }));
+  const per = AF.meta.personaje || {};
+  anda({ nombre: per.nombre, presentacion: per.presentacion, aviso: per.aviso, tandas: (AF.meta.tandas || []).map(t => ({ titulo: t.titulo, apertura: t.apertura })) });
+  Object.keys(svg).sort().forEach(n => {
+    const rotulo = / aria-label="([^"]*)"/.exec(svg[n]);
+    if (rotulo) out.push(rotulo[1]);
+    const letreros = (svg[n].match(/<text\b[^>]*>[^<]*<\/text>/g) || []).map(sinEtiquetas).join(' ');
+    if (letreros) out.push(letreros);
+  });
+  return out.map(sinEtiquetas).filter(Boolean);
 }
 
 /* Todas las cadenas de un dato. */
@@ -559,6 +636,11 @@ function revisa(a) {
   const afirman = datos.filter(s => !falsas.has(s));
   const textoAfirman = afirman.join(' \n ');
   const recursos = bloque(pagina, 's-recursos');
+  /* «Afianza lo aprendido» es una fuente más: sus datos se leen aparte de
+     contenido.js, pero pasan por las mismas reglas. */
+  const AF = cargaAfianza(a.afianza);
+  const afianza = vistoEnAfianza(AF, a.svg);
+  const textoAfianza = afianza.join(' \n ');
   /* Las oraciones de cada sitio. Las de los datos se sacan cadena por cadena:
      una cadena es una tarjeta, una opción o una razón, y no se pega con la
      siguiente. De la ficha, solo la teoría. */
@@ -566,10 +648,11 @@ function revisa(a) {
     'página': oraciones(parrafosPagina),
     contenido: [].concat(...afirman.map(oraciones)),
     guion: oraciones(propioTextos.replace(/\n/g, ' ¶ ')),
+    afianza: [].concat(...afianza.map(oraciones)),
     ficha: oraciones(teoriaFicha)
   };
-  const cuatro = [['página', textoPagina], ['contenido', textoAfirman], ['guion', propioTextos], ['ficha', teoriaFicha]];
-  const todo = [['página', textoPagina], ['contenido', textoDatos], ['guion', propioTextos], ['ficha', textoFicha]];
+  const cuatro = [['página', textoPagina], ['contenido', textoAfirman], ['guion', propioTextos], ['afianza', textoAfianza], ['ficha', teoriaFicha]];
+  const todo = [['página', textoPagina], ['contenido', textoDatos], ['guion', propioTextos], ['afianza', textoAfianza], ['ficha', textoFicha]];
   /* Las oraciones de un sitio que cumplen `pide` y no cumplen `salva`. */
   /* En una tabla, la fila entera es una frase: «Art. 71, pág. 9 | El perfil,
      los requisitos… | No: fuente pendiente» dice de qué artículo es el perfil
@@ -629,7 +712,7 @@ function revisa(a) {
   /* Los enlaces de Recursos a las otras misiones llevan su título, y el de D14
      nombra su acuerdo: eso no es citar una fuente. */
   const sinVecinas = sinEtiquetas(vistaPagina.replace(/<a href="\.\.\/directiva-[^"]*"[^>]*>[\s\S]*?<\/a>/g, ' '));
-  const afirmado = [['página', sinVecinas], ['contenido', textoAfirman], ['guion', propioTextos], ['ficha', teoriaFicha]];
+  const afirmado = [['página', sinVecinas], ['contenido', textoAfirman], ['guion', propioTextos], ['afianza', textoAfianza], ['ficha', teoriaFicha]];
   const ajenos = afirmado.filter(([, t]) => OTRO_ACUERDO.test(t)).map(([k, t]) => k + ': ' + OTRO_ACUERDO.exec(t)[0]);
   const acuerdos = [...new Set([].concat(...afirmado.map(([, t]) => t.match(/\d{4}-SE-\d{2,4}/g) || [])))];
   ok(!ajenos.length && acuerdos.join() === '1361-SE-2014', 'no se cita ningún otro acuerdo: el Reglamento de la Gestión de la Educación es de la misión D08', ajenos.concat(acuerdos));
@@ -642,6 +725,8 @@ function revisa(a) {
   ok(cuentaCitas(textoPagina) >= 40 && !malPagina.length, 'ni la pantalla', malPagina.slice(0, 5));
   const malGuion = [...new Set(citasMal(propioTextos, 'guion'))];
   ok(!malGuion.length, 'ni el guion de la misión', malGuion.slice(0, 5));
+  const malAfianza = [...new Set([].concat(...afianza.map(s => citasMal(s, 'afianza'))))];
+  ok(cuentaCitas(textoAfianza) >= 100 && !malAfianza.length, 'ni «Afianza lo aprendido», en sus actividades y en sus dibujos', malAfianza.slice(0, 5));
   const malFicha = [...new Set(citasMal(textoFicha, 'ficha'))];
   okF(cuentaCitas(textoFicha) >= 15 && !malFicha.length, 'ni la ficha', malFicha.slice(0, 5));
   const pies = [].concat(...todo.map(([k, t]) => (t.match(/A\. \d{3}/g) || []).filter(p => +p.slice(3) < 174 || +p.slice(3) > 182).map(p => k + ': ' + p)));
@@ -680,7 +765,7 @@ function revisa(a) {
   const arregladas = cuatro.filter(([, t]) => ERRATA_ARREGLADA.test(t)).map(([k, t]) => k + ': «' + ERRATA_ARREGLADA.exec(t)[0] + '»');
   ok(!arregladas.filter(x => !/^ficha/.test(x)).length, 'nadie afirma una errata arreglada: ni «de acuerdo a las necesidades», ni «técnico pedagógicas», ni «perfeccionamiento del recurso humano», ni «Proyecto» en el inciso b)', arregladas);
   okF(textoFicha.length > 2000 && !arregladas.filter(x => /^ficha/.test(x)).length, 'ni la teoría de la ficha arregla una errata', arregladas);
-  const cambiadas = [['página', textoPagina], ['contenido', textoAfirman], ['guion', propioTextos]].map(([k, t]) => [k, citasCambiadas(t)]).filter(x => x[1].length).map(x => x[0] + ': ' + x[1][0]);
+  const cambiadas = [['página', textoPagina], ['contenido', textoAfirman], ['guion', propioTextos], ['afianza', textoAfianza]].map(([k, t]) => [k, citasCambiadas(t)]).filter(x => x[1].length).map(x => x[0] + ': ' + x[1][0]);
   ok(!cambiadas.length, 'toda cita entre comillas que empieza como un texto del impreso sigue como el impreso', cambiadas);
   const cambiadasFicha = citasCambiadas(teoriaFicha);
   okF(textoFicha.length > 2000 && !cambiadasFicha.length, 'y las citas entre comillas de la ficha también siguen al impreso', cambiadasFicha.slice(0, 2));
@@ -734,7 +819,16 @@ function revisa(a) {
     'la tarjeta del inciso k) lo copia entero y dice lo que no trae: la lista de los libros, quién los revisa y por cuánto tiempo se guardan');
   const sinComillas = o => o.split(TITULO).join(' ').replace(/«[^«»]*»/g, '«»');
   const dicenArchivo = queDicen(/archiv/i, null, sinComillas);
-  ok(!deMision(dicenArchivo).length && /El artículo 65 no usa la palabra «archivo»\. Esa palabra es del título del tema, no del artículo\./.test(tarjetaK), 'la palabra «archivo» solo va entre comillas, para decir que es del título y no del artículo', deMision(dicenArchivo));
+  /* La regla es la misma para todo. De lo que marca en «Afianza lo
+     aprendido» se aparta, frase por frase, lo ya avisado (el «archivero»
+     de la escena): sale con su ⚠ y no en rojo. Cualquier otra frase,
+     también de Afianza, sigue saliendo roja. */
+  const archivoEnAfianza = [].concat(...dicenArchivo.filter(x => x[0] === 'afianza').map(x => x[1]));
+  const archivoNuevo = dicenArchivo.map(x => (x[0] === 'afianza' ? [x[0], x[1].filter(o => !AVISADOS_ARCHIVO.includes(o))] : x)).filter(x => x[1].length);
+  ok(!deMision(archivoNuevo).length && /El artículo 65 no usa la palabra «archivo»\. Esa palabra es del título del tema, no del artículo\./.test(tarjetaK), 'la palabra «archivo» solo va entre comillas, para decir que es del título y no del artículo' + (archivoEnAfianza.length - [].concat(...archivoNuevo.filter(x => x[0] === 'afianza').map(x => x[1])).length ? ' (menos lo ya avisado de «Afianza lo aprendido», abajo)' : ''), deMision(archivoNuevo));
+  const yaNoTropieza = AVISADOS_ARCHIVO.filter(o => !archivoEnAfianza.includes(o));
+  ok(!yaNoTropieza.length, 'la lista de lo avisado y sin corregir solo trae lo que sigue pendiente', yaNoTropieza);
+  AVISADOS_ARCHIVO.filter(o => archivoEnAfianza.includes(o)).forEach(o => filas.push({ aviso: 'Afianza · «' + (o.length > 90 ? o.slice(0, 88) + '…' : o) + '» ' + ARCHIVERO_AVISADO }));
   okF(textoFicha.length > 2000 && !deFicha(dicenArchivo).length, 'y la teoría de la ficha tampoco usa «archivo» fuera de comillas', deFicha(dicenArchivo));
   const filasArchivo = filasDe(pagina, 'tabla-archivo');
   ok(filasArchivo.length === 3 && ['j', 'k', 'l'].every((l, i) => new RegExp('inciso ' + l + '\\)$').test(filasArchivo[i][0]) && /^No /.test(filasArchivo[i][2])) && filasArchivo[1][1] === INCISOS_65[10].replace(/;$/, ''),
@@ -865,11 +959,11 @@ function revisa(a) {
 
   /* ── 12 · el lenguaje ──────────────────────────────────────── */
   titulo('12 · De usted, sin guiones largos y sin marca de grado');
-  const textos = { 'página': textoPagina, contenido: textoDatos, guion: propio };
+  const textos = { 'página': textoPagina, contenido: textoDatos, guion: propio, afianza: textoAfianza };
   const conGuion = Object.keys(textos).filter(k => /[—–]/.test(textos[k]));
-  ok(!conGuion.length, 'ni un guion largo en la página, los datos ni el guion', conGuion);
+  ok(!conGuion.length, 'ni un guion largo en la página, los datos, el guion ni «Afianza lo aprendido»', conGuion);
   const tutea = t => { const m = TUTEO.exec(t) || TUTEO_ORDEN.exec(t); return m ? '«' + t.slice(Math.max(0, m.index - 25), m.index + 30).replace(/\s+/g, ' ') + '»' : null; };
-  const tuteos = [['página', textoPagina], ['contenido', textoDatos], ['guion', propioTextos]].map(([k, t]) => (tutea(t) ? k + ': ' + tutea(t) : null)).filter(Boolean);
+  const tuteos = [['página', textoPagina], ['contenido', textoDatos], ['guion', propioTextos], ['afianza', textoAfianza]].map(([k, t]) => (tutea(t) ? k + ': ' + tutea(t) : null)).filter(Boolean);
   ok(!tuteos.length && /(?<![\p{L}])usted(?![\p{L}])/iu.test(textoPagina), 'a quien estudia se le habla de usted', tuteos);
   /* El motor compartido le habla de tú al alumno y no se toca. El guion de
      esta misión corrige cada frase suya: la sonda mira que la frase de tú
@@ -909,9 +1003,67 @@ function revisa(a) {
 
   /* ── 14 · el sello ─────────────────────────────────────────── */
   titulo('14 · El sello de la misión');
-  const sellos = ['../../js/motor-mision.js', 'js/contenido.js', 'js/d09-funciones-archivo-propio.js'].map(g => (new RegExp('<script src="' + g.replace(/[.\/]/g, '\\$&') + '\\?v=(\\d+)"').exec(pagina) || [])[1]);
+  /* Un solo sello para todo lo que la misión carga con versión: el motor,
+     el contenido, lo de «Afianza lo aprendido» (sus guiones y su hoja) y
+     el guion propio. Con dos sellos, un teléfono puede quedarse con la
+     mitad nueva y la mitad vieja. */
+  const selloDe = g => (new RegExp('<script src="' + g.replace(/[.\/]/g, '\\$&') + '\\?v=(\\d+)"').exec(pagina) || [])[1];
+  const sellos = ['../../js/motor-mision.js', 'js/contenido.js'].concat(GUIONES_AFIANZA, ['js/d09-funciones-archivo-propio.js']).map(selloDe)
+    .concat([(/<link rel="stylesheet" href="\.\.\/\.\.\/css\/afianza\.css\?v=(\d+)">/.exec(pagina) || [])[1]]);
   const delSw = +(/CACHE_NAME = 'meta-app-v(\d+)'/.exec(a.publicos['sw.js'] || '') || [])[1];
-  ok(sellos.every(Boolean) && new Set(sellos).size === 1 && +sellos[0] <= delSw, 'el motor, el contenido y el guion propio llevan el mismo sello, y no es mayor que el del service worker', { pagina: sellos, sw: delSw });
+  ok(sellos.every(Boolean) && new Set(sellos).size === 1 && +sellos[0] <= delSw, 'el motor, el contenido, los guiones y la hoja de «Afianza lo aprendido» y el guion propio llevan el mismo sello, y no es mayor que el del service worker', { pagina: [...new Set(sellos)], sw: delSw });
+
+  /* ── 15 · «Afianza lo aprendido» ───────────────────────────── */
+  titulo('15 · «Afianza lo aprendido»: en su sitio, y con las reglas de texto de la misión');
+  const iEval = pagina.indexOf('<div class="sec" id="s-evaluacion"'), iAf = pagina.indexOf('<div class="sec" id="s-afianza"'), iRec = pagina.indexOf('<div class="sec" id="s-recursos"');
+  const seccion = iAf > 0 && iRec > iAf ? pagina.slice(iAf, iRec) : '';
+  ok(iEval > 0 && iAf > iEval && iRec > iAf && /<div class="card ac-purple af-marco">/.test(seccion) && /<h2>🎯 Afianza lo aprendido<\/h2>/.test(seccion) && /<div id="afianzaD09"><\/div>/.test(seccion) && /onclick="openDiploma\(\)"/.test(seccion),
+    'la sección s-afianza va entre Evaluación y Recursos, con su tarjeta, su caja y, al final, el botón de la Constancia');
+  ok(/con su texto del Reglamento, su artículo, su inciso si lo tiene y su página del PDF/.test(sinEtiquetas(seccion)), 'y dice qué lleva cada porqué: su texto del Reglamento, su artículo, su inciso si lo tiene y su página del PDF');
+  /* La barra, en su orden: las pestañas con sección y, entre ellas, el
+     botón de la Constancia, que abre un diálogo y no una sección. */
+  const barra = (/<nav\b[\s\S]*?<\/nav>/.exec(pagina) || [''])[0];
+  const botones = (barra.match(/<button class="nav-t"[^>]*>/g) || []).map(b => (/data-s="([^"]+)"/.exec(b) || [])[1] || (/openDiploma\(\)/.test(b) ? 'constancia' : '?'));
+  const nEval = botones.indexOf('s-evaluacion');
+  ok(nEval >= 0 && botones[nEval + 1] === 's-afianza' && botones[nEval + 2] === 'constancia' && botones[nEval + 3] === 's-recursos' && botones.filter(b => b === 's-afianza').length === 1,
+    'la pestaña «Afianza» va justo después de «Evaluación» y antes de «Constancia»', botones.slice(Math.max(0, nEval)));
+  const finEval = iEval > 0 && iAf > iEval ? pagina.slice(iEval, iAf) : '';
+  ok(/onclick="go\('s-afianza'\)"/.test(finEval.slice(finEval.lastIndexOf('next-sec-btn'))) && /Para cerrar/.test(finEval.slice(finEval.lastIndexOf('next-sec-btn'))), 'y la flecha con que termina Evaluación lleva a ella');
+  /* Todas las secciones dan estrella menos Recursos. Y el tope de puntos
+     no sube con la sección nueva: subirlo le bajaría la constancia a
+     quien ya había llegado. */
+  ok(C.TOTAL_SECTIONS === 15 && C.TOTAL_SECTIONS === SECCIONES.length - 1 && C.MXP === 200, 'la misión cuenta quince secciones con estrella (todas menos Recursos), y el tope de puntos sigue en 200', { secciones: C.TOTAL_SECTIONS, tope: C.MXP });
+  const guiones = (pagina.match(/<script src="[^"]+"/g) || []).map(s => s.slice(13, -1).split('?')[0]);
+  const enOrden = ['../../js/motor-mision.js', 'js/contenido.js'].concat(GUIONES_AFIANZA, ['js/d09-funciones-archivo-propio.js']);
+  const lugares = enOrden.map(g => guiones.indexOf(g));
+  const sinArchivo = PIEZAS_AFIANZA.filter(p => !a.piezasAfianza.includes(p + '.js'));
+  ok(lugares.every((n, i) => n >= 0 && (!i || n > lugares[i - 1])) && !sinArchivo.length, 'la página carga la tolerancia, el núcleo, las 16 piezas y los datos de la sección, en ese orden, después del contenido y antes del guion propio, y cada archivo existe', enOrden.filter((g, i) => lugares[i] < 0).concat(sinArchivo));
+  const hojas = (pagina.match(/<link rel="stylesheet" href="[^"]+"/g) || []).map(s => s.slice(29, -1).split('?')[0]);
+  ok(hojas.indexOf('../../css/afianza.css') > hojas.indexOf('css/d09-funciones-archivo.css') && hojas.indexOf('css/d09-funciones-archivo.css') >= 0, 'y su hoja de estilos, después de la de la misión', hojas);
+  ok(/const DD_LLAVE_AFIANZA='afianza_d09_v1';/.test(propio) && /const DD_PUNTOS_AFIANZA=2;/.test(propio) && /MetasAfianza\.montarSeccion\(el,window\.AFIANZA_D09,window\.AFIANZA_D09_META,\{/.test(propio) && /seccion:'s-afianza'/.test(propio) && /Esta sección no cargó\./.test(propio) && /MetasAfianza\.resumenPorTema\(window\.AFIANZA_D09,DD_LLAVE_AFIANZA\)/.test(propio),
+    'el guion propio la monta con su llave (afianza_d09_v1) y dos puntos por actividad, suma su resumen por tema al panel del 100 %, y si no carga lo dice');
+  /* La carpeta de dibujos: solo .svg, los que piden los datos están, no
+     sobra ni falta ninguno, nada viene de fuera y el retrato es el de D01. */
+  const pedidos = [];
+  AF.acts.forEach(act => {
+    const it = act.items || {};
+    if (typeof it.imagen === 'string') pedidos.push(it.imagen);
+    (Array.isArray(it.pares) ? it.pares : []).forEach(p => { if (p && p.ia) pedidos.push(p.ia); });
+    (Array.isArray(it.imagenes_izquierda) ? it.imagenes_izquierda : []).forEach(r => pedidos.push(r));
+    if (it.escena && it.escena.imagen) pedidos.push(it.escena.imagen);
+  });
+  if ((AF.meta.personaje || {}).retrato) pedidos.push(AF.meta.personaje.retrato);
+  const nombres = [...new Set(pedidos.map(r => String(r).replace(/^img\//, '')))].sort();
+  const malImg = nombres.filter(n => !a.svg[n]).map(n => n + ': lo piden los datos y no está')
+    .concat(Object.keys(a.svg).filter(n => !nombres.includes(n)).map(n => n + ': está en la carpeta y ningún dato lo pide'),
+      a.otrosEnImg.map(n => n + ': en img/ solo van dibujos .svg'),
+      Object.keys(a.svg).filter(n => /<script|<image|href=|url\(/i.test(a.svg[n])).map(n => n + ': trae un guion, una imagen o un enlace'),
+      a.svg['d09-marta.svg'] && a.svg['d09-marta.svg'] === a.retratoD01 ? [] : ['d09-marta.svg: no es copia exacta del retrato de D01']);
+  ok(nombres.length === 16 && !malImg.length, 'la carpeta img/ trae los 16 dibujos que piden los datos, ni uno más, todos .svg propios y sin nada de fuera, y el retrato de Marta es el de D01', malImg.length ? malImg : nombres.length);
+  /* Y las reglas de texto: «afianza» es una fuente más en las filas de
+     arriba. Aquí solo se comprueba que de verdad se leyó algo. */
+  ok(AF.acts.length === 16 && afianza.length >= 400 && frases.afianza.length >= 500 && Object.keys(a.svg).length === 16,
+    'lo que se lee en sus 16 actividades y en sus dibujos pasó por las reglas de texto de la misión (las partes 2 a 6 y la 12), como una fuente más', frases.afianza.length);
 
   return filas;
 }
@@ -927,6 +1079,13 @@ function deVerdad() {
     propio: lee(PROPIO),
     motor: lee('js/motor-mision.js') + '\n' + lee('js/motor-misiones.js'),
     css: existe(HOJA_CSS) ? lee(HOJA_CSS) : '',
+    /* «Afianza lo aprendido»: sus datos, sus dibujos, lo que haya en img/
+       sin ser .svg, las piezas del motor que existen y el retrato de D01. */
+    afianza: existe(AFIANZA) ? lee(AFIANZA) : '',
+    svg: Object.fromEntries((existe(IMG) ? fs.readdirSync(path.join(RAIZ, IMG)) : []).filter(f => /\.svg$/.test(f)).map(f => [f, lee(IMG + '/' + f)])),
+    otrosEnImg: (existe(IMG) ? fs.readdirSync(path.join(RAIZ, IMG)) : []).filter(f => !/\.svg$/.test(f)),
+    piezasAfianza: fs.readdirSync(path.join(RAIZ, 'js/afianza')),
+    retratoD01: existe(RETRATO_D01) ? lee(RETRATO_D01) : '',
     /* La ficha se arma aparte. Si todavía no está, la sonda no revienta: sale
        roja en las filas de la ficha, que es lo que hay que ver. */
     ficha: existe(FICHA) ? lee(FICHA) : '',
@@ -943,6 +1102,9 @@ function deVerdad() {
 function copia(a) {
   const c = Object.assign({}, a);
   c.publicos = Object.assign({}, a.publicos);
+  c.svg = Object.assign({}, a.svg);
+  c.otrosEnImg = a.otrosEnImg.slice();
+  c.piezasAfianza = a.piezasAfianza.slice();
   return c;
 }
 /* Cambia un trozo y avisa si el trozo no estaba: un ensayo que no rompe nada
@@ -964,6 +1126,10 @@ const CP_SISTEMA = "k:'cp-sistema',tema:'arch',norma:'Reglamento, art. 65, incis
 const TF_64 = "k:'tf-64-comunes',tema:'quien',norma:'Reglamento, art. 64, pág. 8'";
 const LAB_LIBROS = "],norma:'Reglamento, art. 65, inciso k), pág. 8'},\n    {k:'lab-lista-libros'";
 const FICHA_SI = true;
+/* En «Afianza lo aprendido», la frase se mete en el cierre de la memoria. */
+const CIERRE_MEMORIA = '"cierre":"Marta separa las tarjetas: orientar, mantener y fomentar, dar, procurar, coordinar y participar."';
+const diceAfianza = frase => a => { a.afianza = cambia(a.afianza, CIERRE_MEMORIA, '"cierre":"Marta separa las tarjetas. ' + frase + '"'); };
+const BOTON_AFIANZA = /  <button class="nav-t"[^\n]*data-s="s-afianza"[^\n]*\n/;
 
 const ENSAYOS = [
   /* 1 */
@@ -1131,7 +1297,54 @@ const ENSAYOS = [
   ['la ficha pierde su taller', /taller para escribir/, a => { a.ficha = cambia(a.ficha, /<div class="renglones">/g, '<div class="lineas">'); }, FICHA_SI],
   /* 14 */
   ['el contenido se queda con el sello viejo', /llevan el mismo sello/, a => { a.pagina = cambia(a.pagina, /js\/contenido\.js\?v=\d+/, 'js/contenido.js?v=1'); }],
-  ['la misión se sella por encima del service worker', /llevan el mismo sello/, a => { a.pagina = a.pagina.replace(/((?:motor-mision|contenido|d09-funciones-archivo-propio)\.js\?v=)\d+/g, '$199999'); }]
+  ['la misión se sella por encima del service worker', /llevan el mismo sello/, a => { a.pagina = a.pagina.replace(/(\.(?:js|css)\?v=)\d+/g, '$199999'); }],
+  ['una pieza de Afianza se queda con otro sello', /llevan el mismo sello/, a => { a.pagina = cambia(a.pagina, /js\/afianza\/memoria\.js\?v=\d+/, 'js/afianza/memoria.js?v=1'); }],
+  ['los datos de Afianza se quedan con otro sello', /llevan el mismo sello/, a => { a.pagina = cambia(a.pagina, /js\/afianza-datos\.js\?v=\d+/, 'js/afianza-datos.js?v=1'); }],
+  ['la hoja de Afianza se queda con otro sello', /llevan el mismo sello/, a => { a.pagina = cambia(a.pagina, /css\/afianza\.css\?v=\d+/, 'css/afianza.css?v=1'); }],
+  /* 15 · la sección en su sitio */
+  ['la sección de Afianza se va detrás de Recursos', /s-afianza va entre Evaluación y Recursos/, a => { const i = a.pagina.indexOf('<div class="sec" id="s-afianza"'), j = a.pagina.indexOf('<!-- ===== RECURSOS ===== -->'), k = a.pagina.indexOf('<nav '); if (i < 0 || j < i || k < j) throw new Error('el ensayo no encontró qué romper: la sección'); a.pagina = a.pagina.slice(0, i) + a.pagina.slice(j, k) + a.pagina.slice(i, j) + a.pagina.slice(k); }],
+  ['la sección de Afianza pierde su caja', /s-afianza va entre Evaluación y Recursos/, a => { a.pagina = cambia(a.pagina, '<div id="afianzaD09"></div>', ''); }],
+  ['la sección de Afianza pierde el botón de la Constancia', /s-afianza va entre Evaluación y Recursos/, a => { const i = a.pagina.indexOf('<div id="afianzaD09"></div>'); a.pagina = a.pagina.slice(0, i) + cambia(a.pagina.slice(i), 'onclick="openDiploma()"', 'onclick="go(\'s-recursos\')"'); }],
+  ['la sección deja de decir que el porqué lleva su inciso', /su inciso si lo tiene y su página del PDF$/, a => { a.pagina = cambia(a.pagina, 'su artículo, su inciso si lo tiene y su página del PDF', 'su artículo y su página del PDF'); }],
+  ['la pestaña de Afianza se va delante de Evaluación', /justo después de «Evaluación» y antes de «Constancia»/, a => { const b = BOTON_AFIANZA.exec(a.pagina); a.pagina = cambia(a.pagina, b[0], '').replace(/(  <button class="nav-t"[^\n]*data-s="s-tareas"[^\n]*\n)/, b[0] + '$1'); }],
+  ['la pestaña de Afianza se va detrás de la Constancia', /justo después de «Evaluación» y antes de «Constancia»/, a => { const b = BOTON_AFIANZA.exec(a.pagina); a.pagina = cambia(a.pagina, b[0], '').replace(/(  <button class="nav-t"[^\n]*data-s="s-recursos"[^\n]*\n)/, b[0] + '$1'); }],
+  ['la misión pierde la pestaña de Afianza', /cada una con su pestaña/, a => { a.pagina = cambia(a.pagina, BOTON_AFIANZA, ''); }],
+  ['la flecha de Evaluación se salta Afianza', /la flecha con que termina Evaluación lleva a ella/, a => { a.pagina = cambia(a.pagina, /onclick="go\('s-afianza'\)">\s*<span class="nsb-icon">/, t => t.replace("go('s-afianza')", 'openDiploma()')); }],
+  ['el total de secciones se queda en catorce', /cuenta quince secciones/, a => { a.contenido = cambia(a.contenido, 'const TOTAL_SECTIONS=15;', 'const TOTAL_SECTIONS=14;'); }],
+  ['el tope de puntos sube con la sección nueva', /cuenta quince secciones/, a => { a.contenido = cambia(a.contenido, 'const MXP=200;', 'const MXP=232;'); }],
+  ['la página deja de cargar una pieza de Afianza', /las 16 piezas y los datos de la sección, en ese orden/, a => { a.pagina = cambia(a.pagina, /  <script src="\.\.\/\.\.\/js\/afianza\/crucigrama\.js\?v=\d+"><\/script>\n/, ''); }],
+  ['los datos de Afianza se cargan después del guion propio', /las 16 piezas y los datos de la sección, en ese orden/, a => { const s = /  <script src="js\/afianza-datos\.js\?v=\d+"><\/script>\n/.exec(a.pagina); a.pagina = cambia(a.pagina, s[0], '').replace(/(  <script src="js\/d09-funciones-archivo-propio\.js\?v=\d+"><\/script>\n)/, '$1' + s[0]); }],
+  ['una pieza que la página carga no existe en js/afianza/', /cada archivo existe/, a => { a.piezasAfianza = a.piezasAfianza.filter(f => f !== 'memoria.js'); }],
+  ['la hoja de Afianza va antes que la de la misión', /su hoja de estilos, después de la de la misión/, a => { const l = /<link rel="stylesheet" href="\.\.\/\.\.\/css\/afianza\.css\?v=\d+">\n/.exec(a.pagina); a.pagina = cambia(a.pagina, l[0], '').replace('<link rel="stylesheet" href="css/d09-funciones-archivo.css', l[0] + '<link rel="stylesheet" href="css/d09-funciones-archivo.css'); }],
+  ['el guion propio guarda Afianza en la llave de D03', /la monta con su llave/, a => { a.propio = cambia(a.propio, "'afianza_d09_v1'", "'afianza_d03_v1'"); }],
+  ['el guion propio deja de decir que la sección no cargó', /la monta con su llave/, a => { a.propio = cambia(a.propio, 'Esta sección no cargó.', 'Algo falló.'); }],
+  ['falta un dibujo que piden los datos', /la carpeta img\/ trae los 16 dibujos/, a => { delete a.svg['d09-a-himno.svg']; }],
+  ['sobra un dibujo que nadie pide', /la carpeta img\/ trae los 16 dibujos/, a => { a.svg['d09-otro.svg'] = a.svg['d09-a-himno.svg']; }],
+  ['en img/ se cuela una foto', /la carpeta img\/ trae los 16 dibujos/, a => { a.otrosEnImg.push('foto.png'); }],
+  ['un dibujo trae una imagen de fuera', /la carpeta img\/ trae los 16 dibujos/, a => { a.svg['d09-mesa.svg'] = cambia(a.svg['d09-mesa.svg'], '</svg>', '<image href="https://example.com/x.png"/></svg>'); }],
+  ['el retrato de Marta deja de ser el de D01', /la carpeta img\/ trae los 16 dibujos/, a => { a.svg['d09-marta.svg'] = cambia(a.svg['d09-marta.svg'], '</svg>', '<circle cx="4" cy="4" r="2"/></svg>'); }],
+  ['los datos de Afianza no se dejan leer', /pasó por las reglas de texto de la misión/, a => { a.afianza = 'window.AFIANZA_D09 = [;'; }],
+  /* 15 · las reglas de texto de la misión, sobre lo que se lee en Afianza */
+  ['Afianza habla de «el director» fuera de comillas', /habla de «el director»: la palabra solo va entre comillas/, diceAfianza('El director lleva los libros de registro.')],
+  ['Afianza llama «la directora» a Marta', /habla de «el director»: la palabra solo va entre comillas/, a => { a.afianza = cambia(a.afianza, '"presentacion":"Dirige el Centro Básico', '"presentacion":"Es la directora del Centro Básico'); }],
+  ['un dibujo de Afianza escribe «Director»', /habla de «el director»: la palabra solo va entre comillas/, a => { a.svg['d09-puzzle-articulos.svg'] = cambia(a.svg['d09-puzzle-articulos.svg'], '>Dirección Docente</text>', '>Director</text>'); }],
+  ['Afianza escribe la sigla de una plataforma', /no se llama con la sigla de ninguna plataforma/, diceAfianza('La información se alimenta en el SACE.')],
+  ['Afianza afirma un libro con su nombre', /ninguna frase afirma un libro con su nombre/, diceAfianza('El inciso k) manda llevar el libro de matrícula.')],
+  ['Afianza usa «archivo» fuera de comillas', /la palabra «archivo» solo va entre comillas/, diceAfianza('Marta ordena el archivo escolar.')],
+  ['Afianza estrena otra frase con «archivero», que no está avisada', /la palabra «archivo» solo va entre comillas/, diceAfianza('Marta vuelve al archivero.')],
+  ['un «archivero» avisado se arregla y su línea sigue en la lista', /lo avisado y sin corregir solo trae lo que sigue pendiente/, a => { a.afianza = cambia(a.afianza, '"titulo":"Explore el archivero de la dirección"', '"titulo":"Explore el mueble de la dirección"'); }],
+  ['Afianza afirma las competencias de quien dirige', /toda frase que dice «competencias» es para decir que el reglamento no las imprime/, diceAfianza('Estas son las competencias de quien dirige.')],
+  ['Afianza da un perfil sin el artículo 71', /toda frase que habla del perfil del puesto/, diceAfianza('El perfil de quien dirige pide cinco años de experiencia.')],
+  ['Afianza le arregla una errata al impreso', /nadie afirma una errata arreglada/, diceAfianza('El inciso d) dice «de acuerdo a las necesidades».')],
+  ['Afianza cambia una palabra de una cita del impreso', /sigue como el impreso/, diceAfianza('El inciso h) dice «Procurar la proyección social de la escuela hacia la comunidad».')],
+  ['Afianza cita un artículo con la página de otro', /ni «Afianza lo aprendido», en sus actividades y en sus dibujos/, diceAfianza('Así lo dice. (Reglamento, art. 71, pág. 8)')],
+  ['Afianza cita un inciso que el artículo no tiene', /ni «Afianza lo aprendido», en sus actividades y en sus dibujos/, diceAfianza('Así lo dice. (Reglamento, art. 64, inciso k), pág. 8)')],
+  ['Afianza nombra un artículo que no se leyó', /ni «Afianza lo aprendido», en sus actividades y en sus dibujos/, diceAfianza('Lo repite el artículo 67.')],
+  ['un dibujo de Afianza lleva otra página', /ni «Afianza lo aprendido», en sus actividades y en sus dibujos/, a => { a.svg['d09-puzzle-articulos.svg'] = cambia(a.svg['d09-puzzle-articulos.svg'], '>pág. 9<', '>pág. 8<'); }],
+  ['Afianza cita otro acuerdo', /no se cita ningún otro acuerdo/, diceAfianza('Lo confirma el Acuerdo 1370-SE-2014.')],
+  ['Afianza nombra un centro que podría ser real', /no se nombra ningún otro centro/, diceAfianza('Así lo hacen en la Escuela Francisco Morazán.')],
+  ['Afianza lleva un guion largo', /ni un guion largo/, diceAfianza('Marta lo sabe ' + String.fromCharCode(8212) + ' y lo dice.')],
+  ['Afianza tutea', /se le habla de usted/, diceAfianza('Ya puedes seguir con la ficha.')]
 ];
 
 /* ── a correr ────────────────────────────────────────────────── */
@@ -1142,6 +1355,7 @@ const ENSAYOS = [
   console.log('\n════════ DIRECTIVA DOCENTE · D09 · FUNCIONES DE LA DIRECCIÓN DOCENTE; DOCUMENTACIÓN Y ARCHIVO ESCOLAR ════════');
   filas.forEach(f => {
     if (f.titulo) { console.log('\n── ' + f.titulo + ' ──'); return; }
+    if (f.aviso) { console.log('  ⚠ avisado y sin corregir · ' + f.aviso); return; }
     if (!f.bien) { fallos++; if (f.ficha) deLaFicha++; }
     const extra = f.extra !== undefined && (!f.bien || typeof f.extra === 'number') ? '  → ' + JSON.stringify(f.extra) : '';
     console.log((f.bien ? '  ✓ ' : '  ✘ [ficha] '.slice(0, f.ficha ? 12 : 4)) + f.txt + extra);
@@ -1174,5 +1388,5 @@ const ENSAYOS = [
     console.log('\n❌ ' + partes.join(', ') + '.\n');
     process.exit(1);
   }
-  console.log('\n✅ TODO EN VERDE: la misión es solo del maestro, sale de una sola fuente y cada dato dice su artículo, su inciso y su página; los trece incisos van como están impresos, con sus erratas; el artículo le habla a «El personal en función de Dirección Docente» y no a «el director»; de la documentación solo se dice lo que traen los incisos j), k) y l), sin siglas y sin lista de libros; no se inventan competencias; y el diagnóstico, el laboratorio, el panel del 100 % y la ficha cumplen lo pedido.\n');
+  console.log('\n✅ TODO EN VERDE: la misión es solo del maestro, sale de una sola fuente y cada dato dice su artículo, su inciso y su página; los trece incisos van como están impresos, con sus erratas; el artículo le habla a «El personal en función de Dirección Docente» y no a «el director»; de la documentación solo se dice lo que traen los incisos j), k) y l), sin siglas y sin lista de libros; no se inventan competencias; el diagnóstico, el laboratorio, el panel del 100 % y la ficha cumplen lo pedido; y «Afianza lo aprendido» está en su sitio y pasa las mismas reglas de texto.\n');
 }

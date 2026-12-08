@@ -41,7 +41,11 @@
       páginas se cita con las dos cosas («Ley, art. 36, pág. 16»,
       «Reglamento, art. 48, págs. 14 y 15») y se exige que el artículo
       esté en un tramo de la lista de su norma, con sus páginas dentro
-      de las de ese tramo. Lo pendiente de fuente oficial solo sale en
+      de las de ese tramo. Si la misión además cita por inciso
+      («Reglamento, art. 65, inciso k), pág. 8»), se exige que el
+      inciso exista en su artículo y que lo que el porqué copia entre
+      comillas esté en ese inciso, tal como lo imprime la guía de la
+      misión. Lo pendiente de fuente oficial solo sale en
       la pantalla de información, marcado como no afirmado.
    4. ⚠️ SIN NOTA. Los textos fijos del motor no llevan cifras,
       porcentajes ni palabras que califiquen; los datos no felicitan ni
@@ -111,6 +115,22 @@ const COMPARTIDOS = ['js/motor-mision.js', 'js/motor-interactivo.js'];
      como «arts. 16 a 19, pág. 11»; en `aparte`, lo que se cita sin ser
      un artículo (el encabezado, las firmas), que solo vale si la lista
      de esa norma lo trae con su página.
+     Lo que sigue es opcional, y la misión que no lo declara se lee
+     como siempre:
+     · `incisos`: la última letra de cada artículo que se cita por
+       inciso ({ 64: 'h', 65: 'm' }). Con eso se leen «art. 65, inciso
+       k)», «incisos j), k) y l)» e «incisos a) a m)», y se exige que
+       cada letra exista en su artículo.
+     · `listasDeIncisos`: el id de la lista de la página donde la
+       misión copia, uno por uno, los incisos de cada artículo. De ahí
+       se lee lo impreso: lo que un porqué copia entre « y » cuando
+       cita un solo inciso tiene que estar en ese inciso.
+     · `lineas`: las formas de línea de su lista de Recursos que se
+       salen de «art. N, pág. N»: 'lista' («arts. 1, 2 y 3»), 'título'
+       («Título III y art. 64»), 'firmas' («art. 76 y firmas») y
+       'columna' («, columna izquierda» al final).
+     · `minimos`: cuántos tramos y cuántas citas tiene que haber, por
+       lo menos, para dar por leída la misión (por defecto 20 y 60).
      Una misión lleva uno solo de los tres: `normas`, `acuerdo` o
      `articulosConPagina`.
    · nombresDeNivel: palabras que en esa misión son el nombre de un
@@ -129,7 +149,9 @@ const COMPARTIDOS = ['js/motor-mision.js', 'js/motor-interactivo.js'];
    · dibujos: los de 360 por 300, los de 96 por 96 sin texto y el
      retrato. Con `etiquetados`, cada dibujo lleva role="img" y su
      aria-label; con `campos`, la misión usa los tres campos de dibujo;
-     con `retratoDe`, el retrato es copia exacta del de esa misión.
+     con `retratoDe`, el retrato es copia exacta del de esa misión;
+     con `nota`, el ancho y el alto de cada nota del dibujo de la
+     exploración (por defecto 100 por 94).
    ══════════════════════════════════════════════════════════════ */
 const MISIONES = [
   {
@@ -197,6 +219,39 @@ const MISIONES = [
     }
   },
   {
+    id: 'D09', carpeta: 'directiva-d09-funciones-archivo', pagina: 'd09-funciones-archivo.html', propio: 'd09-funciones-archivo-propio.js',
+    llave: 'afianza_d09_v1', datos: 'AFIANZA_D09', caja: 'afianzaD09',
+    temas: ['quien', 'gest', 'acom', 'arch'],
+    /* Una sola fuente, citada por artículo, inciso y página. Su lista
+       de Recursos trae líneas con título, con firmas, con columna y
+       con tres artículos seguidos, y tiene nueve tramos, no veinte. */
+    articulosConPagina: {
+      normas: { 'Reglamento': 'paginas-reglamento' }, aparte: ['encabezado'],
+      incisos: { 64: 'h', 65: 'm' }, listasDeIncisos: { 64: 'ocho-funciones', 65: 'trece-funciones' },
+      lineas: ['lista', 'título', 'firmas', 'columna'], minimos: { tramos: 9, citas: 100 }
+    },
+    pendiente: /2027|temario|reformas?\b|siguen? vigentes?|competencias?\b/i,
+    pendienteDice: 'el temario de 2027, las reformas y qué artículos siguen vigentes, y el perfil de competencias que el art. 71 deja a un Manual',
+    avisados: {},
+    tolerancia: {
+      dice: '«13» y «trece» valen y «12», «8» y «ocho» no; «sistema nacional» y «Sistema Nacional de Información Educativa» valen y la Dirección Departamental no; «manual de puestos» y «Manual de Clasificación de Puestos y Salarios» valen; «alimetar», «imformacion», «rejistro», «Uso.» e «imbentario» valen y «actualizar», «matricula» y «cuidado» no',
+      vale: [['13', 0, true], ['trece', 0, true], ['Trece funciones', 0, true], ['trese', 0, true], ['Son trece, de la a) a la m)', 0, true], ['trece, no ocho', 0, true], ['12', 0, false], ['ocho', 0, false], ['8', 0, false], ['doce', 0, false], ['tres', 0, false], ['', 0, false],
+        ['Sistema Nacional de Información Educativa', 1, true], ['el sistema nasional', 1, true], ['de conformidad a lo dispuesto en el sistema nacional de informacion educativa', 1, true], ['la Dirección Departamental', 1, false], ['el reglamento', 1, false], ['', 1, false],
+        ['Manual de Clasificación de Puestos y Salarios', 2, true], ['en el manual de puestos', 2, true], ['manual de clasificasion', 2, true], ['En el Manual de Clasificación de Puestos y Salarios Docentes y Administrativos, no en el artículo 65', 2, true], ['en el artículo 65', 2, false], ['Reglamento de Carrera Docente', 2, false], ['el manual', 2, false], ['', 2, false]],
+      hueco: [['alimentar', '1', true], ['Alimentar.', '1', true], ['alimetar', '1', true], ['actualizar', '1', false], ['cargar', '1', false], ['información', '2', true], ['imformacion', '2', true], ['educacion', '2', false],
+        ['registro', '3', true], ['rejistro', '3', true], ['registros', '3', true], ['matricula', '3', false], ['uso', '4', true], ['Uso.', '4', true], ['cuidado', '4', false], ['inventario', '5', true], ['imbentario', '5', true], ['archivo', '5', false], ['', '1', false]]
+    },
+    dibujos: {
+      grandes: ['d09-archivero.svg', 'd09-mesa.svg'], retrato: 'd09-marta.svg', retratoDe: ['D01', 'd01-marta.svg'], etiquetados: true, campos: true,
+      /* Los cajones del archivero son más anchos y más bajos que las notas
+         de las otras misiones: 128 por 68. */
+      nota: [128, 68],
+      chicos: ['d09-m-orientar.svg', 'd09-m-relaciones.svg', 'd09-m-acompanar.svg', 'd09-m-proyeccion.svg', 'd09-m-evaluacion.svg', 'd09-m-desempeno.svg',
+        'd09-a-himno.svg', 'd09-a-territorio.svg', 'd09-a-patrimonio.svg', 'd09-a-comites.svg'],
+      dice: 'el archivero y la mesa de 360 por 300, diez dibujos de 96 por 96 sin texto, los tres puzzles y el retrato'
+    }
+  },
+  {
     id: 'D14', carpeta: 'directiva-d14-evaluacion-0158', pagina: 'd14-evaluacion-0158.html', propio: 'd14-evaluacion-0158-propio.js',
     llave: 'afianza_d14_v1', datos: 'AFIANZA_D14', caja: 'afianzaD14',
     temas: ['base', 'preb', 'basi', 'medi'],
@@ -224,7 +279,7 @@ const MISIONES = [
   }
 ];
 const mision = id => MISIONES.find(m => m.id === id);
-/* «D01, D03, D08 y D14»: la tabla dicha de corrido. */
+/* «D01, D03, D08, D09 y D14»: la tabla dicha de corrido. */
 const enLista = (xs, y) => xs.length > 1 ? xs.slice(0, -1).join(', ') + ' ' + y + ' ' + xs[xs.length - 1] : String(xs[0] || '');
 
 /* Las dos rayas que no se escriben en lo que se lee. Van por su número
@@ -432,7 +487,19 @@ function fueraDelAcuerdo(c, lineas, aparte) {
    páginas. Lo que no se deja leer sale en `mal`. */
 function tramosConPagina(pagina, N) {
   const tramos = [], mal = [], aparte = N.aparte || [];
-  const re = new RegExp('^(?:art\\. (\\d+)|arts\\. (\\d+) (y|a) (\\d+)' + (aparte.length ? '|(' + aparte.join('|') + ')' : '|(\\b\\B)') + '), (págs?)\\. (\\d+)(?: (y|a) (\\d+))?$');
+  /* Las formas de línea que solo lee la misión que las declara en
+     `lineas`: sin esa lista, la expresión es la de siempre, letra por
+     letra. Lo que se salta (el título, las firmas, la columna) no se
+     vuelve citable: solo deja leer el artículo y su página. */
+  const F = {}; (N.lineas || []).forEach(f => { F[f] = true; });
+  const re = new RegExp('^' + (F['título'] ? '(?:Título [IVXLC]+ y )?' : '') + '(?:art\\. (\\d+)|arts\\. (\\d+' + (F.lista ? '(?:, \\d+)*' : '') + ') (y|a) (\\d+)' + (aparte.length ? '|(' + aparte.join('|') + ')' : '|(\\b\\B)') + ')'
+    + (F.firmas ? '(?: y firmas)?' : '') + ', (págs?)\\. (\\d+)(?: (y|a) (\\d+))?' + (F.columna ? '(?:, columna (?:izquierda|derecha))?' : '') + '$');
+  /* «arts. 1, 2 y 3»: los de la lista y el último. Con «a» no hay lista. */
+  const varios = (primeros, une, ultimo) => {
+    const ns = primeros.split(', ').map(Number);
+    if (une === 'a') return ns.length === 1 ? rango(ns[0], +ultimo) : [];
+    return ns.concat(+ultimo);
+  };
   Object.keys(N.normas).forEach(norma => {
     const ul = bloque(pagina, N.normas[norma], 'ul') || '';
     ul.split(/<li\b[^>]*>/).slice(1).forEach(li => {
@@ -440,7 +507,7 @@ function tramosConPagina(pagina, N) {
       if (!cab || cab[1].indexOf(norma + ', ') !== 0) { mal.push(sinEtiquetas(li).slice(0, 40)); return; }
       cab[1].slice(norma.length + 2).split(/; |, y /).forEach(tramo => {
         const m = re.exec(tramo.trim()), pags = m && paginas(m[6], m[7], m[8], m[9]);
-        const arts = m && (m[1] ? [+m[1]] : m[2] ? (m[3] === 'a' ? rango(+m[2], +m[4]) : [+m[2], +m[4]]) : null);
+        const arts = m && (m[1] ? [+m[1]] : m[2] ? varios(m[2], m[3], m[4]) : null);
         if (!pags || (arts && !arts.length)) { mal.push(norma + ', ' + tramo.trim()); return; }
         tramos.push({ norma, arts, aparte: m[5] || null, paginas: pags });
       });
@@ -453,20 +520,37 @@ function tramosConPagina(pagina, N) {
    es de 1997» o «Ley de Procedimiento» no son citas. Lo que empieza
    como cita y no se deja leer entero sale como `mal`. En un dibujo la
    cita va partida en renglones y detrás viene el renglón de otra
-   celda: ahí no se mira cómo cierra. */
+   celda: ahí no se mira cómo cierra.
+   Si la misión declara `incisos`, detrás de un artículo solo puede ir
+   su inciso («art. 65, inciso k)»), varios («incisos j), k) y l)») o
+   un rango («incisos a) a m)», la primera letra antes que la última).
+   Sin `incisos`, un inciso no se deja leer y la cita sale mal escrita,
+   como siempre. */
+const letrasEntre = (a, b) => rango(a.charCodeAt(0), b.charCodeAt(0)).map(n => String.fromCharCode(n));
 function citasConPagina(texto, N, enDibujo) {
   const nombres = Object.keys(N.normas), aparte = N.aparte || [], out = [];
   const empieza = '(' + nombres.join('|') + '), (?=arts?\\. ' + aparte.map(w => '|' + w + ',').join('') + ')';
   const ancla = new RegExp('(?<![A-Za-zÁÉÍÓÚÑáéíóúñ])' + empieza, 'g'), sigue = new RegExp(empieza, 'y');
-  const pieza = new RegExp('(?:art\\. (\\d+)(?:, numeral (\\d+))?|arts\\. (\\d+) (y|a) (\\d+)' + (aparte.length ? '|(' + aparte.join('|') + ')' : '|(\\b\\B)') + '), (págs?)\\. (\\d+)(?: (y|a) (\\d+))?', 'y');
+  const conInciso = N.incisos ? '|, inciso (?<inciso>[a-z])\\)|, incisos (?<incisos>[a-z]\\)(?:, [a-z]\\))*) (?<uneIncisos>y|a) (?<ultimoInciso>[a-z])\\)' : '';
+  const pieza = new RegExp('(?:art\\. (?<art>\\d+)(?:, numeral (?<numeral>\\d+)' + conInciso + ')?|arts\\. (?<de>\\d+) (?<une>y|a) (?<hasta>\\d+)' + (aparte.length ? '|(?<aparte>' + aparte.join('|') + ')' : '|(?<aparte>\\b\\B)') + '), (?<forma>págs?)\\. (?<pagA>\\d+)(?: (?<pagUne>y|a) (?<pagB>\\d+))?', 'y');
   texto = String(texto);
   let a;
   while ((a = ancla.exec(texto))) {
     pieza.lastIndex = ancla.lastIndex;
-    const m = pieza.exec(texto);
-    if (!m || (m[3] && m[4] === 'a' && +m[5] <= +m[3])) { out.push({ mal: texto.slice(a.index, a.index + 40) }); continue; }
-    out.push({ norma: a[1], arts: m[1] ? [+m[1]] : m[3] ? (m[4] === 'a' ? rango(+m[3], +m[5]) : [+m[3], +m[5]]) : null, numeral: m[2] ? +m[2] : null, aparte: m[6] || null,
-      paginas: paginas(m[7], m[8], m[9], m[10]), dice: a[1] + ', ' + m[0] });
+    const m = pieza.exec(texto), g = m && m.groups;
+    if (!m || (g.de && g.une === 'a' && +g.hasta <= +g.de)) { out.push({ mal: texto.slice(a.index, a.index + 40) }); continue; }
+    /* Los incisos de la cita, uno por uno. En un rango, la primera letra
+       va antes que la última. */
+    let incisos = null;
+    if (g.inciso) incisos = [g.inciso];
+    else if (g.incisos) {
+      const primeros = g.incisos.match(/[a-z](?=\))/g);
+      if (g.uneIncisos === 'a') incisos = primeros.length === 1 && primeros[0] < g.ultimoInciso ? letrasEntre(primeros[0], g.ultimoInciso) : [];
+      else incisos = primeros.concat(g.ultimoInciso);
+      if (!incisos.length) { out.push({ mal: texto.slice(a.index, a.index + 48) + ' (en un rango de incisos, la primera letra va antes que la última)' }); continue; }
+    }
+    out.push({ norma: a[1], arts: g.art ? [+g.art] : g.de ? (g.une === 'a' ? rango(+g.de, +g.hasta) : [+g.de, +g.hasta]) : null, numeral: g.numeral ? +g.numeral : null, incisos, aparte: g.aparte || null,
+      paginas: paginas(g.forma, g.pagA, g.pagUne, g.pagB), dice: a[1] + ', ' + m[0] });
     const p = ancla.lastIndex = pieza.lastIndex;
     if (enDibujo) continue;
     /* Tras una pieza viene otra, con su norma delante, o se cierra el
@@ -479,8 +563,16 @@ function citasConPagina(texto, N, enDibujo) {
 /* Por qué una cita no cuadra con las listas de Recursos; '' si cuadra.
    Cada artículo citado tiene que estar en un tramo de la lista de su
    norma, y las páginas, dentro de las de ese tramo. */
-function fueraDeRecursos(c, tramos) {
+function fueraDeRecursos(c, tramos, N) {
   if (c.mal) return 'cita mal escrita: «' + c.mal + '»';
+  /* Un inciso citado existe: su artículo es de los que la misión dice
+     que tienen incisos, y su letra no pasa de la última de ese artículo. */
+  if (c.incisos) {
+    const ultima = ((N && N.incisos) || {})[c.arts[0]];
+    if (!ultima) return c.dice + ': la misión no dice que el artículo ' + c.arts[0] + ' tenga incisos';
+    const demas = c.incisos.filter(l => l > ultima);
+    if (demas.length) return c.dice + ': el artículo ' + c.arts[0] + ' no tiene inciso ' + demas[0] + ') (llega a la ' + ultima + '))';
+  }
   if (!c.paginas) return c.dice + ': «pág.» y «págs.» no cuadran con las páginas que nombra';
   const suyos = tramos.filter(t => t.norma === c.norma);
   let cubren = [];
@@ -499,6 +591,27 @@ function fueraDeRecursos(c, tramos) {
   if (!c.paginas.every(pg => pags.has(pg))) return c.dice + ': esa página no es de las de su tramo';
   return '';
 }
+
+/* Los incisos tal como la misión los copia en su guía: una lista por
+   artículo, un `<li>` por inciso, cada uno entre « y ». Si una lista no
+   está, o no trae tantos incisos como letras dice la tabla, sale en
+   `mal`: sin lo impreso no se puede comparar nada. */
+function incisosImpresos(pagina, N) {
+  const de = {}, mal = [];
+  Object.keys(N.listasDeIncisos || {}).forEach(art => {
+    const ol = bloque(pagina, N.listasDeIncisos[art], 'ol') || '';
+    const lis = ol.split(/<li\b[^>]*>/).slice(1).map(li => sinEtiquetas(li.split('</li>')[0]));
+    const ultima = (N.incisos || {})[art];
+    if (!ultima || lis.length !== ultima.charCodeAt(0) - 96 || !lis.every(t => /^«[^«»]{12,}»$/.test(t))) { mal.push('la lista «' + N.listasDeIncisos[art] + '» de la página no trae, uno por uno y entre comillas, los incisos del artículo ' + art + ' (' + lis.length + ')'); return; }
+    de[art] = {};
+    lis.forEach((t, i) => { de[art][String.fromCharCode(97 + i)] = t.slice(1, -1); });
+  });
+  return { de, mal };
+}
+/* Lo que un texto copia entre « y », si son dos palabras o más: una
+   sola («permanente») es una palabra que se nombra, no una cita. El
+   punto o la coma con que cierra la frase no son del impreso. */
+const textuales = t => (String(t).match(/«[^«»]+»/g) || []).map(q => q.slice(1, -1).trim().replace(/[.,;:]+$/, '')).filter(q => q.split(/\s+/).length >= 2);
 
 /* Los dibujos que piden los datos: el de los puzzles y la exploración,
    los de las tarjetas de la memoria, los de la primera columna de la
@@ -677,6 +790,7 @@ function revisaAcuerdo(x, m, filas) {
 function revisaConPagina(x, m, filas) {
   const acts = x.acts, N = m.articulosConPagina, nombres = Object.keys(N.normas);
   const L = tramosConPagina(x.pagina, N), tramos = L.tramos;
+  const min = Object.assign({ tramos: 20, citas: 60 }, N.minimos);
   const lleva = t => citasConPagina(t, N).some(c => !c.mal && c.paginas);
   const sinNorma = [];
   acts.forEach(act => {
@@ -704,19 +818,40 @@ function revisaConPagina(x, m, filas) {
       if (pg) [r[3], r[4]].filter(Boolean).forEach(n => { const k = r[1] + ', art. ' + r[2] + ', numeral ' + n; (yaDichas[k] = yaDichas[k] || new Set()).add(pg.join(' y ')); });
     }
   });
+  /* Con incisos es igual: la lista de Recursos da las páginas del
+     artículo entero, y la página de cada inciso la dice la misión donde
+     lo enseña y donde lo pregunta. */
+  const incisoYaDicho = {};
+  if (N.incisos) [sinEtiquetas(x.pagina), x.d.contenido].forEach(t => citasConPagina(t, N, true).forEach(c => {
+    if (!c.mal && c.paginas && c.incisos) c.incisos.forEach(l => { const k = c.norma + ', art. ' + c.arts[0] + ', inciso ' + l + ')'; (incisoYaDicho[k] = incisoYaDicho[k] || new Set()).add(c.paginas.join(' y ')); });
+  }));
   const suPagina = y => {
+    (y.incisos || []).forEach(l => {
+      const dadas = incisoYaDicho[y.norma + ', art. ' + y.arts[0] + ', inciso ' + l + ')'];
+      if (!dadas || !dadas.has(y.paginas.join(' y '))) otraPagina.push(y.dice + (dadas ? ': al inciso ' + l + ') la misión le da la página ' + [...dadas].join(' o ') : ': la misión no cita el inciso ' + l + ') con su página'));
+    });
     if (y.numeral === null) return;
     const dadas = yaDichas[y.norma + ', art. ' + y.arts[0] + ', numeral ' + y.numeral];
     if (!dadas || !dadas.has(y.paginas.join(' y '))) otraPagina.push(y.dice + (dadas ? ': la misión le da la página ' + [...dadas].join(' o ') : ': la misión no cita ese numeral con su página'));
+  };
+  /* Un inciso con su página es una cita, y va entera. Y la letra de un
+     inciso que se nombra de pasada («el inciso k) no enumera…») también
+     tiene que existir: ninguna pasa de la última del artículo más largo. */
+  const ultimaLetra = N.incisos ? Object.keys(N.incisos).map(k => N.incisos[k]).sort().pop() : '';
+  const incisoSuelto = (ruta, txt, buenas) => {
+    if (!N.incisos) return;
+    if ((txt.match(/\bincisos? [a-z]\)(?:(?:, | y | a )[a-z]\))*, págs?\./g) || []).length !== buenas.filter(y => y.incisos).length) fuera.add(ruta + ': nombra un «inciso» con su página fuera de una cita');
+    (txt.match(/\bincisos? [a-z]\)(?:(?:, | y | a )[a-z]\))*/gi) || []).forEach(t => (t.match(/[a-z](?=\))/g) || []).forEach(l => { if (l > ultimaLetra) fuera.add(ruta + ': nombra el inciso ' + l + '), que no existe'); }));
   };
   const fuera = new Set();
   let citadas = 0;
   const mira = (ruta, txt, enDibujo) => {
     const suyas = citasConPagina(txt, N, enDibujo), buenas = suyas.filter(y => !y.mal);
-    suyas.forEach(y => { citadas++; const f = fueraDeRecursos(y, tramos); if (f) fuera.add((enDibujo ? ruta + ' · ' : '') + f); else suPagina(y); });
+    suyas.forEach(y => { citadas++; const f = fueraDeRecursos(y, tramos, N); if (f) fuera.add((enDibujo ? ruta + ' · ' : '') + f); else suPagina(y); });
     /* Ni una página ni un «art.» andan sueltos: o van en una cita, o no van. */
     if ((txt.match(/págs?\./g) || []).length !== buenas.length) fuera.add(ruta + ': nombra una página fuera de una cita');
     if ((txt.match(/\barts?\./gi) || []).length !== buenas.filter(y => y.arts).length) fuera.add(ruta + ': nombra un «art.» fuera de una cita');
+    incisoSuelto(ruta, txt, buenas);
   };
   acts.forEach(act => cadenas(act, act.tipo).forEach(c => mira(c.ruta, c.txt, false)));
   cadenas(x.meta, 'meta').forEach(c => mira(c.ruta, c.txt, false));
@@ -724,8 +859,28 @@ function revisaConPagina(x, m, filas) {
   Object.keys(x.d.svg).forEach(n => mira(n, sinEtiquetas(x.d.svg[n]), true));
   const nuevos = [...fuera].filter(y => !m.avisados[y]).concat(L.mal.map(l => 'una línea de Recursos no se deja leer: «' + l + '»'));
   const yaNo = Object.keys(m.avisados).filter(y => !fuera.has(y)), yaAvisado = fuera.size - [...fuera].filter(y => !m.avisados[y]).length;
-  x.ok(tramos.length >= 20 && nombres.every(n => tramos.some(t => t.norma === n && t.arts)) && citadas > 60 && !nuevos.length,
-    'todas las citas de las actividades y de sus dibujos nombran un artículo que está en un tramo de la lista de Recursos de su norma en ' + m.id + ', con sus páginas dentro de las de ese tramo, y ni una página ni un «art.» andan sueltos fuera de una cita' + (yaAvisado ? ' (menos ' + yaAvisado + ' ya avisado, abajo)' : ''), nuevos.length ? nuevos : citadas);
+  x.ok(tramos.length >= min.tramos && nombres.every(n => tramos.some(t => t.norma === n && t.arts)) && citadas > min.citas && !nuevos.length,
+    'todas las citas de las actividades y de sus dibujos nombran un artículo que está en un tramo de la lista de Recursos de su norma en ' + m.id + ', con sus páginas dentro de las de ese tramo, y ni una página ni un «art.» andan sueltos fuera de una cita'
+    + (N.incisos ? '; cada inciso citado existe en su artículo, y ningún «inciso» con su página anda fuera de una cita' : '') + (yaAvisado ? ' (menos ' + yaAvisado + ' ya avisado, abajo)' : ''), nuevos.length ? nuevos : citadas);
+  if (N.incisos) {
+    x.ok(Object.keys(incisoYaDicho).length >= Object.keys(N.incisos).length && !otraPagina.length, 'y cada inciso lleva la página que ' + m.id + ' ya le da a ese artículo e inciso en su página o en sus preguntas: la lista de Recursos solo da las del artículo entero', otraPagina.length ? otraPagina : Object.keys(incisoYaDicho).length);
+    /* Lo que atrapa un dato citado con el inciso de al lado: cuando un
+       porqué cita UN solo inciso, lo que copia entre comillas tiene que
+       estar en ese inciso, leído de la lista impresa de la propia página. */
+    const impresos = incisosImpresos(x.pagina, N), movidas = [];
+    let comparadas = 0;
+    const enSuInciso = (ruta, txt) => {
+      const cs = citasConPagina(txt, N).filter(c => !c.mal);
+      if (cs.length !== 1 || !cs[0].incisos || cs[0].incisos.length !== 1) return;
+      const art = cs[0].arts[0], letra = cs[0].incisos[0], impreso = (impresos.de[art] || {})[letra];
+      textuales(txt).forEach(q => { comparadas++; if (!impreso || impreso.indexOf(q) < 0) movidas.push(ruta + ': «' + q + '» no está en el inciso ' + letra + ') del artículo ' + art); });
+    };
+    acts.forEach(act => {
+      itemsDe(act).forEach(id => porquesDe(act, id).forEach(p => enSuInciso(act.tipo + ' · ' + id, String(p || ''))));
+      if (act.tipo === 'exploracion') (act.items.puntos || []).forEach(p => enSuInciso('exploracion · el texto de «' + p.id + '»', String(p.texto || '') + ' (' + String(p.fuente || '') + ')'));
+    });
+    x.ok(!impresos.mal.length && comparadas >= 20 && !movidas.length, 'y cuando un porqué cita un solo inciso, lo que copia entre comillas (dos palabras o más) está en ese inciso, tal como lo imprime la lista de la propia página de ' + m.id, impresos.mal.concat(movidas).length ? impresos.mal.concat(movidas) : comparadas);
+  } else
   x.ok(Object.keys(yaDichas).length >= 6 && !otraPagina.length, 'y cada numeral lleva la página que ' + m.id + ' ya le da a ese artículo y numeral en su página o en sus preguntas: la lista de Recursos solo da las del artículo entero', otraPagina.length ? otraPagina : Object.keys(yaDichas).length);
   x.ok(!yaNo.length, 'la lista de lo avisado y sin corregir solo trae lo que sigue pendiente', yaNo);
   Object.keys(m.avisados).filter(y => fuera.has(y)).forEach(y => filas.push({ aviso: m.id + ' · ' + y + ': ' + m.avisados[y] }));
@@ -1096,7 +1251,9 @@ function revisa(a) {
        son el nombre. Con un solo renglón es lo de siempre. */
     const mural = svg[String(E.imagen || '').replace(/^img\//, '')] || '';
     const conNombre = (nota, nombre) => { const r = (nota.match(/>[^<>]+<\/text>/g) || []).map(t => t.slice(1, -7)); return r.some((_, i) => r.slice(i).some((__, j) => r.slice(i, i + j + 1).join(' ') === nombre)); };
-    const sinNota = (E.puntos || []).filter(p => { const nota = new RegExp('<rect x="' + (p.x - 50) + '" y="' + (p.y - 47) + '" width="100" height="94"[^\\n]*').exec(mural); return !nota || !conNombre(nota[0], p.etiqueta); }).map(p => p.id);
+    /* La nota mide 100 por 94 salvo que la misión diga otra medida. */
+    const [anchoNota, altoNota] = m.dibujos.nota || [100, 94];
+    const sinNota = (E.puntos || []).filter(p => { const nota = new RegExp('<rect x="' + (p.x - anchoNota / 2) + '" y="' + (p.y - altoNota / 2) + '" width="' + anchoNota + '" height="' + altoNota + '"[^\\n]*').exec(mural); return !nota || !conNombre(nota[0], p.etiqueta); }).map(p => p.id);
     x.ok((E.puntos || []).length > 0 && !sinNota.length, 'cada punto de la exploración cae en el centro de su nota, que lleva su nombre', sinNota);
   });
 
@@ -1428,6 +1585,86 @@ const ENSAYOS = [
   ['D03 monta la sección en la caja de D14', /el guion de D03 la monta/, (a, d) => { d.propio = cambia(d.propio, "getElementById('afianzaD03')", "getElementById('afianzaD14')"); }, 'D03'],
   ['el panel de D03 deja de usar el resumen', /D03 lo usa para decir qué tema repasar/, (a, d) => { d.propio = cambia(d.propio, /MetasAfianza\.resumenPorTema\(/g, 'MetasAfianza.leer('); }, 'D03'],
   ['D03 pierde la sección y sigue en la tabla', /ninguna otra misión carga la sección/, a => { a.misiones['directiva-d03-estatuto'] = 'sin nada'; }],
+  ['D09 cita un artículo que su Recursos no lista', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Reglamento, art. 67, pág. 9)';"); }, 'D09'],
+  ['D09 cita una página que no es la de su artículo', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Reglamento, art. 71, pág. 8)';"); }, 'D09'],
+  ['D09 cita un inciso que el artículo 65 no tiene', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Reglamento, art. 65, inciso n), pág. 8)';"); }, 'D09'],
+  ['D09 cita un inciso que el artículo 64 no tiene', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { enDatos(d, "de('asociacion-simple').porque[0] = 'Así lo dice el texto. (Reglamento, art. 64, inciso k), pág. 8)';"); }, 'D09'],
+  ['D09 cita un inciso de un artículo que no tiene incisos', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Reglamento, art. 71, inciso a), pág. 9)';"); }, 'D09'],
+  ['D09 cita un rango de incisos al revés', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Reglamento, art. 65, incisos m) a a), pág. 8)';"); }, 'D09'],
+  ['D09 cita un rango de incisos que se pasa de la última letra', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Reglamento, art. 65, incisos j) a p), pág. 8)';"); }, 'D09'],
+  ['D09 escribe «pág.» con dos páginas', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { enDatos(d, "de('completar-texto').porque['4'] = 'Así lo dice el texto. (Reglamento, art. 61, pág. 7 y 8)';"); }, 'D09'],
+  ['D09 junta dos citas sin repetir «Reglamento, »', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { enDatos(d, "de('exploracion').items.puntos[1].fuente = 'Reglamento, art. 64, pág. 8; art. 65, pág. 8';"); }, 'D09'],
+  ['D09 nombra una página fuera de una cita', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { enDatos(d, "de('memoria').porque[0] += ' Véase también la pág. 9.';"); }, 'D09'],
+  ['D09 nombra un «art.» fuera de una cita', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { enDatos(d, "de('memoria').porque[0] += ' Lo repite el art. 66.';"); }, 'D09'],
+  ['D09 nombra un inciso con su página fuera de una cita', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { enDatos(d, "de('memoria').porque[0] += ' Véase el inciso d), pág. 8.';"); }, 'D09'],
+  ['D09 nombra de pasada un inciso que no existe', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { enDatos(d, "de('memoria').cierre = 'Marta separa las tarjetas y repasa el inciso p).';"); }, 'D09'],
+  ['D09 cita el encabezado en una página que no es la suya', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { enDatos(d, "de('exploracion').items.puntos[0].fuente = 'Reglamento, encabezado, pág. 2; Reglamento, art. 76, pág. 9';"); }, 'D09'],
+  ['D09 cita las firmas, que no van aparte en su tabla', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { enDatos(d, "de('exploracion').items.puntos[0].fuente = 'Reglamento, encabezado, pág. 1; Reglamento, firmas, pág. 9';"); }, 'D09'],
+  ['Recursos de D09 deja de listar un artículo que se cita', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { d.pagina = cambia(d.pagina, '<li><strong>Reglamento, arts. 70 y 71, pág. 9:</strong>', '<li><strong>Reglamento, art. 70, pág. 9:</strong>'); }, 'D09'],
+  ['Recursos de D09 cambia la página de un artículo', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { d.pagina = cambia(d.pagina, '<li><strong>Reglamento, art. 65, pág. 8, columna derecha:</strong>', '<li><strong>Reglamento, art. 65, pág. 7, columna derecha:</strong>'); }, 'D09'],
+  ['una línea de Recursos de D09 no se deja leer', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { d.pagina = cambia(d.pagina, '<li><strong>Reglamento, art. 65, pág. 8, columna derecha:</strong>', '<li><strong>Reglamento, art. 65, pág. 8, a la derecha:</strong>'); }, 'D09'],
+  ['la lista de tres artículos de Recursos de D09 se escribe como rango con coma', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { d.pagina = cambia(d.pagina, '<li><strong>Reglamento, arts. 1, 2 y 3, pág. 1:</strong>', '<li><strong>Reglamento, arts. 1, 2 a 3, pág. 1:</strong>'); }, 'D09'],
+  ['un dibujo de D09 lleva una página que no es la de su artículo', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { d.svg['d09-puzzle-articulos.svg'] = cambia(d.svg['d09-puzzle-articulos.svg'], '>pág. 9<', '>pág. 8<'); }, 'D09'],
+  ['un dibujo de D09 nombra un inciso que no existe', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { d.svg['d09-puzzle-datos.svg'] = cambia(d.svg['d09-puzzle-datos.svg'], '>art. 65, inciso j),<', '>art. 65, inciso p),<'); }, 'D09'],
+  ['un dibujo de D09 nombra un artículo que Recursos no lista', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { d.svg['d09-puzzle-articulos.svg'] = cambia(d.svg['d09-puzzle-articulos.svg'], '>art. 71,<', '>art. 67,<'); }, 'D09'],
+  ['un dibujo de D09 lleva un artículo y una página sin su norma', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { d.svg['d09-puzzle-gestion.svg'] = cambia(d.svg['d09-puzzle-gestion.svg'], '>Reglamento,<', '>Así dice,<'); }, 'D09'],
+  ['D09 le cambia la página a un inciso sin salirse de las de su artículo', /cada inciso lleva la página que D09 ya le da/, (a, d) => { d.pagina = cambia(d.pagina, '<li><strong>Reglamento, art. 65, pág. 8, columna derecha:</strong>', '<li><strong>Reglamento, art. 65, págs. 8 y 9, columna derecha:</strong>'); enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Reglamento, art. 65, inciso c), pág. 9)';"); }, 'D09'],
+  ['D09 copia un inciso y lo cita con la letra de otro', /D09 · y cuando un porqué cita un solo inciso/, (a, d) => { enDatos(d, "de('memoria').porque[1] = 'Inciso g): «Mantener y fomentar las buenas relaciones entre los docentes». (Reglamento, art. 65, inciso g), pág. 8)';"); }, 'D09'],
+  ['D09 le arregla una errata al impreso', /D09 · y cuando un porqué cita un solo inciso/, (a, d) => { enDatos(d, "de('puzzle-agujero').porque.col2 = 'Inciso d): «Distribuir el recurso humano en función docente de acuerdo a las necesidades». (Reglamento, art. 65, inciso d), pág. 8)';"); }, 'D09'],
+  ['D09 copia un inciso del artículo 64 con otra letra', /D09 · y cuando un porqué cita un solo inciso/, (a, d) => { enDatos(d, "de('asociacion-simple').porque[0] = 'Inciso f): «Enseñar con toda dedicación la letra». (Reglamento, art. 64, inciso f), pág. 8)';"); }, 'D09'],
+  ['la guía de D09 pierde un inciso de su lista de trece', /D09 · y cuando un porqué cita un solo inciso/, (a, d) => { d.pagina = cambia(d.pagina, /      <li>«Coordinar el proceso de evaluación permanente de los educandos;»<\/li>\n/, ''); }, 'D09'],
+  ['la guía de D09 cambia una palabra de un inciso', /D09 · y cuando un porqué cita un solo inciso/, (a, d) => { d.pagina = cambia(d.pagina, '<li>«Alimentar la información electrónica del centro', '<li>«Actualizar la información electrónica del centro'); }, 'D09'],
+  ['la lista de los ocho incisos de D09 cambia de id', /D09 · y cuando un porqué cita un solo inciso/, (a, d) => { d.pagina = cambia(d.pagina, 'id="ocho-funciones"', 'id="las-ocho"'); }, 'D09'],
+  ['un porqué de D09 va sin «Reglamento, »', /D09 · cada porqué lleva «Reglamento, »/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Porque así se ha hecho siempre en los centros de cada municipio.';"); }, 'D09'],
+  ['un porqué de D09 nombra el Reglamento sin artículo ni página', /D09 · cada porqué lleva «Reglamento, »/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Lo dice el Reglamento, en su título de las funciones, con toda claridad.';"); }, 'D09'],
+  ['un paso de la secuencia de D09 pierde su cita', /D09 · cada porqué lleva «Reglamento, »/, (a, d) => { enDatos(d, "de('ordenar-elementos').porque[1][2] = 'k) Llevar los libros de registro, que va en tercer lugar.';"); }, 'D09'],
+  ['un punto de la exploración de D09 pierde su fuente', /D09 · cada porqué lleva «Reglamento, »/, (a, d) => { enDatos(d, "de('exploracion').items.puntos[3].fuente = 'El inciso k) del artículo 65';"); }, 'D09'],
+  ['un bloque firme de la pantalla de D09 pierde su fuente', /D09 · cada porqué lleva «Reglamento, »/, (a, d) => { enDatos(d, "de('pantalla-informacion').items.bloques[1].fuente = 'Los incisos del artículo 65';"); }, 'D09'],
+  ['en D09 un cierre afirma que el Reglamento tuvo reformas', /D09 · lo pendiente de fuente oficial/, (a, d) => { enDatos(d, "de('memoria').cierre = 'Marta lo recuerda: el Reglamento tuvo reformas.';"); }, 'D09'],
+  ['en D09 un porqué afirma las competencias de quien dirige', /D09 · lo pendiente de fuente oficial/, (a, d) => { enDatos(d, "de('identificacion').porque.G += ' Esas son las competencias de quien dirige.';"); }, 'D09'],
+  ['en D09 un cierre da por sabido el temario', /D09 · lo pendiente de fuente oficial/, (a, d) => { enDatos(d, "de('sopa-letras').cierre = 'Marta cierra la sopa: todo esto entra en el temario.';"); }, 'D09'],
+  ['el bloque pendiente de D09 pasa por dato firme', /D09 · lo pendiente de fuente oficial/, (a, d) => { enDatos(d, "de('pantalla-informacion').items.bloques[3].pendiente = false;"); }, 'D09'],
+  ['el bloque pendiente de D09 cita el Reglamento como fuente', /D09 · lo pendiente de fuente oficial/, (a, d) => { enDatos(d, "de('pantalla-informacion').items.bloques[3].fuente = 'Reglamento, art. 71, pág. 9';"); }, 'D09'],
+  ['un porqué de D09 califica con «Excelente»', /D09 · los textos de las actividades no felicitan ni regañan/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Excelente: orientar y estimular. (Reglamento, art. 65, inciso c), pág. 8)';"); }, 'D09'],
+  ['D09 usa «Excelente» entre comillas, que solo pasa en D14', /D09 · los textos de las actividades no felicitan ni regañan/, (a, d) => { enDatos(d, "de('memoria').cierre = 'Marta llegó al nivel «Excelente».';"); }, 'D09'],
+  ['un enunciado de D09 lleva una marca de grado', /D09 · sin marcas de grado/, (a, d) => { enDatos(d, "de('memoria').enunciado += ' Es para sexto grado.';"); }, 'D09'],
+  ['un cierre de D09 tutea', /D09 · se habla de usted/, (a, d) => { enDatos(d, "de('memoria').cierre = 'Marta separa las tarjetas: ya puedes seguir.';"); }, 'D09'],
+  ['una llave de XP de D09 lleva el nombre de D03', /ninguna es de las que ya usa D09/, (a, d) => { enDatos(d, "de('memoria').xp_clave = 'afianza_d03_memoria';"); }, 'D09'],
+  ['D09 guarda en la llave de D03', /D09 · guarda en afianza_d09_v1/, (a, d) => { d.propio = cambia(d.propio, "'afianza_d09_v1'", "'afianza_d03_v1'"); }, 'D09'],
+  ['el total de secciones de D09 se queda en el de antes', /D09 cuenta la nueva/, (a, d) => { d.contenido = cambia(d.contenido, /const TOTAL_SECTIONS=\d+;/, 'const TOTAL_SECTIONS=14;'); }, 'D09'],
+  ['la tolerancia de D09 acepta «ocho» por «trece»', /D09 · las pruebas del encargo/, (a, d) => { enDatos(d, "de('respuesta-escrita').items[0].claves.push(['ocho']);"); }, 'D09'],
+  ['D09 acepta «el manual» a secas', /D09 · las pruebas del encargo/, (a, d) => { enDatos(d, "de('respuesta-escrita').items[2].claves.push(['manual']);"); }, 'D09'],
+  ['un hueco de D09 acepta «archivo» por «inventario»', /D09 · un hueco perdona una falta/, (a, d) => { enDatos(d, "de('rellenar-huecos').respuestas.huecos['5'].push('archivo');"); }, 'D09'],
+  ['un dibujo pequeño de D09 lleva texto', /los dibujos de D09 son propios/, (a, d) => { d.svg['d09-m-orientar.svg'] = cambia(d.svg['d09-m-orientar.svg'], '</svg>', '<text x="8" y="90" font-size="11" font-family="Arial, Helvetica, sans-serif">Norte</text></svg>'); }, 'D09'],
+  ['un dibujo pequeño de D09 pasa de 1 KB', /los dibujos de D09 son propios/, (a, d) => { d.svg['d09-a-comites.svg'] = cambia(d.svg['d09-a-comites.svg'], '</svg>', '<!-- ' + 'relleno '.repeat(60) + '--></svg>'); }, 'D09'],
+  ['la mesa de D09 cambia de medida', /los dibujos de D09 son propios/, (a, d) => { d.svg['d09-mesa.svg'] = cambia(d.svg['d09-mesa.svg'], 'viewBox="0 0 360 300"', 'viewBox="0 0 360 280"'); }, 'D09'],
+  ['un puzzle de D09 pierde una celda', /los dibujos de D09 son propios/, (a, d) => { d.svg['d09-puzzle-datos.svg'] = cambia(d.svg['d09-puzzle-datos.svg'], 'width="114" height="114" rx="14"', 'width="110" height="110" rx="14"'); }, 'D09'],
+  ['un dibujo de D09 pierde su aria-label', /los dibujos de D09 son propios/, (a, d) => { d.svg['d09-mesa.svg'] = cambia(d.svg['d09-mesa.svg'], / aria-label="[^"]*"/, ''); }, 'D09'],
+  ['un dibujo de D09 trae letra de 9 px', /los dibujos de D09 son propios/, (a, d) => { d.svg['d09-mesa.svg'] = cambia(d.svg['d09-mesa.svg'], 'font-size="16"', 'font-size="9"'); }, 'D09'],
+  ['un dibujo de D09 deja de decir su letra en la raíz', /los dibujos de D09 son propios/, (a, d) => { d.svg['d09-archivero.svg'] = cambia(d.svg['d09-archivero.svg'], ' font-family="Arial, Helvetica, sans-serif"', ''); }, 'D09'],
+  ['un dibujo de D09 cambia de letra', /los dibujos de D09 son propios/, (a, d) => { d.svg['d09-archivero.svg'] = cambia(d.svg['d09-archivero.svg'], 'font-family="Arial, Helvetica, sans-serif"', 'font-family="Georgia, serif"'); }, 'D09'],
+  ['el retrato de Marta en D09 deja de ser el de D01', /los dibujos de D09 son propios/, (a, d) => { d.svg['d09-marta.svg'] = cambia(d.svg['d09-marta.svg'], '</svg>', '<circle cx="4" cy="4" r="2"/></svg>'); }, 'D09'],
+  ['D09 pide un dibujo que no está en su carpeta', /D09 · los dibujos que piden los datos/, (a, d) => { delete d.svg['d09-a-himno.svg']; }, 'D09'],
+  ['D09 deja de usar los dibujos de la memoria', /D09 · usa los tres/, (a, d) => { enDatos(d, "de('memoria').items.pares.forEach(function (p) { delete p.ia; });"); }, 'D09'],
+  ['una tarjeta de la mesa de D09 lleva una letra que no es de ninguna tarjeta', /D09 · cada letra del dibujo de la escena/, (a, d) => { d.svg['d09-mesa.svg'] = cambia(d.svg['d09-mesa.svg'], '>H</text>', '>J</text>'); }, 'D09'],
+  ['un cajón del archivero de D09 se corre de su punto', /D09 · cada punto de la exploración cae/, (a, d) => { d.svg['d09-archivero.svg'] = cambia(d.svg['d09-archivero.svg'], '<rect x="46" y="48" width="128" height="68"', '<rect x="46" y="49" width="128" height="68"'); }, 'D09'],
+  ['un cajón del archivero de D09 cambia de nombre', /D09 · cada punto de la exploración cae/, (a, d) => { d.svg['d09-archivero.svg'] = cambia(d.svg['d09-archivero.svg'], '>La fuente</text>', '>El origen</text>'); }, 'D09'],
+  ['el nombre en dos renglones de un cajón de D09 cambia en el segundo', /D09 · cada punto de la exploración cae/, (a, d) => { d.svg['d09-archivero.svg'] = cambia(d.svg['d09-archivero.svg'], '>electrónica</text>', '>digital</text>'); }, 'D09'],
+  ['un punto de la exploración de D09 se sale del centro de su cajón', /D09 · cada punto de la exploración cae/, (a, d) => { enDatos(d, "de('exploracion').items.puntos[0].x = 100;"); }, 'D09'],
+  ['D09 deja de cargar una pieza', /D09 · carga la tolerancia/, (a, d) => { d.pagina = cambia(d.pagina, /<script src="\.\.\/\.\.\/js\/afianza\/memoria\.js\?v=\d+"><\/script>/, ''); }, 'D09'],
+  ['D09 carga sus datos después de su guion', /D09 · carga la tolerancia/, (a, d) => { const s = /  <script src="js\/afianza-datos\.js\?v=\d+"><\/script>\n/.exec(d.pagina); d.pagina = cambia(d.pagina, s[0], '').replace(/(  <script src="js\/d09-funciones-archivo-propio\.js\?v=\d+"><\/script>\n)/, '$1' + s[0]); }, 'D09'],
+  ['la hoja de estilos de D09 va sin sello', /D09 · y su hoja de estilos/, (a, d) => { d.pagina = cambia(d.pagina, /css\/afianza\.css\?v=\d+/, 'css/afianza.css'); }, 'D09'],
+  ['la pestaña de Afianza de D09 no va después de Evaluación', /D09 · la sección «Afianza lo aprendido» va después de Evaluación/, (a, d) => { const b = /  <button class="nav-t"[^\n]*data-s="s-afianza"[^\n]*\n/.exec(d.pagina); d.pagina = cambia(d.pagina, b[0], '').replace(/(  <button class="nav-t"[^\n]*data-s="s-tareas"[^\n]*\n)/, b[0] + '$1'); }, 'D09'],
+  ['la flecha de Evaluación de D09 se salta la sección', /D09 · la flecha del final de Evaluación lleva a ella/, (a, d) => { d.pagina = cambia(d.pagina, /onclick="go\('s-afianza'\)">\s*<span class="nsb-icon">/, t => t.replace("go('s-afianza')", 'openDiploma()')); }, 'D09'],
+  ['D09 monta la sección en la caja de D03', /el guion de D09 la monta/, (a, d) => { d.propio = cambia(d.propio, "getElementById('afianzaD09')", "getElementById('afianzaD03')"); }, 'D09'],
+  ['el panel de D09 deja de usar el resumen', /D09 lo usa para decir qué tema repasar/, (a, d) => { d.propio = cambia(d.propio, /MetasAfianza\.resumenPorTema\(/g, 'MetasAfianza.leer('); }, 'D09'],
+  ['D09 pierde la sección y sigue en la tabla', /ninguna otra misión carga la sección/, a => { a.misiones['directiva-d09-funciones-archivo'] = 'sin nada'; }],
+  /* Lo que D09 estrena (los incisos y las formas de línea de su lista)
+     solo lo lee la misión que lo declara: D03 sigue leyendo como antes. */
+  ['D03 cita un inciso, que su modelo no lee', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D03/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Ley, art. 36, inciso a), pág. 16)';"); }, 'D03'],
+  ['una línea de Recursos de D03 se escribe con «y firmas», que solo lee D09', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D03/, (a, d) => { d.pagina = cambia(d.pagina, '<li><strong>Ley, art. 14, pág. 10:</strong>', '<li><strong>Ley, art. 14 y firmas, pág. 10:</strong>'); }, 'D03'],
+  ['una línea de Recursos de D03 se escribe con columna, que solo lee D09', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D03/, (a, d) => { d.pagina = cambia(d.pagina, '<li><strong>Ley, art. 14, pág. 10:</strong>', '<li><strong>Ley, art. 14, pág. 10, columna izquierda:</strong>'); }, 'D03'],
+  ['una nota de la cartelera de D03 toma la medida de los cajones de D09', /D03 · cada punto de la exploración cae/, (a, d) => { d.svg['d03-cartelera.svg'] = cambia(d.svg['d03-cartelera.svg'], /width="100" height="94"/, 'width="128" height="68"'); }, 'D03'],
   ['el motor aprende el nombre de un estatuto', /no sabe nada de ninguna misión ni de leyes/, a => { a.motor['nucleo.js'] = cambia(a.motor['nucleo.js'], "si: 'Así es.'", "si: 'Así es, dice el Estatuto.'"); }]
 ];
 

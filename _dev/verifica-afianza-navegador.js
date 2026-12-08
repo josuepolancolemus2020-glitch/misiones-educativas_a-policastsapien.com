@@ -3,7 +3,7 @@
    M.E.T.A.S · «Afianza lo aprendido», abierta y tocada
    ------------------------------------------------------------
    verifica-afianza lee los archivos. Esta abre la sección en cada
-   misión que la estrena (la tabla MISIONES, abajo: D01, D03, D08 y D14), en un
+   misión que la estrena (la tabla MISIONES, abajo: D01, D03, D08, D09 y D14), en un
    teléfono de 360 px y en una tableta, y resuelve las 16 actividades
    como las resuelve un maestro: con el dedo. Para pasar otra misión se
    añade su fila a la tabla: no se copia la sonda. Lo que más se rompe de una actividad no se ve leyendo:
@@ -64,7 +64,7 @@ const BASE = process.env.METAS_BASE || process.env.BASE || 'http://localhost:812
    prueba; la última es la abierta). `falta` es la falta de ortografía
    que se le pone a la última palabra de los huecos, que no es la misma
    en todas: «lectibo» y «educatiba» cambian una v, «recuperasion», una
-   c, y «akuerdo», otra. `sinAviso` es cómo se le quita, en el ensayo, el aviso de que
+   c, «akuerdo», otra, e «imbentario», una n y una v. `sinAviso` es cómo se le quita, en el ensayo, el aviso de que
    el personaje es inventado. */
 const V_POR_B = w => w.replace(/v/, 'b');
 const MISIONES = [
@@ -80,12 +80,16 @@ const MISIONES = [
     escrita: { mala: 'son nueve', dice: ['Son ocho', 'la direccion distrtal o municipal', 'plan educatibo de centro', 'Que el artículo no lo dice: nombra cinco aspectos, entre otros.'] },
     falta: V_POR_B,
     sinAviso: t => cambia(t, '"aviso":"Personaje y centro son inventados; no hay ninguna persona real."', '"aviso":""') },
+  { id: 'D09', ruta: '/misiones/directiva-d09-funciones-archivo/d09-funciones-archivo.html', llave: 'afianza_d09_v1', datos: 'AFIANZA_D09', caja: 'afianzaD09', propio: '/js/d09-funciones-archivo-propio.js',
+    escrita: { mala: 'son ocho', dice: ['Son trese', 'en el sistema nasional', 'en el manual de puestos', 'Que el inciso k) manda llevar los libros de registro y demás documentación oficial y responsabilizarse por su uso, pero no los enumera.'] },
+    falta: w => w.replace('nv', 'mb'),
+    sinAviso: t => cambia(t, '"aviso":"Personaje y centro son inventados; no hay ninguna persona real."', '"aviso":""') },
   { id: 'D14', ruta: '/misiones/directiva-d14-evaluacion-0158/d14-evaluacion-0158.html', llave: 'afianza_d14_v1', datos: 'AFIANZA_D14', caja: 'afianzaD14', propio: '/js/d14-evaluacion-0158-propio.js',
     escrita: { mala: 'son 60 puntos', dice: ['setnta puntos', 'una sola vez, al finalizar el año', 'en veinte semanas lectivas', 'Que en Prebásica no hay tabla de puntos: se evalúa de manera cualitativa y al final se entrega el informe pedagógico.'] },
     falta: w => w.replace('ción', 'sion'),
     sinAviso: t => cambia(t, '"aviso":"Personaje y centro son inventados; no hay ninguna persona real."', '"aviso":""') }
 ];
-/* «D01, D03, D08 y D14»: la tabla dicha de corrido. */
+/* «D01, D03, D08, D09 y D14»: la tabla dicha de corrido. */
 const NOMBRES = MISIONES.map(m => m.id).slice(0, -1).join(', ') + ' y ' + MISIONES[MISIONES.length - 1].id;
 const mision = id => MISIONES.find(m => m.id === id);
 /* La misión que se está recorriendo. Todo va en fila, una detrás de
@@ -1011,6 +1015,20 @@ const ENSAYOS = [
   ['la tarjeta del personaje de D08 calla que es inventado', /dice que es inventada/, '/js/afianza-datos.js', mision('D08').sinAviso, conPagina(parteAbre), 'D08'],
   ['el panel de D08 deja de sumar lo de Afianza', /suma por tema/, mision('D08').propio, t => cambia(t, '((enPrueba-fallosPrueba)+a.ok)', '(enPrueba-fallosPrueba)'), conPagina(partePanel), 'D08'],
   ['el avance de D08 se guarda en la llave de D01', /al recargar, el avance sigue/, mision('D08').propio, t => cambia(t, "'afianza_d08_v1'", "'afianza_d01_v1'"), conPagina(parteGuardado), 'D08'],
+  /* ── y en D09, con sus dibujos, su guion y sus citas con inciso ── */
+  ['un dibujo de la memoria de D09 no llega', /los dibujos cargan donde los datos los piden/, '/img/d09-m-proyeccion.svg', NO_ES_DIBUJO, parteUna(['memoria'], false), 'D09'],
+  ['un dibujo de la asociación de D09 no llega', /los dibujos cargan donde los datos los piden/, '/img/d09-a-patrimonio.svg', NO_ES_DIBUJO, parteUna(['asociacion-simple'], false), 'D09'],
+  ['la mesa de la dirección de D09 no llega', /los dibujos cargan donde los datos los piden/, '/img/d09-mesa.svg', NO_ES_DIBUJO, parteUna(['identificacion'], false), 'D09'],
+  ['el dibujo de un puzzle de D09 no llega', /el dibujo de los puzzles y el de la exploración llegaron/, '/img/d09-puzzle-articulos.svg', NO_ES_DIBUJO, parteUna(['puzzle-intercambio'], false), 'D09'],
+  ['el dibujo del puzzle de agujero de D09 no llega', /el dibujo de los puzzles y el de la exploración llegaron/, '/img/d09-puzzle-gestion.svg', NO_ES_DIBUJO, parteUna(['puzzle-agujero'], false), 'D09'],
+  ['el dibujo de la exploración de D09 no llega', /el dibujo de los puzzles y el de la exploración llegaron/, '/img/d09-archivero.svg', NO_ES_DIBUJO, parteUna(['exploracion'], false), 'D09'],
+  ['la sección se cae de la página de D09', /lleva a «Afianza lo aprendido»/, mision('D09').ruta, SIN_SECCION, conPagina(parteAbre), 'D09'],
+  ['la tarjeta del personaje de D09 calla que es inventado', /dice que es inventada/, '/js/afianza-datos.js', mision('D09').sinAviso, conPagina(parteAbre), 'D09'],
+  ['el panel de D09 deja de sumar lo de Afianza', /suma por tema/, mision('D09').propio, t => cambia(t, '((enPrueba-fallosPrueba)+a.ok)', '(enPrueba-fallosPrueba)'), conPagina(partePanel), 'D09'],
+  ['el panel de D09 calla qué tema repasar', /qué tema repasar primero/, mision('D09').propio, t => cambia(t, "'Tema para repasar primero: '", "'Repase: '"), conPagina(partePanel), 'D09'],
+  ['el avance de D09 se guarda en la llave de D03', /al recargar, el avance sigue/, mision('D09').propio, t => cambia(t, "'afianza_d09_v1'", "'afianza_d03_v1'"), conPagina(parteGuardado), 'D09'],
+  ['en D09 la tolerancia deja de perdonar una falta en un hueco', /hace lo propio de su tipo|se resuelven solo tocando/, '/js/afianza/tolerancia.js', t => cambia(t, /function maxD\(w\) \{ return [^}]*\}/, 'function maxD(w) { return 0; }'), parteUna(['rellenar-huecos'], false), 'D09'],
+  ['en D09 la respuesta escrita acepta «ocho» por «trece»', /al fallar sale ✗ con el porqué/, '/js/afianza-datos.js', t => cambia(t, '"claves":[["13"],["trece"]]', '"claves":[["13"],["ocho"],["trece"]]'), parteUna(['respuesta-escrita']), 'D09'],
   /* ── y en D14, con sus dibujos y su guion ── */
   ['un dibujo de la memoria de D14 no llega', /los dibujos cargan donde los datos los piden/, '/img/d14-m-logro.svg', NO_ES_DIBUJO, parteUna(['memoria'], false), 'D14'],
   ['un dibujo de la asociación de D14 no llega', /los dibujos cargan donde los datos los piden/, '/img/d14-a-rubrica.svg', NO_ES_DIBUJO, parteUna(['asociacion-simple'], false), 'D14'],
