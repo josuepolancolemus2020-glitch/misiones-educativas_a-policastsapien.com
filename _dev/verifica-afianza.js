@@ -20,8 +20,8 @@
 
    Esta sonda no abre el navegador: carga el motor y los datos en una
    caja y los lee. Lo que solo se ve tocando (que se resuelva con el
-   dedo, que quepa en 360 px, que el porqué quede a la vista) lo mira
-   verifica-afianza-navegador.
+   dedo, que quepa en 360 px, que el porqué quede a la vista) lo miran
+   las partes de verifica-afianza-navegador (_dev/afianza-navegador/).
 
    1. EL MOTOR: los 16 tipos, cada uno con su pieza en su archivo; el
       núcleo no sabe nada de ninguna misión ni de leyes; con datos que
@@ -1024,7 +1024,7 @@ function revisa(a) {
   const conNota = fijos.filter(c => /\d|%/.test(c.txt) || CALIFICA.test(c.txt)).map(c => c.ruta + ': «' + c.txt + '»');
   ok(fijos.length > 60 && TIPOS.every(t => K.piezas[t] && K.piezas[t].pieza.textos) && !conNota.length, 'los textos fijos del motor no llevan cifras, porcentajes ni palabras que califiquen', conNota.length ? conNota : fijos.length);
   /* El núcleo sí nombra el tope en sus mensajes de error; lo que él pinta
-     lo mira, tocando, verifica-afianza-navegador. */
+     lo miran, tocando, las partes de verifica-afianza-navegador. */
   const cuentaEnPantalla = Object.keys(codigo).filter(f => f !== 'nucleo.js').filter(f => /aciertos_max\s*\+\s*['"]|['"]\s*\+\s*(?:act\.)?aciertos_max|st\.resueltos\)\.length\s*\+\s*['"]/.test(codigo[f]));
   ok(!cuentaEnPantalla.length, 'y ninguna pieza escribe en la pantalla cuántos ítems salieron', cuentaEnPantalla);
   cada((x, m) => {

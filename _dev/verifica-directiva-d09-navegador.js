@@ -295,7 +295,8 @@ async function partePestanas(page, L) {
      Constancia, abre su sección ya montada (la tarjeta de Marta, las dos
      tandas, la primera con sus ocho actividades) y termina en el botón de
      la Constancia. Lo que pasa dentro de cada actividad lo recorre
-     verifica-afianza-navegador, con D09 en su tabla. */
+     verifica-afianza-navegador (en partes, en _dev/afianza-navegador/),
+     con D09 en su tabla. */
   await toca(page.locator('.nav .nav-t[data-s="s-afianza"]'));
   await page.waitForSelector('#s-afianza.active', { timeout: 3000 }).catch(() => {});
   const af = await page.evaluate(() => {

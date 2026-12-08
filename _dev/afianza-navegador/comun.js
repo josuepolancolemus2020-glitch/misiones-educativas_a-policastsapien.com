@@ -1,4 +1,3 @@
-#!/usr/bin/env node
 /* ============================================================
    M.E.T.A.S · «Afianza lo aprendido», abierta y tocada
    ------------------------------------------------------------
@@ -49,12 +48,21 @@
    archivo, se le rompe una regla y se vuelve a recorrer la parte que
    la vigila. Si esa parte no se pone roja, la sonda falla.
 
+   SE CORRE EN PARTES. Este archivo no es una sonda: es lo común (la
+   tabla, las partes 1 a 10 y los ensayos). Las sondas son los archivos
+   _dev/verifica-afianza-navegador-<parte>.js, uno por parte de la
+   tabla PARTES (al final), y corre-sondas los descubre solos. Va en
+   una carpeta aparte para que corre-sondas no lo tome por sonda.
+
    Uso:  node _dev/servidor-estatico.js   (en otra terminal)
-         node _dev/verifica-afianza-navegador.js
+         node _dev/verifica-afianza-navegador-recorrido-1.js
+         node _dev/verifica-afianza-navegador-recorrido-2.js
+         node _dev/verifica-afianza-navegador-ensayos-1.js
+         node _dev/verifica-afianza-navegador-ensayos-2.js
    ============================================================ */
 'use strict';
 
-const { abrir, SIN_SW } = require('./lib-navegador');
+const { SIN_SW } = require('../lib-navegador');
 
 const BASE = process.env.METAS_BASE || process.env.BASE || 'http://localhost:8123';
 /* Las misiones que ya estrenaron la sección, con lo que cambia de una a
@@ -1054,10 +1062,95 @@ const ENSAYOS = [
   ['en D03 la respuesta escrita acepta «31» por «30»', /al fallar sale ✗ con el porqué/, '/js/afianza-datos.js', t => cambia(t, '"claves":[["30"],["treinta"]]', '"claves":[["30"],["31"],["treinta"]]'), parteUna(['respuesta-escrita']), 'D03']
 ];
 
-/* ── a correr ────────────────────────────────────────────────── */
-(async () => {
-  const nav = await abrir();
-  const L = libreta();
+/* ══════════════════════════════════════════════════════════════
+   Las partes. La sonda entera (cinco misiones y 75 ensayos) llegó
+   a tardar más de los 15 minutos que corre-sondas le deja a cada
+   sonda, y en GitHub la cortaron en el ensayo 73. Por eso se corre
+   en partes: cada archivo de _dev/ que se llama
+   verifica-afianza-navegador-<parte>.js corre UNA de esta tabla, y
+   corre-sondas los descubre solos, como a cualquier sonda.
+
+   · Un recorrido abre sus misiones en el teléfono y en la tableta
+     y hace las partes 1 a 10 de la cabecera.
+   · Unos ensayos rompen las reglas de sus misiones; los que no
+     dicen misión son del motor y se corren en la primera de la
+     tabla MISIONES (D01).
+
+   Lo medido en diciembre de 2026, con GitHub más o menos igual de
+   rápido: cada misión cuesta unos 95 segundos de recorrido y cada
+   ensayo unos 6, así que hoy ninguna parte pasa de cinco minutos.
+   Con una misión nueva (D04 es la siguiente) se le da su recorrido y
+   sus ensayos a la parte que tenga menos, o se abre otra con su
+   archivo; ninguna debe pasar de la mitad de los 15 minutos. Cada
+   parte dice al final cuánto tardó.
+
+   ⚠️ NADA SE QUEDA FUERA. Antes de correr, cada parte revisa la
+   tabla entera: que cada misión de MISIONES tenga su recorrido y
+   sus ensayos en una parte y en una sola, que cada parte tenga su
+   archivo en _dev/ y que cada archivo nombre una parte que existe.
+   Si no, sale en rojo diciendo qué falta, y eso pasa en TODAS las
+   partes, no solo en la que se olvidó.
+   ══════════════════════════════════════════════════════════════ */
+const PARTES = {
+  'recorrido-1': { recorre: ['D01', 'D03'] },
+  'recorrido-2': { recorre: ['D08', 'D09', 'D14'] },
+  /* D01 lleva, además de los suyos, los del motor (28 en total). */
+  'ensayos-1':   { ensaya: ['D01', 'D14'] },
+  'ensayos-2':   { ensaya: ['D03', 'D08', 'D09'] }
+};
+/* La misión de un ensayo: la que dice en su sexto lugar o, si no
+   dice ninguna, la primera de la tabla. */
+const idDe = e => e[5] || MISIONES[0].id;
+
+/* Revisa una tabla de partes contra los archivos que hay en _dev/. Se
+   le pasan las dos cosas para poder ensayarla con una tabla rota sin
+   tocar la de verdad. */
+const DEV = require('path').join(__dirname, '..');
+const archivosDePartes = () => require('fs').readdirSync(DEV).filter(f => /^verifica-afianza-navegador-.+\.js$/.test(f)).map(f => f.slice('verifica-afianza-navegador-'.length, -3));
+function revisaPartes(PARTES, archivos, viejo) {
+  const mal = [];
+  const ids = MISIONES.map(m => m.id);
+  ['recorre', 'ensaya'].forEach(que => {
+    const de = {};
+    Object.keys(PARTES).forEach(p => (PARTES[p][que] || []).forEach(id => {
+      if (ids.indexOf(id) < 0) mal.push('la parte «' + p + '» nombra ' + id + ', que no está en MISIONES');
+      (de[id] = de[id] || []).push(p);
+    }));
+    ids.forEach(id => {
+      const [quien, va] = que === 'recorre' ? ['el recorrido', 'está'] : ['los ensayos', 'están'];
+      if (!de[id]) mal.push(quien + ' de ' + id + ' no ' + va + ' en ninguna parte');
+      else if (de[id].length > 1) mal.push(quien + ' de ' + id + ' ' + va + ' en dos partes: ' + de[id].join(' y '));
+    });
+  });
+  ENSAYOS.forEach(e => { if (ids.indexOf(idDe(e)) < 0) mal.push('el ensayo «' + e[0] + '» es de ' + idDe(e) + ', que no está en MISIONES'); });
+  Object.keys(PARTES).forEach(p => { if (archivos.indexOf(p) < 0) mal.push('la parte «' + p + '» no tiene su archivo _dev/verifica-afianza-navegador-' + p + '.js'); });
+  archivos.forEach(a => { if (!PARTES[a]) mal.push('_dev/verifica-afianza-navegador-' + a + '.js nombra una parte que no está en la tabla'); });
+  if (viejo) mal.push('volvió _dev/verifica-afianza-navegador.js entero: la sonda se corre en partes');
+  return mal;
+}
+/* Y su ensayo: con la tabla rota en memoria, la revisión tiene que
+   decir qué falta. Es barato (no abre el navegador) y va en cada parte. */
+function ensayaPartes() {
+  const copia = () => JSON.parse(JSON.stringify(PARTES)), archivos = Object.keys(PARTES), ciegos = [];
+  const ultima = MISIONES[MISIONES.length - 1].id;
+  const casos = [
+    ['una misión se queda sin ensayos', () => { const p = copia(); Object.keys(p).forEach(k => { if (p[k].ensaya) p[k].ensaya = p[k].ensaya.filter(id => id !== ultima); }); return [p, archivos, false]; }, /no están en ninguna parte/],
+    ['una misión se queda sin recorrido', () => { const p = copia(); Object.keys(p).forEach(k => { if (p[k].recorre) p[k].recorre = p[k].recorre.filter(id => id !== ultima); }); return [p, archivos, false]; }, /no está en ninguna parte/],
+    ['una misión se recorre en dos partes', () => { const p = copia(); Object.keys(p).filter(k => p[k].recorre).forEach(k => { if (p[k].recorre.indexOf(ultima) < 0) p[k].recorre.push(ultima); }); return [p, archivos, false]; }, /en dos partes/],
+    ['una parte se queda sin su archivo', () => [copia(), archivos.slice(1), false], /no tiene su archivo/],
+    ['sobra un archivo que no es de ninguna parte', () => [copia(), archivos.concat('de-mas'), false], /nombra una parte que no está en la tabla/],
+    ['vuelve la sonda entera', () => [copia(), archivos, true], /volvió _dev\/verifica-afianza-navegador\.js entero/]
+  ];
+  casos.forEach(([que, rompe, debe]) => { const mal = revisaPartes.apply(null, rompe()); if (!mal.some(m => debe.test(m))) ciegos.push(que); });
+  return { cuantos: casos.length, ciegos };
+}
+
+/* «D01, D03 y D08»: una lista dicha de corrido. */
+const deCorrido = l => l.length > 1 ? l.slice(0, -1).join(', ') + ' y ' + l[l.length - 1] : l.join('');
+const segundos = t0 => Math.round((Date.now() - t0) / 1000) + ' s';
+
+/* ── el recorrido de unas misiones ───────────────────────────── */
+async function recorrer(nav, L, ids) {
   const paso = async (titulo, hacer) => {
     const desde = L.filas.length;
     console.log('\n── ' + titulo + ' ──');
@@ -1065,7 +1158,8 @@ const ENSAYOS = [
     L.filas.slice(desde).forEach(f => console.log((f.aviso ? '  ⚠ ' : f.bien ? '  ✓ ' : '  ✘ ') + f.txt + (f.extra !== undefined && (!f.bien || typeof f.extra === 'number') ? '  → ' + JSON.stringify(f.extra) : '')));
   };
 
-  for (const m of MISIONES) {
+  for (const m of MISIONES.filter(x => ids.indexOf(x.id) >= 0)) {
+    const t0 = Date.now();
     Mi = m;
     console.log('\n════════ AFIANZA LO APRENDIDO · ' + m.id + ' · navegador ════════');
     const errores = [];
@@ -1090,12 +1184,21 @@ const ENSAYOS = [
     if (m === MISIONES[0]) await paso(m.id + ' · 9 · Teclado, movimiento reducido y modo oscuro', async () => { const c = await nav.newContext(TELEFONO); const p = await abreMision(c, errores); await parteTeclado(p, L); await c.close(); await parteQuieto(nav, L); });
     L.ok(!errores.length, 'en todo el recorrido de ' + m.id + ' no hubo errores de guion ni archivos que no llegaran', errores.slice(0, 6));
     console.log((errores.length ? '  ✘ ' : '  ✓ ') + 'en todo el recorrido de ' + m.id + ' no hubo errores de guion ni archivos que no llegaran' + (errores.length ? '  → ' + JSON.stringify(errores.slice(0, 6)) : ''));
+    console.log('  · el recorrido de ' + m.id + ' tardó ' + segundos(t0));
   }
-  const fallos = L.filas.filter(f => !f.bien).length;
+  return L.filas.filter(f => !f.bien).length;
+}
 
-  console.log('\n── Ensayo: cada regla, rota de verdad en el navegador ──');
+/* ── los ensayos de unas misiones ────────────────────────────── */
+/* Cada ensayo intercepta un archivo, le rompe una regla y vuelve a
+   correr la parte que la vigila, en un navegador limpio. Devuelve
+   cuántas reglas no se pusieron rojas. */
+async function ensayar(nav, ids) {
+  const t0 = Date.now();
+  const lista = ENSAYOS.filter(e => ids.indexOf(idDe(e)) >= 0);
+  console.log('\n── Ensayo: cada regla, rota de verdad en el navegador (' + lista.length + ' de ' + ENSAYOS.length + ', de ' + deCorrido(ids) + ') ──');
   let ciegos = 0;
-  for (const [que, debe, archivo, rompe, parte, id] of ENSAYOS) {
+  for (const [que, debe, archivo, rompe, parte, id] of lista) {
     Mi = id ? mision(id) : MISIONES[0];
     const E = libreta();
     let nota = '';
@@ -1124,13 +1227,42 @@ const ENSAYOS = [
     if (!vio) ciegos++;
     console.log((vio ? '  ✓ ' : '  ✘ ') + 'se pone roja si ' + que + (vio ? '' : '  → ' + (nota || 'salieron rojas: ' + JSON.stringify(rojas.map(f => f.txt)))));
   }
+  console.log('  · los ' + lista.length + ' ensayos tardaron ' + segundos(t0));
+  return { ciegos, cuantos: lista.length };
+}
 
-  await nav.close();
-  if (fallos || ciegos) {
-    console.log('\n❌ ' + (fallos ? fallos + ' fallo(s) en la sección' : '') + (fallos && ciegos ? ' y ' : '') + (ciegos ? ciegos + ' regla(s) que no se ponen rojas cuando deben' : '') + '.\n');
-    process.exit(1);
-  }
-  const avisados = L.filas.filter(f => f.aviso);
-  console.log('\n✅ TODO EN VERDE en ' + NOMBRES + ': las 16 actividades se resuelven con el dedo, dicen el porqué al fallar y al acertar, no enseñan nota, guardan el avance, pagan una sola vez y sus dibujos cargan.' + (avisados.length ? '' : '\n'));
-  if (avisados.length) console.log('\n⚠ Visto y sin corregir, porque es del motor y no de la misión:\n' + avisados.map(f => '  · ' + f.txt).join('\n') + '\n');
-})().catch(e => { console.error('\n✘ La sonda reventó: ' + (e && e.stack || e)); process.exit(1); });
+/* ── a correr una parte ──────────────────────────────────────── */
+function correr(nombre, abrir) {
+  (async () => {
+    const t0 = Date.now();
+    const parte = PARTES[nombre];
+    const mal = revisaPartes(PARTES, archivosDePartes(), require('fs').existsSync(require('path').join(DEV, 'verifica-afianza-navegador.js')));
+    if (!parte) mal.push('no hay ninguna parte que se llame «' + nombre + '»');
+    const ensayo = ensayaPartes();
+    console.log('\n════════ AFIANZA LO APRENDIDO · navegador · parte «' + nombre + '» ════════');
+    console.log((mal.length ? '  ✘ ' : '  ✓ ') + 'cada misión de ' + NOMBRES + ' tiene su recorrido y sus ensayos en una parte y en una sola, y cada parte tiene su archivo' + (mal.length ? '  → ' + JSON.stringify(mal) : ''));
+    console.log((ensayo.ciegos.length ? '  ✘ ' : '  ✓ ') + 'y esa revisión se pone roja en sus ' + ensayo.cuantos + ' ensayos (una misión sin recorrido o sin ensayos, una misión en dos partes, una parte sin archivo, un archivo de más y la sonda entera de vuelta)' + (ensayo.ciegos.length ? '  → no se puso roja si ' + ensayo.ciegos.join('; ') : ''));
+    if (mal.length || ensayo.ciegos.length) { console.log('\n❌ La tabla de partes no cuadra: así, algo se quedaría sin revisar.\n'); process.exit(1); }
+
+    const nav = await abrir();
+    const L = libreta();
+    const recorre = parte.recorre || [], ensaya = parte.ensaya || [];
+    const fallos = recorre.length ? await recorrer(nav, L, recorre) : 0;
+    const { ciegos, cuantos } = ensaya.length ? await ensayar(nav, ensaya) : { ciegos: 0, cuantos: 0 };
+    await nav.close();
+    console.log('\n· la parte «' + nombre + '» tardó ' + segundos(t0) + ' (corre-sondas corta a los 15 minutos)');
+
+    if (fallos || ciegos) {
+      console.log('\n❌ ' + (fallos ? fallos + ' fallo(s) en la sección' : '') + (fallos && ciegos ? ' y ' : '') + (ciegos ? ciegos + ' regla(s) que no se ponen rojas cuando deben' : '') + '.\n');
+      process.exit(1);
+    }
+    const dicho = [];
+    if (recorre.length) dicho.push('en ' + deCorrido(recorre) + ' las 16 actividades se resuelven con el dedo, dicen el porqué al fallar y al acertar, no enseñan nota, guardan el avance, pagan una sola vez y sus dibujos cargan');
+    if (ensaya.length) dicho.push('los ' + cuantos + ' ensayos de ' + deCorrido(ensaya) + ' se ponen rojos cuando se rompe su regla');
+    const avisados = L.filas.filter(f => f.aviso);
+    console.log('\n✅ TODO EN VERDE: ' + dicho.join('; y ') + '.' + (avisados.length ? '' : '\n'));
+    if (avisados.length) console.log('\n⚠ Visto y sin corregir, porque es del motor y no de la misión:\n' + avisados.map(f => '  · ' + f.txt).join('\n') + '\n');
+  })().catch(e => { console.error('\n✘ La sonda reventó: ' + (e && e.stack || e)); process.exit(1); });
+}
+
+module.exports = { correr, PARTES, MISIONES, ENSAYOS };
