@@ -61,7 +61,8 @@ const MISIONES = [
     excepciones: ["{q:'En la página impresa 34, la Educación Técnica", "{q:'En este PDF, la página impresa 13 es la hoja ___.'", 'Sin mirar las hojas 2 a 5'] },
   { carpeta: 'directiva-d14-evaluacion-0158', pagina: 'd14-evaluacion-0158.html', recursos: 16 },
   { carpeta: 'directiva-pec-guia-2008', pagina: 'pec-guia-2008.html', recursos: 20 },
-  { carpeta: 'media-publicidad-propaganda', pagina: 'publicidad-propaganda.html', recursos: 20, ficha: 'fichas/ficha-publicidad-propaganda.html' },
+  { carpeta: 'media-publicidad-propaganda', pagina: 'publicidad-propaganda.html', recursos: 20, ficha: 'fichas/ficha-publicidad-propaganda.html',
+    excepciones: ['idea, boceto, prueba y mejora (hoja 6)', 'La hoja 6 es de trabajo', '(con su página impresa y su hoja del PDF)'] },
   { carpeta: 'directiva-d01-concurso', pagina: 'd01-concurso.html', recursos: 0 },
   { carpeta: 'directiva-d08-pec-poa-pcc', pagina: 'd08-pec-poa-pcc.html', recursos: 0 }
 ];
