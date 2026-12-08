@@ -24,10 +24,11 @@
       sale del Acuerdo 0158-SE-2025 (La Gaceta 36,777, 27 de febrero de
       2025), que está en `_dev/leyes/`. Sus tablas son imágenes: una
       sonda no puede leerlas, así que lo que vigila es que cada dato
-      diga su punto, su numeral y su página, y que esa página sea la de
-      ese numeral (la tabla `PARTES`, que se copió del acuerdo al leerlo
-      en la imagen de cada página). La columna derecha de la página 8
-      es otro acuerdo (SEDS 1057-2024): no se cita.
+      diga su punto y su numeral, y que ese numeral exista (la tabla
+      `PARTES`, que se copió del acuerdo al leerlo en la imagen de cada
+      página). Fuera de Recursos la cita no lleva página; en Recursos sí,
+      y ahí la página tiene que ser la de ese numeral. La columna derecha
+      de la página 8 es otro acuerdo (SEDS 1057-2024): no se cita.
    3. ⚠️ LOS NÚMEROS, COMO ESTÁN IMPRESOS. Las cinco tablas de puntos
       (cada fila suma 100) y los cuatro rangos de los niveles de
       desempeño. La de la formación específica es 60, 10, 10 y 20: el
@@ -54,8 +55,8 @@
       examen lleva su tema, su numeral y dónde se estudia, y ese sitio
       existe en la sección Aprende.
   11. EL ACUERDO, PUNTO POR PUNTO: los siete puntos en su orden, con
-      sus páginas, y Recursos con las partes, los detalles del impreso
-      y las fuentes pendientes.
+      su cita, y Recursos con las partes y sus páginas, los detalles del
+      impreso y las fuentes pendientes.
   12. SE HABLA DE USTED Y SIN GUIONES LARGOS, y ni la pantalla ni la
       hoja llevan una marca de grado. Los grados y ciclos que nombra el
       acuerdo son contenido y sí se leen.
@@ -218,15 +219,23 @@ const LISTA = '\\d{1,2}(?:(?:, | y | a )\\d{1,2})*';
 const NOMBRE_PARTE = Object.keys(PARTES).map(p => p.replace(/[()]/g, '\\$&')).join('|');
 
 /* El campo `norma` de una pregunta: «Acuerdo 0158-SE-2025, TERCERO, B,
-   numeral 1, pág. 4», o varias partes separadas por punto y coma. Devuelve
-   por qué está mal, o '' si está bien: bien escrita y con cada página
-   dentro de su parte. */
-const UNA_PARTE = new RegExp('^(' + NOMBRE_PARTE + '), (págs?)\\. (' + LISTA + ')$');
-function normaMal(s) {
+   numeral 1», o varias partes separadas por punto y coma, SIN número de
+   página: la página cambia entre la edición impresa y la digital, y solo
+   va en la pestaña Recursos. Una parte que no está en `PARTES` no existe
+   o no se leyó. Las listas de Recursos sí llevan la página (conPagina), y
+   ahí cada página tiene que estar dentro de su parte. Devuelve por qué
+   está mal, o '' si está bien. */
+const UNA_PARTE = new RegExp('^(' + NOMBRE_PARTE + ')(?:, (págs?)\\. (' + LISTA + '))?$');
+const GRUESA = new RegExp('^(' + Object.keys(GRUESAS).join('|') + ')$');
+function normaMal(s, conPagina) {
   if (typeof s !== 'string' || !s.startsWith(ACUERDO)) return 'no empieza por «' + ACUERDO + '»';
   for (const trozo of s.slice(ACUERDO.length).split('; ')) {
+    if (!conPagina && GRUESA.test(trozo)) continue;
     const m = UNA_PARTE.exec(trozo);
-    if (!m) return 'mal escrita: «' + trozo + '»';
+    if (!m) return 'mal escrita o es una parte que el acuerdo no tiene: «' + trozo + '»';
+    if (!m[2] && !conPagina) continue;
+    if (!m[2]) return 'en Recursos la parte lleva su página: «' + trozo + '»';
+    if (!conPagina) return 'fuera de Recursos la cita no lleva página: «' + trozo + '»';
     const ns = numeros(m[3]);
     if ((m[2] === 'pág') !== (ns.length === 1)) return '«pág.» es para una página y «págs.» para varias';
     const [a, b] = PARTES[m[1]];
@@ -235,7 +244,7 @@ function normaMal(s) {
   }
   return '';
 }
-const partesDe = norma => String(norma || '').slice(ACUERDO.length).split('; ').map(t => (UNA_PARTE.exec(t) || [])[1]).filter(Boolean);
+const partesDe = norma => String(norma || '').slice(ACUERDO.length).split('; ').map(t => (UNA_PARTE.exec(t) || GRUESA.exec(t) || [])[1]).filter(Boolean);
 
 /* Las citas de un texto corrido. Tres cosas:
    · toda página que se nombre es una de las ocho de esa Gaceta;
@@ -247,6 +256,21 @@ function citasMal(texto, donde) {
   const out = [];
   const t = String(texto);
   let m;
+  /* Sin página, la cita se comprueba igual: la letra y el numeral existen. */
+  const letra = /(?<![\p{L}])TERCERO, ([A-Z])(?![\p{L}])/gu;
+  while ((m = letra.exec(t))) if (!/[ABC]/.test(m[1])) out.push(donde + ': el TERCERO no tiene letra ' + m[1]);
+  const numeralSin = new RegExp('\\b([ABC]), numeral(?:es)? (' + LISTA + ')(?!\\d|, págs?\\.)', 'g');
+  while ((m = numeralSin.exec(t))) {
+    const faltan = numeros(m[2]).filter(n => !PARTES['TERCERO, ' + m[1] + ', numeral ' + n]);
+    if (faltan.length) out.push(donde + ': «' + m[0] + '» nombra un numeral que la letra ' + m[1] + ' no tiene');
+  }
+  const quintoSin = new RegExp('\\bQUINTO, numeral(?:es)? (' + LISTA + ')(?!\\d|, págs?\\.)', 'gi');
+  while ((m = quintoSin.exec(t))) {
+    const faltan = numeros(m[1]).filter(n => !PARTES['QUINTO, numeral ' + n]);
+    if (faltan.length) out.push(donde + ': «' + m[0] + '» nombra un numeral que el QUINTO no tiene');
+  }
+  const consid = /CONSIDERANDO \((\d+)\)/g;
+  while ((m = consid.exec(t))) if (!PARTES['CONSIDERANDO (' + m[1] + ')']) out.push(donde + ': el acuerdo no tiene CONSIDERANDO (' + m[1] + ')');
   const suelta = new RegExp('\\bpágs?\\. (' + LISTA + ')', 'g');
   while ((m = suelta.exec(t))) numeros(m[1]).filter(n => n < 1 || n > ULTIMA).forEach(n => out.push(donde + ': la página ' + n + ' no existe (el acuerdo va de la 1 a la ' + ULTIMA + ')'));
 
@@ -275,7 +299,9 @@ function citasMal(texto, donde) {
   }
   return out;
 }
-const cuentaCitas = t => (String(t).match(new RegExp('\\bpágs?\\. ' + LISTA, 'g')) || []).length;
+/* Cuántas citas lleva un texto: antes se contaban las páginas; ahora, cada
+   punto o numeral que se nombra. */
+const cuentaCitas = t => (String(t).match(/(?<![\p{L}])(?:[ABC], numeral(?:es)? \d|QUINTO, numeral(?:es)? \d|PRIMERO|SEGUNDO|CUARTO|SEXTO|SÉPTIMO|CONSIDERANDO \(\d|POR TANTO|encabezado)/gu) || []).length;
 
 /* Los títulos de las tarjetas de la sección Aprende, llanos y sin su emoji. */
 function titulosGuia(pagina) {
@@ -361,7 +387,7 @@ function revisa(a) {
   ok(/href="\.\.\/\.\.\/index\.html"/.test(pagina), 'y se vuelve a la portada, que es donde están las Misiones del maestro');
 
   /* ── 2 · una sola fuente, por punto, numeral y página ──────── */
-  titulo('2 · Una sola fuente, citada por punto, numeral y página');
+  titulo('2 · Una sola fuente, citada por punto y numeral');
   ok(a.hayPdf, 'el acuerdo está en _dev/leyes/, que es donde se guardan las fuentes');
   ok(a.leeme.includes('acuerdo-0158-se-2025-evaluacion-ponderacion.pdf') && /son imágenes|tablas[^.]*imágenes/i.test(a.leeme) && /60\/10\/10\/20|60, 10, 10 y 20/.test(a.leeme) && /columna izquierda/i.test(a.leeme),
     'y el README de las fuentes dice que sus tablas son imágenes, cuál es la tabla de la formación específica y que de la página 8 solo vale la columna izquierda');
@@ -374,10 +400,10 @@ function revisa(a) {
     'y lista las partes del acuerdo con sus páginas', partesMal.slice(0, 3));
 
   const sinNorma = preguntas.map(it => ({ it, mal: normaMal(it.norma) })).filter(x => x.mal).map(x => x.it.banco + ' ' + (x.it.k || x.it.q || x.it.term) + ': ' + x.mal);
-  ok(preguntas.length >= 130 && !sinNorma.length, 'cada pregunta del examen, del diagnóstico y del laboratorio dice su punto, su numeral y su página, y la página es la de ese numeral (' + preguntas.length + ')', sinNorma.slice(0, 5));
+  ok(preguntas.length >= 130 && !sinNorma.length, 'cada pregunta del examen, del diagnóstico y del laboratorio dice su punto y su numeral, sin página, y ese numeral existe (' + preguntas.length + ')', sinNorma.slice(0, 5));
 
   const malDatos = [...new Set([].concat(...datos.map(s => citasMal(s, 'contenido'))))];
-  ok(cuentaCitas(textoDatos) >= 180 && !malDatos.length, 'ningún dato cita una página que no existe o que no es de su numeral', malDatos.slice(0, 5));
+  ok(cuentaCitas(textoDatos) >= 180 && !malDatos.length, 'ningún dato cita una letra, un numeral o un considerando que el acuerdo no tiene', malDatos.slice(0, 5));
   const malPagina = [...new Set(citasMal(textoPagina, 'página'))];
   ok(cuentaCitas(textoPagina) >= 60 && !malPagina.length, 'ni la pantalla', malPagina.slice(0, 5));
   const malFicha = [...new Set(citasMal(textoFicha, 'ficha'))];
@@ -390,10 +416,10 @@ function revisa(a) {
   const tarjetas = guia.split(/<h2[^>]*>/).slice(1).map(t => ({ titulo: sinEtiquetas(t.split('</h2>')[0]), cuerpo: t }));
   const queEnsenan = tarjetas.filter(t => !/con cuánto se aprueba|Cómo se prepara este tema|Lo que el acuerdo no dice/.test(t.titulo));
   const sinCita = queEnsenan.filter(t => {
-    const m = /<p class="fuente-guia">📜 (Acuerdo 0158-SE-2025, [^<]*?) de La Gaceta\.<\/p>/.exec(t.cuerpo);
+    const m = /<p class="fuente-guia">📜 (Acuerdo 0158-SE-2025, [^<]*?)\.<\/p>/.exec(t.cuerpo);
     return !m || normaMal(m[1]);
   }).map(t => t.titulo);
-  ok(queEnsenan.length >= 19 && !sinCita.length, 'cada tarjeta de Aprende termina con su punto, su numeral y su página de La Gaceta (' + queEnsenan.length + ')', sinCita);
+  ok(queEnsenan.length >= 19 && !sinCita.length, 'cada tarjeta de Aprende termina con su punto y su numeral, sin página (' + queEnsenan.length + ')', sinCita);
   /* La columna derecha de la página 8 es otro acuerdo, de otra Secretaría. */
   const ajeno = tres.filter(([, t]) => /1057|SEDS\b|Desarrollo Social/.test(t)).map(x => x[0]);
   ok(!ajeno.length, 'nada sale de la columna derecha de la página 8, que es otro acuerdo', ajeno);
@@ -551,8 +577,8 @@ function revisa(a) {
   const camino = bloque(pagina, 'camino-acuerdo', 'ol') || '';
   const puntos = (camino.match(/<li>[\s\S]*?<\/li>/g) || []).map(li => ({ nombre: (/<strong>([^<.]+)\./.exec(li) || [])[1], norma: (/<span class="norma">([^<]+)<\/span>/.exec(li) || [])[1] || '' }));
   ok(puntos.map(p => p.nombre).join() === 'PRIMERO,SEGUNDO,TERCERO,CUARTO,QUINTO,SEXTO,SÉPTIMO', 'los siete puntos, en su orden', puntos.map(p => p.nombre));
-  const puntosMal = puntos.filter(p => !p.norma.startsWith(ACUERDO + p.nombre + ', pág') || citasMal(p.norma, p.nombre).length).map(p => p.nombre);
-  ok(puntos.length === 7 && !puntosMal.length, 'y cada uno con sus páginas', puntosMal);
+  const puntosMal = puntos.filter(p => p.norma !== ACUERDO + p.nombre).map(p => p.nombre);
+  ok(puntos.length === 7 && !puntosMal.length, 'y cada uno con su cita', puntosMal);
   const erratas = sinEtiquetas(bloque(pagina, 'docente-erratas', 'ul') || '');
   ok(/asterisco/.test(erratas) && /de lo los Bachilleratos en Ciencia y Humanidades/.test(erratas) && /desarrollan/.test(erratas) && /\[que\]/.test(erratas) && /son imágenes/.test(erratas),
     'Recursos anota los detalles del impreso: el asterisco sin nota, las tres erratas y que las tablas son imágenes');
@@ -648,20 +674,25 @@ const ENSAYOS = [
   ['la página pierde el candado', /lleva el candado, el primero/, a => { a.pagina = cambia(a.pagina, /<script src="\.\.\/\.\.\/js\/solo-docente\.js\?v=\d+"><\/script>/, ''); }],
   ['la página se deja listar por los buscadores', /no la listen/, a => { a.pagina = cambia(a.pagina, '<meta name="robots" content="noindex">', ''); }],
   ['el acuerdo deja de estar entre las fuentes', /está en _dev\/leyes/, a => { a.hayPdf = false; }],
-  ['una pregunta del examen se queda sin su numeral', /dice su punto, su numeral y su página/, a => { a.contenido = cambia(a.contenido, "norma:'Acuerdo 0158-SE-2025, TERCERO, C, numeral 2, pág. 6',estudia:", "norma:'Acuerdo 0158-SE-2025',estudia:"); }],
-  ['una pregunta cita una página que no es la de su numeral', /dice su punto, su numeral y su página/, a => { a.contenido = cambia(a.contenido, "norma:'Acuerdo 0158-SE-2025, TERCERO, C, numeral 2, pág. 6',estudia:", "norma:'Acuerdo 0158-SE-2025, TERCERO, C, numeral 2, pág. 4',estudia:"); }],
-  ['un caso del laboratorio cita un numeral que no existe', /dice su punto, su numeral y su página/, a => { a.contenido = cambia(a.contenido, "norma:'Acuerdo 0158-SE-2025, CUARTO, pág. 7; QUINTO, numeral 1, pág. 7'}", "norma:'Acuerdo 0158-SE-2025, CUARTO, pág. 7; QUINTO, numeral 3, pág. 7'}"); }],
-  ['un dato cita la página 9, que no existe', /ningún dato cita una página que no existe/, a => { a.contenido = cambia(a.contenido, 'TERCERO, A, numerales 1 a 4, págs. 3 y 4', 'TERCERO, A, numerales 1 a 4, págs. 3 y 9'); }],
-  ['la pantalla manda el punto CUARTO a la página 6', /^ni la pantalla$/, a => { a.pagina = cambia(a.pagina, H2_FUNCIONES, H2_FUNCIONES + '<p>Los niveles están en el punto CUARTO, pág. 6.</p>'); }],
-  ['la ficha manda un numeral de Básica a la página 7', /^ni la ficha$/, a => { a.ficha = cambia(a.ficha, '(TERCERO, B, numeral 2, pág. 4)', '(TERCERO, B, numeral 2, pág. 7)'); }],
-  ['una tarjeta de Aprende pierde su fuente', /termina con su punto, su numeral y su página/, a => { a.pagina = cambia(a.pagina, '<p class="fuente-guia">📜 Acuerdo 0158-SE-2025, SEGUNDO, págs. 2 y 3 de La Gaceta.</p>', ''); }],
+  ['una pregunta del examen se queda sin su numeral', /dice su punto y su numeral, sin página/, a => { a.contenido = cambia(a.contenido, "norma:'Acuerdo 0158-SE-2025, TERCERO, C, numeral 2',estudia:", "norma:'Acuerdo 0158-SE-2025',estudia:"); }],
+  ['una pregunta vuelve a citar la página', /dice su punto y su numeral, sin página/, a => { a.contenido = cambia(a.contenido, "norma:'Acuerdo 0158-SE-2025, TERCERO, C, numeral 2',estudia:", "norma:'Acuerdo 0158-SE-2025, TERCERO, C, numeral 2, pág. 6',estudia:"); }],
+  ['una pregunta cita una letra que el TERCERO no tiene', /dice su punto y su numeral, sin página/, a => { a.contenido = cambia(a.contenido, "norma:'Acuerdo 0158-SE-2025, TERCERO, C, numeral 2',estudia:", "norma:'Acuerdo 0158-SE-2025, TERCERO, D, numeral 2',estudia:"); }],
+  ['una pregunta cita la parte sin decir que es del acuerdo', /dice su punto y su numeral, sin página/, a => { a.contenido = cambia(a.contenido, "norma:'Acuerdo 0158-SE-2025, TERCERO, C, numeral 2',estudia:", "norma:'TERCERO, C, numeral 2',estudia:"); }],
+  ['un caso del laboratorio cita un numeral que no existe', /dice su punto y su numeral, sin página/, a => { a.contenido = cambia(a.contenido, "norma:'Acuerdo 0158-SE-2025, CUARTO; QUINTO, numeral 1'}", "norma:'Acuerdo 0158-SE-2025, CUARTO; QUINTO, numeral 3'}"); }],
+  ['un dato cita un numeral que la letra A no tiene', /ningún dato cita una letra, un numeral/, a => { a.contenido = cambia(a.contenido, 'TERCERO, A, numerales 1 a 4', 'TERCERO, A, numerales 1 a 5'); }],
+  ['la pantalla cita un numeral que la letra B no tiene', /^ni la pantalla$/, a => { a.pagina = cambia(a.pagina, H2_FUNCIONES, H2_FUNCIONES + '<p>Así lo dice el TERCERO, B, numeral 11.</p>'); }],
+  ['la pantalla cita un considerando que no existe', /^ni la pantalla$/, a => { a.pagina = cambia(a.pagina, H2_FUNCIONES, H2_FUNCIONES + '<p>Así lo dice el CONSIDERANDO (6).</p>'); }],
+  ['la ficha cita un numeral que la letra B no tiene', /^ni la ficha$/, a => { a.ficha = cambia(a.ficha, '(TERCERO, B, numeral 2)', '(TERCERO, B, numeral 12)'); }],
+  ['una tarjeta de Aprende pierde su fuente', /termina con su punto y su numeral/, a => { a.pagina = cambia(a.pagina, '<p class="fuente-guia">📜 Acuerdo 0158-SE-2025, SEGUNDO.</p>', ''); }],
+  ['una tarjeta de Aprende vuelve a citar la página', /termina con su punto y su numeral/, a => { a.pagina = cambia(a.pagina, '📜 Acuerdo 0158-SE-2025, SEGUNDO.</p>', '📜 Acuerdo 0158-SE-2025, SEGUNDO, págs. 2 y 3.</p>'); }],
+  ['una tarjeta de Aprende cita una letra que el TERCERO no tiene', /termina con su punto y su numeral/, a => { a.pagina = cambia(a.pagina, '📜 Acuerdo 0158-SE-2025, TERCERO, A, numeral 1.</p>', '📜 Acuerdo 0158-SE-2025, TERCERO, D, numeral 1.</p>'); }],
   ['se cuela el acuerdo de la columna derecha de la página 8', /columna derecha de la página 8/, a => { a.pagina = cambia(a.pagina, H2_FUNCIONES, H2_FUNCIONES + '<p>Véase también el Acuerdo SEDS 1057-2024.</p>'); }],
   ['Recursos ofrece el PDF de la carpeta de fuentes', /no se publica/, a => { a.pagina = cambia(a.pagina, 'id="docente-pendientes">', 'id="docente-pendientes"><li><a href="../../' + PDF + '">Descargar</a></li>'); }],
   ['la tabla de la formación específica vuelve al 5 del encargo', /«tabla-media-especifica» trae los puntos/, a => { a.pagina = cambia(a.pagina, '<tr><td>60</td><td>10</td><td>10</td><td>20</td><td>100</td></tr>', '<tr><td>60</td><td>10</td><td>5</td><td>20</td><td>100</td></tr>'); }],
   ['el I Ciclo pierde cinco puntos de aula', /«tabla-basica» trae los puntos/, a => { a.pagina = cambia(a.pagina, '<td>45</td><td>10</td><td>10</td><td>5</td><td>30</td><td>100</td>', '<td>40</td><td>10</td><td>10</td><td>5</td><td>30</td><td>100</td>'); }],
   ['el resumen de tablas deja de sumar 100', /resumen de las seis filas/, a => { a.pagina = cambia(a.pagina, '<td>30</td><td>10</td><td>10</td><td>-</td><td>50</td>', '<td>30</td><td>10</td><td>5</td><td>-</td><td>50</td>'); }],
   ['una frase dice que valores y actitudes vale 5 en la formación específica', /vale 10 en la formación específica/, a => { a.pagina = cambia(a.pagina, H2_FUNCIONES, H2_FUNCIONES + '<p>En la formación específica, valores y actitudes vale 5.</p>'); }],
-  ['una pregunta da por bueno el 5 de la formación específica', /respuesta «5»/, a => { a.contenido = cambia(a.contenido, "const evalCPBank=[", "const evalCPBank=[\n  {q:'En la formación específica, valores y actitudes vale ___ puntos.',a:'5',acc:['5'],k:'cp-rota',tema:'medi',norma:'Acuerdo 0158-SE-2025, TERCERO, C, numeral 2, pág. 6',estudia:'Guía (Aprende): Media: las dos tablas de ponderación'},"); }],
+  ['una pregunta da por bueno el 5 de la formación específica', /respuesta «5»/, a => { a.contenido = cambia(a.contenido, "const evalCPBank=[", "const evalCPBank=[\n  {q:'En la formación específica, valores y actitudes vale ___ puntos.',a:'5',acc:['5'],k:'cp-rota',tema:'medi',norma:'Acuerdo 0158-SE-2025, TERCERO, C, numeral 2',estudia:'Guía (Aprende): Media: las dos tablas de ponderación'},"); }],
   ['el nivel Avanzado se corre a «81 a 90»', /rangos del acuerdo/, a => { a.pagina = cambia(a.pagina, '<td><strong>80 a 90</strong></td>', '<td><strong>81 a 90</strong></td>'); }],
   ['la escala de Prebásica gana un cuarto nivel', /escala de Prebásica tiene sus tres niveles/, a => { a.pagina = cambia(a.pagina, /(id="tabla-escala"[\s\S]*?)<\/tbody>/, '$1<tr><td><strong>Logro destacado</strong></td><td>Supera lo previsto.</td></tr></tbody>'); }],
   ['el laboratorio manda un 79.5 al nivel Avanzado', /nota con decimales se manda a un nivel/, a => { a.contenido = cambia(a.contenido, 'El CUARTO imprime «70 a 79» y «80 a 90», sin decimales: el acuerdo no resuelve este caso.', 'Un 79.5 se sube a Avanzado.'); a.contenido = cambia(a.contenido, 'Le digo que la tabla trae los rangos en números enteros y no resuelve los decimales;', 'Le digo que se redondea;'); a.contenido = cambia(a.contenido, 'El acuerdo no dice eso: la tabla del CUARTO trae los rangos en números enteros y no habla de decimales.', 'Es al revés.'); a.contenido = cambia(a.contenido, 'El acuerdo tampoco dice eso: no trae ninguna regla para los decimales.', 'Es al revés.'); }],
@@ -691,14 +722,15 @@ const ENSAYOS = [
   ['un caso del laboratorio se queda con dos decisiones correctas', /una sola decisión correcta/, a => { a.contenido = cambia(a.contenido, /(k:'lab-alcance'[\s\S]*?),ok:false/, '$1,ok:true'); }],
   ['el laboratorio pregunta otra cosa que «¿Qué hace usted?»', /una sola decisión correcta/, a => { a.contenido = cambia(a.contenido, "pregunta:'¿Qué hace usted?'", "pregunta:'¿Qué dice la norma?'"); }],
   ['la decisión correcta va siempre primero', /no está siempre en el mismo sitio/, a => { a.contenido = a.contenido.replace(/opciones:\[([\s\S]*?)\],norma:/g, (m, dentro) => { const ops = dentro.match(/\{t:'(?:[^'\\]|\\.)*',ok:(?:true|false),porque:'(?:[^'\\]|\\.)*'\}/g) || []; const buena = ops.filter(o => /,ok:true,/.test(o)), malas = ops.filter(o => /,ok:false,/.test(o)); return 'opciones:[' + buena.concat(malas).join(',') + '],norma:'; }); }],
-  ['una pregunta del examen manda a una tarjeta que no existe', /esa tarjeta existe en Aprende/, a => { a.contenido = cambia(a.contenido, MC_TALLER + ",tema:'medi',norma:'Acuerdo 0158-SE-2025, TERCERO, C, numeral 2, pág. 6',estudia:'Guía (Aprende): Media: las dos tablas de ponderación'", MC_TALLER + ",tema:'medi',norma:'Acuerdo 0158-SE-2025, TERCERO, C, numeral 2, pág. 6',estudia:'Guía (Aprende): Media: las tablas'"); }],
+  ['una pregunta del examen manda a una tarjeta que no existe', /esa tarjeta existe en Aprende/, a => { a.contenido = cambia(a.contenido, MC_TALLER + ",tema:'medi',norma:'Acuerdo 0158-SE-2025, TERCERO, C, numeral 2',estudia:'Guía (Aprende): Media: las dos tablas de ponderación'", MC_TALLER + ",tema:'medi',norma:'Acuerdo 0158-SE-2025, TERCERO, C, numeral 2',estudia:'Guía (Aprende): Media: las tablas'"); }],
   ['una pregunta del examen se queda sin tema', /esa tarjeta existe en Aprende/, a => { a.contenido = cambia(a.contenido, MC_TALLER + ",tema:'medi'", MC_TALLER + ",tema:'otro'"); }],
   ['un banco del examen pierde una pregunta', /ocho bancos de diez/, a => { a.contenido = cambia(a.contenido, /\n  \{[^\n]*k:'mc-especifica-taller'[^\n]*\n/, '\n'); }],
   ['la prueba crítica se queda sin su banco de efectos', /sus seis bancos/, a => { a.contenido = cambia(a.contenido, /const critEffectBank=\[[\s\S]*?\n\];/, 'const critEffectBank=[];'); }],
   ['al calificar ya no se pinta qué falta', /se pinta el panel/, a => { a.propio = cambia(a.propio, "despues('gradeEval',ddPintaFalta);", ''); }],
   ['el panel calla el numeral de cada fallo', /el numeral de cada fallo/, a => { a.propio = cambia(a.propio, "'Lo dice: '+f.it.norma+'. Se estudia en: '", "'Se estudia en: '"); }],
   ['el camino del acuerdo cambia el orden de dos puntos', /los siete puntos, en su orden/, a => { a.pagina = cambia(a.pagina, /(id="camino-acuerdo"[\s\S]*?)<li><strong>SEXTO\.<\/strong>/, '$1<li><strong>OCTAVO.</strong>'); }],
-  ['el punto SEXTO se manda a la página 7', /cada uno con sus páginas/, a => { a.pagina = cambia(a.pagina, '<span class="norma">Acuerdo 0158-SE-2025, SEXTO, pág. 8</span>', '<span class="norma">Acuerdo 0158-SE-2025, SEXTO, pág. 7</span>'); }],
+  ['el punto SEXTO se cita como SÉPTIMO', /cada uno con su cita/, a => { a.pagina = cambia(a.pagina, '<span class="norma">Acuerdo 0158-SE-2025, SEXTO</span>', '<span class="norma">Acuerdo 0158-SE-2025, SÉPTIMO</span>'); }],
+  ['el punto SEXTO vuelve a citar la página', /cada uno con su cita/, a => { a.pagina = cambia(a.pagina, '<span class="norma">Acuerdo 0158-SE-2025, SEXTO</span>', '<span class="norma">Acuerdo 0158-SE-2025, SEXTO, pág. 8</span>'); }],
   ['Recursos calla el asterisco sin nota', /detalles del impreso/, a => { a.pagina = cambia(a.pagina, 'lleva un asterisco y la página no trae la nota a la que remite', 'está impresa así'); }],
   ['Recursos deja de anotar que el instructivo no está', /fuentes pendientes/, a => { a.pagina = cambia(a.pagina, '<li><strong>El instructivo de evaluación de los aprendizajes</strong> que el punto QUINTO manda emitir en el mes de marzo.</li>', ''); }],
   ['se cuela un guion largo', /ni un guion largo/, a => { a.contenido = cambia(a.contenido, 'Una docente que viene de un colegio privado', 'Una docente — que viene de un colegio privado'); }],
@@ -745,4 +777,4 @@ if (fallos || ciegos) {
   console.log('\n❌ ' + (fallos ? fallos + ' fallo(s) en la misión' : '') + (fallos && ciegos ? ' y ' : '') + (ciegos ? ciegos + ' regla(s) que no se ponen rojas cuando deben' : '') + '.\n');
   process.exit(1);
 }
-console.log('\n✅ TODO EN VERDE: la misión es solo del maestro, cada dato lleva su punto, su numeral y su página del acuerdo, los números son los impresos, las dos escalas no se mezclan, el año 2025 se enseña sin afirmar lo que sigue, al director no se le inventan funciones y el diagnóstico, el laboratorio y el panel del 100 % cumplen lo pedido.\n');
+console.log('\n✅ TODO EN VERDE: la misión es solo del maestro, cada dato lleva su punto y su numeral del acuerdo, sin página fuera de Recursos, los números son los impresos, las dos escalas no se mezclan, el año 2025 se enseña sin afirmar lo que sigue, al director no se le inventan funciones y el diagnóstico, el laboratorio y el panel del 100 % cumplen lo pedido.\n');
