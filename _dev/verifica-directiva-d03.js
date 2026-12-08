@@ -433,13 +433,29 @@ function ultimaMencion(t, hasta) {
   while ((m = MENCION.exec(antes))) ultima = m;
   return ultima;
 }
-/* Las únicas citas sin su texto que ya estaban antes de quitar las páginas
-   (diciembre de 2026): las etiquetas del clasificador «Faltas leves (art.
-   135)» y la razón «(numeral 4)» del permiso por duelo. Son respuestas y
-   opciones, que esta limpieza no toca; se anotaron en el PR para que Josué
-   decida. Cualquier otra cita sin su texto sigue siendo roja. */
-const YA_SIN_FUENTE = [/Faltas (?:leves|graves|muy graves) \(art\. 13[5-7]\)/, /Tres días calendario son para otros parientes \(numeral 4\)/];
+/* Hasta diciembre de 2026 dos citas pasaban sin decir de qué texto eran:
+   las etiquetas del clasificador («Faltas leves (art. 135)») y la razón
+   «(numeral 4)» del permiso por duelo. Ya dicen «Reglamento»: no queda
+   ninguna cita sin su texto que se deje pasar. */
+const YA_SIN_FUENTE = [];
 const yaEstaba = (t, i, largo) => YA_SIN_FUENTE.some(re => re.test(t.slice(Math.max(0, i - 50), i + largo + 2)));
+/* Citas que se leían como de otro texto, o que dependían de una frase
+   anterior para saberlo, y que en diciembre de 2026 pasaron a llevar la
+   norma dentro de su paréntesis. La regla de arriba no las ve rojas si se
+   quita la norma, porque hereda la fuente de la última mención: por eso se
+   fijan aquí, cada una con el trozo que la rodea. */
+const CITAS_CON_NORMA = [
+  'Faltas leves (Reglamento, art. 135)', 'Faltas graves (Reglamento, art. 136)', 'Faltas muy graves (Reglamento, art. 137)',
+  'amonestar públicamente al personal bajo su responsabilidad (Reglamento, art. 23, numeral 13)',
+  '«la autoridad inmediata superior» (Ley, art. 39)',
+  'calificaciones y libros de registro (Ley, art. 11, numeral 2)',
+  'calificaciones de los alumnos (Reglamento, art. 23, numeral 14)',
+  'en la lista de faltas muy graves (Reglamento, art. 137, numeral 8)',
+  'son para otros parientes (Reglamento, art. 48, numeral 4)',
+  'por un tiempo mayor a lo estipulado (Reglamento, art. 23, numeral 8)'
+];
+/* Y el clasificador: cada etiqueta, con su norma. */
+const ETIQUETA_FALTA = /^Faltas (?:leves|graves|muy graves) \(Reglamento, art\. 13[5-7]\)$/;
 function citasMal(texto, donde) {
   const out = [];
   const t = String(texto);
@@ -626,6 +642,10 @@ function revisa(a) {
 
   const malDatos = [...new Set([].concat(...datos.map(s => citasMal(s, 'contenido'))))];
   ok(cuentaCitas(textoDatos) >= 200 && !malDatos.length, 'ningún dato cita un artículo que no se leyó, ni un numeral que su artículo no tiene, ni calla de qué texto es', malDatos.slice(0, 5));
+  const sinSuNorma = CITAS_CON_NORMA.filter(c => !textoDatos.includes(c));
+  const situacion = C.situacionData || [];
+  const etiquetasMal = [...new Set([].concat(...situacion.map(x => [x.resp].concat(x.opts || []))))].filter(e => !ETIQUETA_FALTA.test(e));
+  ok(situacion.length >= 5 && !sinSuNorma.length && !etiquetasMal.length, 'las citas del clasificador de faltas y de los porqués del laboratorio llevan su norma dentro del paréntesis («Reglamento, art. 135», «Ley, art. 39»)', sinSuNorma.concat(etiquetasMal).slice(0, 5));
   const malPagina = [...new Set(citasMal(textoPagina, 'página'))];
   ok(cuentaCitas(textoPagina) >= 150 && !malPagina.length, 'ni la pantalla', malPagina.slice(0, 5));
   const malGuion = [...new Set(citasMal(propioTextos, 'guion'))];
@@ -999,6 +1019,16 @@ const ENSAYOS = [
   ['un dato le pone al Reglamento el artículo 38 de la Ley', /ningún dato cita un artículo que no se leyó/, a => { a.contenido = cambia(a.contenido, 'Reglamento, art. 141; Ley, art. 38.</em>', 'Reglamento, art. 141; Reglamento, art. 38.</em>'); }],
   ['un dato cita un artículo sin decir de qué texto es', /ningún dato cita un artículo que no se leyó/, a => { a.contenido = cambia(a.contenido, "{w:'Ingreso a la carrera docente',a:'", "{w:'Ingreso a la carrera docente',a:'Véase el art. 7. "); }],
   ['un dato cita un numeral que su artículo no tiene', /ningún dato cita un artículo que no se leyó/, a => { a.contenido = cambia(a.contenido, "{w:'Ingreso a la carrera docente',a:'", "{w:'Ingreso a la carrera docente',a:'Véase la Ley, art. 13, numeral 30. "); }],
+  // Las citas corregidas en diciembre de 2026 vuelven a su texto viejo: rojo.
+  ['el clasificador vuelve a decir «Faltas leves (art. 135)», sin su norma', /llevan su norma dentro del paréntesis/, a => { a.contenido = a.contenido.replace(/Faltas (leves|graves|muy graves) \(Reglamento, art\. (13[5-7])\)/g, 'Faltas $1 (art. $2)'); }],
+  ['una sola opción del clasificador pierde su norma', /llevan su norma dentro del paréntesis/, a => { a.contenido = cambia(a.contenido, "opts:['Faltas leves (Reglamento, art. 135)'", "opts:['Faltas leves (art. 135)'"); }],
+  ['el porqué del duelo vuelve a decir solo «(numeral 4)»', /llevan su norma dentro del paréntesis/, a => { a.contenido = cambia(a.contenido, 'son para otros parientes (Reglamento, art. 48, numeral 4)', 'son para otros parientes (numeral 4)'); }],
+  ['un porqué vuelve a citar «(art. 39)» sin decir que es de la Ley', /llevan su norma dentro del paréntesis/, a => { a.contenido = cambia(a.contenido, '«la autoridad inmediata superior» (Ley, art. 39)', '«la autoridad inmediata superior» (art. 39)'); }],
+  ['un porqué vuelve a citar «(art. 11, numeral 2)» sin decir que es de la Ley', /llevan su norma dentro del paréntesis/, a => { a.contenido = cambia(a.contenido, '(Ley, art. 11, numeral 2)', '(art. 11, numeral 2)'); }],
+  ['un porqué vuelve a citar «(art. 23, numeral 14)» sin decir que es del Reglamento', /llevan su norma dentro del paréntesis/, a => { a.contenido = cambia(a.contenido, '(Reglamento, art. 23, numeral 14)', '(art. 23, numeral 14)'); }],
+  ['un porqué vuelve a citar «(art. 137, numeral 8)» sin decir que es del Reglamento', /llevan su norma dentro del paréntesis/, a => { a.contenido = cambia(a.contenido, '(Reglamento, art. 137, numeral 8)', '(art. 137, numeral 8)'); }],
+  ['un porqué vuelve a citar «(art. 23, numeral 8)» sin decir que es del Reglamento', /llevan su norma dentro del paréntesis/, a => { a.contenido = cambia(a.contenido, '(Reglamento, art. 23, numeral 8)', '(art. 23, numeral 8)'); }],
+  ['la lectura de la audiencia vuelve a citar «(art. 23, numeral 13)» sin su norma', /llevan su norma dentro del paréntesis/, a => { a.contenido = cambia(a.contenido, '(Reglamento, art. 23, numeral 13)', '(art. 23, numeral 13)'); }],
   ['la pantalla le pone a la Ley el artículo 63 del Reglamento', /^ni la pantalla$/, dice('La Directiva Docente del centro está en la Ley, art. 63.')],
   ['la pantalla nombra un artículo que no se leyó en la imagen', /^ni la pantalla$/, dice('Véase también el Reglamento, art. 200: otras disposiciones.')],
   ['la pantalla cita un numeral que el artículo no tiene', /^ni la pantalla$/, dice('Es una prohibición (Reglamento, art. 23, numeral 19).')],

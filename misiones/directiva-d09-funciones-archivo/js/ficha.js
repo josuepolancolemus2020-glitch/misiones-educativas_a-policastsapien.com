@@ -254,7 +254,7 @@ const FICHA = {
       { q: 'Un libro de registro apareció rayado. Quien dirige no puede decir «no es asunto mío»: el inciso k) le manda ___ por su uso.', a: 'responsabilizarse', ensaya: 'cp-responsabilizarse' },
       { q: 'Si se cuentan las letras de los incisos del artículo 65, de la a) a la m), salen ___.', a: 'trece', ensaya: 'mc-cuantas-65' },
       { q: 'Un compañero copia el inciso b) como «Proyecto Educativo de Centro». Usted lo corrige con la palabra del impreso: «___ Educativo de Centro».', a: 'Plan', ensaya: 'mc-palabra-plan' },
-      { q: 'La hoja del PDF donde están los artículos 64 y 65 lleva impreso al pie «A. ___».', a: '181', ensaya: 'pr-pie-181' },
+      { q: 'Para leer el reglamento en el diario oficial, usted abre La Gaceta No. 33,533 en la Sección ___.', a: 'A', ensaya: 'pr-seccion-a' },
       { q: 'La profesora Irma lleva a sus clases las leyendas del pueblo. Con eso rescata el patrimonio cultural, que el artículo 64 pone como parte de la adecuación ___.', a: 'curricular', ensaya: 'mc-patrimonio-adecuacion' }
     ],
     vf: [
@@ -267,7 +267,7 @@ const FICHA = {
       { q: 'El inciso k) nombra los libros de registro en general, sin decir cuáles son.', a: true, ensaya: 'tf-no-lista' },
       { q: 'La palabra «archivo» está en el título de este tema, pero no en el artículo 65.', a: true, ensaya: 'tf-no-archivo' },
       { q: 'La sigla «PEC» aparece en el artículo 61, no en el inciso b) del artículo 65.', a: true, ensaya: 'tf-no-sigla-pec' },
-      { q: 'El artículo 65 está en la columna izquierda de la página 9 del PDF.', a: false, ensaya: 'tf-pagina-columna' }
+      { q: 'El artículo 65 forma parte del Título IV del reglamento.', a: false, ensaya: 'tf-titulo-iii' }
     ],
     seleccion: [
       { q: 'En una hoja de estudio se lee: «Artículo 65. El director tendrá las siguientes funciones». ¿Qué hay que corregir?', o: ['nada: así está impreso', 'el número del artículo', '«el director»: el impreso dice «El personal en función de Dirección Docente»', '«funciones»: el impreso dice «atribuciones»'], a: 2, ensaya: 'mc-a-quien' },

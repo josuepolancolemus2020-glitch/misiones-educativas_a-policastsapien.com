@@ -474,7 +474,7 @@ const evalPRBankNuevo=[
   {term:'CODDE',def:'Consejos Distritales de Desarrollo Educativo',k:'pr-codde',fuente:'Guía (Aprende): Asociación de Padres de Familia y Consejo Escolar de Desarrollo',tema:'gob',norma:'Reglamento General, art. 145'},
   {term:'Artículo 44 de la Ley',def:'Dice que los centros educativos son la base del sistema',k:'pr-art-44',fuente:'Guía (Aprende): El centro educativo, base del sistema',tema:'gob',norma:'Ley, art. 44'},
   {term:'Artículo 3 del Reglamento de Centros',def:'Llama centro educativo a todo espacio, físico o virtual, en el que se generan aprendizajes',k:'pr-art-3',fuente:'Guía (Aprende): El centro educativo, base del sistema',tema:'gob',norma:'Reglamento de Centros, art. 3'},
-  {term:'Página 2 de la Ley',def:'Allí está el artículo de la gratuidad',k:'pr-pagina-2',fuente:'Guía (Aprende): La gratuidad: dos artículos, dos frases',tema:'grat',norma:'Ley, art. 7'}
+  {term:'Artículo 7 de la Ley',def:'Dice que la educación en los establecimientos oficiales es gratuita',k:'pr-art-7-ley',fuente:'Guía (Aprende): La gratuidad: dos artículos, dos frases',tema:'grat',norma:'Ley, art. 7'}
 ];
 
 // ===================== PRUEBA DE PENSAMIENTO CRÍTICO =====================
@@ -591,7 +591,7 @@ const diagnosticoBanco=[
   {k:'dg-b-06',tema:'tipo',tipo:'vf',q:'Los centros mixtos atienden población de educandos de ambos sexos.',a:true,norma:'Reglamento de Centros, art. 16'},
   {k:'dg-b-07',tema:'tipo',tipo:'vf',q:'La Jornada Nocturna se realiza entre las seis de la mañana y las doce del medio día.',a:false,norma:'Reglamento de Centros, art. 15'},
   {k:'dg-b-08',tema:'tipo',tipo:'comp',q:'El artículo 7 del Reglamento de Centros tiene ___ numerales.',a:'siete',acc:['siete','7'],norma:'Reglamento de Centros, art. 7'},
-  {k:'dg-b-09',tema:'tipo',tipo:'comp',q:'El artículo 7 del Reglamento de Centros está en la página ___ del PDF.',a:'2',acc:['2','dos'],norma:'Reglamento de Centros, art. 7'},
+  {k:'dg-b-09',tema:'tipo',tipo:'comp',q:'La clasificación «por su ubicación» es el numeral ___ del artículo 7 del Reglamento de Centros.',a:'2',acc:['2','dos'],norma:'Reglamento de Centros, art. 7, numeral 2'},
   {k:'dg-b-10',tema:'tipo',tipo:'comp',q:'Son centros ___ los sostenidos con fondos provenientes del sistema tributario nacional.',a:'oficiales',acc:['oficiales','oficial'],norma:'Reglamento de Centros, art. 8'},
   // ── Tema 3 · El gobierno del centro ──
   {k:'dg-c-01',tema:'gob',tipo:'sel',q:'¿Qué artículo de la Ley habla de la Dirección del centro educativo?',o:['El artículo 7','El artículo 16','El artículo 20','El artículo 45'],a:3,norma:'Ley, art. 45'},
@@ -603,7 +603,7 @@ const diagnosticoBanco=[
   {k:'dg-c-07',tema:'gob',tipo:'vf',q:'El artículo 140 del Reglamento General describe cómo se organiza el Consejo de Maestros.',a:false,norma:'Reglamento General, art. 140, inciso c)'},
   {k:'dg-c-08',tema:'gob',tipo:'comp',q:'La sigla CED quiere decir Consejo Escolar de ___ del Centro Educativo.',a:'Desarrollo',acc:['desarrollo'],norma:'Reglamento General, art. 145'},
   {k:'dg-c-09',tema:'gob',tipo:'comp',q:'El artículo 145 del Reglamento General dice «Proyecto Educativo de ___ (PEC)».',a:'Centro',acc:['centro'],norma:'Reglamento General, art. 145'},
-  {k:'dg-c-10',tema:'gob',tipo:'comp',q:'Los artículos 44 y 45 de la Ley están en la página ___ del PDF.',a:'10',acc:['10','diez'],norma:'Ley, arts. 44 y 45'},
+  {k:'dg-c-10',tema:'gob',tipo:'comp',q:'El artículo ___ de la Ley nombra la participación del personal directivo, docente, educandos, padres de familia y la comunidad en su área de influencia.',a:'44',acc:['44','cuarenta y cuatro'],norma:'Ley, art. 44'},
   // ── Tema 4 · La gratuidad y los doscientos días ──
   {k:'dg-d-01',tema:'grat',tipo:'sel',q:'¿Qué artículo de la Ley trata de la gratuidad de la educación?',o:['El artículo 15','El artículo 45','El artículo 7','El artículo 20'],a:2,norma:'Ley, art. 7'},
   {k:'dg-d-02',tema:'grat',tipo:'sel',q:'¿Cuántos días de clase tiene, al menos, el año lectivo?',o:['Doscientos','Ciento ochenta','Doscientos veinte','Ciento sesenta'],a:0,norma:'Ley, art. 16'},
@@ -612,7 +612,7 @@ const diagnosticoBanco=[
   {k:'dg-d-05',tema:'grat',tipo:'vf',q:'La educación ofrecida en los establecimientos oficiales es gratuita.',a:true,norma:'Ley, art. 7'},
   {k:'dg-d-06',tema:'grat',tipo:'vf',q:'El año lectivo puede medirse también en otra unidad de medida equivalente a los días de clase.',a:true,norma:'Ley, art. 16'},
   {k:'dg-d-07',tema:'grat',tipo:'vf',q:'La prohibición de exigir contribuciones está escrita en el artículo 8 del Reglamento de Centros.',a:false,norma:'Ley, art. 7; Reglamento de Centros, art. 8'},
-  {k:'dg-d-08',tema:'grat',tipo:'comp',q:'El artículo 16 de la Ley está en la página ___ del PDF.',a:'5',acc:['5','cinco'],norma:'Ley, art. 16'},
+  {k:'dg-d-08',tema:'grat',tipo:'comp',q:'El año lectivo se regula en el artículo ___ de la Ley.',a:'16',acc:['16','dieciséis','dieciseis'],norma:'Ley, art. 16'},
   {k:'dg-d-09',tema:'grat',tipo:'comp',q:'Las sanciones por los días no trabajados se aplican conforme al ___ del Docente Hondureño.',a:'Estatuto',acc:['estatuto'],norma:'Ley, art. 16'},
   {k:'dg-d-10',tema:'grat',tipo:'comp',q:'Cuando las autoridades educativas omiten informar los días trabajados, incurren en responsabilidad administrativa y ___.',a:'civil',acc:['civil'],norma:'Ley, art. 16'}
 ];

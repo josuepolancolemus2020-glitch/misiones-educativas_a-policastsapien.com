@@ -1088,6 +1088,14 @@ function revisa(a) {
   okF(/pendiente/i.test(textoFicha) && /Reglamento de Participación de la Comunidad Educativa/.test(textoFicha) && /Reglamento de los Educandos/.test(textoFicha), 'y lo que queda pendiente: el Reglamento de Participación de la Comunidad Educativa y el Reglamento de los Educandos');
   const lineas = (ficha.match(/<div class="renglones">/g) || []).length;
   okF(lineas >= 1 && /Mi camino al 100 %/.test(textoFicha) && /Pauta de Respuestas/.test(textoFicha), 'trae un taller para escribir, la tabla del camino al 100 % y la pauta');
+  /* Los renglones del taller citan tres normas seguidas: un «(arts. 72 y
+     75)» después de «(Ley, art. 16)» se lee como de la Ley y es del
+     Reglamento de Centros. Por eso cada paréntesis que nombra un artículo o
+     un numeral dice su norma, aunque la anterior sea la misma. */
+  const citasTaller = (ficha.match(/<div class="renglones">[\s\S]*?<\/div><\/div>/g) || []).map(sinEtiquetas).join(' ')
+    .match(/\([^()]*?\b(?:arts?\.|numerales?)\s[^()]*\)/g) || [];
+  const tallerSinNorma = citasTaller.filter(c => !/^\((?:Ley|Reglamento de Centros|Reglamento General), /.test(c));
+  okF(citasTaller.length >= 7 && !tallerSinNorma.length, 'en los renglones del taller, cada cita entre paréntesis dice su norma («Reglamento de Centros, arts. 72 y 75»)', tallerSinNorma.length ? tallerSinNorma : citasTaller.length);
 
   /* ── 15 · el sello ─────────────────────────────────────────── */
   titulo('15 · El sello de la misión');
@@ -1392,6 +1400,10 @@ const ENSAYOS = [
   ['la ficha pierde el candado', /sin cuenta no se abre/, a => { a.ficha = cambia(a.ficha, /<script src="\.\.\/js\/solo-docente\.js\?v=\d+"><\/script>/, ''); }, FICHA_SI],
   ['la ficha calla una de sus fuentes', /dice sus tres fuentes/, a => { a.ficha = cambia(a.ficha, /1358-SE-2014/g, 'de 2014'); }, FICHA_SI],
   ['la ficha calla que falta el Reglamento de los Educandos', /lo que queda pendiente/, a => { a.ficha = cambia(a.ficha, /Reglamento de los Educandos/g, 'otro reglamento'); }, FICHA_SI],
+  ['el taller vuelve a citar «(arts. 72 y 75)» después de «(Ley, art. 16)», sin su norma', /cada cita entre paréntesis dice su norma/, a => { a.ficha = cambia(a.ficha, '(Reglamento de Centros, arts. 72 y 75)', '(arts. 72 y 75)'); }, FICHA_SI],
+  ['el taller vuelve a citar «(numerales 3 y 4)» solo', /cada cita entre paréntesis dice su norma/, a => { a.ficha = cambia(a.ficha, '(Reglamento de Centros, art. 7, numerales 3 y 4)', '(numerales 3 y 4)'); }, FICHA_SI],
+  ['el taller vuelve a citar «(art. 7, numerales 1 y 2)» sin su norma', /cada cita entre paréntesis dice su norma/, a => { a.ficha = cambia(a.ficha, '(Reglamento de Centros, art. 7, numerales 1 y 2)', '(art. 7, numerales 1 y 2)'); }, FICHA_SI],
+  ['el taller vuelve a citar «(arts. 11 y 12)» sin su norma', /cada cita entre paréntesis dice su norma/, a => { a.ficha = cambia(a.ficha, '(Reglamento de Centros, arts. 11 y 12)', '(arts. 11 y 12)'); }, FICHA_SI],
   ['la ficha pierde su taller', /taller para escribir/, a => { a.ficha = cambia(a.ficha, /<div class="renglones">/g, '<div class="lineas">'); }, FICHA_SI],
   /* 15 */
   ['el contenido se queda con el sello viejo', /llevan el mismo sello/, a => { a.pagina = cambia(a.pagina, /js\/contenido\.js\?v=\d+/, 'js/contenido.js?v=1'); }],

@@ -360,7 +360,7 @@ const evalTFBank=[
   {q:'El inciso k) trae la lista, uno por uno, de lo que manda llevar.',a:false,k:'tf-no-lista',tema:'arch',norma:'Reglamento, art. 65, inciso k)',estudia:'Guía (Aprende): Libros de registro y documentación oficial: inciso k)'},
   {q:'El artículo 65 usa la palabra «archivo».',a:false,k:'tf-no-archivo',tema:'arch',norma:'Reglamento, art. 65',estudia:'Guía (Aprende): Libros de registro y documentación oficial: inciso k)'},
   {q:'El inciso b) usa la sigla «PEC».',a:false,k:'tf-no-sigla-pec',tema:'gest',norma:'Reglamento, art. 65, inciso b)',estudia:'Guía (Aprende): Gestión y plan: incisos a) y b)'},
-  {q:'El artículo 65 está en la página 8 del PDF, en la columna derecha.',a:true,k:'tf-pagina-columna',tema:'quien',norma:'Reglamento, art. 65',estudia:'Guía (Aprende): A quién le da las funciones el artículo 65'}
+  {q:'El artículo 65 pertenece al Título III del reglamento.',a:true,k:'tf-titulo-iii',tema:'quien',norma:'Reglamento, Título III y art. 65',estudia:'Guía (Aprende): A quién le da las funciones el artículo 65'}
 ];
 const evalMCBank=[
   {q:'¿A quién da el artículo 65 sus funciones, con las palabras del impreso?',o:['a) Al director del centro educativo','b) Al personal en función de Dirección Docente','c) Al Consejo de Maestros','d) A la autoridad inmediata superior'],a:1,k:'mc-a-quien',tema:'quien',norma:'Reglamento, art. 65',estudia:'Guía (Aprende): A quién le da las funciones el artículo 65'},
@@ -395,7 +395,7 @@ const evalPRBank=[
   {term:'Inciso e)',def:'Organizar las jornadas laborales',k:'pr-inciso-e',tema:'gest',norma:'Reglamento, art. 65, inciso e)',estudia:'Guía (Aprende): El personal y las jornadas: incisos c), d) y e)'},
   {term:'Respeto, honra y amor',def:'Sentimientos hacia la patria y sus símbolos',k:'pr-patria-simbolos',tema:'quien',norma:'Reglamento, art. 64, inciso a)',estudia:'Guía (Aprende): Las funciones comunes del artículo 64'},
   {term:'El artículo 70',def:'Trata de los deberes, derechos y prohibiciones del personal en función docente',k:'pr-art-70',tema:'quien',norma:'Reglamento, art. 70',estudia:'Guía (Aprende): Lo que el reglamento deja para otro documento'},
-  {term:'A. 181',def:'Pie impreso de la hoja donde está el artículo 65',k:'pr-pie-181',tema:'quien',norma:'Reglamento, art. 65',estudia:'Guía (Aprende): A quién le da las funciones el artículo 65'},
+  {term:'Sección A',def:'Parte de La Gaceta en la que salió el reglamento',k:'pr-seccion-a',tema:'quien',norma:'Reglamento, encabezado',estudia:'Guía (Aprende): La fuente: el Reglamento de Centros Educativos'},
   {term:'El artículo 1',def:'Dice qué parte de la Ley Fundamental de Educación regula este reglamento',k:'pr-art-1',tema:'quien',norma:'Reglamento, art. 1',estudia:'Guía (Aprende): La fuente: el Reglamento de Centros Educativos'}
 ];
 
@@ -455,7 +455,7 @@ const evalPRBankNuevo=[
   {term:'El artículo 75',def:'Manda organizar el Gobierno Escolar',k:'pr-art-75',fuente:'Guía (Aprende): Tres artículos vecinos: 66, 72 y 75',tema:'quien',norma:'Reglamento, art. 75'},
   {term:'Condiciones económicas, sociales, históricas, culturales y ambientales',def:'Su estudio identifica a los educandos con el resto del país',k:'pr-condiciones',fuente:'Guía (Aprende): Las funciones comunes del artículo 64',tema:'quien',norma:'Reglamento, art. 64, inciso e)'},
   {term:'El artículo 3',def:'Dice de qué es base el Centro Educativo',k:'pr-art-3',fuente:'Guía (Aprende): La fuente: el Reglamento de Centros Educativos',tema:'quien',norma:'Reglamento, art. 3'},
-  {term:'A. 182',def:'Pie impreso de la última hoja, donde están las firmas',k:'pr-pie-182',fuente:'Guía (Aprende): La fuente: el Reglamento de Centros Educativos',tema:'quien',norma:'Reglamento, firmas'},
+  {term:'Instituto Santa María Goretti',def:'En sus instalaciones se dio el acuerdo',k:'pr-goretti',fuente:'Guía (Aprende): La fuente: el Reglamento de Centros Educativos',tema:'quien',norma:'Reglamento, firmas'},
   {term:'La Constitución de la República',def:'Educandos y comunidad local deben conocer los principios que la orientan',k:'pr-constitucion',fuente:'Guía (Aprende): Las funciones comunes del artículo 64',tema:'quien',norma:'Reglamento, art. 64, inciso g)'},
   {term:'La historia nacional',def:'Su conocimiento se desarrolla junto con el de las relaciones con los países fronterizos',k:'pr-historia',fuente:'Guía (Aprende): Las funciones comunes del artículo 64',tema:'quien',norma:'Reglamento, art. 64, inciso c)'}
 ];
@@ -560,7 +560,7 @@ const diagnosticoBanco=[
   {k:'dg-a-05',tema:'quien',tipo:'vf',q:'El artículo 65 no imprime un perfil de competencias: lo que trae son funciones, en incisos.',a:true,norma:'Reglamento, art. 65'},
   {k:'dg-a-06',tema:'quien',tipo:'vf',q:'El Reglamento de Centros Educativos tiene 76 artículos.',a:true,norma:'Reglamento, art. 76'},
   {k:'dg-a-07',tema:'quien',tipo:'vf',q:'Las funciones del artículo 64 son solo para la Dirección Docente.',a:false,norma:'Reglamento, art. 64'},
-  {k:'dg-a-08',tema:'quien',tipo:'comp',q:'El artículo 65 está en la página ___ del PDF.',a:'8',acc:['8','ocho'],norma:'Reglamento, art. 65'},
+  {k:'dg-a-08',tema:'quien',tipo:'comp',q:'El artículo 65 suma sus funciones a las responsabilidades que fijan los reglamentos específicos de cada ___.',a:'nivel',acc:['nivel','niveles'],norma:'Reglamento, art. 65'},
   {k:'dg-a-09',tema:'quien',tipo:'comp',q:'El artículo 64 enumera ___ funciones específicas.',a:'ocho',acc:['ocho','8'],norma:'Reglamento, art. 64'},
   {k:'dg-a-10',tema:'quien',tipo:'comp',q:'El reglamento se publicó en La Gaceta el 17 de ___ de 2014.',a:'septiembre',acc:['septiembre','setiembre'],norma:'Reglamento, encabezado'},
   // ── Tema 2 · Gestión, plan y personal: incisos a) a e) ──
