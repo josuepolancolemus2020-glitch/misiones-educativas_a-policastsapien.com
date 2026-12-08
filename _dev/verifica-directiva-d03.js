@@ -158,7 +158,7 @@ const BANCOS_VIEJOS = ['evalTFBank', 'evalMCBank', 'evalCPBank', 'evalPRBank'];
 const BANCOS_NUEVOS = BANCOS_VIEJOS.map(b => b + 'Nuevo');
 /* Los seis bancos de la prueba de Pensamiento Crítico que pidió el encargo. */
 const BANCOS_CRITICOS = { caso: 'critCaseBank', error: 'critErrorBank', 'decisión': 'critDecisionBank', 'comparación': 'critCompareBank', causa: 'critCauseBank', efecto: 'critEffectBank' };
-const SECCIONES = ['s-aprende', 's-estructura', 's-diagnostico', 's-lab', 's-flash', 's-quiz', 's-clasifica', 's-identifica', 's-completa', 's-widgets', 's-reto', 's-sopa', 's-tareas', 's-evaluacion', 's-recursos'];
+const SECCIONES = ['s-aprende', 's-estructura', 's-diagnostico', 's-lab', 's-flash', 's-quiz', 's-clasifica', 's-identifica', 's-completa', 's-widgets', 's-reto', 's-sopa', 's-tareas', 's-evaluacion', 's-afianza', 's-recursos'];
 
 /* Las páginas y los datos que abre el alumno o la familia: en ninguno
    puede asomar esta misión. Además se miran todos los `js/data/*.js`. */
