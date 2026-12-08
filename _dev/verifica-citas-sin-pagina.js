@@ -57,7 +57,8 @@ const MISIONES = [
   { carpeta: 'directiva-d09-funciones-archivo', pagina: 'd09-funciones-archivo.html', recursos: 21,
     excepciones: ["{q:'El artículo 65 está en la página 8 del PDF, en la columna derecha.'", 'El artículo 65 está en la columna izquierda de la página 9 del PDF.',
       'La hoja del PDF donde están los artículos 64 y 65', 'Sin mirar la hoja 2'] },
-  { carpeta: 'directiva-d13-cnb', pagina: 'd13-cnb.html', recursos: 36 },
+  { carpeta: 'directiva-d13-cnb', pagina: 'd13-cnb.html', recursos: 36,
+    excepciones: ["{q:'En la página impresa 34, la Educación Técnica", "{q:'En este PDF, la página impresa 13 es la hoja ___.'", 'Sin mirar las hojas 2 a 5'] },
   { carpeta: 'directiva-d14-evaluacion-0158', pagina: 'd14-evaluacion-0158.html', recursos: 16 },
   { carpeta: 'directiva-pec-guia-2008', pagina: 'pec-guia-2008.html', recursos: 20 },
   { carpeta: 'media-publicidad-propaganda', pagina: 'publicidad-propaganda.html', recursos: 20, ficha: 'fichas/ficha-publicidad-propaganda.html' },
@@ -70,7 +71,7 @@ const NUM = '\\d+(?:(?:, | y | a )\\d+)*';
    para que el fallo diga qué encontró. */
 const REGLAS = [
   ['«pág.» con número', /(?<![\p{L}])p[áa]gs?\.\s*\d/giu],
-  ['«página N» como lugar de una cita', new RegExp('(?<![\\p{L}])p[áa]ginas?\\s+' + NUM + '(?!\\s+de\\s+\\d)', 'giu')],
+  ['«página N» como lugar de una cita', new RegExp('(?<![\\p{L}])p[áa]ginas?\\s+(?:impresas?\\s+)?' + NUM + '(?!\\s+de\\s+\\d)', 'giu')],
   ['«hoja N» como lugar de una cita', new RegExp('(?<![\\p{L}])hojas?\\s+' + NUM + '(?!\\s+de\\s+\\d)', 'giu')],
   ['«impresa» junto a una página', /\d+\s+impresas?(?![\p{L}])/giu],
   ['«del PDF» después de una cita', /(?:\d|[)\]]|(?<![\p{L}])(?:p[áa]ginas?|hojas?))\s*del PDF/giu]
@@ -224,6 +225,8 @@ const ENSAYOS = [
     a => { a.pagina = cambia(a.pagina, /(<td>CNB, [^<]*?)(<\/td>)/, '$1 (hoja 15)$2', 'celda'); }],
   ['un dato de D13 cita solo «13 impresa»', D13, true,
     a => { const f = 'misiones/' + D13.carpeta + '/js/contenido.js'; a.datos[f] = cambia(a.datos[f], /norma:'/, "norma:'CNB, 2.1, la 13 impresa; ", 'impresa'); }],
+  ['un dato de D13 dice «en la página impresa 17», con la palabra entre medio', D13, true,
+    a => { const f = 'misiones/' + D13.carpeta + '/js/contenido.js'; a.datos[f] = cambia(a.datos[f], /norma:'/, "norma:'CNB, 2.5, en la página impresa 17; ", 'pagina-impresa'); }],
   ['una cita de Publicidad vuelve a decir «hoja 8 del PDF»', PUB, true,
     a => { a.pagina = cambia(a.pagina, /(Programa oficial de Español: «Publicidad y propaganda»)/, '$1, hoja 8 del PDF', 'publicidad'); }],
   ['una excepción de D04 no tapa otra página escrita igual', D04, true,

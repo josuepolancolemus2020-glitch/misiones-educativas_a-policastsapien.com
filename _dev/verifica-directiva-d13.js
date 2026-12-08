@@ -17,15 +17,16 @@
       área «directiva» de las Misiones del maestro, después de D04,
       lleva el candado y NO está en el catálogo del alumno, ni en
       ninguna ruta, ni en ninguna página que el alumno abra.
-   2. ⚠️ UN DOCUMENTO, Y CADA DATO CON SU APARTADO, SU PÁGINA IMPRESA
-      Y SU HOJA. El Currículo Nacional Básico completo, «Año 2003»
-      (`_dev/dcnb-pdf/cnb-2003-completo.pdf`, 69 hojas). En ese PDF la
-      hoja es el número impreso más uno, y la página citada es la de
-      ESE apartado (la tabla `TABLA`, que se copió al leer cada página
-      en su imagen). Un apartado que no está en la tabla no se leyó:
-      no se cita. La Versión Sintetizada solo se cita para decir en
-      qué cambia, y la Ley Fundamental de Educación, solo su artículo
-      90, numeral 1), hoja 15.
+   2. ⚠️ UN DOCUMENTO, Y CADA DATO CON SU DOCUMENTO Y SU APARTADO.
+      El Currículo Nacional Básico completo, «Año 2003»
+      (`_dev/dcnb-pdf/cnb-2003-completo.pdf`, 69 hojas). Fuera de
+      Recursos la cita no lleva página: «CNB, 2.5, inciso d)». En las
+      listas de Recursos sí, y ahí la hoja es el número impreso más
+      uno y la página es la de ESE apartado (la tabla `TABLA`, que se
+      copió al leer cada página en su imagen). Un apartado que no está
+      en la tabla no se leyó: no se cita. La Versión Sintetizada solo
+      se cita para decir en qué cambia, y la Ley Fundamental de
+      Educación, solo su artículo 90, numeral 1).
    3. ⚠️ AL PIE DE LA LETRA. Los cuatro fines, los once objetivos, los
       doce principios, las seis políticas, los nueve rasgos del perfil
       docente y las catorce utilidades van completos y en su orden.
@@ -420,10 +421,17 @@ function unidades(C, falsas) {
 
 
 /* ── Las citas ───────────────────────────────────────────────────
-   Una cita del CNB completo lleva tres cosas: «CNB, 2.5, inciso d),
-   pág. 17 impresa, hoja 18 del PDF». En las tablas va corta («pág. 14
-   impresa, hoja 15») y en la prueba crítica, sin la sigla («apartado
-   2.4, pág. 16 impresa, hoja 17»). En todas se comprueba lo mismo:
+   Fuera de Recursos, una cita del CNB completo dice el documento y el
+   apartado, SIN número de página: «CNB, 2.5, inciso d)». La página cambia
+   entre la edición impresa y la digital (decisión de Josué, diciembre de
+   2026). Varias del mismo documento se juntan: «CNB, 3.1 y 3.1.1», «CNB,
+   2.2, incisos d) y e), y referencias bibliográficas». Se comprueba que el
+   apartado sea de los que se leyeron en la imagen (`TABLA`) y el inciso,
+   de ese apartado. Las de la Versión Sintetizada dicen «Versión
+   Sintetizada, apartado 5».
+   Las listas de la pestaña Recursos sí llevan la página impresa y la hoja:
+   «CNB, 2.5, inciso d), pág. 17 impresa, hoja 18 del PDF». En ellas, y en
+   cualquier página que se cuele, se comprueba como antes:
    · la hoja es el número impreso más uno, y «pág.» y «hoja» van en
      singular o en plural según cuántas sean;
    · el apartado es de los que se leyeron en la imagen (`TABLA`), el
@@ -473,6 +481,33 @@ function citaMal(m) {
   if (ajenas.length) return 'la página ' + ajenas.join(', ') + ' no es de «' + m[1] + (m[2] || '') + '»';
   return '';
 }
+/* Las citas sin página. Una pieza es un apartado (o un tramo «2.8 a 2.11»,
+   o dos «2.1 y 2.2») con sus incisos, la portada interior o las
+   referencias bibliográficas. */
+const PIEZA_CNB = '(?:portada interior|referencias bibliográficas|' + LOC + INC + ')';
+const PIEZAS_CNB = PIEZA_CNB + '(?:(?:, y |, | y )' + PIEZA_CNB + ')*';
+const RE_PIEZA_CNB = new RegExp('(portada interior|referencias bibliográficas)|(' + LOC + ')(' + INC + ')', 'g');
+function piezasMal(piezas) {
+  let m, hay = 0;
+  RE_PIEZA_CNB.lastIndex = 0;
+  while ((m = RE_PIEZA_CNB.exec(piezas))) {
+    hay++;
+    if (m[1]) continue;
+    const aps = m[2].split(/ (?:a|y) /);
+    const fuera = aps.filter(x => !TABLA[x]);
+    if (fuera.length) return 'el apartado ' + fuera.join(', ') + ' no está entre los que se leyeron en la imagen';
+    if (m[3]) {
+      if (aps.length !== 1) return 'un inciso va con un solo apartado';
+      const ls = (m[3].match(/[a-n](?=[).])/g) || []);
+      if (/, inciso /.test(m[3]) !== (ls.length === 1)) return '«inciso» es para uno e «incisos» para varios';
+      const suyos = INCISOS[aps[0]] || {};
+      const ajenos = ls.filter(l => !suyos[l]);
+      if (ajenos.length) return 'el apartado ' + aps[0] + ' no tiene el inciso ' + ajenos.join('), ') + ')';
+    }
+  }
+  return hay ? '' : 'no dice qué apartado cita';
+}
+const sintSinPagMal = n => (SINT[n] ? '' : 'el apartado ' + n + ' de la Versión Sintetizada no está entre los que se leyeron');
 function sintMal(n, palabra, a, b) {
   const r = SINT[n];
   if (!r) return 'el apartado ' + n + ' de la Versión Sintetizada no está entre los que se leyeron';
@@ -482,20 +517,33 @@ function sintMal(n, palabra, a, b) {
 }
 
 /* El campo `norma` de una pregunta: una cita entera, o varias separadas por
-   punto y coma. Aquí cada cita DICE de qué documento es: una pregunta suelta
-   no tiene una frase anterior de la que heredarlo. Devuelve por qué está
-   mal, o '' si está bien escrita y cada página es la suya. */
+   punto y coma, sin página. Aquí cada cita DICE de qué documento es: una
+   pregunta suelta no tiene una frase anterior de la que heredarlo. Devuelve
+   por qué está mal, o '' si está bien escrita y cada apartado e inciso es
+   de los que se leyeron. Con `conPagina` (las listas de Recursos) la cita
+   lleva su página y su hoja, y se comprueban como antes. */
 const UNA_CNB = new RegExp('^CNB, (' + LOC + ')(' + INC + '), ' + PAGS + ' del PDF$');
 const UNA_SINT = /^Versión Sintetizada, apartado (\d), (págs?)\. (\d{1,2})(?: y (\d{1,2}))?$/;
-const CITAS_FIJAS = ['CNB, portada interior, hoja ' + HOJA_PORTADA + ' del PDF', 'CNB, referencias bibliográficas, hoja ' + HOJA_REFERENCIAS + ' del PDF', 'Ley Fundamental de Educación, art. 90, numeral 1), hoja ' + HOJA_ART_90 + ' del PDF'];
-function normaMal(s) {
+const UNA_CNB_SIN = new RegExp('^CNB, (' + PIEZAS_CNB + ')$');
+const UNA_SINT_SIN = /^Versión Sintetizada, apartado (\d)$/;
+const CITAS_FIJAS_HOJA = ['CNB, portada interior, hoja ' + HOJA_PORTADA + ' del PDF', 'CNB, referencias bibliográficas, hoja ' + HOJA_REFERENCIAS + ' del PDF', 'Ley Fundamental de Educación, art. 90, numeral 1), hoja ' + HOJA_ART_90 + ' del PDF'];
+const CITAS_FIJAS = ['CNB, portada interior', 'CNB, referencias bibliográficas', 'Ley Fundamental de Educación, art. 90, numeral 1)'];
+function normaMal(s, conPagina) {
   if (typeof s !== 'string' || !s) return 'no trae cita';
   for (const trozo of s.split('; ')) {
+    if (conPagina) {
+      if (CITAS_FIJAS_HOJA.includes(trozo)) continue;
+      let m = UNA_CNB.exec(trozo);
+      if (m) { const mal = citaMal(m); if (mal) return '«' + trozo + '»: ' + mal; continue; }
+      m = UNA_SINT.exec(trozo);
+      if (m) { const mal = sintMal(m[1], m[2], m[3], m[4]); if (mal) return '«' + trozo + '»: ' + mal; continue; }
+      return 'mal escrita: «' + trozo + '»';
+    }
     if (CITAS_FIJAS.includes(trozo)) continue;
-    let m = UNA_CNB.exec(trozo);
-    if (m) { const mal = citaMal(m); if (mal) return '«' + trozo + '»: ' + mal; continue; }
-    m = UNA_SINT.exec(trozo);
-    if (m) { const mal = sintMal(m[1], m[2], m[3], m[4]); if (mal) return '«' + trozo + '»: ' + mal; continue; }
+    let m = UNA_CNB_SIN.exec(trozo);
+    if (m) { const mal = piezasMal(m[1]); if (mal) return '«' + trozo + '»: ' + mal; continue; }
+    m = UNA_SINT_SIN.exec(trozo);
+    if (m) { const mal = sintSinPagMal(m[1]); if (mal) return '«' + trozo + '»: ' + mal; continue; }
     return 'mal escrita: «' + trozo + '»';
   }
   return '';
@@ -506,20 +554,46 @@ function deNorma(s) {
   const out = { aps: [], fija: false };
   String(s || '').split('; ').forEach(trozo => {
     if (CITAS_FIJAS.includes(trozo)) { out.fija = true; return; }
-    const m = UNA_CNB.exec(trozo);
-    if (m) out.aps.push(...m[1].split(/ (?:a|y) /));
+    const m = UNA_CNB_SIN.exec(trozo);
+    if (!m) return;
+    let x;
+    RE_PIEZA_CNB.lastIndex = 0;
+    while ((x = RE_PIEZA_CNB.exec(m[1]))) {
+      if (x[1]) out.fija = true; else out.aps.push(...x[2].split(/ (?:a|y) /));
+    }
   });
   return out;
 }
 
-/* Las citas de un texto corrido. Toda página que se nombra se resuelve: o es
-   una cita del CNB completo, o una de la Versión Sintetizada. Una «pág.»
-   suelta, sin su hoja, no es una cita de esta misión. */
+/* Las citas de un texto corrido. Las que no llevan página: «CNB, …» con
+   sus piezas, «apartado 2.4» (la prueba crítica no repite la sigla) y
+   «apartado 5» o «Versión Sintetizada, apartado 5». Y toda página que se
+   nombra (solo en Recursos) se resuelve: o es una cita del CNB completo, o
+   una de la Versión Sintetizada. Una «pág.» suelta, sin su hoja, no es una
+   cita de esta misión. */
+const RE_CNB_SIN = new RegExp('(?<![\\p{L}])CNB, (' + PIEZAS_CNB + ')(?!\\d|\\.\\d|, (?:págs?\\.|hojas?|\\d))', 'gu');
+const RE_AP_CNB = new RegExp('(?<![\\p{L}])[Aa]partado (\\d\\.\\d{1,2}(?:\\.\\d)?)(' + INC + ')(?!\\d|\\.\\d|, págs?\\.)', 'gu');
+const RE_SINT_SIN = /(?<![\p{L}])(?:Versión Sintetizada, )?[Aa]partado (\d)(?: de la versión sintetizada)?(?!\d|\.\d|, págs?\.)/gu;
 function citasMal(texto, donde) {
   const out = [];
   const t = String(texto);
   const cubiertas = [];
   let m;
+  RE_CNB_SIN.lastIndex = 0;
+  while ((m = RE_CNB_SIN.exec(t))) {
+    const mal = piezasMal(m[1]);
+    if (mal) out.push(donde + ': «' + m[0] + '»: ' + mal);
+  }
+  RE_AP_CNB.lastIndex = 0;
+  while ((m = RE_AP_CNB.exec(t))) {
+    const mal = piezasMal(m[1] + m[2]);
+    if (mal) out.push(donde + ': «' + m[0] + '»: ' + mal);
+  }
+  RE_SINT_SIN.lastIndex = 0;
+  while ((m = RE_SINT_SIN.exec(t))) {
+    const mal = sintSinPagMal(m[1]);
+    if (mal) out.push(donde + ': «' + m[0] + '»: ' + mal);
+  }
   RE_CITA.lastIndex = 0;
   while ((m = RE_CITA.exec(t))) {
     cubiertas.push([m.index, m.index + m[0].length]);
@@ -541,7 +615,9 @@ function citasMal(texto, donde) {
   }
   return out;
 }
-const cuentaCitas = t => (String(t).match(RE_CITA) || []).length + (String(t).match(RE_FIJA) || []).length;
+/* Cuántas citas lleva un texto: antes se contaban las páginas; ahora, las
+   citas «CNB, …», las de la Versión Sintetizada y la del artículo 90. */
+const cuentaCitas = t => (String(t).match(RE_CNB_SIN) || []).length + (String(t).match(/Versión Sintetizada, apartado \d|art\. 90, numeral 1\)/g) || []).length;
 
 /* Las citas entre comillas de un texto que empiezan como un trozo del impreso
    y después dicen otra cosa. Se parte en los puntos suspensivos, que es por
@@ -700,15 +776,15 @@ function revisa(a) {
   ok(a.leeme.includes(path.basename(PDFS['CNB completo'])) && /misión D13/.test(a.leeme) && /La hoja es el número impreso más uno/.test(a.leeme) && /Vygoysky/.test(a.leeme) && /hoja 15, pie A\. 15, columna izquierda/.test(a.leeme),
     'y el README de las fuentes nombra el PDF, la misión, la regla de la hoja, lo que se copia como está y dónde está el artículo 90');
   const documento = textoDe(pagina, 'el-documento');
-  ok(/«Año 2003»/.test(documento) && /69 hojas/.test(documento) && /la hoja es el número impreso más uno/.test(documento) && /No lo confunda con la Versión Sintetizada\./.test(documento) && /apartado, página impresa y hoja del PDF/.test(documento) && /CNB, portada interior, hoja 2 del PDF\./.test(documento),
-    'la sección Aprende presenta el documento: quién lo firma, «Año 2003», sus 69 hojas, la regla de la hoja y que no es la Versión Sintetizada');
+  ok(/«Año 2003»/.test(documento) && /69 hojas/.test(documento) && /No lo confunda con la Versión Sintetizada\./.test(documento) && /con dos cosas: documento y apartado/.test(documento) && /CNB, portada interior\./.test(documento) && !/hoja \d|número impreso más uno/.test(documento),
+    'la sección Aprende presenta el documento: quién lo firma, «Año 2003», sus 69 hojas, cómo se cita (documento y apartado, sin página) y que no es la Versión Sintetizada');
   const ref = textoDe(pagina, 'docente-referencia');
   ok(/sale de un documento/.test(ref) && /«Año 2003»/.test(ref) && /69 hojas/.test(ref) && /la hoja es el número impreso más uno/.test(ref) && /miró cada dato en la imagen de la página/.test(ref),
     'Recursos lo repite, dice que es la única fuente y avisa que cada cita lleva la página impresa y la hoja');
   const cabeza = li => li.split(': ')[0];
   const listaCnb = renglones(pagina, 'paginas-cnb'), listaApoyo = renglones(pagina, 'paginas-apoyo');
-  const listaMal = listaCnb.concat(listaApoyo).map(li => normaMal(cabeza(li))).filter(Boolean);
-  ok(listaCnb.length >= 20 && listaCnb.every(li => li.startsWith('CNB, ')) && listaApoyo.length === 6 && listaApoyo[0].startsWith(CITAS_FIJAS[2] + ':') && listaApoyo.slice(1).every(li => li.startsWith('Versión Sintetizada, ')) && !listaMal.length,
+  const listaMal = listaCnb.concat(listaApoyo).map(li => normaMal(cabeza(li), true)).filter(Boolean);
+  ok(listaCnb.length >= 20 && listaCnb.every(li => li.startsWith('CNB, ')) && listaApoyo.length === 6 && listaApoyo[0].startsWith(CITAS_FIJAS_HOJA[2] + ':') && listaApoyo.slice(1).every(li => li.startsWith('Versión Sintetizada, ')) && !listaMal.length,
     'y lista los apartados y las páginas del CNB que usa, y aparte los dos apoyos (' + listaCnb.length + ' + ' + listaApoyo.length + ')', listaMal.slice(0, 3));
   const afirmado = cuatro;
   const ajenos = afirmado.filter(([, t]) => OTRO_ACUERDO.test(t)).map(([k, t]) => k + ': ' + OTRO_ACUERDO.exec(t)[0]);
@@ -717,9 +793,9 @@ function revisa(a) {
   ok(!siglas.length, 'ni se usa un manual del SACE ni la sigla de otra plataforma', siglas);
 
   const sinNorma = preguntas.map(it => ({ it, mal: normaMal(it.norma) })).filter(x => x.mal).map(x => x.it.banco + ' ' + (x.it.k || x.it.q || x.it.term) + ': ' + x.mal);
-  ok(preguntas.length >= 140 && !sinNorma.length, 'cada pregunta del examen, del diagnóstico y del laboratorio dice su apartado, su página impresa y su hoja, y la página es la de ese apartado (' + preguntas.length + ')', sinNorma.slice(0, 5));
+  ok(preguntas.length >= 140 && !sinNorma.length, 'cada pregunta del examen, del diagnóstico y del laboratorio dice su documento y su apartado, y el apartado es uno que se leyó (' + preguntas.length + ')', sinNorma.slice(0, 5));
   const malDatos = [...new Set([].concat(...datos.map(s => citasMal(s, 'contenido'))))];
-  ok(cuentaCitas(textoDatos) >= 150 && !malDatos.length, 'ningún dato cita una página que no es de su apartado, ni un apartado que no se leyó, ni una hoja que no es la impresa más uno (' + cuentaCitas(textoDatos) + ' citas)', malDatos.slice(0, 5));
+  ok(cuentaCitas(textoDatos) >= 150 && !malDatos.length, 'ningún dato cita un apartado que no se leyó, ni un inciso que no existe, ni vuelve a citar una página (' + cuentaCitas(textoDatos) + ' citas)', malDatos.slice(0, 5));
   const malPagina = [...new Set(citasMal(parrafosPagina, 'página'))];
   ok(cuentaCitas(textoPagina) >= 60 && !malPagina.length, 'ni la pantalla cita mal (' + cuentaCitas(textoPagina) + ' citas)', malPagina.slice(0, 5));
   const malGuion = [...new Set(citasMal(propioTextos, 'guion'))];
@@ -737,7 +813,7 @@ function revisa(a) {
     const m = /<p class="fuente-guia">📜 ([^<]*?)\.<\/p>/.exec(t.cuerpo);
     return !m || !m[1].startsWith('CNB, ') || normaMal(m[1]);
   }).map(t => t.titulo);
-  ok(queEnsenan.length === 18 && tarjetas.length - queEnsenan.length === 4 && !sinCita.length, 'cada tarjeta de Aprende termina con su apartado, su página impresa y su hoja (' + queEnsenan.length + ')', sinCita);
+  ok(queEnsenan.length === 18 && tarjetas.length - queEnsenan.length === 4 && !sinCita.length, 'cada tarjeta de Aprende termina con su documento y su apartado (' + queEnsenan.length + ')', sinCita);
   const enlaces = (pagina + fichaHtml).match(/href="[^"]*"/g) || [];
   const reparte = enlaces.filter(h => /_dev\/|\.pdf(\?|#|")/i.test(h));
   ok(!reparte.length, 'ni la misión ni la ficha enlazan la carpeta de fuentes, que no se publica', reparte);
@@ -750,11 +826,11 @@ function revisa(a) {
   ok(entero('lista-fines', FINES), 'los cuatro fines van enteros y en su orden, con «pueda» y «cultura»', cuales('lista-fines', FINES));
   ok(entero('lista-objetivos', OBJETIVOS), 'los once objetivos van enteros, de la a) a la k)', cuales('lista-objetivos', OBJETIVOS));
   const filasFun = filasDe(pagina, 'tabla-fundamentos');
-  ok(filasFun.length === 9 && FUNDAMENTOS.every((f, i) => filasFun[i][0] === 'abcdefghi'[i] + ') ' + f) && filasFun.every(f => !citasMal(f[2], 'x').length && /impresa/.test(f[2])), 'los nueve fundamentos van en su orden, cada uno con su letra y su página', filasFun.map(f => f[0]));
+  ok(filasFun.length === 9 && FUNDAMENTOS.every((f, i) => filasFun[i][0] === 'abcdefghi'[i] + ') ' + f) && filasFun.every((f, i) => f[2] === 'CNB, 2.2, inciso ' + 'abcdefghi'[i] + ')'), 'los nueve fundamentos van en su orden, cada uno con su letra y su cita', filasFun.map(f => f[0]));
   const filasPri = filasDe(pagina, 'tabla-principios');
   ok(filasPri.length === 12 && PRINCIPIOS.every((p, i) => filasPri[i][0] === 'abcdefghijkl'[i] + ') ' + p) && filasPri.every(f => /^«/.test(f[1])), 'los doce principios, cada uno con su letra, en su orden y con su definición', filasPri.map(f => f[0]));
   const filasPol = filasDe(pagina, 'tabla-politicas');
-  ok(filasPol.length === 6 && POLITICAS.every((p, i) => filasPol[i][0] === '2.6.' + (i + 1) + ' ' + p && filasPol[i][2] === (i < 5 ? 'pág. 18 impresa, hoja 19' : 'pág. 19 impresa, hoja 20')), 'las seis políticas, con su número, y solo la sexta en la página impresa 19', filasPol.map(f => f[0] + ' · ' + f[2]));
+  ok(filasPol.length === 6 && POLITICAS.every((p, i) => filasPol[i][0] === '2.6.' + (i + 1) + ' ' + p && filasPol[i][2] === 'CNB, 2.6.' + (i + 1)), 'las seis políticas, con su número y su cita', filasPol.map(f => f[0] + ' · ' + f[2]));
   ok(entero('lista-perfil', PERFIL), 'los nueve rasgos del Perfil del y la Docente van enteros', cuales('lista-perfil', PERFIL));
   const ambitos = textoDe(pagina, 'los-tres-ambitos');
   ok(ambitos.includes('2.9.1 Nacional «' + AMBITO_NACIONAL + '»') && /2\.9\.2 Departamental o regional «/.test(ambitos) && /2\.9\.3 Local e institucional «porque se comparte la responsabilidad de la educación con las asociaciones de Desarrollo Educativo Local \(ADEL\)/.test(ambitos),
@@ -772,8 +848,8 @@ function revisa(a) {
   const pilares = textoDe(pagina, 'pilares');
   ok(pilares.includes('«' + PSICOLOGICO + '»') && pilares.includes('«' + PILARES + '»') && /el “saber conocer”.*el “saber hacer”.*el “saber ser”.*el “saber convivir”/.test(textoDe(pagina, 'los-cuatro-pilares')),
     'el cierre del fundamento psicológico y los cuatro pilares del pedagógico van como están impresos');
-  ok(/El CNB escribe «Vygoysky»: dentro de una cita se copia así; con sus propias palabras, escriba Vygotsky\./.test(pilares) && /escribe «Jackes Dellors» en el fundamento pedagógico/.test(pilares) && /«Delors Jacques\. \(1996\)\. La Educación Encierra un Tesoro»/.test(pilares) && /no lleva número impreso: es la hoja 68 del PDF/.test(pilares),
-    'la pantalla avisa de los dos nombres como están impresos, «Vygoysky» y «Jackes Dellors», y de la hoja 68 sin número');
+  ok(/El CNB escribe «Vygoysky»: dentro de una cita se copia así; con sus propias palabras, escriba Vygotsky\./.test(pilares) && /escribe «Jackes Dellors» en el fundamento pedagógico/.test(pilares) && /«Delors Jacques\. \(1996\)\. La Educación Encierra un Tesoro»/.test(pilares),
+    'la pantalla avisa de los dos nombres como están impresos, «Vygoysky» y «Jackes Dellors»');
   const arregladas = cuatro.filter(([, t]) => ERRATA_ARREGLADA.test(t)).map(([k, t]) => k + ': «' + ERRATA_ARREGLADA.exec(t)[0] + '»');
   ok(!arregladas.filter(x => !/^ficha/.test(x)).length, 'nadie afirma una letra «arreglada»: ni «Vygotsky» dentro de la cita, ni «Jacques Delors», ni «con base en», ni «ciclos y modalidades» en la definición del completo', arregladas);
   okF(textoFicha.length > 2000 && !arregladas.filter(x => /^ficha/.test(x)).length, 'ni la teoría de la ficha arregla una letra', arregladas);
@@ -787,8 +863,8 @@ function revisa(a) {
   const legal = textoDe(pagina, 'fundamento-legal');
   const aviso = textoDe(pagina, 'aviso-ley-organica');
   ok(legal.includes('«' + FUNDAMENTO_LEGAL + '»'), 'el fundamento legal va como está impreso, con la Ley Orgánica de Educación');
-  ok(/Aviso obligatorio\./.test(aviso) && aviso.includes('«' + ART_90 + '»') && /hoja 15 del PDF de la Ley, pie A\. 15, columna izquierda/.test(aviso) && /esa ley ya no rige/.test(legal),
-    'y justo debajo va el aviso: el artículo 90, numeral 1), de la Ley Fundamental de Educación, entero, con su hoja, su pie y su columna');
+  ok(/Aviso obligatorio\./.test(aviso) && aviso.includes('«' + ART_90 + '»') && legal.includes(CITAS_FIJAS[2]) && /esa ley ya no rige/.test(legal),
+    'y justo debajo va el aviso: el artículo 90, numeral 1), de la Ley Fundamental de Educación, entero, con su cita');
   const sinComillasO = o => o.replace(/«[^«»]*»/g, '«»');
   const laDaPorVigente = queDicen(/Ley Orgánica/, /derogad|ya no rige|no rige|\?/i, sinComillasO, true).map(([k, l]) => [k, l.filter(o => /vigente/i.test(o))]).filter(x => x[1].length);
   ok(!deMision(laDaPorVigente).length, 'nadie afirma que la Ley Orgánica de Educación esté vigente: la palabra solo va entre comillas, o junto a su derogación', deMision(laDaPorVigente));
@@ -817,8 +893,8 @@ function revisa(a) {
   ok(/Once, no cuatro\./.test(textoDe(pagina, 'objetivos')) && /Doce definidos, no cuatro\./.test(textoDe(pagina, 'principios')) && /Seis, no cuatro; y un texto cambiado de lugar\./.test(textoDe(pagina, 'politicas')),
     'las tarjetas de objetivos, principios y políticas avisan en qué se queda corta la Versión Sintetizada');
   const filasDif = filasDe(pagina, 'tabla-diferencias');
-  const DIFERENCIAS = [[/^La definición$/, /«ciclos y\/o modalidades»/, /«ciclos y modalidades» \(apartado 5, pág\. 6\)/], [/^El primer fin$/, /«para que pueda realizar»/, /«para que puedan realizar» \(apartado 2, pág\. 4\)/], [/^El tercer fin$/, /«Fomentar una cultura de responsabilidad»/, /«Fomentar una cultural de responsabilidad»/],
-    [/^Los objetivos$/, /^Once, de la a\) a la k\)/, /^Cuatro; su d\. es el f\) del completo \(apartado 8, págs\. 8 y 9\)/], [/^Los principios$/, /^Doce nombrados y doce definidos/, /^Doce nombrados y cuatro definidos: Calidad, Equidad, Identidad y Participación/], [/^Las políticas$/, /^Seis numeradas, de la 2\.6\.1 a la 2\.6\.6/, /^Cuatro en la lista/]];
+  const DIFERENCIAS = [[/^La definición$/, /«ciclos y\/o modalidades»/, /«ciclos y modalidades» \(apartado 5\)/], [/^El primer fin$/, /«para que pueda realizar»/, /«para que puedan realizar» \(apartado 2\)/], [/^El tercer fin$/, /«Fomentar una cultura de responsabilidad»/, /«Fomentar una cultural de responsabilidad»/],
+    [/^Los objetivos$/, /^Once, de la a\) a la k\)/, /^Cuatro; su d\. es el f\) del completo \(apartado 8\)/], [/^Los principios$/, /^Doce nombrados y doce definidos/, /^Doce nombrados y cuatro definidos: Calidad, Equidad, Identidad y Participación/], [/^Las políticas$/, /^Seis numeradas, de la 2\.6\.1 a la 2\.6\.6/, /^Cuatro en la lista/]];
   ok(filasDif.length === 6 && DIFERENCIAS.every((d, i) => d.every((re, j) => re.test(filasDif[i][j]))) && !citasMal(conParrafos(bloque(pagina, 'tabla-diferencias')), 'x').length,
     'la tabla «CNB completo frente a Versión Sintetizada» pone las seis diferencias frente a frente, cada una con su cita', filasDif.map(f => f[0]));
   const cuenta = (k, v) => (examen.find(it => it.k === k) || {}).a === v;
@@ -886,7 +962,7 @@ function revisa(a) {
   const temasD = C.temasDirectiva || [];
   const titulos = titulosGuia(pagina);
   const temasMal = temasD.filter(t => !t.nombre || normaMal(t.normas) || !titulos.includes(sitio(t.seccion))).map(t => t.id + ': ' + (normaMal(t.normas) || t.seccion));
-  ok(temasD.map(t => t.id).join() === TEMAS.join() && !temasMal.length, 'los cuatro temas dicen su nombre, sus apartados con sus páginas y una tarjeta de Aprende que existe', temasMal);
+  ok(temasD.map(t => t.id).join() === TEMAS.join() && !temasMal.length, 'los cuatro temas dicen su nombre, sus apartados y una tarjeta de Aprende que existe', temasMal);
   ok(/id="s-diagnostico"/.test(pagina) && /id="invita-diagnostico"/.test(pagina) && /La meta aquí es 100/.test(propio) && !/\b75\b/.test(propio), 'tiene su pestaña, se invita desde la primera tarjeta, dice que la meta es 100 y no habla de un 75');
 
   /* ── 10 · el laboratorio ───────────────────────────────────── */
@@ -939,7 +1015,7 @@ function revisa(a) {
   ok(!flojos.length && (C.critCaseQuestions || []).length >= 4, 'la prueba de Pensamiento Crítico va aparte y tiene sus seis bancos: caso, error, decisión, comparación, causa y efecto', flojos);
   ok(/despues\('gradeEval',ddPintaFalta\)/.test(propio) && /despues\('calcCritTotal',ddPintaFaltaCritica\)/.test(propio) && /id="faltaPanel"/.test(pagina) && /id="faltaCritPanel"/.test(pagina),
     'al calificar una y otra se pinta el panel de «qué falta»');
-  ok(/'Lo dice: '\+f\.it\.norma\+'\. Se estudia en: '/.test(propio) && /le faltan '\+\(100-nota\)\+' puntos/.test(propio), 'que dice cuántos puntos faltan y el apartado y la página de cada fallo');
+  ok(/'Lo dice: '\+f\.it\.norma\+'\. Se estudia en: '/.test(propio) && /le faltan '\+\(100-nota\)\+' puntos/.test(propio), 'que dice cuántos puntos faltan y el apartado de cada fallo');
 
   /* ── 12 · las secciones y Recursos ─────────────────────────── */
   titulo('12 · Las secciones, los detalles del impreso y Recursos');
@@ -948,7 +1024,7 @@ function revisa(a) {
   const impreso = textoDe(pagina, 'asi-esta-impreso');
   const ASI = [/«Vygoysky»/, /«Jackes Dellors»/, /«Delors Jacques\. \(1996\)»/, /no lleva número impreso/, /«se apoyan en principio, fines, objetivos y fuentes»/, /«en base a las normativas y regulaciones generales»/, /«Pre Básica»/, /«0 – 3 años Primer Ciclo»/, /«1 a 3 Años de Edad»/, /«cuatro niveles»/, /«Orientan la capacidad permanente de docentes en servicio»/, /«Formación Ética y Ciudadana»/];
   ok(renglones(pagina, 'asi-esta-impreso').length === 10 && ASI.every(re => re.test(impreso)) && !citasMal(impreso, 'x').length && cuentaCitas(impreso) >= 10,
-    'la lista «así está impreso» junta las palabras y las cifras que se copian tal cual, cada una con su apartado, su página impresa y su hoja', ASI.filter(re => !re.test(impreso)).map(String).concat(citasMal(impreso, 'x')).slice(0, 2));
+    'la lista «así está impreso» junta las palabras y las cifras que se copian tal cual, cada una con su documento y su apartado', ASI.filter(re => !re.test(impreso)).map(String).concat(citasMal(impreso, 'x')).slice(0, 2));
   const erratas = textoDe(pagina, 'docente-erratas');
   ok(renglones(pagina, 'docente-erratas').length === 10 && /imprime «Vygoysky»/.test(erratas) && /imprime «Jackes Dellors»/.test(erratas) && /llama «vigentes» a normas entre las que está la Ley Orgánica de Educación, derogada después/.test(erratas) && /imprime «en base a las normativas y regulaciones generales»/.test(erratas) && /imprime «Pre Básica»/.test(erratas) && /La misión cita las dos y no dice cuál es la errata\./.test(erratas) && /«Orientan la capacidad permanente de docentes en servicio»/.test(erratas) && !citasMal(erratas, 'x').length,
     'Recursos anota las diferencias de redacción, una por una: «Vygoysky», «Jackes Dellors», «vigentes», «en base a», «Pre Básica», las dos cifras de la Prebásica y «capacidad»', citasMal(erratas, 'x').slice(0, 2));
@@ -1003,7 +1079,7 @@ function revisa(a) {
   const guionFicha = /<script\b[^>]*>/.exec(fichaHtml) || [''];
   okF(/src="\.\.\/js\/solo-docente\.js\?v=\d+"/.test(guionFicha[0]) && /<meta name="robots" content="noindex">/.test(fichaHtml), 'lleva el candado y pide que no la listen: sin cuenta no se abre', guionFicha[0]);
   okF(!/N\.º-Lista|Hoja del Docente|Juega la misión/.test(textoFicha) && /Abra la misión en su teléfono/.test(textoFicha), 'no pide número de lista ni habla de «la hoja del docente»: es de quien estudia');
-  okF(/«Año 2003»/.test(textoFicha) && /69 hojas/.test(textoFicha) && /la hoja es el número impreso más uno/i.test(textoFicha) && /Versión Sintetizada/.test(textoFicha) && /CNB, portada interior, hoja 2 del PDF/.test(textoFicha), 'dice su fuente: el CNB completo, «Año 2003», 69 hojas, y la regla de la hoja');
+  okF(/«Año 2003»/.test(textoFicha) && /69 hojas/.test(textoFicha) && /Una cita completa lleva dos cosas: documento y apartado\./.test(textoFicha) && /Versión Sintetizada/.test(textoFicha) && /CNB, portada interior/.test(textoFicha), 'dice su fuente: el CNB completo, «Año 2003», 69 hojas, y cómo se cita: documento y apartado');
   okF(/pendiente/i.test(textoFicha) && /con qué acuerdo se aprobó/.test(textoFicha) && /CNB posterior/.test(textoFicha) && /Constitución/.test(textoFicha) && /documentos de Educación Media/.test(textoFicha), 'y lo que queda pendiente: el acuerdo, un CNB posterior, la Constitución y los documentos de Media');
   const lineas = (ficha.match(/<div class="renglones">/g) || []).length;
   okF(lineas >= 1 && /Mi camino al 100 %/.test(textoFicha) && /Pauta de Respuestas/.test(textoFicha), 'trae un taller para escribir, la tabla del camino al 100 % y la pauta');
@@ -1069,11 +1145,11 @@ const dice = frase => a => { a.pagina = cambia(a.pagina, H2_DOCE, H2_DOCE + '<p>
 const diceFicha = frase => a => { a.ficha = cambia(a.ficha, H2_PRACTICA, '<p>' + frase + '</p>' + H2_PRACTICA); };
 const TARJETA = "{w:'Correlación intersectorial',a:'";
 const diceDato = frase => a => { a.contenido = cambia(a.contenido, TARJETA, TARJETA + frase + ' '); };
-const MC_CORRELACION = "k:'mc-correlacion',tema:'rumbo',norma:'CNB, 2.6.1, pág. 18 impresa, hoja 19 del PDF'";
-const CP_DOCE = "k:'cp-doce-principios',tema:'rumbo',norma:'CNB, 2.5, págs. 16 y 17 impresas, hojas 17 y 18 del PDF'";
-const TF_LEGAL = "k:'tf-legal-no-cita-lfe',tema:'nat',norma:'CNB, 2.2, inciso a), págs. 13 y 14 impresas, hojas 14 y 15 del PDF'";
+const MC_CORRELACION = "k:'mc-correlacion',tema:'rumbo',norma:'CNB, 2.6.1'";
+const CP_DOCE = "k:'cp-doce-principios',tema:'rumbo',norma:'CNB, 2.5'";
+const TF_LEGAL = "k:'tf-legal-no-cita-lfe',tema:'nat',norma:'CNB, 2.2, inciso a)'";
 const URL_D09 = 'misiones/directiva-d09-funciones-archivo/d09-funciones-archivo.html';
-const CITA_FINES = '📜 CNB, 2.3, pág. 16 impresa, hoja 17 del PDF; Versión Sintetizada, apartado 2, pág. 4';
+const CITA_FINES = '📜 CNB, 2.3; Versión Sintetizada, apartado 2';
 const FICHA_SI = true;
 /* Cambia un trozo dentro del elemento con ese id: lo primero que encuentre
    después de su apertura. */
@@ -1083,7 +1159,8 @@ const enCaso = (k, de, a) => x => { x.contenido = cambia(x.contenido, new RegExp
 const sinFila = id => enId(id, '<tr><td>[\\s\\S]*?<\\/tr>', '');
 const sinRenglon = id => enId(id, '<li>[\\s\\S]*?<\\/li>', '');
 /* Cambia el número de hoja de la primera cita que haya dentro de ese id. */
-const otraHoja = id => x => { x.pagina = cambia(x.pagina, new RegExp('(id="' + id + '"[\\s\\S]*?impresa, hoja )\\d+'), '$1' + '99'); };
+/* Cambia el primer apartado que cita la tabla por uno que no se leyó. */
+const otroApartado = id => x => { x.pagina = cambia(x.pagina, new RegExp('(id="' + id + '"[\\s\\S]*?CNB, )\\d+(?:\\.\\d+)*'), '$1' + '4.2'); };
 /* Solo de la pestaña Recursos en adelante. */
 const enRecursos = (de, a) => x => { const i = x.pagina.indexOf('id="s-recursos"'); x.pagina = x.pagina.slice(0, i) + cambia(x.pagina.slice(i), de, a); };
 
@@ -1111,24 +1188,25 @@ const ENSAYOS = [
   ['la lista de páginas pone un apartado en otra hoja', /lista los apartados y las páginas/, enId('paginas-cnb', 'CNB, 2\\.1, pág\\. 13 impresa, hoja 14 del PDF:', 'CNB, 2.1, pág. 12 impresa, hoja 13 del PDF:')],
   ['se cita un acuerdo de otra misión', /ningún decreto ni acuerdo de otra misión/, dice('El Acuerdo Ejecutivo No. 1370-SE-2014 dice lo mismo.')],
   ['un dato se apoya en un manual del SACE', /manual del SACE/, diceDato('Según el manual del SACE, así se registra.')],
-  ['una pregunta cita la página de otro apartado', /cada pregunta del examen, del diagnóstico y del laboratorio/, a => { a.contenido = cambia(a.contenido, MC_CORRELACION, "k:'mc-correlacion',tema:'rumbo',norma:'CNB, 2.6.1, pág. 19 impresa, hoja 20 del PDF'"); }],
-  ['una pregunta da una hoja que no es la impresa más uno', /cada pregunta del examen, del diagnóstico y del laboratorio/, a => { a.contenido = cambia(a.contenido, CP_DOCE, "k:'cp-doce-principios',tema:'rumbo',norma:'CNB, 2.5, págs. 16 y 17 impresas, hojas 16 y 17 del PDF'"); }],
+  ['una pregunta vuelve a citar la página', /cada pregunta del examen, del diagnóstico y del laboratorio/, a => { a.contenido = cambia(a.contenido, MC_CORRELACION, "k:'mc-correlacion',tema:'rumbo',norma:'CNB, 2.6.1, pág. 18 impresa, hoja 19 del PDF'"); }],
+  ['una pregunta cita la política sin el documento', /cada pregunta del examen, del diagnóstico y del laboratorio/, a => { a.contenido = cambia(a.contenido, CP_DOCE, "k:'cp-doce-principios',tema:'rumbo',norma:'2.5'"); }],
   ['una pregunta se queda sin su cita', /cada pregunta del examen, del diagnóstico y del laboratorio/, a => { a.contenido = cambia(a.contenido, MC_CORRELACION, "k:'mc-correlacion',tema:'rumbo',norma:''"); }],
-  ['una pregunta cita la página impresa sin la hoja', /cada pregunta del examen, del diagnóstico y del laboratorio/, a => { a.contenido = cambia(a.contenido, MC_CORRELACION, "k:'mc-correlacion',tema:'rumbo',norma:'CNB, 2.6.1, pág. 18'"); }],
-  ['una pregunta cita un inciso que el apartado 2.2 no tiene', /cada pregunta del examen, del diagnóstico y del laboratorio/, a => { a.contenido = cambia(a.contenido, TF_LEGAL, "k:'tf-legal-no-cita-lfe',tema:'nat',norma:'CNB, 2.2, inciso k), págs. 13 y 14 impresas, hojas 14 y 15 del PDF'"); }],
-  ['una pregunta cita un apartado que no se leyó', /cada pregunta del examen, del diagnóstico y del laboratorio/, a => { a.contenido = cambia(a.contenido, MC_CORRELACION, "k:'mc-correlacion',tema:'rumbo',norma:'CNB, 4.2, pág. 30 impresa, hoja 31 del PDF'"); }],
-  ['un dato cita una página que no es de su apartado', /ningún dato cita una página/, diceDato('(CNB, 2.5, pág. 20 impresa, hoja 21 del PDF)')],
-  ['un dato nombra una página suelta, sin su hoja', /ningún dato cita una página/, diceDato('Está en la pág. 17.')],
-  ['la pantalla cita los fines en la página de los principios', /^ni la pantalla cita mal/, dice('CNB, 2.3, pág. 17 impresa, hoja 18 del PDF.')],
-  ['la pantalla da la hoja igual que la página impresa', /^ni la pantalla cita mal/, dice('CNB, 2.3, pág. 16 impresa, hoja 16 del PDF.')],
-  ['la pantalla cita un inciso que el apartado 2.5 no tiene', /^ni la pantalla cita mal/, dice('CNB, 2.5, inciso n), pág. 17 impresa, hoja 18 del PDF.')],
-  ['la pantalla cita la Versión Sintetizada en otra página', /^ni la pantalla cita mal/, dice('Versión Sintetizada, apartado 8, pág. 4.')],
-  ['la pantalla pone las referencias en otra hoja', /^ni la pantalla cita mal/, dice('CNB, referencias bibliográficas, hoja 67 del PDF.')],
-  ['la pantalla pone el artículo 90 en otra hoja', /^ni la pantalla cita mal/, dice('Ley Fundamental de Educación, art. 90, numeral 1), hoja 16 del PDF.')],
-  ['el guion cita una hoja que no es', /^ni el guion de la misión cita mal$/, a => { a.propio += "\nconst ddPrueba='CNB, 2.1, pág. 14 impresa, hoja 15 del PDF';"; }],
-  ['la ficha cita una hoja que no es', /^ni la ficha cita mal/, diceFicha('CNB, 2.4, pág. 18 impresa, hoja 19 del PDF.'), FICHA_SI],
+  ['una pregunta cita la página impresa', /cada pregunta del examen, del diagnóstico y del laboratorio/, a => { a.contenido = cambia(a.contenido, MC_CORRELACION, "k:'mc-correlacion',tema:'rumbo',norma:'CNB, 2.6.1, pág. 18'"); }],
+  ['una pregunta cita un inciso que el apartado 2.2 no tiene', /cada pregunta del examen, del diagnóstico y del laboratorio/, a => { a.contenido = cambia(a.contenido, TF_LEGAL, "k:'tf-legal-no-cita-lfe',tema:'nat',norma:'CNB, 2.2, inciso k)'"); }],
+  ['una pregunta cita un apartado que no se leyó', /cada pregunta del examen, del diagnóstico y del laboratorio/, a => { a.contenido = cambia(a.contenido, MC_CORRELACION, "k:'mc-correlacion',tema:'rumbo',norma:'CNB, 4.2'"); }],
+  ['un dato cita un apartado que no se leyó', /ningún dato cita un apartado/, diceDato('(CNB, 4.2)')],
+  ['un dato cita un inciso que el apartado 2.5 no tiene', /ningún dato cita un apartado/, diceDato('(CNB, 2.5, inciso n))')],
+  ['la pantalla cita un apartado que no se leyó', /^ni la pantalla cita mal/, dice('CNB, 4.2.')],
+  ['la pantalla cita una política que no existe', /^ni la pantalla cita mal/, dice('CNB, 2.6.7.')],
+  ['la pantalla cita un inciso que el apartado 2.5 no tiene', /^ni la pantalla cita mal/, dice('CNB, 2.5, inciso n).')],
+  ['la pantalla cita un apartado de la Versión Sintetizada que no se leyó', /^ni la pantalla cita mal/, dice('Versión Sintetizada, apartado 9.')],
+  ['la pantalla vuelve a poner las referencias en una hoja', /^ni la pantalla cita mal/, dice('CNB, referencias bibliográficas, hoja 67 del PDF.')],
+  ['la pantalla vuelve a poner el artículo 90 en una hoja', /^ni la pantalla cita mal/, dice('Ley Fundamental de Educación, art. 90, numeral 1), hoja 16 del PDF.')],
+  ['el guion cita un apartado que no se leyó', /^ni el guion de la misión cita mal$/, a => { a.propio += "\nconst ddPrueba='CNB, 4.2';"; }],
+  ['la ficha cita un apartado que no se leyó', /^ni la ficha cita mal/, diceFicha('CNB, 4.2.'), FICHA_SI],
   ['una tarjeta de Aprende pierde su cita', /cada tarjeta de Aprende termina/, a => { a.pagina = cambia(a.pagina, '<p class="fuente-guia">' + CITA_FINES + '.</p>', ''); }],
-  ['una tarjeta de Aprende cita otra hoja', /cada tarjeta de Aprende termina/, a => { a.pagina = cambia(a.pagina, CITA_FINES + '.</p>', CITA_FINES.replace('hoja 17', 'hoja 18') + '.</p>'); }],
+  ['una tarjeta de Aprende cita un apartado que no se leyó', /cada tarjeta de Aprende termina/, a => { a.pagina = cambia(a.pagina, CITA_FINES + '.</p>', CITA_FINES.replace('CNB, 2.3', 'CNB, 4.2') + '.</p>'); }],
+  ['una tarjeta de Aprende vuelve a citar la página', /cada tarjeta de Aprende termina/, a => { a.pagina = cambia(a.pagina, CITA_FINES + '.</p>', CITA_FINES.replace('CNB, 2.3', 'CNB, 2.3, pág. 16 impresa, hoja 17 del PDF') + '.</p>'); }],
   ['la misión enlaza el PDF de la carpeta de fuentes', /carpeta de fuentes/, dice('<a href="../../_dev/dcnb-pdf/cnb-2003-completo.pdf">PDF</a>')],
   /* 3 */
   ['a la definición se le quita el «y/o»', /la definición del apartado 2\.1/, enId('que-es', 'ciclos y\\/o modalidades', 'ciclos y modalidades')],
@@ -1137,7 +1215,7 @@ const ENSAYOS = [
   ['los fundamentos cambian de orden', /los nueve fundamentos van en su orden/, enId('tabla-fundamentos', 'a\\) Legales', 'a) Filosóficos')],
   ['a un principio se le cambia el nombre', /los doce principios, cada uno con su letra/, enId('tabla-principios', 'd\\) Autonomía', 'd) Libertad')],
   ['la tabla de políticas pierde una', /las seis políticas, con su número/, sinFila('tabla-politicas')],
-  ['la sexta política se cita en la página 18', /las seis políticas, con su número/, enId('tabla-politicas', 'pág\\. 19 impresa, hoja 20', 'pág. 18 impresa, hoja 19')],
+  ['la sexta política se cita como otra', /las seis políticas, con su número/, enId('tabla-politicas', 'CNB, 2\\.6\\.6', 'CNB, 2.6.5')],
   ['el perfil docente pierde un rasgo', /los nueve rasgos del Perfil/, sinRenglon('lista-perfil')],
   ['al ámbito nacional se le corrige el «en base a»', /los tres ámbitos de concreción van con su número/, enId('los-tres-ambitos', 'en base a las normativas', 'con base en las normativas')],
   ['a una etapa de la participación se le quitan palabras', /las cinco estrategias del ámbito local/, enId('lista-etapas', 'Exploración inicial de la comunidad\\.', 'Exploración de la comunidad.')],
@@ -1155,7 +1233,7 @@ const ENSAYOS = [
   ['la ficha cambia una cita del impreso', /las citas entre comillas de la ficha/, diceFicha('«El Currículo Nacional Básico (CNB) es el instrumento que orienta la educación».'), FICHA_SI],
   /* 4 */
   ['al fundamento legal se le cambia la ley que cita', /el fundamento legal va como está impreso/, enId('fundamento-legal', 'Ley Orgánica de Educación, reglamentos educativos', 'Ley Fundamental de Educación, reglamentos educativos')],
-  ['el aviso calla en qué hoja está el artículo 90', /justo debajo va el aviso/, enId('aviso-ley-organica', 'pie A\\. 15, columna izquierda', 'en la Ley')],
+  ['el aviso calla qué artículo lo dice', /justo debajo va el aviso/, a => { a.pagina = a.pagina.split(CITAS_FIJAS[2]).join('Ley Fundamental de Educación'); }],
   ['al artículo 90 se le quita una de sus excepciones', /justo debajo va el aviso/, enId('aviso-ley-organica', 'XIV “De los Archivos Nacionales” y ', '')],
   ['una tarjeta da por vigente la Ley Orgánica de Educación', /nadie afirma que la Ley Orgánica de Educación esté vigente/, dice('La Ley Orgánica de Educación sigue vigente en los centros.')],
   ['el examen deja de preguntar qué artículo la derogó', /preguntan por el aviso/, a => { a.contenido = cambia(a.contenido, "k:'mc-articulo-90'", "k:'mc-otro-articulo'"); }],
@@ -1169,7 +1247,7 @@ const ENSAYOS = [
   ['la ficha dice que el CNB tiene cuatro objetivos', /y la ficha también: «Once, no cuatro»/, diceFicha('El CNB tiene cuatro objetivos.'), FICHA_SI],
   ['la tarjeta de los objetivos calla en qué se queda corta la Versión Sintetizada', /avisan en qué se queda corta/, enId('objetivos', 'Once, no cuatro\\.', 'Once.')],
   ['la tabla de diferencias pierde una', /pone las seis diferencias frente a frente/, sinFila('tabla-diferencias')],
-  ['la tabla de diferencias cita mal la Versión Sintetizada', /pone las seis diferencias frente a frente/, enId('tabla-diferencias', 'apartado 5, pág\\. 6', 'apartado 5, pág. 9')],
+  ['la tabla de diferencias cita mal la Versión Sintetizada', /pone las seis diferencias frente a frente/, enId('tabla-diferencias', '\\(apartado 5\\)', '(apartado 7)')],
   ['el examen cambia la cuenta de los principios', /el examen pregunta las cuentas/, a => { a.contenido = cambia(a.contenido, "a:'doce',acc:['doce','12'],k:'cp-doce-principios'", "a:'diez',acc:['diez','10'],k:'cp-doce-principios'"); }],
   /* 6 */
   ['se desarrolla una teoría del aprendizaje', /no se desarrollan las teorías del aprendizaje/, dice('La zona de desarrollo próximo es la distancia entre lo que el alumno hace solo y lo que hace con ayuda.')],
@@ -1198,13 +1276,14 @@ const ENSAYOS = [
   ['la correcta del diagnóstico cae siempre en la misma letra', /ninguna letra pasa del 40 %/, a => { a.contenido = cambia(a.contenido, /(k:'dg-[abcd]-\d\d',tema:'\w+',tipo:'sel',[^\n]*\],a:)\d/g, '$10'); }],
   ['todo el verdadero o falso del diagnóstico es verdadero', /no se inclina del todo a un lado/, a => { a.contenido = cambia(a.contenido, /(k:'dg-[abcd]-\d\d',tema:'\w+',tipo:'vf',[^\n]*,a:)(?:true|false)/g, '$1true'); }],
   ['un tema manda a una tarjeta que no existe', /los cuatro temas dicen su nombre/, a => { a.contenido = cambia(a.contenido, "seccion:'Guía (Aprende): Los tres ámbitos de concreción'", "seccion:'Guía (Aprende): Los ámbitos'"); }],
-  ['un tema cita mal sus páginas', /los cuatro temas dicen su nombre/, a => { a.contenido = cambia(a.contenido, "normas:'CNB, 2.3 a 2.6, págs. 16 a 19 impresas, hojas 17 a 20 del PDF'", "normas:'CNB, 2.3 a 2.6, págs. 16 a 21 impresas, hojas 17 a 22 del PDF'"); }],
+  ['un tema cita apartados que no se leyeron', /los cuatro temas dicen su nombre/, a => { a.contenido = cambia(a.contenido, "normas:'CNB, 2.3 a 2.6'", "normas:'CNB, 2.3 a 4.2'"); }],
+  ['un tema vuelve a citar sus páginas', /los cuatro temas dicen su nombre/, a => { a.contenido = cambia(a.contenido, "normas:'CNB, 2.3 a 2.6'", "normas:'CNB, 2.3 a 2.6, págs. 16 a 19 impresas, hojas 17 a 20 del PDF'"); }],
   ['el diagnóstico nombra un listón de aprobado', /no habla de un 75/, a => { a.propio += "\nconst ddListon='Se aprueba con 75.';"; }],
   /* 10 */
   ['un caso tiene dos decisiones correctas', /una sola decisión correcta y la razón/, enCaso('lab-instrumento', 'ok:false', 'ok:true')],
   ['un caso pregunta qué «debe» hacerse', /una sola decisión correcta y la razón/, enCaso('lab-instrumento', "pregunta:'¿Qué hace usted\\?'", "pregunta:'¿Qué debe hacer?'")],
   ['un tema se queda sin casos', /cuatro casos o más de cada tema/, a => { a.contenido = cambia(a.contenido, /tema:'concr',titulo:/g, "tema:'estr',titulo:"); }],
-  ['un caso cita un apartado que no es el de su título', /cada caso cita el apartado que lo resuelve/, enCaso('lab-autonomia', "norma:'CNB, 2\\.5, inciso d\\), pág\\. 17 impresa, hoja 18 del PDF'", "norma:'CNB, 2.4, pág. 16 impresa, hoja 17 del PDF'")],
+  ['un caso cita un apartado que no es el de su título', /cada caso cita el apartado que lo resuelve/, enCaso('lab-autonomia', "norma:'CNB, 2\\.5, inciso d\\)'", "norma:'CNB, 2.4'")],
   ['el título de un caso nombra otro apartado', /cada caso cita el apartado que lo resuelve/, a => { a.contenido = cambia(a.contenido, "titulo:'CNB, 2.9 · Los tres ámbitos'", "titulo:'CNB, 2.8 · Los tres ámbitos'"); }],
   ['el título de un caso nombra otro inciso', /cada caso cita el apartado que lo resuelve/, a => { a.contenido = cambia(a.contenido, "titulo:'CNB, 2.5 d) · Autonomía'", "titulo:'CNB, 2.5 f) · Autonomía'"); }],
   ['la razón de un caso cambia las palabras del impreso', /lo que la razón cita entre comillas/, enCaso('lab-correlacion', 'en particular los siguientes sectores', 'en especial los siguientes sectores')],
@@ -1219,11 +1298,11 @@ const ENSAYOS = [
   ['una pregunta cita un apartado de otro tema', /cada pregunta cita un apartado de su tema/, a => { a.contenido = cambia(a.contenido, "k:'mc-correlacion',tema:'rumbo'", "k:'mc-correlacion',tema:'estr'"); }],
   ['la prueba crítica se queda sin su banco de efectos', /sus seis bancos/, a => { a.contenido = cambia(a.contenido, /const critEffectBank=\[[\s\S]*?\n\];/, 'const critEffectBank=[];'); }],
   ['al calificar ya no se pinta qué falta', /se pinta el panel/, a => { a.propio = cambia(a.propio, "despues('gradeEval',ddPintaFalta);", ''); }],
-  ['el panel calla el apartado y la página de cada fallo', /el apartado y la página de cada fallo/, a => { a.propio = cambia(a.propio, "'Lo dice: '+f.it.norma+'. Se estudia en: '", "'Se estudia en: '"); }],
+  ['el panel calla el apartado de cada fallo', /y el apartado de cada fallo/, a => { a.propio = cambia(a.propio, "'Lo dice: '+f.it.norma+'. Se estudia en: '", "'Se estudia en: '"); }],
   /* 12 */
   ['la página pierde la pestaña del laboratorio', /cada una con su pestaña/, a => { a.pagina = cambia(a.pagina, /data-s="s-lab"/, 'data-s="s-otra"'); }],
   ['«así está impreso» calla el «Jackes Dellors»', /la lista «así está impreso»/, enId('asi-esta-impreso', '«Jackes Dellors»', '«Delors»')],
-  ['«así está impreso» cita mal una hoja', /la lista «así está impreso»/, otraHoja('asi-esta-impreso')],
+  ['«así está impreso» cita un apartado que no se leyó', /la lista «así está impreso»/, otroApartado('asi-esta-impreso')],
   ['Recursos calla el «Vygoysky»', /Recursos anota las diferencias de redacción/, enId('docente-erratas', 'imprime «Vygoysky»', 'imprime otro apellido')],
   ['Recursos dice cuál de las dos cifras de la Prebásica es la errata', /Recursos anota las diferencias de redacción/, enId('docente-erratas', 'La misión cita las dos y no dice cuál es la errata\\.', 'La errata es la del rótulo.')],
   ['Recursos deja de anotar que falta el acuerdo que aprobó el CNB', /y las fuentes pendientes/, enId('docente-pendientes', 'El acuerdo con que se aprobó el CNB de 2003\\.', 'Otra cosa.')],
@@ -1234,7 +1313,7 @@ const ENSAYOS = [
   ['Recursos deja de enlazar D09', /otras siete misiones del concurso/, a => { a.pagina = a.pagina.split('../directiva-d09-funciones-archivo/d09-funciones-archivo.html').join('#'); }],
   ['una misión enlazada se muda de carpeta', /otras siete misiones del concurso/, a => { a.existen = Object.assign({}, a.existen, { '../directiva-d04-ley-fundamental/d04-ley-fundamental.html': false }); }],
   ['la pestaña Tareas pierde una tarea larga', /las dos tareas largas/, a => { a.pagina = cambia(a.pagina, 'id="tarea-mi-centro"', 'id="tarea-otra"'); }],
-  ['una tabla de «Punto por punto» cita mal una hoja', /la sección «Punto por punto» trae/, otraHoja('tabla-ejes-areas')],
+  ['una tabla de «Punto por punto» cita un apartado que no se leyó', /la sección «Punto por punto» trae/, otroApartado('tabla-ejes-areas')],
   /* 13 */
   ['se cuela un guion largo', /ni un guion largo/, diceDato('Los fines — cuatro.')],
   ['una tarjeta tutea', /se le habla de usted/, dice('Aquí tienes los doce principios.')],
@@ -1299,5 +1378,5 @@ const ENSAYOS = [
     console.log('\n❌ ' + partes.join(', ') + '.\n');
     process.exit(1);
   }
-  console.log('\n✅ TODO EN VERDE: la misión es solo del maestro; sale del CNB completo y cada dato dice su apartado, su página impresa y su hoja; los fines, los once objetivos, los doce principios, las seis políticas, el perfil y las catorce utilidades van como están impresos, con «Vygoysky» y «Jackes Dellors» dentro de la cita; el fundamento legal lleva el aviso de la ley derogada; las cuentas son las del documento completo y no las de la Versión Sintetizada; no se hace la misión de otro; y la lectura previa, el diagnóstico, el laboratorio, el panel del 100 % y la ficha cumplen lo pedido.\n');
+  console.log('\n✅ TODO EN VERDE: la misión es solo del maestro; sale del CNB completo y cada dato dice su documento y su apartado, sin página fuera de Recursos; los fines, los once objetivos, los doce principios, las seis políticas, el perfil y las catorce utilidades van como están impresos, con «Vygoysky» y «Jackes Dellors» dentro de la cita; el fundamento legal lleva el aviso de la ley derogada; las cuentas son las del documento completo y no las de la Versión Sintetizada; no se hace la misión de otro; y la lectura previa, el diagnóstico, el laboratorio, el panel del 100 % y la ficha cumplen lo pedido.\n');
 }
