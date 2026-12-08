@@ -2,7 +2,7 @@
    M.E.T.A.S · «Afianza lo aprendido», abierta y tocada
    ------------------------------------------------------------
    verifica-afianza lee los archivos. Esta abre la sección en cada
-   misión que la estrena (la tabla MISIONES, abajo: D01, D03, D08, D09 y D14), en un
+   misión que la estrena (la tabla MISIONES, abajo: D01, D03, D04, D08, D09 y D14), en un
    teléfono de 360 px y en una tableta, y resuelve las 16 actividades
    como las resuelve un maestro: con el dedo. Para pasar otra misión se
    añade su fila a la tabla: no se copia la sonda. Lo que más se rompe de una actividad no se ve leyendo:
@@ -71,8 +71,8 @@ const BASE = process.env.METAS_BASE || process.env.BASE || 'http://localhost:812
    escrita (con faltas a propósito: la tolerancia es parte de lo que se
    prueba; la última es la abierta). `falta` es la falta de ortografía
    que se le pone a la última palabra de los huecos, que no es la misma
-   en todas: «lectibo» y «educatiba» cambian una v, «recuperasion», una
-   c, «akuerdo», otra, e «imbentario», una n y una v. `sinAviso` es cómo se le quita, en el ensayo, el aviso de que
+   en todas: «lectibo» y «educatiba» cambian una v, «recuperasion» y
+   «sivil», una c, «akuerdo», otra, e «imbentario», una n y una v. `sinAviso` es cómo se le quita, en el ensayo, el aviso de que
    el personaje es inventado. */
 const V_POR_B = w => w.replace(/v/, 'b');
 const MISIONES = [
@@ -83,6 +83,10 @@ const MISIONES = [
   { id: 'D03', ruta: '/misiones/directiva-d03-estatuto/d03-estatuto.html', llave: 'afianza_d03_v1', datos: 'AFIANZA_D03', caja: 'afianzaD03', propio: '/js/d03-estatuto-propio.js',
     escrita: { mala: 'son 31 días', dice: ['hasta trenta días', 'en nobenta días', 'nuebe días calendario', 'Que la suspensión es sanción de falta grave o muy grave, que no la impone el centro y que antes va la audiencia de descargos.'] },
     falta: w => w.replace('c', 'k'),
+    sinAviso: t => cambia(t, '"aviso":"Personaje y centro son inventados; no hay ninguna persona real."', '"aviso":""') },
+  { id: 'D04', ruta: '/misiones/directiva-d04-ley-fundamental/d04-ley-fundamental.html', llave: 'afianza_d04_v1', datos: 'AFIANZA_D04', caja: 'afianzaD04', propio: '/js/d04-ley-fundamental-propio.js',
+    escrita: { mala: 'son 180', dice: ['Son dosientos', 'de la jestion pedagojica', 'al reglamento de los educandoz', 'Que no se la pueden exigir: es un centro oficial, la educación es gratuita y la Ley prohíbe exigir contribuciones; aportar no es lo mismo que exigir.'] },
+    falta: w => w.replace('c', 's'),
     sinAviso: t => cambia(t, '"aviso":"Personaje y centro son inventados; no hay ninguna persona real."', '"aviso":""') },
   { id: 'D08', ruta: '/misiones/directiva-d08-pec-poa-pcc/d08-pec-poa-pcc.html', llave: 'afianza_d08_v1', datos: 'AFIANZA_D08', caja: 'afianzaD08', propio: '/js/d08-pec-poa-pcc-propio.js',
     escrita: { mala: 'son nueve', dice: ['Son ocho', 'la direccion distrtal o municipal', 'plan educatibo de centro', 'Que el artículo no lo dice: nombra cinco aspectos, entre otros.'] },
@@ -97,7 +101,7 @@ const MISIONES = [
     falta: w => w.replace('ción', 'sion'),
     sinAviso: t => cambia(t, '"aviso":"Personaje y centro son inventados; no hay ninguna persona real."', '"aviso":""') }
 ];
-/* «D01, D03, D08, D09 y D14»: la tabla dicha de corrido. */
+/* «D01, D03, D04, D08, D09 y D14»: la tabla dicha de corrido. */
 const NOMBRES = MISIONES.map(m => m.id).slice(0, -1).join(', ') + ' y ' + MISIONES[MISIONES.length - 1].id;
 const mision = id => MISIONES.find(m => m.id === id);
 /* La misión que se está recorriendo. Todo va en fila, una detrás de
@@ -1059,13 +1063,30 @@ const ENSAYOS = [
   ['el panel de D03 calla qué tema repasar', /qué tema repasar primero/, mision('D03').propio, t => cambia(t, "'Tema para repasar primero: '", "'Repase: '"), conPagina(partePanel), 'D03'],
   ['el avance de D03 se guarda en la llave de D14', /al recargar, el avance sigue/, mision('D03').propio, t => cambia(t, "'afianza_d03_v1'", "'afianza_d14_v1'"), conPagina(parteGuardado), 'D03'],
   ['en D03 la tolerancia deja de perdonar una falta en un hueco', /hace lo propio de su tipo|se resuelven solo tocando/, '/js/afianza/tolerancia.js', t => cambia(t, /function maxD\(w\) \{ return [^}]*\}/, 'function maxD(w) { return 0; }'), parteUna(['rellenar-huecos'], false), 'D03'],
-  ['en D03 la respuesta escrita acepta «31» por «30»', /al fallar sale ✗ con el porqué/, '/js/afianza-datos.js', t => cambia(t, '"claves":[["30"],["treinta"]]', '"claves":[["30"],["31"],["treinta"]]'), parteUna(['respuesta-escrita']), 'D03']
+  ['en D03 la respuesta escrita acepta «31» por «30»', /al fallar sale ✗ con el porqué/, '/js/afianza-datos.js', t => cambia(t, '"claves":[["30"],["treinta"]]', '"claves":[["30"],["31"],["treinta"]]'), parteUna(['respuesta-escrita']), 'D03'],
+  /* ── y en D04, con sus dibujos, su guion y sus tres normas ── */
+  ['un dibujo de la memoria de D04 no llega', /los dibujos cargan donde los datos los piden/, '/img/d04-m-superior.svg', NO_ES_DIBUJO, parteUna(['memoria'], false), 'D04'],
+  ['un dibujo de la asociación de D04 no llega', /los dibujos cargan donde los datos los piden/, '/img/d04-a-herradura.svg', NO_ES_DIBUJO, parteUna(['asociacion-simple'], false), 'D04'],
+  ['la cartelera de D04 no llega', /los dibujos cargan donde los datos los piden/, '/img/d04-cartelera.svg', NO_ES_DIBUJO, parteUna(['identificacion'], false), 'D04'],
+  ['el dibujo de un puzzle de D04 no llega', /el dibujo de los puzzles y el de la exploración llegaron/, '/img/d04-puzzle-gobierno.svg', NO_ES_DIBUJO, parteUna(['puzzle-intercambio'], false), 'D04'],
+  ['el dibujo del puzzle de agujero de D04 no llega', /el dibujo de los puzzles y el de la exploración llegaron/, '/img/d04-puzzle-dias.svg', NO_ES_DIBUJO, parteUna(['puzzle-agujero'], false), 'D04'],
+  ['la fachada del centro de D04 no llega', /el dibujo de los puzzles y el de la exploración llegaron/, '/img/d04-centro.svg', NO_ES_DIBUJO, parteUna(['exploracion'], false), 'D04'],
+  ['la sección se cae de la página de D04', /lleva a «Afianza lo aprendido»/, mision('D04').ruta, SIN_SECCION, conPagina(parteAbre), 'D04'],
+  ['la tarjeta del personaje de D04 calla que es inventado', /dice que es inventada/, '/js/afianza-datos.js', mision('D04').sinAviso, conPagina(parteAbre), 'D04'],
+  ['el panel de D04 deja de sumar lo de Afianza', /suma por tema/, mision('D04').propio, t => cambia(t, '((enPrueba-fallosPrueba)+a.ok)', '(enPrueba-fallosPrueba)'), conPagina(partePanel), 'D04'],
+  ['el panel de D04 calla qué tema repasar', /qué tema repasar primero/, mision('D04').propio, t => cambia(t, "'Tema para repasar primero: '", "'Repase: '"), conPagina(partePanel), 'D04'],
+  ['el avance de D04 se guarda en la llave de D09', /al recargar, el avance sigue/, mision('D04').propio, t => cambia(t, "'afianza_d04_v1'", "'afianza_d09_v1'"), conPagina(parteGuardado), 'D04'],
+  ['en D04 la tolerancia deja de perdonar una falta en un hueco', /hace lo propio de su tipo|se resuelven solo tocando/, '/js/afianza/tolerancia.js', t => cambia(t, /function maxD\(w\) \{ return [^}]*\}/, 'function maxD(w) { return 0; }'), parteUna(['rellenar-huecos'], false), 'D04'],
+  /* La respuesta mala que se teclea en D04 es «son 180» (el año de antes
+     de la Ley): el ensayo tiene que aceptar esa, no otra, o la pantalla
+     no cambia y nada se pone rojo. */
+  ['en D04 la respuesta escrita acepta «180» por «200»', /al fallar sale ✗ con el porqué/, '/js/afianza-datos.js', t => cambia(t, '"claves":[["200"],["doscientos"]]', '"claves":[["200"],["180"],["doscientos"]]'), parteUna(['respuesta-escrita']), 'D04']
 ];
 
 /* ══════════════════════════════════════════════════════════════
-   Las partes. La sonda entera (cinco misiones y 75 ensayos) llegó
-   a tardar más de los 15 minutos que corre-sondas le deja a cada
-   sonda, y en GitHub la cortaron en el ensayo 73. Por eso se corre
+   Las partes. La sonda entera (cuando eran cinco misiones y 75
+   ensayos) llegó a tardar más de los 15 minutos que corre-sondas le
+   deja a cada sonda, y en GitHub la cortaron en el ensayo 73. Por eso se corre
    en partes: cada archivo de _dev/ que se llama
    verifica-afianza-navegador-<parte>.js corre UNA de esta tabla, y
    corre-sondas los descubre solos, como a cualquier sonda.
@@ -1078,11 +1099,13 @@ const ENSAYOS = [
 
    Lo medido en diciembre de 2026, con GitHub más o menos igual de
    rápido: cada misión cuesta unos 95 segundos de recorrido y cada
-   ensayo unos 6, así que hoy ninguna parte pasa de cinco minutos.
-   Con una misión nueva (D04 es la siguiente) se le da su recorrido y
-   sus ensayos a la parte que tenga menos, o se abre otra con su
-   archivo; ninguna debe pasar de la mitad de los 15 minutos. Cada
-   parte dice al final cuánto tardó.
+   ensayo unos 6, así que hoy, con seis misiones, las cuatro partes
+   andan entre cuatro y cinco minutos y pico.
+   Con una misión nueva se le da su recorrido y sus ensayos a la
+   parte que tenga menos (así entró D04: su recorrido con D01 y D03,
+   sus ensayos con D01 y D14), o se abre otra con su archivo;
+   ninguna debe pasar de la mitad de los 15 minutos. Cada parte dice
+   al final cuánto tardó.
 
    ⚠️ NADA SE QUEDA FUERA. Antes de correr, cada parte revisa la
    tabla entera: que cada misión de MISIONES tenga su recorrido y
@@ -1092,10 +1115,10 @@ const ENSAYOS = [
    partes, no solo en la que se olvidó.
    ══════════════════════════════════════════════════════════════ */
 const PARTES = {
-  'recorrido-1': { recorre: ['D01', 'D03'] },
+  'recorrido-1': { recorre: ['D01', 'D03', 'D04'] },
   'recorrido-2': { recorre: ['D08', 'D09', 'D14'] },
   /* D01 lleva, además de los suyos, los del motor (28 en total). */
-  'ensayos-1':   { ensaya: ['D01', 'D14'] },
+  'ensayos-1':   { ensaya: ['D01', 'D14', 'D04'] },
   'ensayos-2':   { ensaya: ['D03', 'D08', 'D09'] }
 };
 /* La misión de un ensayo: la que dice en su sexto lugar o, si no
