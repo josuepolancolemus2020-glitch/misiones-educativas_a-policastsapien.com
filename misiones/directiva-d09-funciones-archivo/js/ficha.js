@@ -96,23 +96,23 @@ const FICHA = {
       { objetivos: true },
       { h2: '📜 1. La fuente: el Reglamento de Centros Educativos' },
       { tabla: { cab: ['Qué', 'Lo que dice el impreso', 'Dónde'], k: 'normal', filas: [
-        ['Qué es', 'Reglamento de Centros Educativos. Secretaría de Educación, Acuerdo Ejecutivo No. 1361-SE-2014.', 'Reglamento, encabezado, pág. 1'],
-        ['Dónde se publicó', 'La Gaceta No. 33,533, del 17 de septiembre de 2014, Sección A.', 'Reglamento, encabezado, pág. 1'],
-        ['De qué trata', 'Regula la Sección Quinta del Capítulo I y el Título III de la Ley Fundamental de Educación, referida a los Centros Educativos. Norma el funcionamiento administrativo y técnico-pedagógico de los centros educativos oficiales en los niveles pre básico, básico y medio.', 'Reglamento, art. 1, pág. 1'],
-        ['A quiénes no alcanza', 'Los centros educativos no gubernamentales y los del nivel superior no universitario «serán regulados por su respectivo reglamento».', 'Reglamento, art. 2, pág. 1'],
-        ['Desde cuándo rige', '«A partir de la fecha de publicación en el Diario Oficial “La Gaceta”.» Tiene 76 artículos.', 'Reglamento, art. 76, pág. 9'],
-        ['Dónde se dio', 'En la ciudad de Choluteca, a los veintiún (21) días del mes de agosto de 2013. Firman el Presidente Constitucional de la República y el Secretario de Estado en el Despacho de Educación.', 'Reglamento, firmas, pág. 9']
+        ['Qué es', 'Reglamento de Centros Educativos. Secretaría de Educación, Acuerdo Ejecutivo No. 1361-SE-2014.', 'Reglamento, encabezado'],
+        ['Dónde se publicó', 'La Gaceta No. 33,533, del 17 de septiembre de 2014, Sección A.', 'Reglamento, encabezado'],
+        ['De qué trata', 'Regula la Sección Quinta del Capítulo I y el Título III de la Ley Fundamental de Educación, referida a los Centros Educativos. Norma el funcionamiento administrativo y técnico-pedagógico de los centros educativos oficiales en los niveles pre básico, básico y medio.', 'Reglamento, art. 1'],
+        ['A quiénes no alcanza', 'Los centros educativos no gubernamentales y los del nivel superior no universitario «serán regulados por su respectivo reglamento».', 'Reglamento, art. 2'],
+        ['Desde cuándo rige', '«A partir de la fecha de publicación en el Diario Oficial “La Gaceta”.» Tiene 76 artículos.', 'Reglamento, art. 76'],
+        ['Dónde se dio', 'En la ciudad de Choluteca, a los veintiún (21) días del mes de agosto de 2013. Firman el Presidente Constitucional de la República y el Secretario de Estado en el Despacho de Educación.', 'Reglamento, firmas']
       ] } },
-      { p: 'Las páginas que citamos son las <strong>hojas del PDF</strong> que guarda la plataforma, de la 1 a la 9. El pie impreso de La Gaceta va de A. 174 a A. 182. Cada hoja está a <strong>dos columnas</strong>: se lee primero la izquierda entera y después la derecha.' }
+      { p: 'Cada hoja está a <strong>dos columnas</strong>: se lee primero la izquierda entera y después la derecha.' }
     ],
 
     /* ───────── Hoja 2 ───────── */
     [
       { h2: '🪑 2. A quién le habla el artículo 65', pegado: true },
-      { html: '<div class="cita">«Artículo 65. <b>El personal en función de Dirección Docente</b>, tendrá además de las responsabilidades establecidas en el Reglamento de Carrera Docente y los reglamentos específicos de cada nivel las siguientes funciones:» <span class="norma">(Reglamento, art. 65, pág. 8, columna derecha; pie impreso A. 181)</span></div>' },
+      { html: '<div class="cita">«Artículo 65. <b>El personal en función de Dirección Docente</b>, tendrá además de las responsabilidades establecidas en el Reglamento de Carrera Docente y los reglamentos específicos de cada nivel las siguientes funciones:» <span class="norma">(Reglamento, art. 65)</span></div>' },
       { caja: 'truco', html: '✍️ <b>Dice «El personal en función de Dirección Docente». No dice «el director».</b> El título de este tema dice director; el artículo, no. Cuando lo cite, cítelo con sus palabras. Las funciones del artículo se suman a las de otros reglamentos, que no están entre nuestras fuentes.' },
       { h2: '🔤 3. Las trece funciones, copiadas del impreso' },
-      { p: 'Van de la a) a la m). No les arreglamos nada <span class="norma">(Reglamento, art. 65, incisos a) a m), pág. 8)</span>:' },
+      { p: 'Van de la a) a la m). No les arreglamos nada <span class="norma">(Reglamento, art. 65, incisos a) a m))</span>:' },
       { html: `<ol class="lista" type="a">
         <li>«<b>Desarrollar</b> la gestión del centro educativo en aplicación a los reglamentos y manuales y la normativa que apruebe la Dirección Departamental de Educación;»</li>
         <li>«<b>Elaborar</b> el Plan Educativo de Centro con la participación de la Comunidad Educativa y darle seguimiento a su ejecución;»</li>
@@ -141,7 +141,7 @@ const FICHA = {
         ['d)', 'Distribuir el recurso humano en función docente.', 'El criterio son las necesidades técnico pedagógicas del centro y de los centros en redes.'],
         ['e)', 'Organizar las jornadas laborales.', 'Del centro y de los centros en redes, «asignando los docentes que habrán de atenderlas».']
       ] } },
-      { p: '<span class="norma">(Reglamento, art. 65, incisos a) a e), pág. 8)</span>' },
+      { p: '<span class="norma">(Reglamento, art. 65, incisos a) a e))</span>' },
       { h2: '🧭 5. Relaciones, acompañamiento y evaluación: incisos f) a i) y m)' },
       { tabla: { cab: ['Inciso', 'Lo que manda', 'Fíjese en'], k: 'normal', filas: [
         ['f)', 'Mantener y fomentar las buenas relaciones.', 'Nombra cuatro grupos: los docentes, los padres de familia, las autoridades superiores y la comunidad en general.'],
@@ -150,7 +150,7 @@ const FICHA = {
         ['i)', 'Coordinar el proceso de evaluación de los educandos.', 'La palabra es «permanente»: no es de una sola vez.'],
         ['m)', 'Participar en la evaluación del desempeño docente.', 'El verbo es participar, no dirigir. Es «en aplicación al Reglamento de Evaluación Docente y el Manual de Evaluación del Desempeño Docente», que no están entre nuestras fuentes.']
       ] } },
-      { p: '<span class="norma">(Reglamento, art. 65, incisos f) a i) y m), pág. 8)</span>' },
+      { p: '<span class="norma">(Reglamento, art. 65, incisos f) a i) y m))</span>' },
       { caja: 'truco', html: '🔎 <b>Dos evaluaciones, dos verbos.</b> La de los educandos se <b>coordina</b> (inciso i). En la del desempeño docente se <b>participa</b> (inciso m).' }
     ],
 
@@ -163,12 +163,12 @@ const FICHA = {
         ['k) Papeles', '«Llevar los libros de registro y demás documentación oficial del establecimiento y responsabilizarse por su uso».', 'No enumera los libros. No usa la palabra «archivo». No dice quién los revisa ni por cuántos años se guardan.'],
         ['l) Bienes', '«Mantener actualizado el inventario y responder por los bienes del establecimiento».', 'No dice cada cuánto se actualiza ni en qué formato.']
       ] } },
-      { p: '<span class="norma">(Reglamento, art. 65, incisos j), k) y l), pág. 8)</span>' },
+      { p: '<span class="norma">(Reglamento, art. 65, incisos j), k) y l))</span>' },
       { caja: 'regla', html: '📌 <b>Cada inciso manda dos cosas.</b> El k): <b>llevar</b> los libros y la documentación, y <b>responsabilizarse</b> por su uso. El l): <b>mantener actualizado</b> el inventario, y <b>responder</b> por los bienes. No basta con tenerlos.' },
-      { caja: 'truco', html: '⏳ <b>Fuentes pendientes.</b> La lista concreta de los libros de registro y el perfil de quien dirige no están en este Reglamento. El artículo 71 deja «el perfil, los requisitos y las funciones específicas de cada puesto docente y administrativo» y el régimen salarial para el Manual de Clasificación de Puestos y Salarios Docentes y Administrativos <span class="norma">(Reglamento, art. 71, pág. 9)</span>, que no está entre nuestras fuentes. Por eso esta ficha no trae una lista de libros ni una lista de competencias: serían inventadas.' },
+      { caja: 'truco', html: '⏳ <b>Fuentes pendientes.</b> La lista concreta de los libros de registro y el perfil de quien dirige no están en este Reglamento. El artículo 71 deja «el perfil, los requisitos y las funciones específicas de cada puesto docente y administrativo» y el régimen salarial para el Manual de Clasificación de Puestos y Salarios Docentes y Administrativos <span class="norma">(Reglamento, art. 71)</span>, que no está entre nuestras fuentes. Por eso esta ficha no trae una lista de libros ni una lista de competencias: serían inventadas.' },
       { h2: '✍️ 7. Así está impreso' },
       { tabla: { cab: ['Dónde', 'Lo que imprime', 'Lo que uno esperaría'], k: 'normal', filas: [
-        ['Inciso b)', '«Plan Educativo de Centro»', '«Proyecto». El artículo 61 sí escribe «Proyecto Educativo de Centro (PEC)» (págs. 7 y 8). No decimos si son lo mismo.'],
+        ['Inciso b)', '«Plan Educativo de Centro»', '«Proyecto». El artículo 61 sí escribe «Proyecto Educativo de Centro (PEC)». No decimos si son lo mismo.'],
         ['Inciso c)', '«perfeccionamiento de recurso humano»', '«del recurso humano»'],
         ['Inciso d)', '«de acuerdos a las necesidades técnico pedagógico»', '«de acuerdo», sin «s»'],
         ['Inciso d)', '«del centro educativo a y centros educativos en redes»', 'sin la «a» que sobra'],
@@ -179,7 +179,7 @@ const FICHA = {
     /* ───────── Hoja 5 ───────── */
     [
       { h2: '🇭🇳 8. Las funciones comunes del artículo 64', pegado: true },
-      { p: 'Está en la misma página, en la columna izquierda. <strong>No es solo de la dirección:</strong> le habla al «personal en función docente, dirección docente, y orientación pedagógica». Además de las funciones «comunes a todos» que están en otros documentos, les da <strong>ocho funciones específicas</strong> <span class="norma">(Reglamento, art. 64, pág. 8)</span>:' },
+      { p: 'Está en el mismo reglamento. <strong>No es solo de la dirección:</strong> le habla al «personal en función docente, dirección docente, y orientación pedagógica». Además de las funciones «comunes a todos» que están en otros documentos, les da <strong>ocho funciones específicas</strong> <span class="norma">(Reglamento, art. 64)</span>:' },
       { html: `<ol class="lista" type="a">
         <li>«Inculcar en los educandos y los miembros de la comunidad, sentimientos de respeto, honra y amor a la patria y sus símbolos;»</li>
         <li>«Desarrollar sentimientos positivos para la defensa y conservación de la integridad territorial;»</li>
@@ -197,12 +197,12 @@ const FICHA = {
       ] } },
       { h2: '📎 9. Lo que el Reglamento deja para otro documento' },
       { tabla: { cab: ['Artículo', 'Qué deja', 'Para qué documento'], k: 'normal', filas: [
-        ['Art. 70, pág. 9', 'Los deberes, derechos y prohibiciones del personal en función docente.', 'El Reglamento de Carrera Docente y el Estatuto del Docente Hondureño y su Reglamento General.'],
-        ['Art. 71, pág. 9', 'El perfil, los requisitos, las funciones específicas de cada puesto y el régimen salarial.', 'El Manual de Clasificación de Puestos y Salarios Docentes y Administrativos.'],
-        ['Art. 75, pág. 9', 'El Gobierno Escolar, que debe organizarse por cada nivel y ciclo.', 'El Reglamento de los Educandos.']
+        ['Art. 70', 'Los deberes, derechos y prohibiciones del personal en función docente.', 'El Reglamento de Carrera Docente y el Estatuto del Docente Hondureño y su Reglamento General.'],
+        ['Art. 71', 'El perfil, los requisitos, las funciones específicas de cada puesto y el régimen salarial.', 'El Manual de Clasificación de Puestos y Salarios Docentes y Administrativos.'],
+        ['Art. 75', 'El Gobierno Escolar, que debe organizarse por cada nivel y ciclo.', 'El Reglamento de los Educandos.']
       ] } },
       { h2: '🏘️ 10. Tres artículos vecinos' },
-      { p: 'Después del artículo 65 empieza el Título IV, «Disposiciones Generales». El <strong>artículo 66</strong> habla de administrar el desarrollo curricular y nombra, entre otras instancias, a las Direcciones de los centros educativos <span class="norma">(págs. 8 y 9)</span>. El <strong>artículo 72</strong> manda que en cada centro se organicen la Asociación de Padres de Familia y el Consejo Escolar de Desarrollo <span class="norma">(pág. 9)</span>. El <strong>artículo 75</strong> manda organizar el Gobierno Escolar <span class="norma">(pág. 9)</span>. Ninguno de los tres dice quién lo organiza, y esta ficha no le añade un responsable.' }
+      { p: 'Después del artículo 65 empieza el Título IV, «Disposiciones Generales». El <strong>artículo 66</strong> habla de administrar el desarrollo curricular y nombra, entre otras instancias, a las Direcciones de los centros educativos. El <strong>artículo 72</strong> manda que en cada centro se organicen la Asociación de Padres de Familia y el Consejo Escolar de Desarrollo. El <strong>artículo 75</strong> manda organizar el Gobierno Escolar. Ninguno de los tres dice quién lo organiza, y esta ficha no le añade un responsable.' }
     ],
 
     /* ───────── Hoja 6: el trabajo de quien estudia ───────── */
@@ -303,5 +303,5 @@ const FICHA = {
 
   felicitacion: '🏅 <b>Ya conoce el artículo 65, inciso por inciso y con las palabras del impreso.</b> Sabe a quién le habla, qué manda sobre los libros, la documentación, el inventario y la información electrónica, y qué no dice.',
 
-  notaDocente: 'esta ficha acompaña a la misión «Funciones y competencias del director; documentación y archivo escolar», de las Misiones del maestro de M.E.T.A.S, y solo la ve el maestro registrado. Todo lo que afirma sale de una fuente, leída página por página en diciembre de 2026: el Reglamento de Centros Educativos (Acuerdo Ejecutivo No. 1361-SE-2014, publicado en La Gaceta No. 33,533 del 17 de septiembre de 2014). Las páginas que se citan son las hojas del PDF que guarda la plataforma, no el pie de La Gaceta. Las palabras del impreso que parecen error se copiaron como están. El artículo 65 no escribe «el director»: le habla al personal en función de Dirección Docente. Esta ficha no trae una lista de libros de registro ni un perfil de competencias, porque el Reglamento no los imprime, y no dice si el Reglamento tuvo reformas después. No sustituye a la convocatoria oficial del concurso. El centro y las personas de la práctica son inventados.'
+  notaDocente: 'esta ficha acompaña a la misión «Funciones y competencias del director; documentación y archivo escolar», de las Misiones del maestro de M.E.T.A.S, y solo la ve el maestro registrado. Todo lo que afirma sale de una fuente, leída página por página en diciembre de 2026: el Reglamento de Centros Educativos (Acuerdo Ejecutivo No. 1361-SE-2014, publicado en La Gaceta No. 33,533 del 17 de septiembre de 2014). Las palabras del impreso que parecen error se copiaron como están. El artículo 65 no escribe «el director»: le habla al personal en función de Dirección Docente. Esta ficha no trae una lista de libros de registro ni un perfil de competencias, porque el Reglamento no los imprime, y no dice si el Reglamento tuvo reformas después. No sustituye a la convocatoria oficial del concurso. El centro y las personas de la práctica son inventados.'
 };

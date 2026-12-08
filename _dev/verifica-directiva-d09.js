@@ -20,9 +20,12 @@
       ninguna ruta, ni en ninguna página que el alumno abra.
    2. ⚠️ UNA SOLA FUENTE. El Reglamento de Centros Educativos, Acuerdo
       Ejecutivo No. 1361-SE-2014, que está en `_dev/leyes/`. Cada dato
-      dice su artículo, su inciso y su página, y esa página es la de
-      ese artículo (la tabla `TABLA`, que se copió al leer cada página
-      en su imagen: el texto extraído mezcla las dos columnas). Un
+      dice su artículo y su inciso, sin número de página (la página
+      cambia entre la edición impresa y la digital, y solo la lista de
+      Recursos la guarda). El artículo y el inciso son de los que se
+      leyeron, y la página de Recursos es la de ese artículo (la tabla
+      `TABLA`, que se copió al leer cada página en su imagen: el texto
+      extraído mezcla las dos columnas). Un
       artículo que no está en la tabla no se leyó: no se cita. Y no se
       cita ningún otro acuerdo: el 1370-SE-2014 es de la misión D08.
    3. ⚠️ AL PIE DE LA LETRA, CON SUS ERRATAS. Los trece incisos del
@@ -415,17 +418,21 @@ const LP = '\\d(?:(?:, | y | a )\\d)*';                      // lista de página
 const SIN_LETRA = '(?<![\\p{L}])';
 /* Una pieza de una cita: una parte con nombre, o uno o varios artículos con
    sus incisos. Una cita junta varias con «y» o con coma: «encabezado y arts.
-   1 a 3», «Título III y art. 65», «art. 76 y firmas». */
+   1 a 3», «Título III y art. 65», «art. 76 y firmas»; después de un inciso
+   o de una lista con «y», la «y» lleva coma delante: «art. 65, inciso b), y
+   art. 61». */
 const PIEZA = '(?:encabezado|firmas|Título III|Título IV|[Aa]rts?\\. ' + LA + '(?:, incisos? ' + LI + ')?)';
-const PIEZAS = PIEZA + '(?:(?: y |, )' + PIEZA + ')*';
+const PIEZAS = PIEZA + '(?:(?: y |, y |, )' + PIEZA + ')*';
 const RE_PIEZA = new RegExp('(encabezado|firmas|Título III|Título IV)|([Aa]rts?)\\. (' + LA + ')(?:, (incisos?) (' + LI + '))?', 'g');
 
-/* Una cita ya separada en lo que cita y sus páginas: ¿está mal? Devuelve por
-   qué, o ''.
+/* Una cita ya separada en lo que cita y, si las lleva, sus páginas: ¿está
+   mal? Devuelve por qué, o ''.
    · cada pieza es de las que se leyeron en la imagen;
    · un inciso va con UN artículo, y ese artículo tiene ese inciso;
-   · cada página citada es de alguna de las piezas, y ninguna pieza se queda
-     sin su página: no se puede citar un artículo de relleno. */
+   · si la cita lleva páginas (solo las listas de Recursos las llevan: la
+     página cambia entre la edición impresa y la digital), cada página es de
+     alguna de las piezas, y ninguna pieza se queda sin su página: no se
+     puede citar un artículo de relleno. */
 function citaMal(piezas, pagPalabra, pags) {
   const rangos = [];
   let m;
@@ -447,6 +454,7 @@ function citaMal(piezas, pagPalabra, pags) {
     arts.forEach(n => rangos.push({ que: 'art. ' + n, r: TABLA[n] }));
   }
   if (!rangos.length) return 'no dice qué artículo cita';
+  if (!pagPalabra) return '';
   if ((pagPalabra === 'pág') !== (pags.length === 1)) return '«pág.» es para una página y «págs.» para varias';
   const ajenas = pags.filter(p => !rangos.some(x => p >= x.r[0] && p <= x.r[1]));
   if (ajenas.length) return 'la página ' + ajenas.join(', ') + ' no es de «' + piezas + '»';
@@ -455,16 +463,17 @@ function citaMal(piezas, pagPalabra, pags) {
   return '';
 }
 
-/* El campo `norma` de una pregunta: «Reglamento, art. 65, inciso k), pág. 8»,
-   o varias citas separadas por punto y coma. Devuelve por qué está mal, o ''
-   si está bien escrita y cada página es la suya. */
-const UNA_CITA = new RegExp('^Reglamento, (' + PIEZAS + '), (págs?)\\. (' + LP + ')$');
+/* El campo `norma` de una pregunta: «Reglamento, art. 65, inciso k)», sin
+   número de página, o varias citas separadas por punto y coma. Devuelve por
+   qué está mal, o '' si está bien escrita y cada artículo e inciso es de los
+   que se leyeron. */
+const UNA_CITA = new RegExp('^Reglamento, (' + PIEZAS + ')$');
 function normaMal(s) {
   if (typeof s !== 'string' || !s) return 'no trae cita';
   for (const trozo of s.split('; ')) {
     const m = UNA_CITA.exec(trozo);
     if (!m) return 'mal escrita: «' + trozo + '»';
-    const mal = citaMal(m[1], m[2], numeros(m[3]));
+    const mal = citaMal(m[1], null, null);
     if (mal) return mal;
   }
   return '';
@@ -481,14 +490,15 @@ function deNorma(s) {
   return out;
 }
 
-/* Las citas de un texto corrido. Toda página que se nombra se resuelve:
-   · «Reglamento, art. 65, inciso k), pág. 8» o «Art. 71, pág. 9»: la cita
-     entera (la fuente es una sola, así que la palabra «Reglamento» puede
-     faltar en una tabla que ya la dijo arriba);
+/* Las citas de un texto corrido. Toda cita se resuelve:
+   · «Reglamento, art. 65, inciso k)» o «Art. 71»: la cita entera (la fuente
+     es una sola, así que la palabra «Reglamento» puede faltar en una tabla
+     que ya la dijo arriba). Si lleva página (solo en Recursos), la página
+     también se comprueba: «Reglamento, art. 65, inciso k), pág. 8»;
    · «El artículo 61 (págs. 7 y 8)»: el artículo es el último que se nombró;
    · «Reglamento, pág. 8»: la página es una de las que la misión leyó.
    Y todo artículo que se nombra, lleve página o no, es de los que se leyeron. */
-const RE_CITA = new RegExp(SIN_LETRA + '(' + PIEZAS + '), (págs?)\\. (' + LP + ')', 'gu');
+const RE_CITA = new RegExp(SIN_LETRA + '(' + PIEZAS + ')(?:, (págs?)\\. (' + LP + '))?(?![\\d]|(?:, | y | a )\\d)', 'gu');
 const RE_PAG = new RegExp(SIN_LETRA + '(págs?)\\. (' + LP + ')', 'gu');
 const RE_MENCION = new RegExp(SIN_LETRA + '(?:[Aa]rts?\\.|[Aa]rtículos?) (' + LA + ')', 'gu');
 const RE_INCISO = new RegExp(SIN_LETRA + '[Ii]ncisos? (' + LI + ')', 'gu');
@@ -500,7 +510,7 @@ function citasMal(texto, donde) {
   RE_CITA.lastIndex = 0;
   while ((m = RE_CITA.exec(t))) {
     cubiertas.push([m.index, m.index + m[0].length]);
-    const mal = citaMal(m[1], m[2], numeros(m[3]));
+    const mal = citaMal(m[1], m[2] || null, m[2] ? numeros(m[3]) : null);
     if (mal) out.push(donde + ': «' + m[0] + '»: ' + mal);
   }
   RE_PAG.lastIndex = 0;
@@ -529,7 +539,11 @@ function citasMal(texto, donde) {
   }
   return out;
 }
-const cuentaCitas = t => (String(t).match(RE_PAG) || []).length;
+/* Cuántas citas con su fuente lleva un texto: «Reglamento, art. 65»,
+   «Reglamento, encabezado». Antes se contaban las páginas; ahora la página
+   ya no se cita fuera de Recursos. */
+const RE_CUENTA = new RegExp(SIN_LETRA + 'Reglamento, (?:encabezado|firmas|Título|[Aa]rts?\\. \\d)', 'gu');
+const cuentaCitas = t => (String(t).match(RE_CUENTA) || []).length;
 
 /* Las citas entre comillas de un texto que empiezan como un trozo del impreso
    y después dicen otra cosa. Se parte en los puntos suspensivos, que es por
@@ -705,9 +719,9 @@ function revisa(a) {
   ok(!ajenos.length && acuerdos.join() === '1361-SE-2014', 'no se cita ningún otro acuerdo: el Reglamento de la Gestión de la Educación es de la misión D08', ajenos.concat(acuerdos));
 
   const sinNorma = preguntas.map(it => ({ it, mal: normaMal(it.norma) })).filter(x => x.mal).map(x => x.it.banco + ' ' + (x.it.k || x.it.q || x.it.term) + ': ' + x.mal);
-  ok(preguntas.length >= 130 && !sinNorma.length, 'cada pregunta del examen, del diagnóstico y del laboratorio dice su artículo, su inciso y su página, y la página es la de ese artículo (' + preguntas.length + ')', sinNorma.slice(0, 5));
+  ok(preguntas.length >= 130 && !sinNorma.length, 'cada pregunta del examen, del diagnóstico y del laboratorio dice «Reglamento», su artículo y su inciso, sin página, y son de los que se leyeron (' + preguntas.length + ')', sinNorma.slice(0, 5));
   const malDatos = [...new Set([].concat(...datos.map(s => citasMal(s, 'contenido'))))];
-  ok(cuentaCitas(textoDatos) >= 150 && !malDatos.length, 'ningún dato cita una página que no es de su artículo, ni un artículo que no se leyó, ni un inciso que el artículo no tiene', malDatos.slice(0, 5));
+  ok(cuentaCitas(textoDatos) >= 150 && !malDatos.length, 'ningún dato cita un artículo que no se leyó, ni un inciso que el artículo no tiene', malDatos.slice(0, 5));
   const malPagina = [...new Set(citasMal(textoPagina, 'página'))];
   ok(cuentaCitas(textoPagina) >= 40 && !malPagina.length, 'ni la pantalla', malPagina.slice(0, 5));
   const malGuion = [...new Set(citasMal(propioTextos, 'guion'))];
@@ -715,7 +729,10 @@ function revisa(a) {
   const malAfianza = [...new Set([].concat(...afianza.map(s => citasMal(s, 'afianza'))))];
   ok(cuentaCitas(textoAfianza) >= 100 && !malAfianza.length, 'ni «Afianza lo aprendido», en sus actividades y en sus dibujos', malAfianza.slice(0, 5));
   const malFicha = [...new Set(citasMal(textoFicha, 'ficha'))];
-  okF(cuentaCitas(textoFicha) >= 15 && !malFicha.length, 'ni la ficha', malFicha.slice(0, 5));
+  /* La ficha: antes se contaban 20 páginas y el mínimo era 15; con las
+     citas sin página se cuentan 13 citas «Reglamento, …» (las mismas que en
+     main contadas así). El mínimo baja en la misma proporción: 10. */
+  okF(cuentaCitas(textoFicha) >= 10 && !malFicha.length, 'ni la ficha', malFicha.slice(0, 5));
   const pies = [].concat(...todo.map(([k, t]) => (t.match(/A\. \d{3}/g) || []).filter(p => +p.slice(3) < 174 || +p.slice(3) > 182).map(p => k + ': ' + p)));
   const pie181 = todo.filter(([, t]) => /A\. 181/.test(t) && !/(?:página|pág\.|hoja) 8[^.]{0,80}A\. 181|A\. 181[^.]{0,80}(?:página|pág\.|hoja) 8/.test(t)).map(x => x[0]);
   ok(!pies.length && /A\. 181/.test(textoPagina) && !pie181.includes('página'), 'el pie impreso que se nombra va de A. 174 a A. 182, y el A. 181 es el de la página 8', pies.concat(pie181));
@@ -727,10 +744,10 @@ function revisa(a) {
   const tarjetas = guia.split(/<h2[^>]*>/).slice(1).map(t => ({ titulo: sinEtiquetas(t.split('</h2>')[0]), cuerpo: t }));
   const queEnsenan = tarjetas.filter(t => !/me toca a mí|Cómo se prepara este tema|Lo que este artículo no dice/.test(t.titulo));
   const sinCita = queEnsenan.filter(t => {
-    const m = /<p class="fuente-guia">📜 ([^<]*?) del PDF\.<\/p>/.exec(t.cuerpo);
+    const m = /<p class="fuente-guia">📜 ([^<]*?)\.<\/p>/.exec(t.cuerpo);
     return !m || !/^Reglamento, /.test(m[1]) || citasMal(m[1], 'tarjeta').length || !cuentaCitas(m[1]);
   }).map(t => t.titulo);
-  ok(queEnsenan.length >= 13 && tarjetas.length - queEnsenan.length === 3 && !sinCita.length, 'cada tarjeta de Aprende termina con su artículo, su inciso y su página del PDF (' + queEnsenan.length + ')', sinCita);
+  ok(queEnsenan.length >= 13 && tarjetas.length - queEnsenan.length === 3 && !sinCita.length, 'cada tarjeta de Aprende termina con «Reglamento», su artículo y su inciso (' + queEnsenan.length + ')', sinCita);
   const enlaces = (pagina + fichaHtml).match(/href="[^"]*"/g) || [];
   const reparte = enlaces.filter(h => /_dev\/|\.pdf(\?|#|")/i.test(h));
   ok(!reparte.length, 'ni la misión ni la ficha enlazan la carpeta de fuentes, que no se publica', reparte);
@@ -879,7 +896,7 @@ function revisa(a) {
   ok(vf.length === 12 && ciertas >= vf.length * 0.35 && ciertas <= vf.length * 0.65, 'y el verdadero o falso no se inclina a un lado', ciertas + ' de ' + vf.length);
   const temasD = C.temasDirectiva || [];
   const temasMal = temasD.filter(t => !t.nombre || normaMal(t.normas) || !titulosGuia(pagina).includes(sitio(t.seccion))).map(t => t.id + ': ' + (normaMal(t.normas) || t.seccion));
-  ok(temasD.map(t => t.id).join() === TEMAS.join() && !temasMal.length, 'los cuatro temas dicen su nombre, sus artículos con sus páginas y una tarjeta de Aprende que existe', temasMal);
+  ok(temasD.map(t => t.id).join() === TEMAS.join() && !temasMal.length, 'los cuatro temas dicen su nombre, sus artículos y una tarjeta de Aprende que existe', temasMal);
   ok(/id="s-diagnostico"/.test(pagina) && /La meta aquí es 100\./.test(propio) && !/\b75\b/.test(propio), 'tiene su pestaña, dice que la meta es 100 y no nombra un listón de aprobado');
 
   /* ── 9 · el laboratorio ────────────────────────────────────── */
@@ -1000,7 +1017,7 @@ function revisa(a) {
   const seccion = iAf > 0 && iRec > iAf ? pagina.slice(iAf, iRec) : '';
   ok(iEval > 0 && iAf > iEval && iRec > iAf && /<div class="card ac-purple af-marco">/.test(seccion) && /<h2>🎯 Afianza lo aprendido<\/h2>/.test(seccion) && /<div id="afianzaD09"><\/div>/.test(seccion) && /onclick="openDiploma\(\)"/.test(seccion),
     'la sección s-afianza va entre Evaluación y Recursos, con su tarjeta, su caja y, al final, el botón de la Constancia');
-  ok(/con su texto del Reglamento, su artículo, su inciso si lo tiene y su página del PDF/.test(sinEtiquetas(seccion)), 'y dice qué lleva cada porqué: su texto del Reglamento, su artículo, su inciso si lo tiene y su página del PDF');
+  ok(/con su texto del Reglamento, su artículo y su inciso si lo tiene,/.test(sinEtiquetas(seccion)), 'y dice qué lleva cada porqué: su texto del Reglamento, su artículo y su inciso si lo tiene');
   /* La barra, en su orden: las pestañas con sección y, entre ellas, el
      botón de la Constancia, que abre un diálogo y no una sección. */
   const barra = (/<nav\b[\s\S]*?<\/nav>/.exec(pagina) || [''])[0];
@@ -1105,10 +1122,10 @@ const dice = frase => a => { a.pagina = cambia(a.pagina, H2_TRECE, H2_TRECE + '<
 const diceFicha = frase => a => { a.ficha = cambia(a.ficha, H2_PRACTICA, '<p>' + frase + '</p>' + H2_PRACTICA); };
 const TARJETA = "{w:'La fuente',a:'";
 const diceDato = frase => a => { a.contenido = cambia(a.contenido, TARJETA, TARJETA + frase + ' '); };
-const MC_AQUIEN = "k:'mc-a-quien',tema:'quien',norma:'Reglamento, art. 65, pág. 8'";
-const CP_SISTEMA = "k:'cp-sistema',tema:'arch',norma:'Reglamento, art. 65, inciso j), pág. 8'";
-const TF_64 = "k:'tf-64-comunes',tema:'quien',norma:'Reglamento, art. 64, pág. 8'";
-const LAB_LIBROS = "],norma:'Reglamento, art. 65, inciso k), pág. 8'},\n    {k:'lab-lista-libros'";
+const MC_AQUIEN = "k:'mc-a-quien',tema:'quien',norma:'Reglamento, art. 65'";
+const CP_SISTEMA = "k:'cp-sistema',tema:'arch',norma:'Reglamento, art. 65, inciso j)'";
+const TF_64 = "k:'tf-64-comunes',tema:'quien',norma:'Reglamento, art. 64'";
+const LAB_LIBROS = "],norma:'Reglamento, art. 65, inciso k)'},\n    {k:'lab-lista-libros'";
 const FICHA_SI = true;
 /* En «Afianza lo aprendido», la frase se mete en el cierre de la memoria. */
 const CIERRE_MEMORIA = '"cierre":"Marta separa las tarjetas: orientar, mantener y fomentar, dar, procurar, coordinar y participar."';
@@ -1138,22 +1155,24 @@ const ENSAYOS = [
   ['Recursos manda el artículo 65 a la columna izquierda', /columna derecha \(/, a => { a.pagina = cambia(a.pagina, 'Reglamento, art. 65, pág. 8, columna derecha:', 'Reglamento, art. 65, pág. 8, columna izquierda:'); }],
   ['la pantalla cita el acuerdo de la misión D08', /no se cita ningún otro acuerdo/, dice('Véase el Acuerdo Ejecutivo No. 1370-SE-2014.')],
   ['un dato nombra el Reglamento de la Gestión de la Educación', /no se cita ningún otro acuerdo/, diceDato('Lo desarrolla el Reglamento de la Gestión de la Educación.')],
-  ['una pregunta del examen se queda sin su página', /dice su artículo, su inciso y su página/, a => { a.contenido = cambia(a.contenido, MC_AQUIEN, "k:'mc-a-quien',tema:'quien',norma:'Reglamento, art. 65'"); }],
-  ['una pregunta calla que cita el Reglamento', /dice su artículo, su inciso y su página/, a => { a.contenido = cambia(a.contenido, MC_AQUIEN, "k:'mc-a-quien',tema:'quien',norma:'art. 65, pág. 8'"); }],
-  ['una pregunta manda el artículo 65 a la página 9', /dice su artículo, su inciso y su página/, a => { a.contenido = cambia(a.contenido, MC_AQUIEN, "k:'mc-a-quien',tema:'quien',norma:'Reglamento, art. 65, pág. 9'"); }],
-  ['una pregunta cita un inciso n) que el artículo 65 no tiene', /dice su artículo, su inciso y su página/, a => { a.contenido = cambia(a.contenido, CP_SISTEMA, "k:'cp-sistema',tema:'arch',norma:'Reglamento, art. 65, inciso n), pág. 8'"); }],
-  ['una pregunta cita un inciso i) del artículo 64, que llega a la h)', /dice su artículo, su inciso y su página/, a => { a.contenido = cambia(a.contenido, TF_64, "k:'tf-64-comunes',tema:'quien',norma:'Reglamento, art. 64, inciso i), pág. 8'"); }],
-  ['un caso del laboratorio cita un artículo que no se leyó', /dice su artículo, su inciso y su página/, a => { a.contenido = cambia(a.contenido, LAB_LIBROS, "],norma:'Reglamento, art. 67, pág. 9'},\n    {k:'lab-lista-libros'"); }],
-  ['un dato manda el artículo 71 a la página 8', /ningún dato cita una página/, a => { a.contenido = cambia(a.contenido, '<em>Reglamento, art. 71, pág. 9.</em>', '<em>Reglamento, art. 71, pág. 8.</em>'); }],
-  ['un dato nombra un artículo que no se leyó en la imagen', /ningún dato cita una página/, diceDato('Véase también el artículo 67.')],
-  ['la pantalla manda el artículo 65 a la página 9', /^ni la pantalla$/, dice('Las funciones están en el Reglamento, art. 65, pág. 9.')],
+  ['una pregunta del examen vuelve a llevar su página', /dice «Reglamento», su artículo y su inciso, sin página/, a => { a.contenido = cambia(a.contenido, MC_AQUIEN, "k:'mc-a-quien',tema:'quien',norma:'Reglamento, art. 65, pág. 8'"); }],
+  ['una pregunta calla que cita el Reglamento', /dice «Reglamento», su artículo y su inciso, sin página/, a => { a.contenido = cambia(a.contenido, MC_AQUIEN, "k:'mc-a-quien',tema:'quien',norma:'art. 65'"); }],
+  ['una pregunta le da el artículo 65 a otra norma', /dice «Reglamento», su artículo y su inciso, sin página/, a => { a.contenido = cambia(a.contenido, MC_AQUIEN, "k:'mc-a-quien',tema:'quien',norma:'Ley, art. 65'"); }],
+  ['una pregunta cita un inciso n) que el artículo 65 no tiene', /dice «Reglamento», su artículo y su inciso, sin página/, a => { a.contenido = cambia(a.contenido, CP_SISTEMA, "k:'cp-sistema',tema:'arch',norma:'Reglamento, art. 65, inciso n)'"); }],
+  ['una pregunta cita un inciso i) del artículo 64, que llega a la h)', /dice «Reglamento», su artículo y su inciso, sin página/, a => { a.contenido = cambia(a.contenido, TF_64, "k:'tf-64-comunes',tema:'quien',norma:'Reglamento, art. 64, inciso i)'"); }],
+  ['un caso del laboratorio cita un artículo que no se leyó', /dice «Reglamento», su artículo y su inciso, sin página/, a => { a.contenido = cambia(a.contenido, LAB_LIBROS, "],norma:'Reglamento, art. 67'},\n    {k:'lab-lista-libros'"); }],
+  ['una cita juntada de un caso lleva un artículo que no se leyó', /dice «Reglamento», su artículo y su inciso, sin página/, a => { a.contenido = cambia(a.contenido, LAB_LIBROS, "],norma:'Reglamento, art. 65, inciso k), y art. 67'},\n    {k:'lab-lista-libros'"); }],
+  ['un dato le pone un inciso al artículo 71, que no tiene', /ningún dato cita un artículo/, a => { a.contenido = cambia(a.contenido, '<em>Reglamento, art. 71.</em>', '<em>Reglamento, art. 71, inciso c).</em>'); }],
+  ['un dato nombra un artículo que no se leyó en la imagen', /ningún dato cita un artículo/, diceDato('Véase también el artículo 67.')],
+  ['la pantalla cita un inciso n) que el artículo 65 no tiene', /^ni la pantalla$/, dice('Las funciones están en el Reglamento, art. 65, inciso n).')],
   ['la pantalla nombra un artículo que no se leyó en la imagen', /^ni la pantalla$/, dice('Véase también el artículo 68.')],
   ['la pantalla cita un inciso que ningún artículo tiene', /^ni la pantalla$/, dice('Es el inciso n) del artículo 65.')],
   ['la pantalla le pone al artículo 65 un pie que no es', /el pie impreso que se nombra/, dice('El artículo 65 lleva el pie A. 191.')],
-  ['una tarjeta de Aprende pierde su fuente', /termina con su artículo, su inciso y su página/, a => { a.pagina = cambia(a.pagina, '<p class="fuente-guia">📜 Reglamento, art. 65, inciso j), pág. 8 del PDF.</p>', ''); }],
-  ['una tarjeta de Aprende cita mal su página', /termina con su artículo, su inciso y su página/, a => { a.pagina = cambia(a.pagina, '<p class="fuente-guia">📜 Reglamento, art. 65, inciso j), pág. 8 del PDF.</p>', '<p class="fuente-guia">📜 Reglamento, art. 65, inciso j), pág. 9 del PDF.</p>'); }],
+  ['una tarjeta de Aprende pierde su fuente', /termina con «Reglamento», su artículo y su inciso/, a => { a.pagina = cambia(a.pagina, '<p class="fuente-guia">📜 Reglamento, art. 65, inciso j).</p>', ''); }],
+  ['una tarjeta de Aprende calla que cita el Reglamento', /termina con «Reglamento», su artículo y su inciso/, a => { a.pagina = cambia(a.pagina, '<p class="fuente-guia">📜 Reglamento, art. 65, inciso j).</p>', '<p class="fuente-guia">📜 art. 65, inciso j).</p>'); }],
+  ['una tarjeta de Aprende cita un inciso que el artículo 64 no tiene', /termina con «Reglamento», su artículo y su inciso/, a => { a.pagina = cambia(a.pagina, '<p class="fuente-guia">📜 Reglamento, art. 65, inciso j).</p>', '<p class="fuente-guia">📜 Reglamento, art. 64, inciso j).</p>'); }],
   ['Recursos ofrece el PDF de la carpeta de fuentes', /no se publica/, a => { a.pagina = cambia(a.pagina, 'id="docente-pendientes">', 'id="docente-pendientes"><li><a href="../../' + PDF + '">Descargar</a></li>'); }],
-  ['la ficha manda el artículo 65 a la página 9', /^ni la ficha$/, diceFicha('El artículo está en el Reglamento, art. 65, pág. 9.'), FICHA_SI],
+  ['la ficha cita un artículo que no se leyó', /^ni la ficha$/, diceFicha('Lo dice el Reglamento, art. 67.'), FICHA_SI],
   /* 3 */
   ['el inciso d) se corrige a «de acuerdo»', /los trece incisos del artículo 65 van copiados/, a => { a.pagina = cambia(a.pagina, '<li>«Distribuir el recurso humano en función docente de acuerdos a las', '<li>«Distribuir el recurso humano en función docente de acuerdo a las'); }],
   ['al inciso d) se le quita la «a» que sobra', /los trece incisos del artículo 65 van copiados/, a => { a.pagina = cambia(a.pagina, 'del centro educativo a y centros educativos en redes;»</li>', 'del centro educativo y centros educativos en redes;»</li>'); }],
@@ -1170,7 +1189,7 @@ const ENSAYOS = [
   ['una cita entre comillas le cambia el final al inciso k)', /sigue como el impreso$/, dice('El inciso k) dice: «Llevar los libros de registro y archivar la documentación oficial».')],
   ['un dato cita el inciso l) con un plazo que no trae', /sigue como el impreso$/, diceDato('El inciso l) dice «Mantener actualizado el inventario cada año».')],
   ['la tabla de los incisos le cambia el verbo al j)', /cada uno con el verbo con que empieza/, a => { a.pagina = cambia(a.pagina, '<td>Alimentar</td>', '<td>Actualizar</td>'); }],
-  ['una pareja «Inciso a)» cita el inciso b)', /cada pareja «Inciso x\)»/, a => { a.contenido = cambia(a.contenido, "k:'pr-inciso-a',tema:'gest',norma:'Reglamento, art. 65, inciso a), pág. 8'", "k:'pr-inciso-a',tema:'gest',norma:'Reglamento, art. 65, inciso b), pág. 8'"); }],
+  ['una pareja «Inciso a)» cita el inciso b)', /cada pareja «Inciso x\)»/, a => { a.contenido = cambia(a.contenido, "k:'pr-inciso-a',tema:'gest',norma:'Reglamento, art. 65, inciso a)'", "k:'pr-inciso-a',tema:'gest',norma:'Reglamento, art. 65, inciso b)'"); }],
   ['una pareja «Inciso a)» se describe con las palabras del inciso k)', /cada pareja «Inciso x\)»/, a => { a.contenido = cambia(a.contenido, "{term:'Inciso a)',def:'Desarrollar la gestión del centro educativo'", "{term:'Inciso a)',def:'Llevar los libros de registro'"); }],
   ['la ficha corrige «de acuerdos»', /la ficha copia los trece incisos igual/, a => { a.ficha = a.ficha.split('de acuerdos a las necesidades').join('de acuerdo a las necesidades'); }, FICHA_SI],
   ['la teoría de la ficha escribe «perfeccionamiento del recurso humano»', /ni la teoría de la ficha arregla una errata/, diceFicha('Hay que estimular el perfeccionamiento del recurso humano.'), FICHA_SI],
@@ -1202,7 +1221,7 @@ const ENSAYOS = [
   ['la pantalla habla del archivo escolar como si fuera del artículo', /la palabra «archivo» solo va entre comillas/, dice('Quien dirige organiza el archivo escolar del centro.')],
   ['un dato dice que el inciso k) manda llevar el archivo', /la palabra «archivo» solo va entre comillas/, diceDato('El inciso k) manda llevar el archivo.')],
   ['la tabla de la documentación pierde la fila del inventario', /lo que el impreso dice y lo que no dice/, a => { a.pagina = cambia(a.pagina, /<tr><td><strong>Bienes<\/strong><br>inciso l\)<\/td>[\s\S]*?<\/tr>/, ''); }],
-  ['una pregunta de la documentación cita un inciso de gestión', /citan los incisos j\), k\) o l\)/, a => { a.contenido = cambia(a.contenido, CP_SISTEMA, "k:'cp-sistema',tema:'arch',norma:'Reglamento, art. 65, inciso b), pág. 8'"); }],
+  ['una pregunta de la documentación cita un inciso de gestión', /citan los incisos j\), k\) o l\)/, a => { a.contenido = cambia(a.contenido, CP_SISTEMA, "k:'cp-sistema',tema:'arch',norma:'Reglamento, art. 65, inciso b)'"); }],
   ['la teoría de la ficha afirma un libro de asistencia', /ni la teoría de la ficha afirma un libro/, diceFicha('Se lleva el libro de asistencia de cada jornada.'), FICHA_SI],
   ['la teoría de la ficha habla del archivo', /la teoría de la ficha tampoco usa «archivo»/, diceFicha('El archivo se ordena por año.'), FICHA_SI],
   /* 6 */
@@ -1214,7 +1233,7 @@ const ENSAYOS = [
   ['la tabla «frente a frente» dice que el 64 le habla solo a la Dirección Docente', /dice a quién le habla cada uno/, a => { a.pagina = cambia(a.pagina, '<td>Al personal en función docente, dirección docente, y orientación pedagógica</td>', '<td>Al personal en función de Dirección Docente</td>'); }],
   ['un juego manda el Himno Nacional al artículo 65', /cada función está en la columna de su artículo/, a => { a.contenido = cambia(a.contenido, "{w:'Enseñar el Himno Nacional',t:'a64'}", "{w:'Enseñar el Himno Nacional',t:'a65'}"); }],
   ['un juego manda el inventario al artículo 64', /cada función está en la columna de su artículo/, a => { a.contenido = cambia(a.contenido, "{w:'Mantener actualizado el inventario',t:'a65'}", "{w:'Mantener actualizado el inventario',t:'a64'}"); }],
-  ['una pregunta del artículo 64 se cuenta en el tema de la documentación', /no se cuentan entre las de gestión/, a => { a.contenido = cambia(a.contenido, TF_64, "k:'tf-64-comunes',tema:'arch',norma:'Reglamento, art. 64, pág. 8'"); }],
+  ['una pregunta del artículo 64 se cuenta en el tema de la documentación', /no se cuentan entre las de gestión/, a => { a.contenido = cambia(a.contenido, TF_64, "k:'tf-64-comunes',tema:'arch',norma:'Reglamento, art. 64'"); }],
   ['la teoría de la ficha afirma competencias', /la teoría de la ficha tampoco afirma competencias/, diceFicha('Quien dirige tiene cinco competencias.'), FICHA_SI],
   ['la teoría de la ficha inventa un requisito del perfil', /la teoría de la ficha tampoco afirma un perfil/, diceFicha('El perfil exige diez años de servicio.'), FICHA_SI],
   /* 7 */
@@ -1227,13 +1246,13 @@ const ENSAYOS = [
   ['el diagnóstico copia una pregunta del examen', /ninguna es una pregunta del examen/, a => { a.contenido = cambia(a.contenido, "q:'¿Con qué palabras empieza el artículo 65?'", "q:'¿Cuántas funciones enumera el artículo 65?'"); }],
   ['el diagnóstico pone todas las correctas en la primera opción', /ninguna letra pasa del 40 %/, a => { a.contenido = a.contenido.replace(/(k:'dg-[abcd]-\d\d',tema:'\w+',tipo:'sel',q:'[^']*',o:\[[^\]]*\],a:)\d/g, '$10'); }],
   ['un tema manda a una tarjeta de Aprende que no existe', /una tarjeta de Aprende que existe/, a => { a.contenido = cambia(a.contenido, "seccion:'Guía (Aprende): Gestión y plan: incisos a) y b)'", "seccion:'Guía (Aprende): La gestión'"); }],
-  ['un tema cita mal la página de sus incisos', /una tarjeta de Aprende que existe/, a => { a.contenido = cambia(a.contenido, "normas:'Reglamento, art. 65, incisos j), k) y l), pág. 8'", "normas:'Reglamento, art. 65, incisos j), k) y l), pág. 9'"); }],
+  ['un tema cita un inciso que el artículo 65 no tiene', /una tarjeta de Aprende que existe/, a => { a.contenido = cambia(a.contenido, "normas:'Reglamento, art. 65, incisos j), k) y l)'", "normas:'Reglamento, art. 65, incisos j), k) y n)'"); }],
   ['el diagnóstico nombra un listón de 75', /no nombra un listón/, a => { a.propio = cambia(a.propio, "'La meta aquí es 100. Le faltan '", "'Pasa el 75 que se pide. La meta aquí es 100. Le faltan '"); }],
   /* 9 */
   ['un caso del laboratorio se queda con dos decisiones correctas', /una sola decisión correcta/, a => { a.contenido = cambia(a.contenido, /(k:'lab-libros'[\s\S]*?),ok:false/, '$1,ok:true'); }],
   ['el laboratorio pregunta otra cosa que «¿Qué hace usted?»', /una sola decisión correcta/, a => { a.contenido = cambia(a.contenido, "pregunta:'¿Qué hace usted?'", "pregunta:'¿Qué dice la norma?'"); }],
   ['la decisión correcta va siempre primero', /no está siempre en el mismo sitio/, a => { a.contenido = a.contenido.replace(/opciones:\[([\s\S]*?)\],norma:/g, (m, dentro) => { const ops = dentro.match(/\{t:'(?:[^'\\]|\\.)*',ok:(?:true|false),porque:'(?:[^'\\]|\\.)*'\}/g) || []; const buena = ops.filter(o => /,ok:true,/.test(o)), malas = ops.filter(o => /,ok:false,/.test(o)); return 'opciones:[' + buena.concat(malas).join(',') + '],norma:'; }); }],
-  ['un caso se queda sin el inciso que lo resuelve', /cada caso cita el inciso del artículo 65/, a => { a.contenido = cambia(a.contenido, LAB_LIBROS, "],norma:'Reglamento, art. 65, pág. 8'},\n    {k:'lab-lista-libros'"); }],
+  ['un caso se queda sin el inciso que lo resuelve', /cada caso cita el inciso del artículo 65/, a => { a.contenido = cambia(a.contenido, LAB_LIBROS, "],norma:'Reglamento, art. 65'},\n    {k:'lab-lista-libros'"); }],
   ['la razón de un caso nombra otro inciso', /es el mismo que cita el caso/, a => { a.contenido = cambia(a.contenido, "porque:'Es el inciso k): «Llevar los libros de registro", "porque:'Es el inciso j): «Llevar los libros de registro"); }],
   ['un inciso se queda sin su caso', /los trece incisos tienen su caso/, a => { a.contenido = cambia(a.contenido, /(k:'lab-proyeccion'[\s\S]*?norma:'Reglamento, art\. 65, inciso )h\)/, '$1g)'); }],
   ['la razón de un caso cita el inciso k) con palabras que no trae', /lo que cita entre comillas son las palabras del impreso/, a => { a.contenido = cambia(a.contenido, "porque:'Es el inciso k): «Llevar los libros de registro y demás documentación oficial del establecimiento y responsabilizarse por su uso».", "porque:'Es el inciso k): «Llevar los libros de registro y guardarlos bajo llave»."); }],
@@ -1250,7 +1269,7 @@ const ENSAYOS = [
   /* 11 */
   ['la página pierde la pestaña del laboratorio', /cada una con su pestaña/, a => { a.pagina = cambia(a.pagina, /data-s="s-lab"/, 'data-s="s-otra"'); }],
   ['«así está impreso» calla el «de acuerdos»', /junta las palabras que se copian tal cual/, a => { a.pagina = cambia(a.pagina, /(id="asi-esta-impreso"[\s\S]*?)«de acuerdos a las necesidades técnico pedagógico»/, '$1«las necesidades»'); }],
-  ['«así está impreso» cita mal una página', /junta las palabras que se copian tal cual/, a => { a.pagina = cambia(a.pagina, 'con una «a» que sobra. Reglamento, art. 65, inciso d), pág. 8.', 'con una «a» que sobra. Reglamento, art. 65, inciso d), pág. 7.'); }],
+  ['«así está impreso» cita un inciso que el artículo 65 no tiene', /junta las palabras que se copian tal cual/, a => { a.pagina = cambia(a.pagina, 'con una «a» que sobra. Reglamento, art. 65, inciso d).', 'con una «a» que sobra. Reglamento, art. 65, inciso p).'); }],
   ['Recursos calla que el inciso b) imprime «Plan»', /Recursos anota los detalles del impreso/, a => { a.pagina = cambia(a.pagina, 'imprime «Plan Educativo de Centro», no «Proyecto».', 'habla del plan del centro.'); }],
   ['Recursos afirma que «Plan» y «Proyecto» son lo mismo', /Recursos anota los detalles del impreso/, a => { a.pagina = cambia(a.pagina, 'No se cambia ninguna de las dos, y la misión no dice si son lo mismo.', 'Son lo mismo.'); }],
   ['Recursos deja de anotar que falta el Manual de Clasificación de Puestos', /y las fuentes pendientes/, a => { a.pagina = cambia(a.pagina, /(id="docente-pendientes"[\s\S]*?)El Manual de Clasificación de Puestos y Salarios Docentes y Administrativos,/, '$1Un manual,'); }],
@@ -1289,7 +1308,7 @@ const ENSAYOS = [
   ['la sección de Afianza se va detrás de Recursos', /s-afianza va entre Evaluación y Recursos/, a => { const i = a.pagina.indexOf('<div class="sec" id="s-afianza"'), j = a.pagina.indexOf('<!-- ===== RECURSOS ===== -->'), k = a.pagina.indexOf('<nav '); if (i < 0 || j < i || k < j) throw new Error('el ensayo no encontró qué romper: la sección'); a.pagina = a.pagina.slice(0, i) + a.pagina.slice(j, k) + a.pagina.slice(i, j) + a.pagina.slice(k); }],
   ['la sección de Afianza pierde su caja', /s-afianza va entre Evaluación y Recursos/, a => { a.pagina = cambia(a.pagina, '<div id="afianzaD09"></div>', ''); }],
   ['la sección de Afianza pierde el botón de la Constancia', /s-afianza va entre Evaluación y Recursos/, a => { const i = a.pagina.indexOf('<div id="afianzaD09"></div>'); a.pagina = a.pagina.slice(0, i) + cambia(a.pagina.slice(i), 'onclick="openDiploma()"', 'onclick="go(\'s-recursos\')"'); }],
-  ['la sección deja de decir que el porqué lleva su inciso', /su inciso si lo tiene y su página del PDF$/, a => { a.pagina = cambia(a.pagina, 'su artículo, su inciso si lo tiene y su página del PDF', 'su artículo y su página del PDF'); }],
+  ['la sección deja de decir que el porqué lleva su inciso', /su artículo y su inciso si lo tiene$/, a => { a.pagina = cambia(a.pagina, 'su artículo y su inciso si lo tiene,', 'su artículo,'); }],
   ['la pestaña de Afianza se va delante de Evaluación', /justo después de «Evaluación» y antes de «Constancia»/, a => { const b = BOTON_AFIANZA.exec(a.pagina); a.pagina = cambia(a.pagina, b[0], '').replace(/(  <button class="nav-t"[^\n]*data-s="s-tareas"[^\n]*\n)/, b[0] + '$1'); }],
   ['la pestaña de Afianza se va detrás de la Constancia', /justo después de «Evaluación» y antes de «Constancia»/, a => { const b = BOTON_AFIANZA.exec(a.pagina); a.pagina = cambia(a.pagina, b[0], '').replace(/(  <button class="nav-t"[^\n]*data-s="s-recursos"[^\n]*\n)/, b[0] + '$1'); }],
   ['la misión pierde la pestaña de Afianza', /cada una con su pestaña/, a => { a.pagina = cambia(a.pagina, BOTON_AFIANZA, ''); }],
@@ -1323,10 +1342,10 @@ const ENSAYOS = [
   ['Afianza da un perfil sin el artículo 71', /toda frase que habla del perfil del puesto/, diceAfianza('El perfil de quien dirige pide cinco años de experiencia.')],
   ['Afianza le arregla una errata al impreso', /nadie afirma una errata arreglada/, diceAfianza('El inciso d) dice «de acuerdo a las necesidades».')],
   ['Afianza cambia una palabra de una cita del impreso', /sigue como el impreso/, diceAfianza('El inciso h) dice «Procurar la proyección social de la escuela hacia la comunidad».')],
-  ['Afianza cita un artículo con la página de otro', /ni «Afianza lo aprendido», en sus actividades y en sus dibujos/, diceAfianza('Así lo dice. (Reglamento, art. 71, pág. 8)')],
-  ['Afianza cita un inciso que el artículo no tiene', /ni «Afianza lo aprendido», en sus actividades y en sus dibujos/, diceAfianza('Así lo dice. (Reglamento, art. 64, inciso k), pág. 8)')],
+  ['Afianza cita un artículo que no se leyó', /ni «Afianza lo aprendido», en sus actividades y en sus dibujos/, diceAfianza('Así lo dice. (Reglamento, art. 69)')],
+  ['Afianza cita un inciso que el artículo no tiene', /ni «Afianza lo aprendido», en sus actividades y en sus dibujos/, diceAfianza('Así lo dice. (Reglamento, art. 64, inciso k))')],
   ['Afianza nombra un artículo que no se leyó', /ni «Afianza lo aprendido», en sus actividades y en sus dibujos/, diceAfianza('Lo repite el artículo 67.')],
-  ['un dibujo de Afianza lleva otra página', /ni «Afianza lo aprendido», en sus actividades y en sus dibujos/, a => { a.svg['d09-puzzle-articulos.svg'] = cambia(a.svg['d09-puzzle-articulos.svg'], '>pág. 9<', '>pág. 8<'); }],
+  ['un dibujo de Afianza cita un artículo que no se leyó', /ni «Afianza lo aprendido», en sus actividades y en sus dibujos/, a => { a.svg['d09-puzzle-articulos.svg'] = cambia(a.svg['d09-puzzle-articulos.svg'], '>art. 71<', '>art. 67<'); }],
   ['Afianza cita otro acuerdo', /no se cita ningún otro acuerdo/, diceAfianza('Lo confirma el Acuerdo 1370-SE-2014.')],
   ['Afianza nombra un centro que podría ser real', /no se nombra ningún otro centro/, diceAfianza('Así lo hacen en la Escuela Francisco Morazán.')],
   ['Afianza lleva un guion largo', /ni un guion largo/, diceAfianza('Marta lo sabe ' + String.fromCharCode(8212) + ' y lo dice.')],
@@ -1393,5 +1412,5 @@ const SIGUEN_EN_VERDE = [
     console.log('\n❌ ' + partes.join(', ') + '.\n');
     process.exit(1);
   }
-  console.log('\n✅ TODO EN VERDE: la misión es solo del maestro, sale de una sola fuente y cada dato dice su artículo, su inciso y su página; los trece incisos van como están impresos, con sus erratas; el artículo le habla a «El personal en función de Dirección Docente» y no a «el director»; de la documentación solo se dice lo que traen los incisos j), k) y l), sin siglas y sin lista de libros; no se inventan competencias; el diagnóstico, el laboratorio, el panel del 100 % y la ficha cumplen lo pedido; y «Afianza lo aprendido» está en su sitio y pasa las mismas reglas de texto.\n');
+  console.log('\n✅ TODO EN VERDE: la misión es solo del maestro, sale de una sola fuente y cada dato dice su artículo y su inciso; los trece incisos van como están impresos, con sus erratas; el artículo le habla a «El personal en función de Dirección Docente» y no a «el director»; de la documentación solo se dice lo que traen los incisos j), k) y l), sin siglas y sin lista de libros; no se inventan competencias; el diagnóstico, el laboratorio, el panel del 100 % y la ficha cumplen lo pedido; y «Afianza lo aprendido» está en su sitio y pasa las mismas reglas de texto.\n');
 }
