@@ -1504,10 +1504,11 @@ const ENSAYOS = [
   ['un dibujo trae una imagen de fuera', /la carpeta img\/ trae los 16 dibujos/, a => { a.svg['d13-cartelera.svg'] = cambia(a.svg['d13-cartelera.svg'], '</svg>', '<image href="https://example.com/x.png"/></svg>'); }],
   ['el retrato de Marta deja de ser el de D01', /la carpeta img\/ trae los 16 dibujos/, a => { a.svg['d13-marta.svg'] = cambia(a.svg['d13-marta.svg'], '</svg>', '<circle cx="4" cy="4" r="2"/></svg>'); }],
   ['los datos de Afianza no se dejan leer', /pasó por las reglas de texto de la misión/, a => { a.afianza = 'window.AFIANZA_D13 = [;'; }],
-  /* 16 · las reglas de texto de la misión, sobre lo que se lee en Afianza.
-     Dos reglas no se ensayan aquí sobre Afianza porque hoy ya salen rojas
-     con un dato suyo (la cita que empieza como el impreso y la de «cuatro
-     objetivos»): un ensayo sobre una fila que ya está roja no prueba nada. */
+  /* 16 · las reglas de texto de la misión, sobre lo que se lee en Afianza */
+  ['Afianza cambia una palabra de una cita del impreso', /toda cita entre comillas que empieza como un texto del impreso/, diceAfianza('«El Currículo Nacional Básico (CNB) es el instrumento que orienta la educación».')],
+  ['Afianza cita la Versión Sintetizada con el arranque de la definición del CNB completo', /toda cita entre comillas que empieza como un texto del impreso/, a => { a.afianza = cambia(a.afianza, 'escribe «ciclos y modalidades», sin «o»', 'escribe «en los niveles, ciclos y modalidades», sin «o»'); }],
+  ['Afianza dice que el CNB tiene cuatro objetivos', /quien dice «cuatro objetivos» o «cuatro políticas»/, diceAfianza('El CNB tiene cuatro objetivos.')],
+  ['la tira de Afianza deja de decir de qué documento son los cuatro objetivos', /quien dice «cuatro objetivos» o «cuatro políticas»/, a => { a.afianza = cambia(a.afianza, '"Cuatro objetivos de la Versión Sintetizada, de la a. a la d."', '"Cuatro objetivos, de la a. a la d."'); }],
   ['Afianza cita un apartado que no se leyó', /ni «Afianza lo aprendido» cita mal/, diceAfianza('Así lo dice. (CNB, 4.2)')],
   ['Afianza cita una política que no existe', /ni «Afianza lo aprendido» cita mal/, diceAfianza('Así lo dice. (CNB, 2.6.7)')],
   ['Afianza cita un inciso que el apartado 2.5 no tiene', /ni «Afianza lo aprendido» cita mal/, diceAfianza('Así lo dice. (CNB, 2.5, inciso n))')],

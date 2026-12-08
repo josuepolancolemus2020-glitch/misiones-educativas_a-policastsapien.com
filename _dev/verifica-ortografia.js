@@ -270,10 +270,17 @@ const sinCitaLey45 = (f, s) => CITA_LEY_45.test(f) ? s.replace(PALABRAS_LEY_45, 
    normativas y regulaciones generales del Sistema Educativo Nacional». La
    misión D13 lo copia como está, por la misma razón que la D04 copia el
    artículo 45. Se deja pasar SOLO en esa misión y su ficha, y SOLO dentro de
-   esas palabras: un «en base a» nuestro, ahí mismo, sigue siendo un fallo. */
+   esas palabras: un «en base a» nuestro, ahí mismo, sigue siendo un fallo.
+   La misión también le avisa a quien estudia de esas tres palabras, y para
+   avisar las nombra: «Así está impreso: «en base a»». Eso es citar el
+   impreso, no escribir así. Se deja pasar SOLO cuando las tres palabras van
+   solas entre comillas angulares, pegadas a ellas; con una palabra más
+   dentro de las comillas, o sin comillas, sigue siendo un fallo. Al final
+   de la sonda se ensaya. */
 const CITA_CNB_291 = /directiva-d13-cnb/;
 const PALABRAS_CNB_291 = /en base a las normativas y regulaciones generales/g;
-const sinCitaCnb291 = (f, s) => CITA_CNB_291.test(f) ? s.replace(PALABRAS_CNB_291, 'las normativas y regulaciones generales') : s;
+const NOMBRADAS_CNB_291 = /«en base a»/g;
+const sinCitaCnb291 = (f, s) => CITA_CNB_291.test(f) ? s.replace(PALABRAS_CNB_291, 'las normativas y regulaciones generales').replace(NOMBRADAS_CNB_291, '«»') : s;
 
 /* 5 · Formas unificadas el 27 de septiembre de 2026. Van aparte de las
    erratas porque dependen del contexto: por eso se miran solo en texto
@@ -294,6 +301,9 @@ const FORMAS = [
 
 const ES_INGLES = /-en\.js$/;
 const vistos = { js: 0, html: 0, css: 0 };
+/* Las erratas de un texto, quitadas las dos citas literales que se dejan
+   pasar en su misión. Va aparte para poder ensayarla. */
+const erratasDe = (f, s) => ERRATAS.filter(([re]) => re.test(sinCitaCnb291(f, sinCitaLey45(f, s)))).map(x => x[1]);
 function revisa(f, textos) {
   const leccion = LECCION_RAYA.test(f);
   for (const t of textos) {
@@ -305,7 +315,7 @@ function revisa(f, textos) {
       if (!(leccion && ES_DIALOGO.test(s))) falla('raya', f, t);
     }
     if (t.tipo !== 'regex' && LETRA_DOBLE.test(s)) falla('letra', f, t);
-    if (t.tipo !== 'regex') for (const [re, motivo] of ERRATAS) if (re.test(sinCitaCnb291(f, sinCitaLey45(f, s)))) falla('errata', f, t, motivo);
+    if (t.tipo !== 'regex') for (const motivo of erratasDe(f, s)) falla('errata', f, t, motivo);
     if (t.tipo !== 'regex' && !ES_INGLES.test(f)) for (const [re, motivo] of FORMAS) if (re.test(s)) falla('forma', f, t, motivo);
   }
 }
@@ -327,12 +337,38 @@ for (const f of CSS) {
   }
 }
 
+/* ── el ensayo de las citas literales ───────────────────────────────────
+   Una salvedad que deja pasar de más no vigila nada. Aquí se le da a la
+   regla de «en base a» lo que debe dejar pasar y lo que no, sobre textos
+   de mentira con la ruta de la misión, y si responde al revés la sonda
+   sale roja. */
+{
+  const D13 = path.join(RAIZ, 'misiones/directiva-d13-cnb/js/afianza-datos.js');
+  const D04 = path.join(RAIZ, 'misiones/directiva-d04-ley-fundamental/js/contenido.js');
+  const OTRA = path.join(RAIZ, 'misiones/directiva-d09-funciones-archivo/js/contenido.js');
+  const marca = (f, s) => erratasDe(f, s).some(m => m.startsWith('«en base a»'));
+  const ENSAYOS = [
+    ['D13 nombra entre comillas las tres palabras del apartado 2.9.1 y pasa', D13, 'Así está impreso: «en base a». (CNB, 2.9.1)', false],
+    ['D13 copia la frase entera del apartado 2.9.1 y pasa', D13, '«en el marco general del CNB en base a las normativas y regulaciones generales del Sistema Educativo Nacional»', false],
+    ['D13 escribe «en base a» con sus propias palabras, sin comillas', D13, 'La adecuación se hace en base a lo que pida el distrito.', true],
+    ['D13 lo escribe sin comillas al lado de la cita que sí las lleva', D13, 'Así está impreso: «en base a». El centro trabaja en base a su diagnóstico.', true],
+    ['D13 lo mete entre comillas con otras palabras, que no son las del impreso', D13, 'Marta dice: «trabajamos en base a las horas».', true],
+    ['D13 lo escribe entre comillas rectas', D13, 'Así está impreso: "en base a".', true],
+    ['otra misión nombra «en base a» entre comillas', OTRA, 'Así está impreso: «en base a».', true],
+    ['D04 nombra «en base a» entre comillas, fuera de las palabras de su artículo 45', D04, 'Así está impreso: «en base a».', true]
+  ];
+  for (const [que, f, texto, debeMarcar] of ENSAYOS) {
+    if (marca(f, texto) !== debeMarcar) falla('ensayo', f, { linea: 0, texto }, (debeMarcar ? 'debía marcarlo y lo dejó pasar: ' : 'debía dejarlo pasar y lo marcó: ') + que);
+  }
+}
+
 /* ── el resultado ───────────────────────────────────────────────────── */
 const NOMBRES = {
   flashcard: 'El reverso de las flashcards se escribe con CSS',
   raya:      'Guion largo (—) en texto que se lee',
   letra:     'La letra de la opción repetida («a) a)»)',
   errata:    'Errata que ya se había corregido',
+  ensayo:    'La salvedad de «en base a» no responde como debe',
   forma:     'Forma que se unificó en todo el catálogo',
 };
 console.log(`\n════ LO QUE SE LEE, BIEN ESCRITO · ${vistos.js} JS · ${vistos.html} HTML · ${vistos.css} CSS ════\n`);
@@ -340,6 +376,7 @@ if (!fallos.length) {
   console.log('✅ Sin guiones largos en lo que se lee (la raya de diálogo, solo en la lección que la enseña).');
   console.log('✅ El reverso de las flashcards no pasa por text-transform ni por ::first-letter.');
   console.log('✅ Ninguna opción repite su letra, y ninguna errata corregida volvió.');
+  console.log('✅ «en base a» solo pasa como cita del impreso (el artículo 45 en D04; el apartado 2.9.1 en D13, entero o nombrado entre comillas): fuera de comillas se sigue marcando, y se ensayó.');
   console.log('✅ Las formas unificadas (vs., Ej.:, EE. UU., mini-, «Total obtenido», los genéricos geográficos…) siguen así.\n');
   process.exit(0);
 }
