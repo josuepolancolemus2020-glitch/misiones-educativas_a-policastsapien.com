@@ -91,7 +91,7 @@ const FICHA = {
     /* ───────── Hoja 1 ───────── */
     [
       { objetivos: true },
-      { caja: 'idea', html: '📗 <b>Una sola fuente.</b> Todo sale de la «Guía metodológica, proceso de elaboración del Proyecto Educativo de Centro (PEC)», Secretaría de Educación, Subsecretaría Técnico Pedagógica, Dirección General de Servicios Pedagógicos, 2008. Aquí la llamamos «la guía». Cada dato lleva el paso y la página impresa, para que usted lo compruebe.' },
+      { caja: 'idea', html: '📗 <b>Una sola fuente.</b> Todo sale de la «Guía metodológica, proceso de elaboración del Proyecto Educativo de Centro (PEC)», Secretaría de Educación, Subsecretaría Técnico Pedagógica, Dirección General de Servicios Pedagógicos, 2008. Aquí la llamamos «la guía». Cada dato lleva el paso, para que usted lo compruebe.' },
       { h2: '📘 1. Qué es el PEC según la guía' },
       { html: '<div class="cita">«El PEC, es una herramienta de <b>planificación estratégica</b> que guía la transformación del centro educativo para la implementación del Currículo Nacional y el logro de las metas educativas. El PEC, es construido con la <b>participación de la comunidad escolar</b>, a partir de un <b>diagnóstico exhaustivo</b> de todas las dimensiones de la gestión institucional. Plantea soluciones con un <b>sentido prospectivo</b>, y su implementación se logra a través de la ejecución de <b>proyectos específicos y el POA</b> de las organizaciones presentes en el centro.» <span class="norma">(paso 1)</span></div>' },
       { p: 'La guía se basa en la metodología <strong>Investigación-Acción</strong>: trabajo cooperativo, reflexión permanente y trabajo en equipo. Dice que fue elaborada «a partir de experiencias hondureñas exitosas» <span class="norma">(Introducción)</span>.' },

@@ -82,8 +82,8 @@ const TEXTOS={
   impresion:{acento:'#6d28d9',fondo:'#f3eeff'},
   rutaEtiqueta:'Secuencia',
   widgetIdentifica:{paso:'Situación',fin:'🎉 ¡Todas las situaciones resueltas!'},
-  tareaIdentifica:['Copie cada situación en su cuaderno. Escriba al lado qué regla del acuerdo la resuelve, con su numeral y su página.','<strong>Ejemplo:</strong> Un educando de Básica termina el año con 68 puntos en un área curricular. → <span style="color:var(--jade);font-weight:700;">No alcanzó la nota mínima de 70: recuperación, una vez al finalizar el año escolar (TERCERO, B, numerales 2 y 9)</span>'],
-  tareaClasifica:{instruccion:'Copie la siguiente tabla en su cuaderno y complétela con cada situación.',columnas:['Situación','¿Qué dice el acuerdo?','Numeral y página','¿A quién se aplica?','¿Qué queda escrito?']},
+  tareaIdentifica:['Copie cada situación en su cuaderno. Escriba al lado qué regla del acuerdo la resuelve, con su punto y su numeral.','<strong>Ejemplo:</strong> Un educando de Básica termina el año con 68 puntos en un área curricular. → <span style="color:var(--jade);font-weight:700;">No alcanzó la nota mínima de 70: recuperación, una vez al finalizar el año escolar (TERCERO, B, numerales 2 y 9)</span>'],
+  tareaClasifica:{instruccion:'Copie la siguiente tabla en su cuaderno y complétela con cada situación.',columnas:['Situación','¿Qué dice el acuerdo?','Punto y numeral','¿A quién se aplica?','¿Qué queda escrito?']},
   diploma:['Todavía falta: vuelva a la sección Aprende y repita el diagnóstico.','Va por buen camino. Repase las tablas de ponderación de cada nivel.','Ya domina lo principal. Ahora vaya por los puntos que faltan.','Muy bien. Repase lo que falló hasta que no falle nada.','¡Domina el Acuerdo 0158-SE-2025! Siga con la próxima misión.']
 };
 
@@ -340,7 +340,7 @@ const sopaSets=[
 //  · `tema`, `norma` y `estudia` no los pinta el examen: los usa el
 //    panel de «qué falta para el 100 %»
 //    (js/d14-evaluacion-0158-propio.js) para decir, de cada fallo, de
-//    qué tema es, en qué numeral y página del acuerdo está y dónde se
+//    qué tema es, en qué punto y numeral del acuerdo está y dónde se
 //    estudia. Los temas son los cuatro de `temasDirectiva`.
 const evalTFBank=[
   {q:'El Acuerdo 0158-SE-2025 se aprobó solo para los centros educativos gubernamentales: los no gubernamentales quedan fuera.',a:false,k:'tf-no-gubernamentales',tema:'base',norma:'Acuerdo 0158-SE-2025, PRIMERO',estudia:'Guía (Aprende): Qué es el Acuerdo 0158-SE-2025'},
@@ -402,7 +402,7 @@ const EVAL_FORMAS = 30;
 //
 // `fuente` dice dónde lo enseña la misión (la tarjeta de la guía de
 // estudio): es la que pide `_dev/verifica-conceptual-banco-grande.js`.
-// `norma` dice de qué punto, numeral y página del acuerdo sale.
+// `norma` dice de qué punto y numeral del acuerdo sale.
 const evalTFBankNuevo=[
   {q:'El acuerdo dice que la evaluación de los aprendizajes se realizará con fundamento en cuatro funciones.',a:false,k:'tf-cuantas-funciones',fuente:'Guía (Aprende): Las tres funciones de la evaluación',tema:'base',norma:'Acuerdo 0158-SE-2025, SEGUNDO'},
   {q:'Una vez publicado el acuerdo y emitido el instructivo, se llevan a cabo jornadas de inducción departamental.',a:true,k:'tf-induccion',fuente:'Guía (Aprende): Disposiciones finales, derogación y vigencia',tema:'base',norma:'Acuerdo 0158-SE-2025, QUINTO, numeral 2'},
@@ -476,7 +476,7 @@ const critCaseBank=[
 ];
 const critCaseQuestions=[
   '1. ¿Qué reglas del acuerdo se dejaron de cumplir?',
-  '2. ¿Qué dice el acuerdo sobre lo que se hizo? Cite el punto, el numeral y la página.',
+  '2. ¿Qué dice el acuerdo sobre lo que se hizo? Cite el punto y el numeral.',
   '3. ¿A quién perjudica y por qué?',
   '4. ¿Qué haría usted si dirigiera ese centro? Proponga tres acciones, en orden.',
 ];
@@ -524,7 +524,7 @@ const critEffectBank=[
 // Los cuatro temas de la misión. Con ellos reparte sus preguntas el
 // diagnóstico y dice el panel de «qué falta» de qué tema es cada fallo.
 // `seccion` es la tarjeta de la guía de estudio donde empieza el tema;
-// `normas` dice los puntos y las páginas del acuerdo que abarca.
+// `normas` dice los puntos del acuerdo que abarca.
 const temasDirectiva=[
   {id:'base',nombre:'El acuerdo: base, funciones y disposiciones finales',emoji:'📜',seccion:'Guía (Aprende): Qué es el Acuerdo 0158-SE-2025',normas:'considerandos; PRIMERO; SEGUNDO; QUINTO; SEXTO; SÉPTIMO'},
   {id:'preb',nombre:'Prebásica: evaluación cualitativa',emoji:'🧒',seccion:'Guía (Aprende): Prebásica: se evalúa de manera cualitativa',normas:'TERCERO, A, numerales 1 a 4'},
@@ -536,8 +536,8 @@ const temasDirectiva=[
 // Cuarenta preguntas mixtas, diez por tema: verdadero o falso (`vf`),
 // selección (`sel`) y completar (`comp`). No son las del examen: aquí
 // se pregunta el dato de frente, para saber qué se trae antes de
-// estudiar. Cada una dice su `tema` y su `norma` (punto, numeral y
-// página del acuerdo); con eso el diagnóstico le dice a quien estudia
+// estudiar. Cada una dice su `tema` y su `norma` (punto y numeral
+// del acuerdo); con eso el diagnóstico le dice a quien estudia
 // qué le falta y dónde está.
 const diagnosticoBanco=[
   // ── Tema 1 · El acuerdo: base, funciones y disposiciones finales ──
@@ -594,7 +594,7 @@ const diagnosticoBanco=[
 // artículo que diga qué supervisa el director en la evaluación; por eso
 // ningún caso afirma una función del director como norma. En cada caso
 // se aplica una regla del acuerdo a una situación de un centro, y
-// `norma` dice el numeral y la página que la resuelve. Una sola opción
+// `norma` dice el punto y el numeral que la resuelven. Una sola opción
 // lleva `ok:true`. El «Centro Educativo Valle de Luz» no existe: es
 // inventado, y la misión lo dice.
 const laboratorioDirector={

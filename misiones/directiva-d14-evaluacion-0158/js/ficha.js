@@ -92,7 +92,7 @@ const FICHA = {
     'Explicar las <strong>tres funciones</strong> de la evaluación: diagnóstica, formativa y sumativa.',
     'Distinguir la evaluación <strong>cualitativa de Prebásica</strong> de las <strong>tablas de puntos</strong> de Básica y Media.',
     'Aplicar la <strong>nota mínima, la recuperación, la materia retrasada</strong> y los requisitos de egreso.',
-    'Citar cada dato con <strong>su numeral y su página</strong>, sin mezclar las dos escalas.'
+    'Citar cada dato con <strong>su punto y su numeral</strong>, sin mezclar las dos escalas.'
   ],
 
   hojas: [
@@ -331,5 +331,5 @@ const FICHA = {
 
   felicitacion: '🏅 <b>Ya conoce el acuerdo, punto por punto y página por página.</b> Sabe qué aprueba y a quién alcanza, cuáles son las tres funciones de la evaluación, cómo se evalúa en Prebásica, cuánto vale cada dimensión en Básica y en Media, con cuánto se aprueba y qué pasa con quien no llega. Las dos escalas quedaron cada una en su nivel, y lo que el acuerdo no dice quedó dicho.',
 
-  notaDocente: 'esta ficha acompaña a la misión «Evaluación de los aprendizajes y Acuerdo 0158-SE-2025», de las Misiones del maestro de M.E.T.A.S, y solo la ve el maestro registrado. Todo lo que afirma sale de una sola fuente, leída página por página en diciembre de 2026: el Acuerdo No. 0158-SE-2025 de la Secretaría de Educación, publicado en el Diario Oficial La Gaceta núm. 36,777 del jueves 27 de febrero de 2025. Las páginas que se citan son las de esa Gaceta (Sección A, de la A.1 a la A.8). El acuerdo se declara obligatorio para el año escolar 2025: esta ficha no afirma que siga vigente después. No sustituye a la convocatoria oficial ni al instructivo de evaluación, que no está entre nuestras fuentes. El centro y las personas de la práctica son inventados.'
+  notaDocente: 'esta ficha acompaña a la misión «Evaluación de los aprendizajes y Acuerdo 0158-SE-2025», de las Misiones del maestro de M.E.T.A.S, y solo la ve el maestro registrado. Todo lo que afirma sale de una sola fuente, leída página por página en diciembre de 2026: el Acuerdo No. 0158-SE-2025 de la Secretaría de Educación, publicado en el Diario Oficial La Gaceta núm. 36,777 del jueves 27 de febrero de 2025. Se citan sus puntos y sus numerales. El acuerdo se declara obligatorio para el año escolar 2025: esta ficha no afirma que siga vigente después. No sustituye a la convocatoria oficial ni al instructivo de evaluación, que no está entre nuestras fuentes. El centro y las personas de la práctica son inventados.'
 };

@@ -10,15 +10,15 @@
       quien estudia asume la dirección de un centro inventado que no
       tiene PEC y recorre los siete pasos de la guía. No se pregunta
       de memoria: se decide. Al tocar una opción, el laboratorio dice
-      por qué sí o por qué no, y cuando se acierta enseña el paso y la
-      página de la guía que resuelven el caso. Si se falla no se
+      por qué sí o por qué no, y cuando se acierta enseña el paso de la
+      guía que resuelve el caso. Si se falla no se
       cierra el caso: se deja probar otra vez, porque la razón de cada
       opción equivocada ya enseña algo. No da XP ni lo quita. La
       estrella de la sección se gana resolviendo todos.
 
    2. EL DIAGNÓSTICO DE ENTRADA. Cuarenta preguntas mixtas, diez por
       tema, salteadas para que no se sepa de qué tema es cada una. Al
-      calificar dice, tema por tema, cuántas faltan, en qué página de
+      calificar dice, tema por tema, cuántas faltan, en qué paso de
       la guía está cada una y dónde se estudia. Lo que no se contesta
       cuenta como no sabido: en un diagnóstico, no saber también es un
       dato. Guarda solo el último resultado (aciertos por tema y
@@ -28,7 +28,7 @@
    3. EL PANEL DE «QUÉ FALTA PARA EL 100 %». Quien se prepara para
       ganar necesita saber qué le faltó, no solo cuánto sacó. Después
       de cada calificación de la prueba, el panel lista cada fallo con
-      su tema, su paso y página de la guía y la tarjeta donde se
+      su tema, su paso de la guía y la tarjeta donde se
       estudia. En la prueba de pensamiento crítico dice qué secciones
       no llegaron a 20. Aquí no se nombra ningún listón de aprobación:
       la guía del PEC no trae ninguno, y el del concurso se estudia en
@@ -43,8 +43,8 @@
    laboratorio, mismo diagnóstico, mismo panel). Va copiado y no
    compartido a propósito: cada misión carga solo sus dos archivos y
    se puede corregir una sin mover la otra. El campo `norma` de los
-   datos conserva ese nombre por eso; aquí guarda la parte y la
-   página impresa de la guía de 2008.
+   datos conserva ese nombre por eso; aquí guarda la parte de la
+   guía de 2008, sin página: la página queda en Recursos.
    ============================================================ */
 
 // ===================== UTILIDADES =====================
@@ -309,7 +309,7 @@ function ddPintaResultadoDiagnostico(aciertos,total,vacias,porTema){
       const ul=ddNodo('ul','dg-faltas');
       d.fallos.forEach(q=>ul.appendChild(ddNodo('li','',q.norma+': '+q.q.replace(/_{2,}/,'________'))));
       caja.appendChild(ul);
-      caja.appendChild(ddNodo('p','dg-donde','Está en '+t.seccion.replace('Guía (Aprende): ','la sección Aprende, tarjeta «')+'». Páginas de la guía de 2008: '+t.normas+'.'));
+      caja.appendChild(ddNodo('p','dg-donde','Está en '+t.seccion.replace('Guía (Aprende): ','la sección Aprende, tarjeta «')+'». Partes de la guía de 2008: '+t.normas+'.'));
       caja.appendChild(ddBotonEstudiar(t.seccion));
     }
     res.appendChild(caja);
@@ -389,7 +389,7 @@ function ddPintaFalta(){
    entrena cada una. El puntaje se lo pone quien estudia, comparando
    con la pauta. */
 const ddSeccionesCriticas=[
-  'I. Caso de análisis: ver qué paso de la guía se dejó de cumplir y en qué página está',
+  'I. Caso de análisis: ver qué paso de la guía se dejó de cumplir',
   'II. Corrige el error: tener exactas las palabras de la guía',
   'III. Toma de decisiones: pesar cada camino con su paso de la guía',
   'IV. Comparación razonada: distinguir dos casos parecidos',

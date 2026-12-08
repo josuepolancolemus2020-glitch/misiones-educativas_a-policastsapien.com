@@ -100,7 +100,7 @@ const ACHIEVEMENTS={
 const lvls=[{t:0,n:'Aspirante 🌱'},{t:25,n:'Se motiva 🔥'},{t:55,n:'Diagnostica 🩺'},{t:90,n:'Traza el rumbo 🌟'},{t:130,n:'Define estrategias 🎯'},{t:165,n:'Evalúa el PEC 📊'},{t:190,n:'Listo para dirigir 🏛️'}];
 
 // ===================== TARJETAS =====================
-// Cada tarjeta dice el paso y la página impresa de la guía.
+// Cada tarjeta dice el paso de la guía, sin página.
 const fcData=[
   {w:'PEC',a:'📘 <strong>Proyecto Educativo de Centro.</strong> Herramienta de planificación estratégica que guía la transformación del centro educativo para la implementación del Currículo Nacional y el logro de las metas educativas. <em>Guía del PEC (2008), paso 1.</em>'},
   {w:'Investigación acción',a:'🔎 <strong>El método de la guía.</strong> Un proceso de reflexión de la problemática que se desea mejorar, con trabajo cooperativo y amplia participación de todos los actores educativos. <em>Guía del PEC (2008), Introducción.</em>'},
@@ -326,10 +326,10 @@ const sopaSets=[
 //    ejemplos, como están impresos.
 //  · `tema`, `norma` y `estudia` no los pinta el examen: los usa el
 //    panel de «qué falta para el 100 %» (js/pec-guia-2008-propio.js)
-//    para decir, de cada fallo, de qué tema es, en qué página de la
+//    para decir, de cada fallo, de qué tema es, en qué paso de la
 //    guía está y dónde se estudia. Los temas son los cuatro de
-//    `temasDirectiva`. `norma` guarda aquí la parte y la página
-//    impresa de la guía (el campo conserva el nombre que usa el panel).
+//    `temasDirectiva`. `norma` guarda aquí la parte de la
+//    guía, sin página (el campo conserva el nombre que usa el panel).
 const evalTFBank=[
   {q:'Según la guía, el PEC lo construye la Dirección por su cuenta y después lo presenta a la comunidad escolar.',a:false,k:'tf-participacion',tema:'base',norma:'Guía del PEC (2008), paso 1',estudia:'Guía (Aprende): Qué es el PEC según la guía'},
   {q:'La guía considera sumamente grave tomar, a partir de un análisis muy superficial, las decisiones que definen la vida del centro educativo.',a:true,k:'tf-analisis-superficial',tema:'diag',norma:'Guía del PEC (2008), paso 2',estudia:'Guía (Aprende): Paso 2: cómo se investiga el centro'},
@@ -390,7 +390,7 @@ const EVAL_FORMAS = 30;
 //
 // `fuente` dice dónde lo enseña la misión (la tarjeta de la guía de
 // estudio): es la que pide `_dev/verifica-conceptual-banco-grande.js`.
-// `norma` dice de qué parte y de qué página de la guía de 2008 sale.
+// `norma` dice de qué parte de la guía de 2008 sale.
 const evalTFBankNuevo=[
   {q:'La guía dice que fue elaborada a partir de experiencias exitosas de otros países de la región.',a:false,k:'tf-experiencias-hondurenas',fuente:'Guía (Aprende): La guía de 2008 y su método',tema:'base',norma:'Guía del PEC (2008), Introducción'},
   {q:'Identificar y priorizar los problemas es un paso importante, pero no suficiente para elaborar el PEC.',a:true,k:'tf-priorizar-no-basta',fuente:'Guía (Aprende): Paso 2: del árbol de fortalezas a los nudos críticos',tema:'diag',norma:'Guía del PEC (2008), paso 2'},
@@ -509,7 +509,7 @@ const critEffectBank=[
 // Los cuatro temas de la misión. Con ellos reparte sus preguntas el
 // diagnóstico y dice el panel de «qué falta» de qué tema es cada fallo.
 // `seccion` es la tarjeta de la guía de estudio donde empieza el tema;
-// `normas` dice las páginas de la guía de 2008 que abarca.
+// `normas` dice las partes de la guía de 2008 que abarca.
 const temasDirectiva=[
   {id:'base',nombre:'El PEC, sus 7 pasos y la motivación (paso 1)',emoji:'🧭',seccion:'Guía (Aprende): Qué es el PEC según la guía',normas:'Introducción; paso 1; paso 7; Glosario'},
   {id:'diag',nombre:'El diagnóstico del centro (paso 2)',emoji:'🩺',seccion:'Guía (Aprende): Paso 2: las cinco dimensiones de la gestión escolar',normas:'paso 2; Anexo'},
@@ -521,7 +521,7 @@ const temasDirectiva=[
 // Cuarenta preguntas mixtas, diez por tema: verdadero o falso (`vf`),
 // selección (`sel`) y completar (`comp`). No son las del examen: aquí
 // se pregunta el dato de frente, para saber qué se trae antes de
-// estudiar. Cada una dice su `tema` y su `norma` (parte y página de la
+// estudiar. Cada una dice su `tema` y su `norma` (parte de la
 // guía); con eso el diagnóstico le dice a quien estudia qué le falta y
 // dónde está.
 const diagnosticoBanco=[
@@ -575,7 +575,7 @@ const diagnosticoBanco=[
 // Caso guiado: quien estudia asume la dirección de un centro inventado
 // que no tiene PEC y lo va construyendo, paso por paso, solo con lo que
 // la guía propone y con sus propios ejemplos. Cada opción lleva su
-// razón, y cada caso el paso y la página que lo resuelven. Solo una
+// razón, y cada caso el paso que lo resuelve. Solo una
 // opción lleva `ok:true`. El «Centro Educativo Río de Letras» no
 // existe: es inventado, y la misión lo dice.
 const laboratorioDirector={

@@ -58,11 +58,12 @@ const URL_MISION = BASE + RUTA_MISION;
 const URL_FICHA = BASE + '/fichas/ficha-directiva-d14-evaluacion-0158.html';
 const TITULO = 'Evaluación de los aprendizajes y Acuerdo 0158-SE-2025';
 const TITULO_AREA = 'D14 · ' + TITULO;
-/* La única fuente, como la cita la misión: con su punto, su numeral y su
-   página de La Gaceta. */
+/* La única fuente, como la cita la misión: con su punto y su numeral, sin
+   página (la página queda en Recursos). Si una cita vuelve a traerla, no
+   cuadra. */
 const PARTE = '(encabezado|CONSIDERANDO \\(\\d\\)|POR TANTO|PRIMERO|SEGUNDO|TERCERO, [ABC], numeral \\d+|CUARTO|QUINTO, numeral [12]|SEXTO|SÉPTIMO|transcripción)';
-const NORMA = new RegExp('Acuerdo 0158-SE-2025, ' + PARTE + ', págs?\\. \\d');
-const NORMA_AL_EMPEZAR = new RegExp('^Acuerdo 0158-SE-2025, ' + PARTE + ', págs?\\. \\d');
+const NORMA = new RegExp('Acuerdo 0158-SE-2025, ' + PARTE + '(?!\\d|, págs?\\.)');
+const NORMA_AL_EMPEZAR = new RegExp('^Acuerdo 0158-SE-2025, ' + PARTE + '(?!\\d|, págs?\\.)');
 /* Cómo dice la pantalla dónde se estudia: el dato guarda «Guía (Aprende):
    <tarjeta>» (así lo exigen las sondas de todas las misiones) y la pantalla
    lo llama «la sección Aprende», que es el nombre de la pestaña. */

@@ -83,7 +83,7 @@ const FICHA = {
   @media print { .cita { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }`,
 
   objetivos: [
-    'Citar el artículo 65 <strong>con las palabras del impreso</strong>: a quién le habla y en qué página está.',
+    'Citar el artículo 65 <strong>con las palabras del impreso</strong>: a quién le habla, con la norma y el artículo.',
     'Decir las <strong>trece funciones</strong>, cada una con su letra y con el verbo con que empieza.',
     'Explicar qué dice el artículo sobre <strong>los libros de registro, la documentación oficial, el inventario y la información electrónica</strong>, y qué no dice.',
     'Distinguir las funciones <strong>comunes</strong> del artículo 64 de las del artículo 65.',

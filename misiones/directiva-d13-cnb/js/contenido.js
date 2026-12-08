@@ -354,8 +354,8 @@ const sopaSets=[
 //    pregunta dice «el CNB de» con su año: dicen «el CNB completo».
 //  · `tema`, `norma` y `estudia` no los pinta el examen: los usa el
 //    panel de «qué falta para el 100 %» (js/d13-cnb-propio.js) para
-//    decir, de cada fallo, de qué tema es, en qué apartado, página
-//    impresa y hoja está y dónde se estudia. Los temas son los
+//    decir, de cada fallo, de qué tema es, en qué documento
+//    y apartado está y dónde se estudia. Los temas son los
 //    cuatro de `temasDirectiva`.
 const evalTFBank=[
   {q:'En el CNB completo, la definición del currículo dice «ciclos y/o modalidades».',a:true,k:'tf-y-o-modalidades',tema:'nat',norma:'CNB, 2.1',estudia:'Guía (Aprende): Qué es el CNB y con qué se opera'},
@@ -548,8 +548,7 @@ const critEffectBank=[
 // Los cuatro temas de la misión. Con ellos reparte sus preguntas el
 // diagnóstico y dice el panel de «qué falta» de qué tema es cada fallo.
 // `seccion` es la tarjeta de la guía de estudio donde empieza el tema;
-// `normas` dice los apartados, las páginas impresas y las hojas que
-// abarca.
+// `normas` dice los apartados que abarca.
 const temasDirectiva=[
   {id:'nat',nombre:'Qué es el CNB y en qué se funda',emoji:'🧱',seccion:'Guía (Aprende): Qué es el CNB y con qué se opera',normas:'CNB, portada interior, 2.1 y 2.2; Ley Fundamental de Educación, art. 90, numeral 1)'},
   {id:'rumbo',nombre:'Fines, objetivos, principios y políticas',emoji:'🎯',seccion:'Guía (Aprende): Los cuatro fines de la educación nacional',normas:'CNB, 2.3 a 2.6'},
@@ -561,8 +560,8 @@ const temasDirectiva=[
 // Cuarenta preguntas mixtas, diez por tema: verdadero o falso (`vf`),
 // selección (`sel`) y completar (`comp`). No son las del examen: aquí
 // se pregunta el dato de frente, para saber qué se trae antes de
-// estudiar. Cada una dice su `tema` y su `norma` (apartado, página
-// impresa y hoja); con eso el diagnóstico le dice a quien estudia qué
+// estudiar. Cada una dice su `tema` y su `norma` (documento y
+// apartado); con eso el diagnóstico le dice a quien estudia qué
 // le falta y dónde está.
 const diagnosticoBanco=[
   // ── Tema 1 · Qué es el CNB y en qué se funda ──
@@ -613,8 +612,8 @@ const diagnosticoBanco=[
 
 // ===================== LABORATORIO DEL DIRECTOR =====================
 // Casos de director: «¿qué hace usted si…?». Cada uno se resuelve con
-// un apartado del CNB completo, y `norma` dice el apartado, la página
-// impresa y la hoja. Ninguna opción correcta afirma más de lo que el
+// un apartado del CNB completo, y `norma` dice el documento y el
+// apartado. Ninguna opción correcta afirma más de lo que el
 // impreso dice: cuando el CNB no resuelve algo (cuál de dos cifras es
 // la errata, qué ley rige hoy), la opción correcta lo dice así. Una
 // sola opción lleva `ok:true`. El «Centro de Educación Básica Loma de

@@ -33,16 +33,16 @@
       pestaña Recursos. Cada misión dice su modelo de cita. Con
       reglamentos se cita por artículo («Reglamento, art. 77») y se
       exige que el artículo esté en la lista de su norma. Con un
-      acuerdo, que no tiene artículos, se cita por punto, letra,
-      numeral y página («Acuerdo 0158-SE-2025, TERCERO, B, numeral 2,
-      pág. 4») y se exige que el punto esté en la lista, el numeral
-      dentro de su rango y las páginas dentro de las de su línea. Con
-      una ley y su reglamento que la misión lista por artículos y
-      páginas se cita con las dos cosas («Ley, art. 36, pág. 16»,
-      «Reglamento, art. 48, págs. 14 y 15») y se exige que el artículo
-      esté en un tramo de la lista de su norma, con sus páginas dentro
-      de las de ese tramo. Si la misión además cita por inciso
-      («Reglamento, art. 65, inciso k), pág. 8»), se exige que el
+      acuerdo, que no tiene artículos, se cita por punto, letra y
+      numeral («Acuerdo 0158-SE-2025, TERCERO, B, numeral 2») y se
+      exige que el punto esté en la lista y el numeral dentro de su
+      rango. Con una ley y su reglamento que la misión lista en
+      Recursos por artículos y páginas, la cita lleva norma y artículo
+      («Ley, art. 36», «Reglamento, art. 48») y se exige que el
+      artículo esté en un tramo de la lista de su norma. La página se
+      queda en Recursos: fuera de ahí, una cita con página o una página
+      suelta es roja. Si la misión además cita por inciso
+      («Reglamento, art. 65, inciso k)»), se exige que el
       inciso exista en su artículo y que lo que el porqué copia entre
       comillas esté en ese inciso, tal como lo imprime la guía de la
       misión. Lo pendiente de fuente oficial solo sale en
@@ -114,7 +114,7 @@ const COMPARTIDOS = ['js/motor-mision.js', 'js/motor-interactivo.js'];
      se cita cada una y el id de su lista de Recursos, que trae tramos
      como «arts. 16 a 19, pág. 11»; en `aparte`, lo que se cita sin ser
      un artículo (el encabezado, las firmas), que solo vale si la lista
-     de esa norma lo trae con su página.
+     de esa norma lo trae.
      Lo que sigue es opcional, y la misión que no lo declara se lee
      como siempre:
      · `incisos`: por norma, la última letra de cada artículo que se
@@ -433,11 +433,11 @@ function declarados(pagina, normas) {
 
 /* ══════════════════════════════════════════════════════════════
    EL OTRO MODELO DE CITA: UNA NORMA SIN ARTÍCULOS. Un acuerdo no se
-   cita por artículo sino por punto (PRIMERO… SÉPTIMO), letra, numeral
-   y página: «Acuerdo 0158-SE-2025, TERCERO, B, numeral 2, pág. 4»,
-   «…, SEGUNDO, págs. 2 y 3», «…, CONSIDERANDO (2), pág. 1», y varias
-   seguidas con punto y coma. Lo permitido sale de la lista de Recursos
-   de la misión, que trae una línea por punto con su rango de numerales
+   cita por artículo sino por punto (PRIMERO… SÉPTIMO), letra y numeral:
+   «Acuerdo 0158-SE-2025, TERCERO, B, numeral 2», «…, SEGUNDO», «…,
+   CONSIDERANDO (2)», y varias seguidas con punto y coma. La página no
+   va en la cita: solo la lista de Recursos la trae. Lo permitido sale
+   de esa lista, que trae una línea por punto con su rango de numerales
    y sus páginas («TERCERO, B, numerales 1 a 10, págs. 4 y 5»).
    ══════════════════════════════════════════════════════════════ */
 /* «pág. 4», «págs. 2 y 3» o «págs. 5 a 7». Devuelve null si el singular
@@ -470,8 +470,10 @@ function lineasDelAcuerdo(pagina, idLista) {
 }
 /* Las citas de un texto: desde el nombre de la norma, una pieza detrás
    de otra separadas por punto y coma. Lo que empieza como cita y no se
-   deja leer entero sale como `mal`: una cita a medias no es una cita. */
-const PIEZA = /([A-Za-zÁÉÍÓÚÑáéíóúñ]+(?: [A-ZÁÉÍÓÚÑ]+)*)(?:, ([A-Z]))?(?:, numeral (\d+)| \((\d+)\))?, (págs?)\. (\d+)(?: (y|a) (\d+))?/y;
+   deja leer entero sale como `mal`: una cita a medias no es una cita.
+   La página se deja leer para poder decir que sobra: fuera de Recursos
+   una cita que la trae está mal. */
+const PIEZA = /([A-Za-zÁÉÍÓÚÑáéíóúñ]+(?: [A-ZÁÉÍÓÚÑ]+)*)(?:, ([A-Z]))?(?:, numeral (\d+)| \((\d+)\))?(?:, (págs?)\. (\d+)(?: (y|a) (\d+))?)?/y;
 function citasDeAcuerdo(texto, nombre) {
   const out = [], marca = nombre + ', ';
   texto = String(texto);
@@ -482,7 +484,7 @@ function citasDeAcuerdo(texto, nombre) {
       PIEZA.lastIndex = p;
       const m = PIEZA.exec(texto);
       if (!m) { out.push({ mal: texto.slice(p, p + 40) }); break; }
-      out.push({ punto: m[1], letra: m[2] || null, numeral: m[3] ? +m[3] : m[4] ? +m[4] : null, entreParentesis: !!m[4], paginas: paginas(m[5], m[6], m[7], m[8]), dice: m[0] });
+      out.push({ punto: m[1], letra: m[2] || null, numeral: m[3] ? +m[3] : m[4] ? +m[4] : null, entreParentesis: !!m[4], conPagina: !!m[5], dice: m[0] });
       p = PIEZA.lastIndex;
       if (texto.slice(p, p + 2) === '; ') { p += 2; continue; }
       /* Tras la última pieza se cierra el paréntesis o se acaba el texto. */
@@ -493,29 +495,36 @@ function citasDeAcuerdo(texto, nombre) {
   }
   return out;
 }
-/* En un dibujo la cita va partida en renglones y sin el nombre de la
-   norma: «SEGUNDO» y debajo «págs. 2 y 3», o «B, numeral 7» y debajo
-   «pág. 5». La letra sola es de un punto si solo uno de la lista lleva
-   letras. Una página sin punto ni letra no dice de dónde es. */
+/* En un dibujo la cita va sin el nombre de la norma y a veces partida
+   en renglones: «SEGUNDO», o «B, numeral 7». La letra sola es de un
+   punto si solo uno de la lista lleva letras. Un numeral sin punto ni
+   letra no dice de dónde es. Y una página ya no va: si un dibujo trae
+   una, sale como `mal`. */
 function citasDeDibujo(texto, lineas) {
   const puntos = [...new Set([].concat.apply([], lineas.map(l => l.puntos)))].sort((a, b) => b.length - a.length), out = [];
-  const re = new RegExp('(?:(' + puntos.join('|') + '),? )?(?:\\b([A-Z]), )?(?:numeral (\\d+),? )?(págs?)\\. (\\d+)(?: (y|a) (\\d+))?', 'g');
+  const re = new RegExp('(?:\\b(' + puntos.join('|') + ')\\b(?:,? |$))?(?:\\b([A-Z]), )?(?:numeral (\\d+))?', 'g');
   let m;
-  while ((m = re.exec(String(texto)))) {
+  texto = String(texto);
+  while ((m = re.exec(texto))) {
+    if (!m[0]) { re.lastIndex++; continue; }
+    /* Lo que se lee tiene que terminar en un punto o en un numeral: «B, »
+       solo, sin numeral detrás, es la letra de un rótulo. */
+    if (!m[1] && !m[3]) continue;
     const conLetra = [...new Set(lineas.filter(l => l.letra && l.letra === m[2]).map(l => l.puntos[0]))];
     const punto = m[1] || (conLetra.length === 1 ? conLetra[0] : null);
-    if (!punto) { out.push({ mal: m[0] + ' (una página sin su punto)' }); continue; }
-    out.push({ punto, letra: m[2] || null, numeral: m[3] ? +m[3] : null, entreParentesis: false, paginas: paginas(m[4], m[5], m[6], m[7]), dice: m[0] });
+    if (!punto) { out.push({ mal: m[0] + ' (un numeral sin su punto)' }); continue; }
+    out.push({ punto, letra: m[2] || null, numeral: m[3] ? +m[3] : null, entreParentesis: false, conPagina: false, dice: m[0].replace(/,? +$/, '') });
   }
+  (texto.match(/(?<![\p{L}])págs?\. \d+/gu) || []).forEach(p => out.push({ mal: p + ' (fuera de Recursos una cita no lleva página)' }));
   return out;
 }
 /* Por qué una cita no cuadra con la lista de Recursos; '' si cuadra. */
 function fueraDelAcuerdo(c, lineas, aparte) {
   if (c.mal) return 'cita mal escrita: «' + c.mal + '»';
-  if (!c.paginas) return c.dice + ': «pág.» y «págs.» no cuadran con las páginas que nombra';
+  if (c.conPagina) return c.dice + ': fuera de Recursos una cita no lleva página';
   let suyas = lineas.filter(l => l.puntos.indexOf(c.punto) >= 0);
-  /* Lo que va aparte no es un punto: vale si una línea lo nombra, y con
-     las páginas de esa línea. No lleva letra ni numeral. */
+  /* Lo que va aparte no es un punto: vale si una línea lo nombra. No
+     lleva letra ni numeral. */
   if (!suyas.length && aparte.indexOf(c.punto) >= 0 && !c.letra && c.numeral === null) suyas = lineas.filter(l => l.cuerpo.indexOf(c.punto) >= 0);
   if (!suyas.length) return c.dice + ': ese punto no está en la lista';
   if (c.letra) { suyas = suyas.filter(l => l.letra === c.letra); if (!suyas.length) return c.dice + ': esa letra no está en la lista'; }
@@ -525,21 +534,20 @@ function fueraDelAcuerdo(c, lineas, aparte) {
     suyas = suyas.filter(l => l.numerales && l.entreParentesis === c.entreParentesis && l.numerales.indexOf(c.numeral) >= 0 && (c.letra || !l.letra));
     if (!suyas.length) return c.dice + ': ese numeral no está en el rango de su línea';
   }
-  const pags = new Set([].concat.apply([], suyas.map(l => l.paginas)));
-  if (!c.paginas.every(n => pags.has(n))) return c.dice + ': esa página no es de las de su línea';
   return '';
 }
 
 /* ══════════════════════════════════════════════════════════════
-   EL TERCER MODELO DE CITA: ARTÍCULOS CON SU PÁGINA. Una ley y su
-   reglamento que la misión lista en Recursos por artículos y páginas
-   del PDF: «Ley, art. 36, pág. 16», «Reglamento, art. 48, págs. 14 y
-   15», «Ley, arts. 36 a 39, pág. 16», «Reglamento, arts. 121 y 122,
-   pág. 23», «Ley, art. 13, numeral 6, pág. 8», «Ley, encabezado,
-   pág. 1», y varias seguidas con punto y coma, repitiendo la norma en
-   cada una. Lo permitido sale de la lista de Recursos de cada norma,
-   que trae tramos: «Ley, arts. 16 a 19, pág. 11, y arts. 20 a 24,
-   pág. 12» o «Reglamento, art. 23, págs. 9 y 10; art. 24, pág. 10».
+   EL TERCER MODELO DE CITA: ARTÍCULOS CON SU PÁGINA EN RECURSOS. Una
+   ley y su reglamento que la misión lista en Recursos por artículos y
+   páginas del PDF. Fuera de Recursos la cita lleva norma y artículo, y
+   no página: «Ley, art. 36», «Reglamento, art. 48», «Ley, arts. 36 a
+   39», «Reglamento, arts. 121 y 122», «Ley, art. 13, numeral 6»,
+   «Ley, encabezado», y varias seguidas con punto y coma, repitiendo la
+   norma en cada una. Lo permitido sale de la lista de Recursos de cada
+   norma, que trae tramos con sus páginas: «Ley, arts. 16 a 19, pág. 11,
+   y arts. 20 a 24, pág. 12» o «Reglamento, art. 23, págs. 9 y 10; art.
+   24, pág. 10».
    ══════════════════════════════════════════════════════════════ */
 /* Los tramos de las listas de Recursos, norma por norma. Un tramo es
    un artículo, dos, un rango o algo de lo que va aparte, con sus
@@ -580,8 +588,9 @@ function tramosConPagina(pagina, N) {
 /* Las citas de un texto. Solo se lee «Ley, » o «Reglamento, » cuando
    lo que sigue es un artículo o algo de lo que va aparte: «la Ley, que
    es de 1997» o «Ley de Procedimiento» no son citas. Lo que empieza
-   como cita y no se deja leer entero sale como `mal`. En un dibujo la
-   cita va partida en renglones y detrás viene el renglón de otra
+   como cita y no se deja leer entero sale como `mal`. La página se deja
+   leer para poder decir que sobra: fuera de Recursos una cita que la
+   trae está mal. En un dibujo la cita va partida en renglones y detrás viene el renglón de otra
    celda: ahí no se mira cómo cierra.
    Si la misión declara `incisos`, detrás de un artículo solo puede ir
    su inciso («art. 65, inciso k)»), varios («incisos j), k) y l)») o
@@ -598,41 +607,64 @@ function tramosConPagina(pagina, N) {
 const letrasEntre = (a, b) => rango(a.charCodeAt(0), b.charCodeAt(0)).map(n => String.fromCharCode(n));
 function citasConPagina(texto, N, enDibujo) {
   const nombres = Object.keys(N.normas).sort((p, q) => q.length - p.length), aparte = N.aparte || [], out = [];
-  const empieza = '(' + nombres.join('|') + '), (?=arts?\\. ' + aparte.map(w => '|' + w + ',').join('') + ')';
+  const empieza = '(' + nombres.join('|') + '), (?=arts?\\. ' + aparte.map(w => '|' + w + '(?![A-Za-zÁÉÍÓÚÑáéíóúñ])').join('') + ')';
   const ancla = new RegExp('(?<![A-Za-zÁÉÍÓÚÑáéíóúñ])' + empieza, 'g'), sigue = new RegExp(empieza, 'y');
   const conInciso = N.incisos ? '|, inciso (?<inciso>[a-z])\\)|, incisos (?<incisos>[a-z]\\)(?:, [a-z]\\))*) (?<uneIncisos>y|a) (?<ultimoInciso>[a-z])\\)' : '';
   const conNumerales = N.numerales ? '|, numerales (?<numerales>\\d+(?:, \\d+)*) (?<uneNumerales>y|a) (?<ultimoNumeral>\\d+)' : '';
-  const pieza = new RegExp('(?:art\\. (?<art>\\d+)(?:, numeral (?<numeral>\\d+)' + conNumerales + conInciso + ')?|arts\\. (?<de>\\d+) (?<une>y|a) (?<hasta>\\d+)' + (aparte.length ? '|(?<aparte>' + aparte.join('|') + ')' : '|(?<aparte>\\b\\B)') + '), (?<forma>págs?)\\. (?<pagA>\\d+)(?: (?<pagUne>y|a) (?<pagB>\\d+))?', 'y');
+  const pieza = new RegExp('(?:art\\. (?<art>\\d+)(?:, numeral (?<numeral>\\d+)' + conNumerales + conInciso + ')?|arts\\. (?<lista>\\d+(?:(?:, | y | a )\\d+)+)' + (aparte.length ? '|(?<aparte>' + aparte.join('|') + ')' : '|(?<aparte>\\b\\B)') + ')(?:, (?<forma>págs?)\\. (?<pagA>\\d+)(?: (?<pagUne>y|a) (?<pagB>\\d+))?)?', 'y');
+  /* Las piezas de una misma norma van juntas: «Ley, arts. 37 y 38»,
+     «Reglamento, arts. 143 y 145 a 147», «Ley, art. 13, numeral 8, y
+     arts. 7, 16, 20 y 29», «Reglamento, encabezado y art. 76». Detrás de
+     una pieza, la que sigue de la misma norma va tras «, y », «, » o «y». */
+  const otra = new RegExp('(?:, y |, | y )(?=arts?\\. \\d' + aparte.map(w => '|' + w + '(?![A-Za-zÁÉÍÓÚÑáéíóúñ])').join('') + ')', 'y');
+  /* «7, 16, 20 y 29» o «143 y 145 a 147»: los de la lista, y cada rango
+     entero. En un rango, el primero va antes que el último. */
+  const deLista = lista => {
+    const t = lista.split(/(, | y | a )/), ns = [+t[0]];
+    for (let k = 1; k < t.length; k += 2) {
+      const n = +t[k + 1], antes = ns[ns.length - 1];
+      if (t[k] === ' a ') { if (n <= antes) return null; rango(antes + 1, n).forEach(x => ns.push(x)); } else ns.push(n);
+    }
+    return ns;
+  };
   texto = String(texto);
   let a;
   while ((a = ancla.exec(texto))) {
-    pieza.lastIndex = ancla.lastIndex;
-    const m = pieza.exec(texto), g = m && m.groups;
-    if (!m || (g.de && g.une === 'a' && +g.hasta <= +g.de)) { out.push({ mal: texto.slice(a.index, a.index + 40) }); continue; }
-    /* Los incisos de la cita, uno por uno. En un rango, la primera letra
-       va antes que la última. */
-    let incisos = null;
-    if (g.inciso) incisos = [g.inciso];
-    else if (g.incisos) {
-      const primeros = g.incisos.match(/[a-z](?=\))/g);
-      if (g.uneIncisos === 'a') incisos = primeros.length === 1 && primeros[0] < g.ultimoInciso ? letrasEntre(primeros[0], g.ultimoInciso) : [];
-      else incisos = primeros.concat(g.ultimoInciso);
-      if (!incisos.length) { out.push({ mal: texto.slice(a.index, a.index + 48) + ' (en un rango de incisos, la primera letra va antes que la última)' }); continue; }
+    let p = ancla.lastIndex, bien = true;
+    for (;;) {
+      pieza.lastIndex = p;
+      const m = pieza.exec(texto), g = m && m.groups, arts = g && (g.art ? [+g.art] : g.lista ? deLista(g.lista) : null);
+      if (!m || (g.lista && !arts)) { out.push({ mal: texto.slice(a.index, Math.max(p, a.index) + 40) }); bien = false; break; }
+      /* Los incisos de la cita, uno por uno. En un rango, la primera letra
+         va antes que la última. */
+      let incisos = null;
+      if (g.inciso) incisos = [g.inciso];
+      else if (g.incisos) {
+        const primeros = g.incisos.match(/[a-z](?=\))/g);
+        if (g.uneIncisos === 'a') incisos = primeros.length === 1 && primeros[0] < g.ultimoInciso ? letrasEntre(primeros[0], g.ultimoInciso) : [];
+        else incisos = primeros.concat(g.ultimoInciso);
+        if (!incisos.length) { out.push({ mal: texto.slice(a.index, p + 48) + ' (en un rango de incisos, la primera letra va antes que la última)' }); bien = false; break; }
+      }
+      /* Los numerales de la cita, uno por uno. En un rango, el primero va
+         antes que el último. */
+      let numerales = g.numeral ? [+g.numeral] : null;
+      if (g.numerales) {
+        const primeros = g.numerales.split(', ').map(Number);
+        if (g.uneNumerales === 'a') numerales = primeros.length === 1 && primeros[0] < +g.ultimoNumeral ? rango(primeros[0], +g.ultimoNumeral) : [];
+        else numerales = primeros.concat(+g.ultimoNumeral);
+        if (!numerales.length) { out.push({ mal: texto.slice(a.index, p + 56) + ' (en un rango de numerales, el primero va antes que el último)' }); bien = false; break; }
+      }
+      out.push({ norma: a[1], arts, numeral: g.numeral ? +g.numeral : null, numerales, incisos, aparte: g.aparte || null,
+        conPagina: !!g.forma, dice: a[1] + ', ' + m[0] });
+      p = pieza.lastIndex;
+      otra.lastIndex = p;
+      if (!otra.test(texto)) break;
+      p = otra.lastIndex;
     }
-    /* Los numerales de la cita, uno por uno. En un rango, el primero va
-       antes que el último. */
-    let numerales = g.numeral ? [+g.numeral] : null;
-    if (g.numerales) {
-      const primeros = g.numerales.split(', ').map(Number);
-      if (g.uneNumerales === 'a') numerales = primeros.length === 1 && primeros[0] < +g.ultimoNumeral ? rango(primeros[0], +g.ultimoNumeral) : [];
-      else numerales = primeros.concat(+g.ultimoNumeral);
-      if (!numerales.length) { out.push({ mal: texto.slice(a.index, a.index + 56) + ' (en un rango de numerales, el primero va antes que el último)' }); continue; }
-    }
-    out.push({ norma: a[1], arts: g.art ? [+g.art] : g.de ? (g.une === 'a' ? rango(+g.de, +g.hasta) : [+g.de, +g.hasta]) : null, numeral: g.numeral ? +g.numeral : null, numerales, incisos, aparte: g.aparte || null,
-      paginas: paginas(g.forma, g.pagA, g.pagUne, g.pagB), dice: a[1] + ', ' + m[0] });
-    const p = ancla.lastIndex = pieza.lastIndex;
+    if (!bien) continue;
+    ancla.lastIndex = p;
     if (enDibujo) continue;
-    /* Tras una pieza viene otra, con su norma delante, o se cierra el
+    /* Tras una cita viene otra, con su norma delante, o se cierra el
        paréntesis o se acaba el texto. */
     if (texto.slice(p, p + 2) === '; ') { sigue.lastIndex = p + 2; if (!sigue.test(texto)) out.push({ mal: texto.slice(Math.max(0, p - 24), p + 24) + ' (cada cita repite su norma)' }); }
     else if (p < texto.length && texto[p] !== ')') out.push({ mal: texto.slice(Math.max(0, p - 24), p + 16) });
@@ -641,7 +673,7 @@ function citasConPagina(texto, N, enDibujo) {
 }
 /* Por qué una cita no cuadra con las listas de Recursos; '' si cuadra.
    Cada artículo citado tiene que estar en un tramo de la lista de su
-   norma, y las páginas, dentro de las de ese tramo. */
+   norma, y la cita no lleva página: esa queda en Recursos. */
 function fueraDeRecursos(c, tramos, N) {
   if (c.mal) return 'cita mal escrita: «' + c.mal + '»';
   /* Un inciso citado existe: su artículo es de los que la misión dice
@@ -660,12 +692,10 @@ function fueraDeRecursos(c, tramos, N) {
     const demas = c.numerales.filter(n => n < 1 || n > ultimo);
     if (demas.length) return c.dice + ': el artículo ' + c.arts[0] + ' no tiene numeral ' + demas[0] + ' (llega al ' + ultimo + ')';
   }
-  if (!c.paginas) return c.dice + ': «pág.» y «págs.» no cuadran con las páginas que nombra';
+  if (c.conPagina) return c.dice + ': fuera de Recursos una cita no lleva página';
   const suyos = tramos.filter(t => t.norma === c.norma);
-  let cubren = [];
   if (c.aparte) {
-    cubren = suyos.filter(t => t.aparte === c.aparte);
-    if (!cubren.length) return c.dice + ': la lista de esa norma no lo trae';
+    if (!suyos.some(t => t.aparte === c.aparte)) return c.dice + ': la lista de esa norma no lo trae';
   } else {
     for (const n of c.arts) {
       const enLista = suyos.filter(y => y.arts && y.arts.indexOf(n) >= 0);
@@ -674,13 +704,8 @@ function fueraDeRecursos(c, tramos, N) {
          artículo entero ni el inciso de al lado. */
       const cubierto = c.incisos ? c.incisos.every(l => enLista.some(y => !y.inciso || y.inciso === l)) : enLista.some(y => !y.inciso);
       if (!cubierto) return c.dice + ': del artículo ' + n + ', la lista de esa norma solo trae el inciso ' + [...new Set(enLista.map(y => y.inciso + ')'))].join(', ');
-      const t = enLista.filter(y => !y.inciso || (c.incisos && c.incisos.indexOf(y.inciso) >= 0));
-      if (!t.some(y => y.paginas.some(pg => c.paginas.indexOf(pg) >= 0))) return c.dice + ': esa página no es de las del artículo ' + n;
-      cubren = cubren.concat(t);
     }
   }
-  const pags = new Set([].concat.apply([], cubren.map(t => t.paginas)));
-  if (!c.paginas.every(pg => pags.has(pg))) return c.dice + ': esa página no es de las de su tramo';
   return '';
 }
 
@@ -853,7 +878,10 @@ function montaMotor(a, m) {
 function revisaAcuerdo(x, m, filas) {
   const acts = x.acts, N = m.acuerdo, aparte = N.aparte || [];
   const todasLasLineas = lineasDelAcuerdo(x.pagina, N.lista), lineas = todasLasLineas.filter(l => !l.mal);
-  const lleva = t => String(t).indexOf(N.nombre + ', ') >= 0 && citasDeAcuerdo(t, N.nombre).some(c => !c.mal && c.paginas);
+  /* Sin la página detrás, «Acuerdo 0158-SE-2025, en su parte…» se deja
+     leer como si «en» fuera un punto: cuenta como norma solo la cita
+     cuyo punto está en la lista. */
+  const lleva = t => String(t).indexOf(N.nombre + ', ') >= 0 && citasDeAcuerdo(t, N.nombre).some(c => !c.mal && !fueraDelAcuerdo(c, lineas, aparte));
   const sinNorma = [];
   acts.forEach(act => {
     itemsDe(act).forEach(id => {
@@ -866,33 +894,34 @@ function revisaAcuerdo(x, m, filas) {
     if (act.tipo === 'exploracion') (act.items.puntos || []).forEach(p => { if (!lleva(p.fuente || '')) sinNorma.push('exploracion · la fuente de «' + p.id + '»'); });
     if (act.tipo === 'pantalla-informacion') (act.items.bloques || []).forEach((b, i) => { if (b.pendiente !== true && !lleva(b.fuente || '')) sinNorma.push('pantalla-informacion · la fuente del bloque ' + (i + 1)); });
   });
-  x.ok(acts.length && !sinNorma.length, 'cada porqué lleva «' + N.nombre + ', » con su punto y su página, y también la fuente de cada punto de la exploración y de cada bloque firme de la pantalla de información', sinNorma);
-  /* La lista de Recursos da las páginas de la línea entera («TERCERO, B,
-     numerales 1 a 10, págs. 4 y 5»), no las de cada numeral. Eso lo dice
-     la misión en cada pregunta de contenido.js («TERCERO, B, numeral 2,
-     pág. 4»): un numeral citado aquí lleva la misma página que allí. */
-  const yaDichas = {}, clave = c => [c.punto, c.letra || '', c.entreParentesis ? '(' + c.numeral + ')' : c.numeral].join(', '), otraPagina = [];
-  citasDeAcuerdo(x.d.contenido, N.nombre).forEach(c => { if (!c.mal && c.paginas && c.numeral !== null) (yaDichas[clave(c)] = yaDichas[clave(c)] || new Set()).add(c.paginas.join(' y ')); });
-  const suPagina = y => {
-    if (y.mal || !y.paginas || y.numeral === null) return;
-    const dadas = yaDichas[clave(y)];
-    if (!dadas || !dadas.has(y.paginas.join(' y '))) otraPagina.push(y.dice + (dadas ? ': la misión le da la página ' + [...dadas].join(' o ') : ': la misión no cita ese numeral en sus preguntas'));
+  x.ok(acts.length && !sinNorma.length, 'cada porqué lleva «' + N.nombre + ', » con su punto, sin página, y también la fuente de cada punto de la exploración y de cada bloque firme de la pantalla de información', sinNorma);
+  /* La lista de Recursos da el rango de la línea entera («TERCERO, B,
+     numerales 1 a 10»): que un numeral caiga en el rango no dice que la
+     misión lo haya leído. Lo dice cada pregunta de contenido.js
+     («TERCERO, B, numeral 2»): un numeral citado aquí es uno que la
+     misión ya cita allí. */
+  const yaDichas = {}, clave = c => [c.punto, c.letra || '', c.entreParentesis ? '(' + c.numeral + ')' : c.numeral].join(', '), noDicho = [];
+  citasDeAcuerdo(x.d.contenido, N.nombre).forEach(c => { if (!c.mal && !c.conPagina && c.numeral !== null) yaDichas[clave(c)] = true; });
+  const suNumeral = y => {
+    if (y.mal || y.conPagina || y.numeral === null) return;
+    if (!yaDichas[clave(y)]) noDicho.push(y.dice + ': la misión no cita ese numeral en sus preguntas');
   };
   const fuera = new Set();
   let citadas = 0;
   cadenas(acts, '').forEach(c => {
     const suyas = citasDeAcuerdo(c.txt, N.nombre);
-    suyas.forEach(y => { citadas++; const f = fueraDelAcuerdo(y, lineas, aparte); if (f) fuera.add(f); else suPagina(y); });
-    /* Una página no anda suelta: o va en una cita, o no va. */
-    if ((c.txt.match(/págs?\./g) || []).length !== suyas.filter(y => !y.mal).length) fuera.add((c.ruta || 'datos') + ': nombra una página fuera de una cita del acuerdo');
+    suyas.forEach(y => { citadas++; const f = fueraDelAcuerdo(y, lineas, aparte); if (f) fuera.add(f); else suNumeral(y); });
+    /* Una página no anda suelta: fuera de Recursos no va, ni en una cita
+       ni fuera de ella. */
+    if (/(?<![\p{L}])págs?\./u.test(c.txt) && !suyas.some(y => y.conPagina)) fuera.add((c.ruta || 'datos') + ': nombra una página, y fuera de Recursos no va');
   });
-  /* Los dibujos también hablan: un puzzle lleva su numeral y su página. */
-  Object.keys(x.d.svg).forEach(n => citasDeDibujo(sinEtiquetas(x.d.svg[n]), lineas).forEach(y => { citadas++; const f = fueraDelAcuerdo(y, lineas, aparte); if (f) fuera.add(n + ' · ' + f); else suPagina(y); }));
+  /* Los dibujos también hablan: un puzzle lleva su punto y su numeral. */
+  Object.keys(x.d.svg).forEach(n => citasDeDibujo(sinEtiquetas(x.d.svg[n]), lineas).forEach(y => { citadas++; const f = fueraDelAcuerdo(y, lineas, aparte); if (f) fuera.add(n + ' · ' + f); else suNumeral(y); }));
   const sinNombrar = aparte.filter(w => !lineas.some(l => l.cuerpo.indexOf(w) >= 0)).map(w => '«' + w + '»: ninguna línea de la lista lo nombra');
   const nuevos = [...fuera].filter(y => !m.avisados[y]).concat(todasLasLineas.filter(l => l.mal).map(l => 'una línea de Recursos no se deja leer: «' + l.mal + '»'), sinNombrar);
   const yaNo = Object.keys(m.avisados).filter(y => !fuera.has(y));
-  x.ok(lineas.length >= 8 && citadas > 40 && !nuevos.length, 'todas las citas de las actividades y de sus dibujos nombran un punto (y letra) de la lista de Recursos de ' + m.id + ', con el numeral dentro de su rango y las páginas dentro de las de su línea' + (fuera.size - [...fuera].filter(y => !m.avisados[y]).length ? ' (menos ' + (fuera.size - [...fuera].filter(y => !m.avisados[y]).length) + ' ya avisado, abajo)' : ''), nuevos.length ? nuevos : citadas);
-  x.ok(Object.keys(yaDichas).length >= 12 && !otraPagina.length, 'y cada numeral lleva la página que ' + m.id + ' ya le da en sus preguntas: la lista de Recursos solo da las de la línea entera', otraPagina.length ? otraPagina : Object.keys(yaDichas).length);
+  x.ok(lineas.length >= 8 && citadas > 40 && !nuevos.length, 'todas las citas de las actividades y de sus dibujos nombran un punto (y letra) de la lista de Recursos de ' + m.id + ', con el numeral dentro de su rango y sin página' + (fuera.size - [...fuera].filter(y => !m.avisados[y]).length ? ' (menos ' + (fuera.size - [...fuera].filter(y => !m.avisados[y]).length) + ' ya avisado, abajo)' : ''), nuevos.length ? nuevos : citadas);
+  x.ok(Object.keys(yaDichas).length >= 12 && !noDicho.length, 'y cada numeral que cita, ' + m.id + ' ya lo cita en sus preguntas: la lista de Recursos solo da el rango de la línea entera', noDicho.length ? noDicho : Object.keys(yaDichas).length);
   x.ok(!yaNo.length, 'la lista de lo avisado y sin corregir solo trae lo que sigue pendiente', yaNo);
   Object.keys(m.avisados).filter(y => fuera.has(y)).forEach(y => filas.push({ aviso: m.id + ' · ' + y + ': ' + m.avisados[y] }));
   /* El acuerdo no tiene artículos: un «art.» aquí es una cita de otra
@@ -901,14 +930,15 @@ function revisaAcuerdo(x, m, filas) {
   x.ok(!conArt.length, 'y en ' + m.id + ' no aparece «art.», ni en los datos ni en los dibujos: el acuerdo no tiene artículos', conArt);
 }
 
-/* La parte 3 para una misión que cita artículos con su página. Es lo
+/* La parte 3 para una misión que lista en Recursos artículos con su
+   página y los cita sin ella. Es lo
    mismo que en los otros dos modelos (cada porqué con su norma, y todo
    lo citado dentro de lo que Recursos declara), leído con el suyo. */
 function revisaConPagina(x, m, filas) {
   const acts = x.acts, N = m.articulosConPagina, nombres = Object.keys(N.normas);
   const L = tramosConPagina(x.pagina, N), tramos = L.tramos;
   const min = Object.assign({ tramos: 20, citas: 60 }, N.minimos);
-  const lleva = t => citasConPagina(t, N).some(c => !c.mal && c.paginas);
+  const lleva = t => citasConPagina(t, N).some(c => !c.mal && !c.conPagina);
   const sinNorma = [];
   acts.forEach(act => {
     itemsDe(act).forEach(id => {
@@ -921,96 +951,88 @@ function revisaConPagina(x, m, filas) {
     if (act.tipo === 'exploracion') (act.items.puntos || []).forEach(p => { if (!lleva(p.fuente || '')) sinNorma.push('exploracion · la fuente de «' + p.id + '»'); });
     if (act.tipo === 'pantalla-informacion') (act.items.bloques || []).forEach((b, i) => { if (b.pendiente !== true && !lleva(b.fuente || '')) sinNorma.push('pantalla-informacion · la fuente del bloque ' + (i + 1)); });
   });
-  x.ok(acts.length && !sinNorma.length, 'cada porqué lleva ' + nombres.map(n => '«' + n + ', »').join(' o ') + ' con su artículo y su página, y también la fuente de cada punto de la exploración y de cada bloque firme de la pantalla de información', sinNorma);
-  /* La lista de Recursos da las páginas del artículo entero («Ley, art.
-     13, págs. 7 a 10»), no las de cada numeral. Eso lo dice la misión
-     donde lo enseña y donde lo pregunta («Ley, art. 13, numerales 6 y
-     7, pág. 8»): un numeral citado aquí lleva la misma página que allí. */
-  const yaDichas = {}, otraPagina = [], otraPaginaNumeral = [], citadosPorInciso = new Set();
-  const reNumeral = new RegExp('(' + nombres.join('|') + '), art\\. (\\d+), numeral(?:es)? (\\d+)(?: y (\\d+))?, (págs?)\\. (\\d+)(?: (y|a) (\\d+))?', 'g');
+  x.ok(acts.length && !sinNorma.length, 'cada porqué lleva ' + nombres.map(n => '«' + n + ', »').join(' o ') + ' con su artículo, sin página, y también la fuente de cada punto de la exploración y de cada bloque firme de la pantalla de información', sinNorma);
+  /* La lista de Recursos da el artículo entero («Ley, art. 13»), no
+     cada numeral: que el artículo esté no dice que la misión haya leído
+     ese numeral. Lo dice la misión donde lo enseña y donde lo pregunta
+     («Ley, art. 13, numerales 6 y 7»): un numeral citado aquí es uno que
+     la misión ya cita allí. */
+  const yaDichas = {}, noDicho = [], noDichoNumeral = [], citadosPorInciso = new Set();
+  const reNumeral = new RegExp('(' + nombres.join('|') + '), art\\. (\\d+), numeral(?:es)? (\\d+)(?: y (\\d+))?', 'g');
   /* La misión que declara `numerales` los lee con su propio lector de
      citas, que también entiende «numerales 1 a 7» y «numerales 5, 6 y
      7»; las demás, con la expresión de siempre. */
   if (N.numerales) [sinEtiquetas(x.pagina), x.d.contenido].forEach(t => citasConPagina(t, N, true).forEach(c => {
-    if (!c.mal && c.paginas && c.numerales) c.numerales.forEach(n => { const k = c.norma + ', art. ' + c.arts[0] + ', numeral ' + n; (yaDichas[k] = yaDichas[k] || new Set()).add(c.paginas.join(' y ')); });
+    if (!c.mal && c.numerales) c.numerales.forEach(n => { yaDichas[c.norma + ', art. ' + c.arts[0] + ', numeral ' + n] = true; });
   }));
   else [sinEtiquetas(x.pagina), x.d.contenido].forEach(t => {
     let r;
-    while ((r = reNumeral.exec(t))) {
-      const pg = paginas(r[5], r[6], r[7], r[8]);
-      if (pg) [r[3], r[4]].filter(Boolean).forEach(n => { const k = r[1] + ', art. ' + r[2] + ', numeral ' + n; (yaDichas[k] = yaDichas[k] || new Set()).add(pg.join(' y ')); });
-    }
+    while ((r = reNumeral.exec(t))) [r[3], r[4]].filter(Boolean).forEach(n => { yaDichas[r[1] + ', art. ' + r[2] + ', numeral ' + n] = true; });
   });
-  /* Con incisos es igual: la lista de Recursos da las páginas del
-     artículo entero, y la página de cada inciso la dice la misión donde
-     lo enseña y donde lo pregunta. */
+  /* Con incisos es igual: la lista de Recursos da el artículo entero, y
+     cada inciso lo cita la misión donde lo enseña y donde lo pregunta. */
   const incisoYaDicho = {};
   if (N.incisos) [sinEtiquetas(x.pagina), x.d.contenido].forEach(t => citasConPagina(t, N, true).forEach(c => {
-    if (!c.mal && c.paginas && c.incisos) c.incisos.forEach(l => { const k = c.norma + ', art. ' + c.arts[0] + ', inciso ' + l + ')'; (incisoYaDicho[k] = incisoYaDicho[k] || new Set()).add(c.paginas.join(' y ')); });
+    if (!c.mal && c.incisos) c.incisos.forEach(l => { incisoYaDicho[c.norma + ', art. ' + c.arts[0] + ', inciso ' + l + ')'] = true; });
   }));
-  const suPagina = y => {
+  const suNumeral = y => {
     if (y.incisos) citadosPorInciso.add(y.norma + ', art. ' + y.arts[0]);
     (y.incisos || []).forEach(l => {
-      const dadas = incisoYaDicho[y.norma + ', art. ' + y.arts[0] + ', inciso ' + l + ')'];
-      if (!dadas || !dadas.has(y.paginas.join(' y '))) otraPagina.push(y.dice + (dadas ? ': al inciso ' + l + ') la misión le da la página ' + [...dadas].join(' o ') : ': la misión no cita el inciso ' + l + ') con su página'));
+      if (!incisoYaDicho[y.norma + ', art. ' + y.arts[0] + ', inciso ' + l + ')']) noDicho.push(y.dice + ': la misión no cita el inciso ' + l + ') en su página ni en sus preguntas');
     });
     if (N.numerales) {
       (y.numerales || []).forEach(n => {
-        const dadas = yaDichas[y.norma + ', art. ' + y.arts[0] + ', numeral ' + n];
-        if (!dadas || !dadas.has(y.paginas.join(' y '))) otraPaginaNumeral.push(y.dice + (dadas ? ': al numeral ' + n + ' la misión le da la página ' + [...dadas].join(' o ') : ': la misión no cita el numeral ' + n + ' con su página'));
+        if (!yaDichas[y.norma + ', art. ' + y.arts[0] + ', numeral ' + n]) noDichoNumeral.push(y.dice + ': la misión no cita el numeral ' + n + ' en su página ni en sus preguntas');
       });
       return;
     }
     if (y.numeral === null) return;
-    const dadas = yaDichas[y.norma + ', art. ' + y.arts[0] + ', numeral ' + y.numeral];
-    if (!dadas || !dadas.has(y.paginas.join(' y '))) otraPagina.push(y.dice + (dadas ? ': la misión le da la página ' + [...dadas].join(' o ') : ': la misión no cita ese numeral con su página'));
+    if (!yaDichas[y.norma + ', art. ' + y.arts[0] + ', numeral ' + y.numeral]) noDicho.push(y.dice + ': la misión no cita ese numeral en su página ni en sus preguntas');
   };
-  /* Un inciso con su página es una cita, y va entera. Y la letra de un
-     inciso que se nombra de pasada («el inciso k) no enumera…») también
-     tiene que existir: ninguna pasa de la última del artículo más largo. */
+  /* La letra de un inciso que se nombra de pasada («el inciso k) no
+     enumera…») también tiene que existir: ninguna pasa de la última del
+     artículo más largo. */
   const porNorma = tabla => [].concat(...Object.keys(tabla || {}).map(norma => Object.keys(tabla[norma]).map(art => tabla[norma][art])));
   const ultimaLetra = N.incisos ? porNorma(N.incisos).sort().pop() : '';
   /* Con los numerales es igual, en la misión que dice cuántos tiene
-     cada artículo: «numeral 2, pág. 2» es una cita y va entera, y el
-     numeral que se nombra de pasada («el numeral 5», «del numeral 1 al
-     7») no pasa del último del artículo que más tiene. */
+     cada artículo: el numeral que se nombra de pasada («el numeral 5»,
+     «del numeral 1 al 7») no pasa del último del artículo que más tiene. */
   const ultimoNumeral = N.numerales ? Math.max(...porNorma(N.numerales)) : 0;
-  const numeralSuelto = (ruta, txt, buenas) => {
+  const numeralSuelto = (ruta, txt) => {
     if (!N.numerales) return;
-    if ((txt.match(/\bnumeral(?:es)? \d+(?:(?:, | y | a )\d+)*, págs?\./g) || []).length !== buenas.filter(y => y.numerales).length) fuera.add(ruta + ': nombra un «numeral» con su página fuera de una cita');
     (txt.match(/\bnumeral(?:es)? \d+(?:(?:, | y | a | al )\d+)*/gi) || []).forEach(t => (t.match(/\d+/g) || []).forEach(n => { if (+n < 1 || +n > ultimoNumeral) fuera.add(ruta + ': nombra el numeral ' + n + ', que no existe'); }));
   };
-  const incisoSuelto = (ruta, txt, buenas) => {
+  const incisoSuelto = (ruta, txt) => {
     if (!N.incisos) return;
-    if ((txt.match(/\bincisos? [a-z]\)(?:(?:, | y | a )[a-z]\))*, págs?\./g) || []).length !== buenas.filter(y => y.incisos).length) fuera.add(ruta + ': nombra un «inciso» con su página fuera de una cita');
     (txt.match(/\bincisos? [a-z]\)(?:(?:, | y | a )[a-z]\))*/gi) || []).forEach(t => (t.match(/[a-z](?=\))/g) || []).forEach(l => { if (l > ultimaLetra) fuera.add(ruta + ': nombra el inciso ' + l + '), que no existe'); }));
   };
   const fuera = new Set();
   let citadas = 0;
   const mira = (ruta, txt, enDibujo) => {
     const suyas = citasConPagina(txt, N, enDibujo), buenas = suyas.filter(y => !y.mal);
-    suyas.forEach(y => { citadas++; const f = fueraDeRecursos(y, tramos, N); if (f) fuera.add((enDibujo ? ruta + ' · ' : '') + f); else suPagina(y); });
-    /* Ni una página ni un «art.» andan sueltos: o van en una cita, o no van. */
-    if ((txt.match(/págs?\./g) || []).length !== buenas.length) fuera.add(ruta + ': nombra una página fuera de una cita');
+    suyas.forEach(y => { citadas++; const f = fueraDeRecursos(y, tramos, N); if (f) fuera.add((enDibujo ? ruta + ' · ' : '') + f); else suNumeral(y); });
+    /* Una página no va fuera de Recursos, ni en una cita ni suelta; y un
+       «art.» no anda suelto: o va en una cita, o no va. */
+    if (/(?<![\p{L}])págs?\./u.test(txt) && !suyas.some(y => y.conPagina)) fuera.add(ruta + ': nombra una página, y fuera de Recursos no va');
     if ((txt.match(/\barts?\./gi) || []).length !== buenas.filter(y => y.arts).length) fuera.add(ruta + ': nombra un «art.» fuera de una cita');
-    incisoSuelto(ruta, txt, buenas);
-    numeralSuelto(ruta, txt, buenas);
+    incisoSuelto(ruta, txt);
+    numeralSuelto(ruta, txt);
   };
   acts.forEach(act => cadenas(act, act.tipo).forEach(c => mira(c.ruta, c.txt, false)));
   cadenas(x.meta, 'meta').forEach(c => mira(c.ruta, c.txt, false));
-  /* Los dibujos también hablan: un puzzle lleva su artículo y su página. */
+  /* Los dibujos también hablan: un puzzle lleva su norma y su artículo. */
   Object.keys(x.d.svg).forEach(n => mira(n, sinEtiquetas(x.d.svg[n]), true));
   const nuevos = [...fuera].filter(y => !m.avisados[y]).concat(L.mal.map(l => 'una línea de Recursos no se deja leer: «' + l + '»'));
   const yaNo = Object.keys(m.avisados).filter(y => !fuera.has(y)), yaAvisado = fuera.size - [...fuera].filter(y => !m.avisados[y]).length;
   x.ok(tramos.length >= min.tramos && nombres.every(n => tramos.some(t => t.norma === n && t.arts)) && citadas > min.citas && !nuevos.length,
-    'todas las citas de las actividades y de sus dibujos nombran un artículo que está en un tramo de la lista de Recursos de su norma en ' + m.id + ', con sus páginas dentro de las de ese tramo, y ni una página ni un «art.» andan sueltos fuera de una cita'
-    + (N.incisos ? '; cada inciso citado existe en su artículo, y ningún «inciso» con su página anda fuera de una cita' : '')
-    + (N.numerales ? '; cada numeral citado existe en su artículo, y ningún «numeral» con su página anda fuera de una cita' : '') + (yaAvisado ? ' (menos ' + yaAvisado + ' ya avisado, abajo)' : ''), nuevos.length ? nuevos : citadas);
+    'todas las citas de las actividades y de sus dibujos nombran un artículo que está en un tramo de la lista de Recursos de su norma en ' + m.id + ', sin página, y ni una página ni un «art.» andan sueltos'
+    + (N.incisos ? '; cada inciso citado existe en su artículo' : '')
+    + (N.numerales ? '; cada numeral citado existe en su artículo' : '') + (yaAvisado ? ' (menos ' + yaAvisado + ' ya avisado, abajo)' : ''), nuevos.length ? nuevos : citadas);
   if (N.incisos) {
-    /* Para dar por leída la página hacen falta tantos artículos con su
-       inciso y su página como artículos citan por inciso las
-       actividades: los dos de D09; en D04, el único que se cita así. */
-    x.ok(Object.keys(incisoYaDicho).length >= Math.max(1, citadosPorInciso.size) && !otraPagina.length, 'y cada inciso lleva la página que ' + m.id + ' ya le da a ese artículo e inciso en su página o en sus preguntas: la lista de Recursos solo da las del artículo entero', otraPagina.length ? otraPagina : Object.keys(incisoYaDicho).length);
+    /* Para dar por leída la página hacen falta tantos incisos citados
+       como artículos citan por inciso las actividades: los dos de D09;
+       en D04, el único que se cita así. */
+    x.ok(Object.keys(incisoYaDicho).length >= Math.max(1, citadosPorInciso.size) && !noDicho.length, 'y cada inciso que cita, ' + m.id + ' ya lo cita en su página o en sus preguntas: la lista de Recursos solo da el artículo entero', noDicho.length ? noDicho : Object.keys(incisoYaDicho).length);
     /* Lo que atrapa un dato citado con el inciso de al lado: cuando un
        porqué cita UN solo inciso, lo que copia entre comillas tiene que
        estar en ese inciso, leído de la lista impresa de la propia página. */
@@ -1054,7 +1076,7 @@ function revisaConPagina(x, m, filas) {
      incisos, y también en la que declara cuántos numerales tiene cada
      artículo. */
   if (!N.incisos || N.numerales)
-  x.ok(Object.keys(yaDichas).length >= 6 && !(N.numerales ? otraPaginaNumeral : otraPagina).length, 'y cada numeral lleva la página que ' + m.id + ' ya le da a ese artículo y numeral en su página o en sus preguntas: la lista de Recursos solo da las del artículo entero', (N.numerales ? otraPaginaNumeral : otraPagina).length ? (N.numerales ? otraPaginaNumeral : otraPagina) : Object.keys(yaDichas).length);
+  x.ok(Object.keys(yaDichas).length >= 6 && !(N.numerales ? noDichoNumeral : noDicho).length, 'y cada numeral que cita, ' + m.id + ' ya lo cita en su página o en sus preguntas: la lista de Recursos solo da el artículo entero', (N.numerales ? noDichoNumeral : noDicho).length ? (N.numerales ? noDichoNumeral : noDicho) : Object.keys(yaDichas).length);
   x.ok(!yaNo.length, 'la lista de lo avisado y sin corregir solo trae lo que sigue pendiente', yaNo);
   Object.keys(m.avisados).filter(y => fuera.has(y)).forEach(y => filas.push({ aviso: m.id + ' · ' + y + ': ' + m.avisados[y] }));
 }
@@ -1139,7 +1161,7 @@ function revisa(a) {
   });
 
   /* ── 3 · normas y artículos ────────────────────────────────── */
-  titulo('3 · Cada porqué con su norma, y solo lo que la misión ya usa: artículos, artículos con su página, o puntos y numerales');
+  titulo('3 · Cada porqué con su norma, y solo lo que la misión ya usa: artículos (con su página solo en Recursos), o puntos y numerales');
   cada((x, m) => {
     const acts = x.acts;
     /* Cada misión, con su modelo de cita. Lo pendiente, abajo, es igual
@@ -1635,28 +1657,28 @@ const ENSAYOS = [
   ['D08 carga sus datos después de su guion', /D08 · carga la tolerancia/, (a, d) => { const s = /  <script src="js\/afianza-datos\.js\?v=\d+"><\/script>\n/.exec(d.pagina); d.pagina = cambia(d.pagina, s[0], '').replace(/(  <script src="js\/d08-pec-poa-pcc-propio\.js\?v=\d+"><\/script>\n)/, '$1' + s[0]); }, 'D08'],
   ['D08 monta la sección en la caja de D01', /el guion de D08 la monta/, (a, d) => { d.propio = cambia(d.propio, "getElementById('afianzaD08')", "getElementById('afianzaD01')"); }, 'D08'],
   ['D08 pierde la sección y sigue en la tabla', /ninguna otra misión carga la sección/, a => { a.misiones['directiva-d08-pec-poa-pcc'] = 'sin nada'; }],
-  /* ── D14: las citas por punto, numeral y página, y «Excelente» ── */
-  ['D14 cita un numeral que no existe', /nombran un punto \(y letra\) de la lista de Recursos de D14/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo manda el acuerdo. (Acuerdo 0158-SE-2025, TERCERO, B, numeral 11, pág. 5)';"); }, 'D14'],
-  ['D14 cita una página que no es la de su punto', /nombran un punto \(y letra\) de la lista de Recursos de D14/, (a, d) => { enDatos(d, "de('memoria').porque[3] = 'Así lo manda el acuerdo. (Acuerdo 0158-SE-2025, CUARTO, pág. 3)';"); }, 'D14'],
-  ['D14 cita un punto que el acuerdo no tiene', /nombran un punto \(y letra\) de la lista de Recursos de D14/, (a, d) => { enDatos(d, "de('memoria').porque[3] = 'Así lo manda el acuerdo. (Acuerdo 0158-SE-2025, OCTAVO, pág. 8)';"); }, 'D14'],
-  ['D14 cita una letra que el punto TERCERO no tiene', /nombran un punto \(y letra\) de la lista de Recursos de D14/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo manda el acuerdo. (Acuerdo 0158-SE-2025, TERCERO, D, numeral 1, pág. 7)';"); }, 'D14'],
-  ['D14 cita un numeral del punto TERCERO sin decir la letra', /nombran un punto \(y letra\) de la lista de Recursos de D14/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo manda el acuerdo. (Acuerdo 0158-SE-2025, TERCERO, numeral 3, pág. 4)';"); }, 'D14'],
-  ['D14 cita un considerando que no existe', /nombran un punto \(y letra\) de la lista de Recursos de D14/, (a, d) => { enDatos(d, "de('rellenar-huecos').porque['5'] = 'Lo dice un considerando. (Acuerdo 0158-SE-2025, CONSIDERANDO (6), pág. 2)';"); }, 'D14'],
-  ['en D14 la segunda cita de una fila no cuadra', /nombran un punto \(y letra\) de la lista de Recursos de D14/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo manda el acuerdo. (Acuerdo 0158-SE-2025, TERCERO, A, numeral 3, pág. 4; TERCERO, C, numeral 3, pág. 9)';"); }, 'D14'],
-  ['D14 escribe «pág.» con dos páginas', /nombran un punto \(y letra\) de la lista de Recursos de D14/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo manda el acuerdo. (Acuerdo 0158-SE-2025, SEGUNDO, pág. 2 y 3)';"); }, 'D14'],
+  /* ── D14: las citas por punto y numeral, sin página, y «Excelente» ── */
+  ['D14 cita un numeral que no existe', /nombran un punto \(y letra\) de la lista de Recursos de D14/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo manda el acuerdo. (Acuerdo 0158-SE-2025, TERCERO, B, numeral 11)';"); }, 'D14'],
+  ['D14 vuelve a dar la página en una cita', /nombran un punto \(y letra\) de la lista de Recursos de D14/, (a, d) => { enDatos(d, "de('memoria').porque[3] = 'Así lo manda el acuerdo. (Acuerdo 0158-SE-2025, CUARTO, pág. 7)';"); }, 'D14'],
+  ['D14 cita un punto que el acuerdo no tiene', /nombran un punto \(y letra\) de la lista de Recursos de D14/, (a, d) => { enDatos(d, "de('memoria').porque[3] = 'Así lo manda el acuerdo. (Acuerdo 0158-SE-2025, OCTAVO)';"); }, 'D14'],
+  ['D14 cita una letra que el punto TERCERO no tiene', /nombran un punto \(y letra\) de la lista de Recursos de D14/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo manda el acuerdo. (Acuerdo 0158-SE-2025, TERCERO, D, numeral 1)';"); }, 'D14'],
+  ['D14 cita un numeral del punto TERCERO sin decir la letra', /nombran un punto \(y letra\) de la lista de Recursos de D14/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo manda el acuerdo. (Acuerdo 0158-SE-2025, TERCERO, numeral 3)';"); }, 'D14'],
+  ['D14 cita un considerando que no existe', /nombran un punto \(y letra\) de la lista de Recursos de D14/, (a, d) => { enDatos(d, "de('rellenar-huecos').porque['5'] = 'Lo dice un considerando. (Acuerdo 0158-SE-2025, CONSIDERANDO (6))';"); }, 'D14'],
+  ['en D14 la segunda cita de una fila no cuadra', /nombran un punto \(y letra\) de la lista de Recursos de D14/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo manda el acuerdo. (Acuerdo 0158-SE-2025, TERCERO, A, numeral 3; TERCERO, C, numeral 10)';"); }, 'D14'],
+  ['D14 le pone letra a un punto que no la lleva', /nombran un punto \(y letra\) de la lista de Recursos de D14/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo manda el acuerdo. (Acuerdo 0158-SE-2025, SEGUNDO, B)';"); }, 'D14'],
   ['D14 nombra una página fuera de una cita', /nombran un punto \(y letra\) de la lista de Recursos de D14/, (a, d) => { enDatos(d, "de('memoria').porque[0] += ' Véase también la pág. 6.';"); }, 'D14'],
-  ['la orden de transcripción se cita en una página que no es la suya', /nombran un punto \(y letra\) de la lista de Recursos de D14/, (a, d) => { enDatos(d, "de('exploracion').items.puntos[5].fuente = 'Acuerdo 0158-SE-2025, SÉPTIMO, pág. 8; transcripción, pág. 7';"); }, 'D14'],
+  ['la orden de transcripción se cita con un numeral', /nombran un punto \(y letra\) de la lista de Recursos de D14/, (a, d) => { enDatos(d, "de('exploracion').items.puntos[5].fuente = 'Acuerdo 0158-SE-2025, SÉPTIMO; transcripción, numeral 1';"); }, 'D14'],
   ['Recursos de D14 deja de nombrar la orden de transcripción', /nombran un punto \(y letra\) de la lista de Recursos de D14/, (a, d) => { d.pagina = cambia(d.pagina, 'la orden de transcripción y las firmas', 'las firmas'); }, 'D14'],
   ['Recursos de D14 deja de listar un numeral que se cita', /nombran un punto \(y letra\) de la lista de Recursos de D14/, (a, d) => { d.pagina = cambia(d.pagina, '<li><strong>TERCERO, B, numerales 1 a 10, págs. 4 y 5:</strong>', '<li><strong>TERCERO, B, numerales 1 a 8, págs. 4 y 5:</strong>'); }, 'D14'],
-  ['Recursos de D14 cambia la página de un punto', /nombran un punto \(y letra\) de la lista de Recursos de D14/, (a, d) => { d.pagina = cambia(d.pagina, '<li><strong>CUARTO, pág. 7:</strong>', '<li><strong>CUARTO, pág. 6:</strong>'); }, 'D14'],
-  ['un dibujo de D14 lleva una página que no es la de su numeral', /nombran un punto \(y letra\) de la lista de Recursos de D14/, (a, d) => { d.svg['d14-puzzle-tablas.svg'] = cambia(d.svg['d14-puzzle-tablas.svg'], '>pág. 5<', '>pág. 7<'); }, 'D14'],
+  ['Recursos de D14 cambia un punto por otro', /nombran un punto \(y letra\) de la lista de Recursos de D14/, (a, d) => { d.pagina = cambia(d.pagina, '<li><strong>CUARTO, pág. 7:</strong>', '<li><strong>OCTAVO, pág. 7:</strong>'); }, 'D14'],
+  ['un dibujo de D14 vuelve a llevar página', /nombran un punto \(y letra\) de la lista de Recursos de D14/, (a, d) => { d.svg['d14-puzzle-tablas.svg'] = cambia(d.svg['d14-puzzle-tablas.svg'], '>B, numeral 7<', '>B, numeral 7, pág. 5<'); }, 'D14'],
   ['un dibujo de D14 lleva un numeral que no existe', /nombran un punto \(y letra\) de la lista de Recursos de D14/, (a, d) => { d.svg['d14-puzzle-tablas.svg'] = cambia(d.svg['d14-puzzle-tablas.svg'], '>B, numeral 7<', '>B, numeral 12<'); }, 'D14'],
-  ['un dibujo de D14 lleva una página sin su punto', /nombran un punto \(y letra\) de la lista de Recursos de D14/, (a, d) => { d.svg['d14-puzzle-funciones.svg'] = cambia(d.svg['d14-puzzle-funciones.svg'], '>SEGUNDO</text>', '>Así</text>'); }, 'D14'],
-  ['D14 le cambia la página a un numeral sin salirse de su línea', /cada numeral lleva la página que D14 ya le da/, (a, d) => { enDatos(d, "de('completar-texto').porque['1'] = 'Setenta puntos. (Acuerdo 0158-SE-2025, TERCERO, B, numeral 2, pág. 5)';"); }, 'D14'],
-  ['un dibujo de D14 le cambia la página a un numeral sin salirse de su línea', /cada numeral lleva la página que D14 ya le da/, (a, d) => { d.svg['d14-puzzle-tablas.svg'] = cambia(d.svg['d14-puzzle-tablas.svg'], '>pág. 5<', '>pág. 4<'); }, 'D14'],
-  ['D14 cita un numeral que sus preguntas no usan', /cada numeral lleva la página que D14 ya le da/, (a, d) => { d.contenido = cambia(d.contenido, /TERCERO, C, numeral 8, pág\. 7/g, 'TERCERO, C, pág. 7'); }, 'D14'],
+  ['un dibujo de D14 lleva un numeral sin su punto', /nombran un punto \(y letra\) de la lista de Recursos de D14/, (a, d) => { d.svg['d14-puzzle-tablas.svg'] = cambia(d.svg['d14-puzzle-tablas.svg'], '>B, numeral 7<', '>numeral 7<'); }, 'D14'],
+  ['D14 cita un numeral de su línea que sus preguntas no usan', /y cada numeral que cita, D14 ya lo cita en sus preguntas/, (a, d) => { enDatos(d, "de('completar-texto').porque['1'] = 'Setenta puntos. (Acuerdo 0158-SE-2025, TERCERO, B, numeral 4)';"); }, 'D14'],
+  ['un dibujo de D14 cita un numeral de su línea que sus preguntas no usan', /y cada numeral que cita, D14 ya lo cita en sus preguntas/, (a, d) => { d.svg['d14-puzzle-tablas.svg'] = cambia(d.svg['d14-puzzle-tablas.svg'], '>B, numeral 7<', '>B, numeral 4<'); }, 'D14'],
+  ['D14 cita un numeral que sus preguntas no usan', /y cada numeral que cita, D14 ya lo cita en sus preguntas/, (a, d) => { d.contenido = cambia(d.contenido, /TERCERO, C, numeral 8(?!\d)/g, 'TERCERO, C'); }, 'D14'],
   ['un porqué de D14 va sin «Acuerdo 0158-SE-2025»', /D14 · cada porqué lleva «Acuerdo 0158-SE-2025, »/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Porque así se evalúa en el jardín de niños, y así se ha hecho siempre.';"); }, 'D14'],
-  ['un porqué de D14 nombra el acuerdo sin punto ni página', /D14 · cada porqué lleva «Acuerdo 0158-SE-2025, »/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Lo dice el Acuerdo 0158-SE-2025, en su parte de Prebásica.';"); }, 'D14'],
+  ['un porqué de D14 nombra el acuerdo sin punto', /D14 · cada porqué lleva «Acuerdo 0158-SE-2025, »/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Lo dice el Acuerdo 0158-SE-2025, en su parte de Prebásica.';"); }, 'D14'],
   ['un paso de la secuencia de D14 pierde su cita', /D14 · cada porqué lleva «Acuerdo 0158-SE-2025, »/, (a, d) => { enDatos(d, "de('ordenar-elementos').porque[1][2] = 'TERCERO: disposiciones específicas por nivel.';"); }, 'D14'],
   ['un punto de la exploración de D14 pierde su fuente', /D14 · cada porqué lleva «Acuerdo 0158-SE-2025, »/, (a, d) => { enDatos(d, "de('exploracion').items.puntos[2].fuente = 'El punto PRIMERO';"); }, 'D14'],
   ['un bloque firme de la pantalla de D14 pierde su fuente', /D14 · cada porqué lleva «Acuerdo 0158-SE-2025, »/, (a, d) => { enDatos(d, "de('pantalla-informacion').items.bloques[1].fuente = 'Las tablas del acuerdo';"); }, 'D14'],
@@ -1666,7 +1688,7 @@ const ENSAYOS = [
   ['en D14 se da por vigente después de 2025', /D14 · lo pendiente de fuente oficial/, (a, d) => { enDatos(d, "de('sopa-letras').cierre = 'Marta cierra la sopa: el acuerdo sigue vigente en 2026.';"); }, 'D14'],
   ['en D14 un porqué dice qué nota se registra tras la recuperación', /D14 · lo pendiente de fuente oficial/, (a, d) => { enDatos(d, "de('identificacion').porque.G += ' Después, la nota se registra tal cual.';"); }, 'D14'],
   ['el bloque pendiente de D14 pasa por dato firme', /D14 · lo pendiente de fuente oficial/, (a, d) => { enDatos(d, "de('pantalla-informacion').items.bloques[3].pendiente = false;"); }, 'D14'],
-  ['el bloque pendiente de D14 cita el acuerdo como fuente', /D14 · lo pendiente de fuente oficial/, (a, d) => { enDatos(d, "de('pantalla-informacion').items.bloques[3].fuente = 'Acuerdo 0158-SE-2025, QUINTO, numeral 1, pág. 7';"); }, 'D14'],
+  ['el bloque pendiente de D14 cita el acuerdo como fuente', /D14 · lo pendiente de fuente oficial/, (a, d) => { enDatos(d, "de('pantalla-informacion').items.bloques[3].fuente = 'Acuerdo 0158-SE-2025, QUINTO, numeral 1';"); }, 'D14'],
   ['en D14 «Excelente» va sin comillas en un porqué', /D14 · los textos de las actividades no felicitan ni regañan/, (a, d) => { enDatos(d, "var p = de('ordenar-elementos').porque[0]; p[3] = p[3].replace('«Excelente»: de 91', 'Excelente: de 91');"); }, 'D14'],
   ['en D14 un cierre felicita con «Excelente» sin comillas', /D14 · los textos de las actividades no felicitan ni regañan/, (a, d) => { enDatos(d, "de('memoria').cierre = '¡Excelente! Encontró las seis parejas.';"); }, 'D14'],
   ['D14 deja de nombrar el nivel «Excelente» y conserva su excepción', /D14 · los textos de las actividades no felicitan ni regañan/, (a, d) => { enDatos(d, "A.forEach(function (x) { var t = JSON.parse(JSON.stringify(x).split('«Excelente»').join('«Alto»')); Object.keys(t).forEach(function (k) { x[k] = t[k]; }); });"); }, 'D14'],
@@ -1697,32 +1719,32 @@ const ENSAYOS = [
   ['el panel de D14 deja de usar el resumen', /D14 lo usa para decir qué tema repasar/, (a, d) => { d.propio = cambia(d.propio, /MetasAfianza\.resumenPorTema\(/g, 'MetasAfianza.leer('); }, 'D14'],
   ['D14 pierde la sección y sigue en la tabla', /ninguna otra misión carga la sección/, a => { a.misiones['directiva-d14-evaluacion-0158'] = 'sin nada'; }],
   ['el motor aprende el nombre de un acuerdo', /no sabe nada de ninguna misión ni de leyes/, a => { a.motor['nucleo.js'] = cambia(a.motor['nucleo.js'], "si: 'Así es.'", "si: 'Así es, dice el Acuerdo.'"); }],
-  /* ── D03: las citas por artículo con su página, en dos normas ── */
-  ['D03 cita un artículo que su Recursos no lista', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D03/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Ley, art. 25, pág. 13)';"); }, 'D03'],
-  ['D03 cita una página que no es la de su artículo', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D03/, (a, d) => { enDatos(d, "de('memoria').porque[4] = 'Así lo dice el texto. (Reglamento, art. 143, pág. 27)';"); }, 'D03'],
-  ['D03 cita un artículo de la Ley con el nombre del Reglamento', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D03/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Reglamento, art. 36, pág. 16)';"); }, 'D03'],
-  ['D03 cita un rango de artículos que se sale de su página', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D03/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Ley, arts. 36 a 40, pág. 16)';"); }, 'D03'],
-  ['D03 cita un rango de artículos al revés', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D03/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Ley, arts. 39 a 36, pág. 16)';"); }, 'D03'],
-  ['D03 cita un artículo sin su página', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D03/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Ley, art. 36)';"); }, 'D03'],
-  ['en D03 la segunda cita de una fila va sin su norma', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D03/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Ley, art. 36, pág. 16; art. 37, pág. 16)';"); }, 'D03'],
-  ['en D03 la segunda cita de una fila no cuadra', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D03/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Ley, art. 36, pág. 16; Reglamento, art. 143, pág. 27)';"); }, 'D03'],
-  ['D03 escribe «pág.» con dos páginas', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D03/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Reglamento, art. 48, pág. 14 y 15)';"); }, 'D03'],
-  ['D03 escribe «págs.» con una sola página', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D03/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Ley, art. 36, págs. 16)';"); }, 'D03'],
+  /* ── D03: las citas por artículo, sin página, en dos normas ── */
+  ['D03 cita un artículo que su Recursos no lista', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D03/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Ley, art. 25)';"); }, 'D03'],
+  ['D03 vuelve a dar la página en una cita', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D03/, (a, d) => { enDatos(d, "de('memoria').porque[4] = 'Así lo dice el texto. (Reglamento, art. 143, pág. 28)';"); }, 'D03'],
+  ['D03 cita un artículo de la Ley con el nombre del Reglamento', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D03/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Reglamento, art. 36)';"); }, 'D03'],
+  ['D03 cita un rango de artículos que se sale de su tramo', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D03/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Ley, arts. 36 a 43)';"); }, 'D03'],
+  ['D03 cita un rango de artículos al revés', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D03/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Ley, arts. 39 a 36)';"); }, 'D03'],
+  ['D03 cita un artículo sin su norma', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D03/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (art. 36)';"); }, 'D03'],
+  ['en D03 la segunda cita de una fila va sin su norma', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D03/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Ley, art. 36; art. 37)';"); }, 'D03'],
+  ['en D03 la segunda cita de una fila no cuadra', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D03/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Ley, art. 36; Reglamento, art. 150)';"); }, 'D03'],
+  ['D03 cita con el nombre de una norma de otra misión', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D03/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Reglamento General, art. 48)';"); }, 'D03'],
+  ['D03 escribe «arts.» con un solo artículo', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D03/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Ley, arts. 36)';"); }, 'D03'],
   ['D03 nombra una página fuera de una cita', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D03/, (a, d) => { enDatos(d, "de('memoria').porque[0] += ' Véase también la pág. 9.';"); }, 'D03'],
   ['D03 nombra un «art.» fuera de una cita', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D03/, (a, d) => { enDatos(d, "de('memoria').porque[0] += ' Lo repite el art. 37.';"); }, 'D03'],
-  ['D03 cita el encabezado de la Ley en una página que no es la suya', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D03/, (a, d) => { enDatos(d, "de('exploracion').items.puntos[0].fuente = 'Ley, encabezado, pág. 2; Ley, firmas, pág. 36';"); }, 'D03'],
-  ['D03 cita las firmas del Reglamento, que su lista no trae', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D03/, (a, d) => { enDatos(d, "de('exploracion').items.puntos[1].fuente = 'Reglamento, encabezado, pág. 1; Reglamento, firmas, pág. 45';"); }, 'D03'],
+  ['D03 le pone numeral al encabezado de la Ley', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D03/, (a, d) => { enDatos(d, "de('exploracion').items.puntos[0].fuente = 'Ley, encabezado, numeral 1; Ley, firmas';"); }, 'D03'],
+  ['D03 cita las firmas del Reglamento, que su lista no trae', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D03/, (a, d) => { enDatos(d, "de('exploracion').items.puntos[1].fuente = 'Reglamento, encabezado; Reglamento, firmas';"); }, 'D03'],
   ['Recursos de D03 deja de listar un artículo que se cita', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D03/, (a, d) => { d.pagina = cambia(d.pagina, '<li><strong>Ley, arts. 26 a 29, págs. 13 y 14:</strong>', '<li><strong>Ley, arts. 26 a 28, págs. 13 y 14:</strong>'); }, 'D03'],
-  ['Recursos de D03 cambia la página de un artículo', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D03/, (a, d) => { d.pagina = cambia(d.pagina, 'art. 49, pág. 15; art. 59, pág. 16:</strong>', 'art. 49, pág. 16; art. 59, pág. 16:</strong>'); }, 'D03'],
+  ['Recursos de D03 cambia un artículo por otro', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D03/, (a, d) => { d.pagina = cambia(d.pagina, '<li><strong>Reglamento, art. 48, págs. 14 y 15;', '<li><strong>Reglamento, art. 47, págs. 14 y 15;'); }, 'D03'],
   ['una línea de Recursos de D03 no se deja leer', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D03/, (a, d) => { d.pagina = cambia(d.pagina, '<li><strong>Ley, art. 14, pág. 10:</strong>', '<li><strong>Ley, art. 14, en la pág. 10:</strong>'); }, 'D03'],
   ['una línea de la lista de la Ley de D03 pasa a decir «Reglamento»', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D03/, (a, d) => { d.pagina = cambia(d.pagina, '<li><strong>Ley, art. 14, pág. 10:</strong>', '<li><strong>Reglamento, art. 14, pág. 10:</strong>'); }, 'D03'],
-  ['un dibujo de D03 lleva una página que no es la de su artículo', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D03/, (a, d) => { d.svg['d03-puzzle-sanciones.svg'] = cambia(d.svg['d03-puzzle-sanciones.svg'], '>pág. 16<', '>pág. 15<'); }, 'D03'],
-  ['un dibujo de D03 nombra un artículo que Recursos no lista', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D03/, (a, d) => { d.svg['d03-puzzle-sanciones.svg'] = cambia(d.svg['d03-puzzle-sanciones.svg'], '>Ley, art. 36,<', '>Ley, art. 34,<'); }, 'D03'],
-  ['un dibujo de D03 lleva un artículo y una página sin su norma', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D03/, (a, d) => { d.svg['d03-puzzle-permutas.svg'] = cambia(d.svg['d03-puzzle-permutas.svg'], '>Reglamento,<', '>Así dice,<'); }, 'D03'],
-  ['D03 le cambia la página a un numeral sin salirse de su artículo', /cada numeral lleva la página que D03 ya le da/, (a, d) => { enDatos(d, "de('respuesta-escrita').porque[0] = 'Hasta treinta (30) días en el curso del año. (Ley, art. 13, numeral 8, pág. 8)';"); }, 'D03'],
-  ['D03 cita un numeral que la misión no cita con su página', /cada numeral lleva la página que D03 ya le da/, (a, d) => { enDatos(d, "de('memoria').porque[2] = 'Así lo dice el texto. (Ley, art. 13, numeral 30, pág. 10)';"); }, 'D03'],
+  ['un dibujo de D03 vuelve a llevar página', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D03/, (a, d) => { d.svg['d03-puzzle-sanciones.svg'] = cambia(d.svg['d03-puzzle-sanciones.svg'], '>Ley, art. 36<', '>Ley, art. 36, pág. 16<'); }, 'D03'],
+  ['un dibujo de D03 nombra un artículo que Recursos no lista', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D03/, (a, d) => { d.svg['d03-puzzle-sanciones.svg'] = cambia(d.svg['d03-puzzle-sanciones.svg'], '>Ley, art. 36<', '>Ley, art. 34<'); }, 'D03'],
+  ['un dibujo de D03 lleva un artículo sin su norma', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D03/, (a, d) => { d.svg['d03-puzzle-permutas.svg'] = cambia(d.svg['d03-puzzle-permutas.svg'], '>Reglamento,<', '>Así dice,<'); }, 'D03'],
+  ['D03 cita un numeral que la misión no enseña', /y cada numeral que cita, D03 ya lo cita/, (a, d) => { enDatos(d, "de('respuesta-escrita').porque[0] = 'Hasta treinta (30) días en el curso del año. (Ley, art. 13, numeral 3)';"); }, 'D03'],
+  ['D03 cita un numeral que la misión no cita', /y cada numeral que cita, D03 ya lo cita/, (a, d) => { enDatos(d, "de('memoria').porque[2] = 'Así lo dice el texto. (Ley, art. 13, numeral 30)';"); }, 'D03'],
   ['un porqué de D03 va sin «Ley, » ni «Reglamento, »', /D03 · cada porqué lleva «Ley, » o «Reglamento, »/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Porque así se ha hecho siempre en los concursos de cada año.';"); }, 'D03'],
-  ['un porqué de D03 nombra la Ley sin artículo ni página', /D03 · cada porqué lleva «Ley, » o «Reglamento, »/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Lo dice la Ley, en su capítulo de los concursos, con toda claridad.';"); }, 'D03'],
+  ['un porqué de D03 nombra la Ley sin artículo', /D03 · cada porqué lleva «Ley, » o «Reglamento, »/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Lo dice la Ley, en su capítulo de los concursos, con toda claridad.';"); }, 'D03'],
   ['un paso de la secuencia de D03 pierde su cita', /D03 · cada porqué lleva «Ley, » o «Reglamento, »/, (a, d) => { enDatos(d, "de('ordenar-elementos').porque[1][2] = '3. Integración Familiar, que va en tercer lugar.';"); }, 'D03'],
   ['un punto de la exploración de D03 pierde su fuente', /D03 · cada porqué lleva «Ley, » o «Reglamento, »/, (a, d) => { enDatos(d, "de('exploracion').items.puntos[3].fuente = 'El artículo 23 de la Ley';"); }, 'D03'],
   ['un bloque firme de la pantalla de D03 pierde su fuente', /D03 · cada porqué lleva «Ley, » o «Reglamento, »/, (a, d) => { enDatos(d, "de('pantalla-informacion').items.bloques[1].fuente = 'Las sanciones de la Ley';"); }, 'D03'],
@@ -1730,8 +1752,8 @@ const ENSAYOS = [
   ['en D03 un porqué dice qué redacción prevalece', /D03 · lo pendiente de fuente oficial/, (a, d) => { enDatos(d, "de('identificacion').porque.G += ' Cuando no coinciden, prevalece la Ley.';"); }, 'D03'],
   ['en D03 se da por leído el Manual de Puestos y Salarios', /D03 · lo pendiente de fuente oficial/, (a, d) => { enDatos(d, "de('sopa-letras').cierre = 'Marta abre el Manual de Puestos y Salarios y lee las funciones del director.';"); }, 'D03'],
   ['el bloque pendiente de D03 pasa por dato firme', /D03 · lo pendiente de fuente oficial/, (a, d) => { enDatos(d, "de('pantalla-informacion').items.bloques[3].pendiente = false;"); }, 'D03'],
-  ['el bloque pendiente de D03 cita la Ley como fuente', /D03 · lo pendiente de fuente oficial/, (a, d) => { enDatos(d, "de('pantalla-informacion').items.bloques[3].fuente = 'Ley, art. 14, pág. 10';"); }, 'D03'],
-  ['un porqué de D03 califica con «Excelente»', /D03 · los textos de las actividades no felicitan ni regañan/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Excelente: un año. (Ley, arts. 18 y 19, pág. 11)';"); }, 'D03'],
+  ['el bloque pendiente de D03 cita la Ley como fuente', /D03 · lo pendiente de fuente oficial/, (a, d) => { enDatos(d, "de('pantalla-informacion').items.bloques[3].fuente = 'Ley, art. 14';"); }, 'D03'],
+  ['un porqué de D03 califica con «Excelente»', /D03 · los textos de las actividades no felicitan ni regañan/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Excelente: un año. (Ley, arts. 18 y 19)';"); }, 'D03'],
   ['D03 usa «Excelente» entre comillas, que solo pasa en D14', /D03 · los textos de las actividades no felicitan ni regañan/, (a, d) => { enDatos(d, "de('memoria').cierre = 'Marta llegó al nivel «Excelente».';"); }, 'D03'],
   ['una llave de XP de D03 lleva el nombre de D14', /ninguna es de las que ya usa D03/, (a, d) => { enDatos(d, "de('memoria').xp_clave = 'afianza_d14_memoria';"); }, 'D03'],
   ['D03 guarda en la llave de D14', /D03 · guarda en afianza_d03_v1/, (a, d) => { d.propio = cambia(d.propio, "'afianza_d03_v1'", "'afianza_d14_v1'"); }, 'D03'],
@@ -1761,38 +1783,38 @@ const ENSAYOS = [
   ['D03 monta la sección en la caja de D14', /el guion de D03 la monta/, (a, d) => { d.propio = cambia(d.propio, "getElementById('afianzaD03')", "getElementById('afianzaD14')"); }, 'D03'],
   ['el panel de D03 deja de usar el resumen', /D03 lo usa para decir qué tema repasar/, (a, d) => { d.propio = cambia(d.propio, /MetasAfianza\.resumenPorTema\(/g, 'MetasAfianza.leer('); }, 'D03'],
   ['D03 pierde la sección y sigue en la tabla', /ninguna otra misión carga la sección/, a => { a.misiones['directiva-d03-estatuto'] = 'sin nada'; }],
-  ['D09 cita un artículo que su Recursos no lista', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Reglamento, art. 67, pág. 9)';"); }, 'D09'],
-  ['D09 cita una página que no es la de su artículo', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Reglamento, art. 71, pág. 8)';"); }, 'D09'],
-  ['D09 cita un inciso que el artículo 65 no tiene', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Reglamento, art. 65, inciso n), pág. 8)';"); }, 'D09'],
-  ['D09 cita un inciso que el artículo 64 no tiene', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { enDatos(d, "de('asociacion-simple').porque[0] = 'Así lo dice el texto. (Reglamento, art. 64, inciso k), pág. 8)';"); }, 'D09'],
-  ['D09 cita un inciso de un artículo que no tiene incisos', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Reglamento, art. 71, inciso a), pág. 9)';"); }, 'D09'],
-  ['D09 cita un rango de incisos al revés', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Reglamento, art. 65, incisos m) a a), pág. 8)';"); }, 'D09'],
-  ['D09 cita un rango de incisos que se pasa de la última letra', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Reglamento, art. 65, incisos j) a p), pág. 8)';"); }, 'D09'],
-  ['D09 escribe «pág.» con dos páginas', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { enDatos(d, "de('completar-texto').porque['4'] = 'Así lo dice el texto. (Reglamento, art. 61, pág. 7 y 8)';"); }, 'D09'],
-  ['D09 junta dos citas sin repetir «Reglamento, »', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { enDatos(d, "de('exploracion').items.puntos[1].fuente = 'Reglamento, art. 64, pág. 8; art. 65, pág. 8';"); }, 'D09'],
+  ['D09 cita un artículo que su Recursos no lista', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Reglamento, art. 67)';"); }, 'D09'],
+  ['D09 vuelve a dar la página en una cita', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Reglamento, art. 71, pág. 9)';"); }, 'D09'],
+  ['D09 cita un inciso que el artículo 65 no tiene', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Reglamento, art. 65, inciso n))';"); }, 'D09'],
+  ['D09 cita un inciso que el artículo 64 no tiene', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { enDatos(d, "de('asociacion-simple').porque[0] = 'Así lo dice el texto. (Reglamento, art. 64, inciso k))';"); }, 'D09'],
+  ['D09 cita un inciso de un artículo que no tiene incisos', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Reglamento, art. 71, inciso a))';"); }, 'D09'],
+  ['D09 cita un rango de incisos al revés', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Reglamento, art. 65, incisos m) a a))';"); }, 'D09'],
+  ['D09 cita un rango de incisos que se pasa de la última letra', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Reglamento, art. 65, incisos j) a p))';"); }, 'D09'],
+  ['D09 cita con el nombre de una norma de otra misión', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { enDatos(d, "de('completar-texto').porque['4'] = 'Así lo dice el texto. (Reglamento General, art. 61)';"); }, 'D09'],
+  ['D09 junta dos citas sin repetir «Reglamento, »', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { enDatos(d, "de('exploracion').items.puntos[1].fuente = 'Reglamento, art. 64; art. 65';"); }, 'D09'],
   ['D09 nombra una página fuera de una cita', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { enDatos(d, "de('memoria').porque[0] += ' Véase también la pág. 9.';"); }, 'D09'],
   ['D09 nombra un «art.» fuera de una cita', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { enDatos(d, "de('memoria').porque[0] += ' Lo repite el art. 66.';"); }, 'D09'],
   ['D09 nombra un inciso con su página fuera de una cita', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { enDatos(d, "de('memoria').porque[0] += ' Véase el inciso d), pág. 8.';"); }, 'D09'],
   ['D09 nombra de pasada un inciso que no existe', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { enDatos(d, "de('memoria').cierre = 'Marta separa las tarjetas y repasa el inciso p).';"); }, 'D09'],
-  ['D09 cita el encabezado en una página que no es la suya', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { enDatos(d, "de('exploracion').items.puntos[0].fuente = 'Reglamento, encabezado, pág. 2; Reglamento, art. 76, pág. 9';"); }, 'D09'],
-  ['D09 cita las firmas, que no van aparte en su tabla', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { enDatos(d, "de('exploracion').items.puntos[0].fuente = 'Reglamento, encabezado, pág. 1; Reglamento, firmas, pág. 9';"); }, 'D09'],
+  ['D09 le pone inciso al encabezado', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { enDatos(d, "de('exploracion').items.puntos[0].fuente = 'Reglamento, encabezado, inciso a); Reglamento, art. 76';"); }, 'D09'],
+  ['D09 cita las firmas, que no van aparte en su tabla', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { enDatos(d, "de('exploracion').items.puntos[0].fuente = 'Reglamento, encabezado; Reglamento, firmas';"); }, 'D09'],
   ['Recursos de D09 deja de listar un artículo que se cita', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { d.pagina = cambia(d.pagina, '<li><strong>Reglamento, arts. 70 y 71, pág. 9:</strong>', '<li><strong>Reglamento, art. 70, pág. 9:</strong>'); }, 'D09'],
-  ['Recursos de D09 cambia la página de un artículo', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { d.pagina = cambia(d.pagina, '<li><strong>Reglamento, art. 65, pág. 8, columna derecha:</strong>', '<li><strong>Reglamento, art. 65, pág. 7, columna derecha:</strong>'); }, 'D09'],
+  ['Recursos de D09 cambia un artículo por otro', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { d.pagina = cambia(d.pagina, '<li><strong>Reglamento, art. 61, págs. 7 y 8:</strong>', '<li><strong>Reglamento, art. 62, págs. 7 y 8:</strong>'); }, 'D09'],
   ['una línea de Recursos de D09 no se deja leer', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { d.pagina = cambia(d.pagina, '<li><strong>Reglamento, art. 65, pág. 8, columna derecha:</strong>', '<li><strong>Reglamento, art. 65, pág. 8, a la derecha:</strong>'); }, 'D09'],
   ['la lista de tres artículos de Recursos de D09 se escribe como rango con coma', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { d.pagina = cambia(d.pagina, '<li><strong>Reglamento, arts. 1, 2 y 3, pág. 1:</strong>', '<li><strong>Reglamento, arts. 1, 2 a 3, pág. 1:</strong>'); }, 'D09'],
-  ['un dibujo de D09 lleva una página que no es la de su artículo', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { d.svg['d09-puzzle-articulos.svg'] = cambia(d.svg['d09-puzzle-articulos.svg'], '>pág. 9<', '>pág. 8<'); }, 'D09'],
-  ['un dibujo de D09 nombra un inciso que no existe', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { d.svg['d09-puzzle-datos.svg'] = cambia(d.svg['d09-puzzle-datos.svg'], '>art. 65, inciso j),<', '>art. 65, inciso p),<'); }, 'D09'],
-  ['un dibujo de D09 nombra un artículo que Recursos no lista', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { d.svg['d09-puzzle-articulos.svg'] = cambia(d.svg['d09-puzzle-articulos.svg'], '>art. 71,<', '>art. 67,<'); }, 'D09'],
-  ['un dibujo de D09 lleva un artículo y una página sin su norma', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { d.svg['d09-puzzle-gestion.svg'] = cambia(d.svg['d09-puzzle-gestion.svg'], '>Reglamento,<', '>Así dice,<'); }, 'D09'],
-  ['D09 le cambia la página a un inciso sin salirse de las de su artículo', /cada inciso lleva la página que D09 ya le da/, (a, d) => { d.pagina = cambia(d.pagina, '<li><strong>Reglamento, art. 65, pág. 8, columna derecha:</strong>', '<li><strong>Reglamento, art. 65, págs. 8 y 9, columna derecha:</strong>'); enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Reglamento, art. 65, inciso c), pág. 9)';"); }, 'D09'],
-  ['D09 copia un inciso y lo cita con la letra de otro', /D09 · y cuando un porqué cita un solo inciso/, (a, d) => { enDatos(d, "de('memoria').porque[1] = 'Inciso g): «Mantener y fomentar las buenas relaciones entre los docentes». (Reglamento, art. 65, inciso g), pág. 8)';"); }, 'D09'],
-  ['D09 le arregla una errata al impreso', /D09 · y cuando un porqué cita un solo inciso/, (a, d) => { enDatos(d, "de('puzzle-agujero').porque.col2 = 'Inciso d): «Distribuir el recurso humano en función docente de acuerdo a las necesidades». (Reglamento, art. 65, inciso d), pág. 8)';"); }, 'D09'],
-  ['D09 copia un inciso del artículo 64 con otra letra', /D09 · y cuando un porqué cita un solo inciso/, (a, d) => { enDatos(d, "de('asociacion-simple').porque[0] = 'Inciso f): «Enseñar con toda dedicación la letra». (Reglamento, art. 64, inciso f), pág. 8)';"); }, 'D09'],
+  ['un dibujo de D09 vuelve a llevar página', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { d.svg['d09-puzzle-articulos.svg'] = cambia(d.svg['d09-puzzle-articulos.svg'], '>art. 71<', '>art. 71, pág. 9<'); }, 'D09'],
+  ['un dibujo de D09 nombra un inciso que no existe', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { d.svg['d09-puzzle-datos.svg'] = cambia(d.svg['d09-puzzle-datos.svg'], '>art. 65, inciso j)<', '>art. 65, inciso p)<'); }, 'D09'],
+  ['un dibujo de D09 nombra un artículo que Recursos no lista', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { d.svg['d09-puzzle-articulos.svg'] = cambia(d.svg['d09-puzzle-articulos.svg'], '>art. 71<', '>art. 67<'); }, 'D09'],
+  ['un dibujo de D09 lleva un artículo sin su norma', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { d.svg['d09-puzzle-gestion.svg'] = cambia(d.svg['d09-puzzle-gestion.svg'], '>Reglamento,<', '>Así dice,<'); }, 'D09'],
+  ['D09 deja de citar en su página y en sus preguntas los incisos del artículo 64', /y cada inciso que cita, D09 ya lo cita/, (a, d) => { d.pagina = cambia(d.pagina, /Reglamento, art\. 64, incisos? [a-z]\)(?:(?:, | y | a )[a-z]\))*/g, 'Reglamento, art. 64'); d.contenido = cambia(d.contenido, /Reglamento, art\. 64, incisos? [a-z]\)(?:(?:, | y | a )[a-z]\))*/g, 'Reglamento, art. 64'); }, 'D09'],
+  ['D09 copia un inciso y lo cita con la letra de otro', /D09 · y cuando un porqué cita un solo inciso/, (a, d) => { enDatos(d, "de('memoria').porque[1] = 'Inciso g): «Mantener y fomentar las buenas relaciones entre los docentes». (Reglamento, art. 65, inciso g))';"); }, 'D09'],
+  ['D09 le arregla una errata al impreso', /D09 · y cuando un porqué cita un solo inciso/, (a, d) => { enDatos(d, "de('puzzle-agujero').porque.col2 = 'Inciso d): «Distribuir el recurso humano en función docente de acuerdo a las necesidades». (Reglamento, art. 65, inciso d))';"); }, 'D09'],
+  ['D09 copia un inciso del artículo 64 con otra letra', /D09 · y cuando un porqué cita un solo inciso/, (a, d) => { enDatos(d, "de('asociacion-simple').porque[0] = 'Inciso f): «Enseñar con toda dedicación la letra». (Reglamento, art. 64, inciso f))';"); }, 'D09'],
   ['la guía de D09 pierde un inciso de su lista de trece', /D09 · y cuando un porqué cita un solo inciso/, (a, d) => { d.pagina = cambia(d.pagina, /      <li>«Coordinar el proceso de evaluación permanente de los educandos;»<\/li>\n/, ''); }, 'D09'],
   ['la guía de D09 cambia una palabra de un inciso', /D09 · y cuando un porqué cita un solo inciso/, (a, d) => { d.pagina = cambia(d.pagina, '<li>«Alimentar la información electrónica del centro', '<li>«Actualizar la información electrónica del centro'); }, 'D09'],
   ['la lista de los ocho incisos de D09 cambia de id', /D09 · y cuando un porqué cita un solo inciso/, (a, d) => { d.pagina = cambia(d.pagina, 'id="ocho-funciones"', 'id="las-ocho"'); }, 'D09'],
   ['un porqué de D09 va sin «Reglamento, »', /D09 · cada porqué lleva «Reglamento, »/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Porque así se ha hecho siempre en los centros de cada municipio.';"); }, 'D09'],
-  ['un porqué de D09 nombra el Reglamento sin artículo ni página', /D09 · cada porqué lleva «Reglamento, »/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Lo dice el Reglamento, en su título de las funciones, con toda claridad.';"); }, 'D09'],
+  ['un porqué de D09 nombra el Reglamento sin artículo', /D09 · cada porqué lleva «Reglamento, »/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Lo dice el Reglamento, en su título de las funciones, con toda claridad.';"); }, 'D09'],
   ['un paso de la secuencia de D09 pierde su cita', /D09 · cada porqué lleva «Reglamento, »/, (a, d) => { enDatos(d, "de('ordenar-elementos').porque[1][2] = 'k) Llevar los libros de registro, que va en tercer lugar.';"); }, 'D09'],
   ['un punto de la exploración de D09 pierde su fuente', /D09 · cada porqué lleva «Reglamento, »/, (a, d) => { enDatos(d, "de('exploracion').items.puntos[3].fuente = 'El inciso k) del artículo 65';"); }, 'D09'],
   ['un bloque firme de la pantalla de D09 pierde su fuente', /D09 · cada porqué lleva «Reglamento, »/, (a, d) => { enDatos(d, "de('pantalla-informacion').items.bloques[1].fuente = 'Los incisos del artículo 65';"); }, 'D09'],
@@ -1800,8 +1822,8 @@ const ENSAYOS = [
   ['en D09 un porqué afirma las competencias de quien dirige', /D09 · lo pendiente de fuente oficial/, (a, d) => { enDatos(d, "de('identificacion').porque.G += ' Esas son las competencias de quien dirige.';"); }, 'D09'],
   ['en D09 un cierre da por sabido el temario', /D09 · lo pendiente de fuente oficial/, (a, d) => { enDatos(d, "de('sopa-letras').cierre = 'Marta cierra la sopa: todo esto entra en el temario.';"); }, 'D09'],
   ['el bloque pendiente de D09 pasa por dato firme', /D09 · lo pendiente de fuente oficial/, (a, d) => { enDatos(d, "de('pantalla-informacion').items.bloques[3].pendiente = false;"); }, 'D09'],
-  ['el bloque pendiente de D09 cita el Reglamento como fuente', /D09 · lo pendiente de fuente oficial/, (a, d) => { enDatos(d, "de('pantalla-informacion').items.bloques[3].fuente = 'Reglamento, art. 71, pág. 9';"); }, 'D09'],
-  ['un porqué de D09 califica con «Excelente»', /D09 · los textos de las actividades no felicitan ni regañan/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Excelente: orientar y estimular. (Reglamento, art. 65, inciso c), pág. 8)';"); }, 'D09'],
+  ['el bloque pendiente de D09 cita el Reglamento como fuente', /D09 · lo pendiente de fuente oficial/, (a, d) => { enDatos(d, "de('pantalla-informacion').items.bloques[3].fuente = 'Reglamento, art. 71';"); }, 'D09'],
+  ['un porqué de D09 califica con «Excelente»', /D09 · los textos de las actividades no felicitan ni regañan/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Excelente: orientar y estimular. (Reglamento, art. 65, inciso c))';"); }, 'D09'],
   ['D09 usa «Excelente» entre comillas, que solo pasa en D14', /D09 · los textos de las actividades no felicitan ni regañan/, (a, d) => { enDatos(d, "de('memoria').cierre = 'Marta llegó al nivel «Excelente».';"); }, 'D09'],
   ['un enunciado de D09 lleva una marca de grado', /D09 · sin marcas de grado/, (a, d) => { enDatos(d, "de('memoria').enunciado += ' Es para sexto grado.';"); }, 'D09'],
   ['un cierre de D09 tutea', /D09 · se habla de usted/, (a, d) => { enDatos(d, "de('memoria').cierre = 'Marta separa las tarjetas: ya puedes seguir.';"); }, 'D09'],
@@ -1837,60 +1859,60 @@ const ENSAYOS = [
   ['D09 pierde la sección y sigue en la tabla', /ninguna otra misión carga la sección/, a => { a.misiones['directiva-d09-funciones-archivo'] = 'sin nada'; }],
   /* Lo que D09 estrena (los incisos y las formas de línea de su lista)
      solo lo lee la misión que lo declara: D03 sigue leyendo como antes. */
-  ['D03 cita un inciso, que su modelo no lee', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D03/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Ley, art. 36, inciso a), pág. 16)';"); }, 'D03'],
+  ['D03 cita un inciso, que su modelo no lee', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D03/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Ley, art. 36, inciso a))';"); }, 'D03'],
   ['una línea de Recursos de D03 se escribe con «y firmas», que solo lee D09', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D03/, (a, d) => { d.pagina = cambia(d.pagina, '<li><strong>Ley, art. 14, pág. 10:</strong>', '<li><strong>Ley, art. 14 y firmas, pág. 10:</strong>'); }, 'D03'],
   ['una línea de Recursos de D03 se escribe con columna, que solo lee D09', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D03/, (a, d) => { d.pagina = cambia(d.pagina, '<li><strong>Ley, art. 14, pág. 10:</strong>', '<li><strong>Ley, art. 14, pág. 10, columna izquierda:</strong>'); }, 'D03'],
   ['una nota de la cartelera de D03 toma la medida de los cajones de D09', /D03 · cada punto de la exploración cae/, (a, d) => { d.svg['d03-cartelera.svg'] = cambia(d.svg['d03-cartelera.svg'], /width="100" height="94"/, 'width="128" height="68"'); }, 'D03'],
   /* ── D04: tres normas, numerales, incisos por norma y una línea de
      Recursos que solo lista un inciso ── */
-  ['D04 cita un artículo que su Recursos no lista', R_D04, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Reglamento General, art. 25, pág. 5)';"); }, 'D04'],
-  ['D04 cita una página que no es la de su artículo', R_D04, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Ley, art. 16, pág. 6)';"); }, 'D04'],
-  ['D04 cita un artículo con la norma de otro', R_D04, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Reglamento General, art. 72, pág. 9)';"); }, 'D04'],
-  ['D04 cita con el «Reglamento» a secas de D09, que aquí no es ninguna norma', R_D04, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Reglamento, art. 72, pág. 9)';"); }, 'D04'],
-  ['D04 cita un numeral que el artículo 7 no tiene', R_D04, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Reglamento de Centros, art. 7, numeral 8, pág. 2)';"); }, 'D04'],
-  ['D04 cita un rango de numerales al revés', R_D04, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Reglamento de Centros, art. 7, numerales 7 a 1, pág. 2)';"); }, 'D04'],
-  ['D04 cita un rango de numerales que se pasa del último', R_D04, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Reglamento de Centros, art. 7, numerales 5 a 9, pág. 2)';"); }, 'D04'],
-  ['D04 cita un numeral de un artículo que no tiene numerales', R_D04, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Ley, art. 16, numeral 2, pág. 5)';"); }, 'D04'],
-  ['D04 le da al Reglamento General el artículo 7 con su numeral, que es del Reglamento de Centros', R_D04, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Reglamento General, art. 7, numeral 2, pág. 2)';"); }, 'D04'],
-  ['D04 cita un inciso que el artículo 140 no tiene', R_D04, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Reglamento General, art. 140, inciso d), pág. 17)';"); }, 'D04'],
-  ['D04 cita un inciso de un artículo que no tiene incisos', R_D04, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Reglamento de Centros, art. 72, inciso a), pág. 9)';"); }, 'D04'],
-  ['D04 le da a la Ley un inciso del artículo 23, que solo los tiene en el Reglamento General', R_D04, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Ley, art. 23, inciso a), pág. 6)';"); }, 'D04'],
-  ['D04 cita el inciso de al lado del que lista su Recursos', R_D04, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Reglamento General, art. 140, inciso a), pág. 17)';"); }, 'D04'],
-  ['D04 cita entero el artículo del que su Recursos solo lista un inciso', R_D04, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Reglamento General, art. 140, pág. 17)';"); }, 'D04'],
-  ['D04 junta dos citas sin repetir la norma', R_D04, (a, d) => { enDatos(d, "de('exploracion').items.puntos[1].fuente = 'Reglamento de Centros, art. 72, pág. 9; art. 75, pág. 9';"); }, 'D04'],
-  ['D04 escribe «pág.» con dos páginas', R_D04, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Reglamento de Centros, art. 10, pág. 2 y 3)';"); }, 'D04'],
+  ['D04 cita un artículo que su Recursos no lista', R_D04, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Reglamento General, art. 25)';"); }, 'D04'],
+  ['D04 vuelve a dar la página en una cita', R_D04, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Ley, art. 16, pág. 5)';"); }, 'D04'],
+  ['D04 cita un artículo con la norma de otro', R_D04, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Reglamento General, art. 72)';"); }, 'D04'],
+  ['D04 cita con el «Reglamento» a secas de D09, que aquí no es ninguna norma', R_D04, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Reglamento, art. 72)';"); }, 'D04'],
+  ['D04 cita un numeral que el artículo 7 no tiene', R_D04, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Reglamento de Centros, art. 7, numeral 8)';"); }, 'D04'],
+  ['D04 cita un rango de numerales al revés', R_D04, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Reglamento de Centros, art. 7, numerales 7 a 1)';"); }, 'D04'],
+  ['D04 cita un rango de numerales que se pasa del último', R_D04, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Reglamento de Centros, art. 7, numerales 5 a 9)';"); }, 'D04'],
+  ['D04 cita un numeral de un artículo que no tiene numerales', R_D04, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Ley, art. 16, numeral 2)';"); }, 'D04'],
+  ['D04 le da al Reglamento General el artículo 7 con su numeral, que es del Reglamento de Centros', R_D04, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Reglamento General, art. 7, numeral 2)';"); }, 'D04'],
+  ['D04 cita un inciso que el artículo 140 no tiene', R_D04, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Reglamento General, art. 140, inciso d))';"); }, 'D04'],
+  ['D04 cita un inciso de un artículo que no tiene incisos', R_D04, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Reglamento de Centros, art. 72, inciso a))';"); }, 'D04'],
+  ['D04 le da a la Ley un inciso del artículo 23, que solo los tiene en el Reglamento General', R_D04, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Ley, art. 23, inciso a))';"); }, 'D04'],
+  ['D04 cita el inciso de al lado del que lista su Recursos', R_D04, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Reglamento General, art. 140, inciso a))';"); }, 'D04'],
+  ['D04 cita entero el artículo del que su Recursos solo lista un inciso', R_D04, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Reglamento General, art. 140)';"); }, 'D04'],
+  ['D04 junta dos citas sin repetir la norma', R_D04, (a, d) => { enDatos(d, "de('exploracion').items.puntos[1].fuente = 'Reglamento de Centros, art. 72; art. 75';"); }, 'D04'],
+  ['D04 cita un rango de artículos que se sale de su tramo', R_D04, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Ley, arts. 44 a 46)';"); }, 'D04'],
   ['D04 nombra una página fuera de una cita', R_D04, (a, d) => { enDatos(d, "de('memoria').porque[0] += ' Véase también la pág. 9.';"); }, 'D04'],
   ['D04 nombra un «art.» fuera de una cita', R_D04, (a, d) => { enDatos(d, "de('memoria').porque[0] += ' Lo repite el art. 17.';"); }, 'D04'],
   ['D04 nombra un numeral con su página fuera de una cita', R_D04, (a, d) => { enDatos(d, "de('memoria').porque[0] += ' Véase el numeral 2, pág. 2.';"); }, 'D04'],
   ['D04 nombra un inciso con su página fuera de una cita', R_D04, (a, d) => { enDatos(d, "de('memoria').porque[0] += ' Véase el inciso c), pág. 17.';"); }, 'D04'],
   ['D04 nombra de pasada un numeral que no existe', R_D04, (a, d) => { enDatos(d, "de('memoria').cierre = 'Marta separa las tarjetas y repasa el numeral 9.';"); }, 'D04'],
   ['D04 nombra de pasada un inciso que no existe', R_D04, (a, d) => { enDatos(d, "de('memoria').cierre = 'Marta separa las tarjetas y repasa el inciso p).';"); }, 'D04'],
-  ['D04 cita el encabezado en una página que no es la suya', R_D04, (a, d) => { enDatos(d, "de('exploracion').items.puntos[0].fuente = 'Ley, encabezado, pág. 2; Ley, art. 45, pág. 10';"); }, 'D04'],
+  ['D04 le pone numeral al encabezado', R_D04, (a, d) => { enDatos(d, "de('exploracion').items.puntos[0].fuente = 'Ley, encabezado, numeral 1; Ley, art. 45';"); }, 'D04'],
   ['Recursos de D04 deja de listar un artículo que se cita', R_D04, (a, d) => { d.pagina = cambia(d.pagina, '<li><strong>Reglamento de Centros, arts. 72 y 75, pág. 9:</strong>', '<li><strong>Reglamento de Centros, art. 72, pág. 9:</strong>'); }, 'D04'],
-  ['Recursos de D04 cambia la página de un artículo', R_D04, (a, d) => { d.pagina = cambia(d.pagina, '<li><strong>Ley, arts. 44 y 45, pág. 10:</strong>', '<li><strong>Ley, arts. 44 y 45, pág. 9:</strong>'); }, 'D04'],
+  ['Recursos de D04 cambia un artículo por otro', R_D04, (a, d) => { d.pagina = cambia(d.pagina, '<li><strong>Ley, arts. 44 y 45, pág. 10:</strong>', '<li><strong>Ley, arts. 43 y 44, pág. 10:</strong>'); }, 'D04'],
   ['Recursos de D04 lista otro inciso del artículo 140', R_D04, (a, d) => { d.pagina = cambia(d.pagina, '<li><strong>Reglamento General, art. 140, inciso c), pág. 17:</strong>', '<li><strong>Reglamento General, art. 140, inciso b), pág. 17:</strong>'); }, 'D04'],
   ['una línea de Recursos de D04 no se deja leer', R_D04, (a, d) => { d.pagina = cambia(d.pagina, '<li><strong>Reglamento de Centros, art. 7, pág. 2:</strong>', '<li><strong>Reglamento de Centros, art. 7, en la pág. 2:</strong>'); }, 'D04'],
   ['la lista de tres artículos de Recursos de D04 se escribe como rango con coma', R_D04, (a, d) => { d.pagina = cambia(d.pagina, '<li><strong>Reglamento General, arts. 22, 23 y 24, pág. 5:</strong>', '<li><strong>Reglamento General, arts. 22, 23 a 24, pág. 5:</strong>'); }, 'D04'],
   ['una línea de Recursos de D04 va en la lista de otra norma', R_D04, (a, d) => { d.pagina = cambia(d.pagina, '<li><strong>Reglamento General, arts. 145 y 147, pág. 17:</strong>', '<li><strong>Reglamento de Centros, arts. 145 y 147, pág. 17:</strong>'); }, 'D04'],
-  ['un dibujo de D04 lleva una página que no es la de su artículo', R_D04, (a, d) => { d.svg['d04-puzzle-gobierno.svg'] = cambia(d.svg['d04-puzzle-gobierno.svg'], '>pág. 10<', '>pág. 9<'); }, 'D04'],
-  ['un dibujo de D04 nombra un artículo que Recursos no lista', R_D04, (a, d) => { d.svg['d04-puzzle-componentes.svg'] = cambia(d.svg['d04-puzzle-componentes.svg'], '>art. 17,<', '>art. 14,<'); }, 'D04'],
-  ['un dibujo de D04 le da un artículo a otra norma', R_D04, (a, d) => { d.svg['d04-puzzle-gobierno.svg'] = cambia(d.svg['d04-puzzle-gobierno.svg'], '>Centros, art. 72,<', '>Centros, art. 45,<'); }, 'D04'],
-  ['un dibujo de D04 lleva un artículo y una página sin su norma', R_D04, (a, d) => { d.svg['d04-puzzle-dias.svg'] = cambia(d.svg['d04-puzzle-dias.svg'], '>Ley,<', '>Así dice,<'); }, 'D04'],
-  ['D04 le cambia la página a un numeral sin salirse de las de su artículo', /cada numeral lleva la página que D04 ya le da/, (a, d) => { d.pagina = cambia(d.pagina, '<li><strong>Reglamento de Centros, art. 7, pág. 2:</strong>', '<li><strong>Reglamento de Centros, art. 7, págs. 2 y 3:</strong>'); enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Reglamento de Centros, art. 7, numeral 2, pág. 3)';"); }, 'D04'],
-  ['D04 le cambia la página a un inciso sin salirse de las de su artículo', /cada inciso lleva la página que D04 ya le da/, (a, d) => { d.pagina = cambia(d.pagina, '<li><strong>Reglamento General, art. 140, inciso c), pág. 17:</strong>', '<li><strong>Reglamento General, art. 140, inciso c), págs. 16 y 17:</strong>'); enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Reglamento General, art. 140, inciso c), pág. 16)';"); }, 'D04'],
-  ['D04 señala una letra que no es la de ese numeral', R_IMPRESO_D04, (a, d) => { enDatos(d, "de('identificar-elementos').porque['Virtual'] = 'Por la forma de entrega: es la e) del numeral 7. (Reglamento de Centros, art. 7, numeral 7, pág. 2)';"); }, 'D04'],
-  ['D04 señala un numeral y cita otro', R_IMPRESO_D04, (a, d) => { enDatos(d, "de('identificar-elementos').porque['Urbanos'] = 'Por su ubicación: es la a) del numeral 2. (Reglamento de Centros, art. 7, numeral 5, pág. 2)';"); }, 'D04'],
-  ['un paso de la secuencia de D04 lleva la letra de otro', R_IMPRESO_D04, (a, d) => { enDatos(d, "de('ordenar-elementos').porque[1][2] = 'd) Nocturno. (Reglamento de Centros, art. 7, numeral 5, pág. 2)';"); }, 'D04'],
-  ['un paso de la secuencia de D04 abre un numeral que no es el suyo', R_IMPRESO_D04, (a, d) => { enDatos(d, "de('ordenar-elementos').porque[0][1] = '3. Por su ubicación. (Reglamento de Centros, art. 7, numeral 3, pág. 2)';"); }, 'D04'],
-  ['D04 copia un numeral con otras palabras', R_IMPRESO_D04, (a, d) => { enDatos(d, "de('identificar-elementos').porque['Urbanos'] = 'Por su ubicación: «Urbanos en zonas seguras» va en el numeral 2. (Reglamento de Centros, art. 7, numeral 2, pág. 2)';"); }, 'D04'],
-  ['D04 copia el inciso c) con otras palabras', R_IMPRESO_D04, (a, d) => { enDatos(d, "de('sopa-letras').porque.MAESTROS = 'El inciso c) lo nombra como vía: «mediante el aporte de ideas a través del Consejo de Maestros». (Reglamento General, art. 140, inciso c), pág. 17)';"); }, 'D04'],
+  ['un dibujo de D04 vuelve a llevar página', R_D04, (a, d) => { d.svg['d04-puzzle-gobierno.svg'] = cambia(d.svg['d04-puzzle-gobierno.svg'], '>art. 45<', '>art. 45, pág. 10<'); }, 'D04'],
+  ['un dibujo de D04 nombra un artículo que Recursos no lista', R_D04, (a, d) => { d.svg['d04-puzzle-componentes.svg'] = cambia(d.svg['d04-puzzle-componentes.svg'], '>art. 17<', '>art. 14<'); }, 'D04'],
+  ['un dibujo de D04 le da un artículo a otra norma', R_D04, (a, d) => { d.svg['d04-puzzle-gobierno.svg'] = cambia(d.svg['d04-puzzle-gobierno.svg'], '>Centros, art. 72<', '>Centros, art. 45<'); }, 'D04'],
+  ['un dibujo de D04 lleva un artículo sin su norma', R_D04, (a, d) => { d.svg['d04-puzzle-dias.svg'] = cambia(d.svg['d04-puzzle-dias.svg'], '>Ley,<', '>Así dice,<'); }, 'D04'],
+  ['D04 deja de citar en su página y en sus preguntas los numerales del artículo 7', /y cada numeral que cita, D04 ya lo cita/, (a, d) => { d.pagina = cambia(d.pagina, /Reglamento de Centros, art\. 7, numerales? \d+(?:(?:, | y | a )\d+)*/g, 'Reglamento de Centros, art. 7'); d.contenido = cambia(d.contenido, /Reglamento de Centros, art\. 7, numerales? \d+(?:(?:, | y | a )\d+)*/g, 'Reglamento de Centros, art. 7'); }, 'D04'],
+  ['D04 deja de citar en su página y en sus preguntas el inciso c) del artículo 140', /y cada inciso que cita, D04 ya lo cita/, (a, d) => { d.pagina = cambia(d.pagina, /Reglamento General, art\. 140, inciso c\)/g, 'Reglamento General, art. 140'); d.contenido = cambia(d.contenido, /Reglamento General, art\. 140, inciso c\)/g, 'Reglamento General, art. 140'); }, 'D04'],
+  ['D04 señala una letra que no es la de ese numeral', R_IMPRESO_D04, (a, d) => { enDatos(d, "de('identificar-elementos').porque['Virtual'] = 'Por la forma de entrega: es la e) del numeral 7. (Reglamento de Centros, art. 7, numeral 7)';"); }, 'D04'],
+  ['D04 señala un numeral y cita otro', R_IMPRESO_D04, (a, d) => { enDatos(d, "de('identificar-elementos').porque['Urbanos'] = 'Por su ubicación: es la a) del numeral 2. (Reglamento de Centros, art. 7, numeral 5)';"); }, 'D04'],
+  ['un paso de la secuencia de D04 lleva la letra de otro', R_IMPRESO_D04, (a, d) => { enDatos(d, "de('ordenar-elementos').porque[1][2] = 'd) Nocturno. (Reglamento de Centros, art. 7, numeral 5)';"); }, 'D04'],
+  ['un paso de la secuencia de D04 abre un numeral que no es el suyo', R_IMPRESO_D04, (a, d) => { enDatos(d, "de('ordenar-elementos').porque[0][1] = '3. Por su ubicación. (Reglamento de Centros, art. 7, numeral 3)';"); }, 'D04'],
+  ['D04 copia un numeral con otras palabras', R_IMPRESO_D04, (a, d) => { enDatos(d, "de('identificar-elementos').porque['Urbanos'] = 'Por su ubicación: «Urbanos en zonas seguras» va en el numeral 2. (Reglamento de Centros, art. 7, numeral 2)';"); }, 'D04'],
+  ['D04 copia el inciso c) con otras palabras', R_IMPRESO_D04, (a, d) => { enDatos(d, "de('sopa-letras').porque.MAESTROS = 'El inciso c) lo nombra como vía: «mediante el aporte de ideas a través del Consejo de Maestros». (Reglamento General, art. 140, inciso c))';"); }, 'D04'],
   ['la lista de las siete clasificaciones de D04 pierde un numeral', R_IMPRESO_D04, (a, d) => { d.pagina = cambia(d.pagina, /      <li><strong>«Por los educandos que atiende en:»<\/strong>[^\n]*<\/li>\n/, ''); }, 'D04'],
   ['la lista de las siete clasificaciones de D04 cambia de id', R_IMPRESO_D04, (a, d) => { d.pagina = cambia(d.pagina, 'id="siete-clasificaciones"', 'id="las-siete"'); }, 'D04'],
   ['la guía de D04 cambia dos letras del numeral 5', R_IMPRESO_D04, (a, d) => { d.pagina = cambia(d.pagina, '<li><strong>«Por la Jornada de Trabajo en:»</strong> a) Matutino; b) Vespertino; c) Nocturno; d) Mixto;', '<li><strong>«Por la Jornada de Trabajo en:»</strong> a) Matutino; b) Vespertino; c) Mixto; d) Nocturno;'); }, 'D04'],
   ['la tarjeta del Consejo de Maestros de D04 cambia una palabra del inciso c)', R_IMPRESO_D04, (a, d) => { d.pagina = cambia(d.pagina, 'mediante el aporte de ideas y sugerencias a través del Consejo de Maestros; Consejo Escolar', 'mediante la entrega de ideas y sugerencias a través del Consejo de Maestros; Consejo Escolar'); }, 'D04'],
   ['la tarjeta del Consejo de Maestros de D04 cambia de id', R_IMPRESO_D04, (a, d) => { d.pagina = cambia(d.pagina, 'id="consejo-de-maestros"', 'id="el-consejo"'); }, 'D04'],
   ['un porqué de D04 va sin su norma', /D04 · cada porqué lleva «Ley, »/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Porque así se ha hecho siempre en los centros de cada municipio.';"); }, 'D04'],
-  ['un porqué de D04 nombra la Ley sin artículo ni página', /D04 · cada porqué lleva «Ley, »/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Lo dice la Ley, en su capítulo de los niveles, con toda claridad.';"); }, 'D04'],
+  ['un porqué de D04 nombra la Ley sin artículo', /D04 · cada porqué lleva «Ley, »/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Lo dice la Ley, en su capítulo de los niveles, con toda claridad.';"); }, 'D04'],
   ['un paso de la secuencia de D04 pierde su cita', /D04 · cada porqué lleva «Ley, »/, (a, d) => { enDatos(d, "de('ordenar-elementos').porque[1][2] = 'c) Nocturno, que va en tercer lugar.';"); }, 'D04'],
   ['un punto de la exploración de D04 pierde su fuente', /D04 · cada porqué lleva «Ley, »/, (a, d) => { enDatos(d, "de('exploracion').items.puntos[3].fuente = 'El inciso c) del artículo 140';"); }, 'D04'],
   ['un bloque firme de la pantalla de D04 pierde su fuente', /D04 · cada porqué lleva «Ley, »/, (a, d) => { enDatos(d, "de('pantalla-informacion').items.bloques[1].fuente = 'Las dos frases de la gratuidad';"); }, 'D04'],
@@ -1898,8 +1920,8 @@ const ENSAYOS = [
   ['en D04 un porqué afirma que un artículo sigue vigente', /D04 · lo pendiente de fuente oficial/, (a, d) => { enDatos(d, "de('identificacion').porque.G += ' Ese artículo sigue vigente.';"); }, 'D04'],
   ['en D04 un cierre da por sabido el temario', /D04 · lo pendiente de fuente oficial/, (a, d) => { enDatos(d, "de('sopa-letras').cierre = 'Marta cierra la sopa: todo esto entra en el temario.';"); }, 'D04'],
   ['el bloque pendiente de D04 pasa por dato firme', /D04 · lo pendiente de fuente oficial/, (a, d) => { enDatos(d, "de('pantalla-informacion').items.bloques[3].pendiente = false;"); }, 'D04'],
-  ['el bloque pendiente de D04 cita la Ley como fuente', /D04 · lo pendiente de fuente oficial/, (a, d) => { enDatos(d, "de('pantalla-informacion').items.bloques[3].fuente = 'Ley, art. 7, pág. 2';"); }, 'D04'],
-  ['un porqué de D04 califica con «Excelente»', /D04 · los textos de las actividades no felicitan ni regañan/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Excelente: cuatro, cinco y seis años. (Ley, art. 21, pág. 6)';"); }, 'D04'],
+  ['el bloque pendiente de D04 cita la Ley como fuente', /D04 · lo pendiente de fuente oficial/, (a, d) => { enDatos(d, "de('pantalla-informacion').items.bloques[3].fuente = 'Ley, art. 7';"); }, 'D04'],
+  ['un porqué de D04 califica con «Excelente»', /D04 · los textos de las actividades no felicitan ni regañan/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Excelente: cuatro, cinco y seis años. (Ley, art. 21)';"); }, 'D04'],
   ['D04 usa «Excelente» entre comillas, que solo pasa en D14', /D04 · los textos de las actividades no felicitan ni regañan/, (a, d) => { enDatos(d, "de('memoria').cierre = 'Marta llegó al nivel «Excelente».';"); }, 'D04'],
   ['un enunciado de D04 lleva una marca de grado', /D04 · sin marcas de grado/, (a, d) => { enDatos(d, "de('memoria').enunciado += ' Es para sexto grado.';"); }, 'D04'],
   ['un cierre de D04 tutea', /D04 · se habla de usted/, (a, d) => { enDatos(d, "de('memoria').cierre = 'Marta separa las tarjetas: ya puedes seguir.';"); }, 'D04'],
@@ -1936,8 +1958,8 @@ const ENSAYOS = [
   /* Lo que D04 estrena (los numerales en lista y en rango, la línea de
      Recursos con inciso y la medida de sus puertas) solo lo lee la
      misión que lo declara: D03 y D09 siguen leyendo como antes. */
-  ['D03 cita «numerales 6 y 7», que su modelo no lee', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D03/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Ley, art. 13, numerales 6 y 7, pág. 8)';"); }, 'D03'],
-  ['D09 cita «numerales 1 a 3», que su modelo no lee', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Reglamento, art. 65, numerales 1 a 3, pág. 8)';"); }, 'D09'],
+  ['D03 cita «numerales 6 y 7», que su modelo no lee', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D03/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Ley, art. 13, numerales 6 y 7)';"); }, 'D03'],
+  ['D09 cita «numerales 1 a 3», que su modelo no lee', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Reglamento, art. 65, numerales 1 a 3)';"); }, 'D09'],
   ['una línea de Recursos de D03 se escribe con inciso, que solo lee D04', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D03/, (a, d) => { d.pagina = cambia(d.pagina, '<li><strong>Ley, art. 14, pág. 10:</strong>', '<li><strong>Ley, art. 14, inciso a), pág. 10:</strong>'); }, 'D03'],
   ['una línea de Recursos de D09 se escribe con inciso, que solo lee D04', /nombran un artículo que está en un tramo de la lista de Recursos de su norma en D09/, (a, d) => { d.pagina = cambia(d.pagina, '<li><strong>Reglamento, art. 65, pág. 8, columna derecha:</strong>', '<li><strong>Reglamento, art. 65, inciso a), pág. 8, columna derecha:</strong>'); }, 'D09'],
   ['una nota de la cartelera de D03 toma la medida de las puertas de D04', /D03 · cada punto de la exploración cae/, (a, d) => { d.svg['d03-cartelera.svg'] = cambia(d.svg['d03-cartelera.svg'], /width="100" height="94"/, 'width="96" height="80"'); }, 'D03'],
@@ -1978,4 +2000,4 @@ if (fallos || ciegos) {
   console.log('\n❌ ' + (fallos ? fallos + ' fallo(s) en la sección' : '') + (fallos && ciegos ? ' y ' : '') + (ciegos ? ciegos + ' regla(s) que no se ponen rojas cuando deben' : '') + '.\n');
   process.exit(1);
 }
-console.log('\n✅ TODO EN VERDE: los 16 tipos tienen su pieza, cada ítem su porqué y su norma (por artículo, por artículo con su página o por punto, numeral y página), no hay nota ni rayas, la sopa y el crucigrama cuadran, el puzzle de agujero siempre se arma, los dibujos opcionales se validan y la sección está solo en ' + NOMBRES + '.\n');
+console.log('\n✅ TODO EN VERDE: los 16 tipos tienen su pieza, cada ítem su porqué y su norma (por artículo o por punto y numeral, sin página fuera de Recursos), no hay nota ni rayas, la sopa y el crucigrama cuadran, el puzzle de agujero siempre se arma, los dibujos opcionales se validan y la sección está solo en ' + NOMBRES + '.\n');

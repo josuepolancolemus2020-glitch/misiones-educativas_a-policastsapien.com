@@ -365,7 +365,7 @@ const sopaSets=[
 //  · `tema`, `norma` y `estudia` no los pinta el examen: los usa el
 //    panel de «qué falta para el 100 %»
 //    (js/d04-ley-fundamental-propio.js) para decir, de cada fallo,
-//    de qué tema es, en qué norma, artículo y página está y dónde se
+//    de qué tema es, en qué norma y artículo está y dónde se
 //    estudia. Los temas son los cuatro de `temasDirectiva`.
 const evalTFBank=[
   {q:'Según la Ley, informar los días trabajados en cada centro les toca a las Direcciones Departamentales de Educación, sin los consejos de los centros.',a:false,k:'tf-quien-informa-dias',tema:'grat',norma:'Ley, art. 16',estudia:'Guía (Aprende): Los doscientos días'},
@@ -427,7 +427,7 @@ const EVAL_FORMAS = 30;
 //
 // `fuente` dice dónde lo enseña la misión (la tarjeta de la guía de
 // estudio): es la que pide `_dev/verifica-conceptual-banco-grande.js`.
-// `norma` dice de qué norma, artículo y página sale.
+// `norma` dice de qué norma y artículo sale.
 const evalTFBankNuevo=[
   {q:'Según la Ley, la Educación Formal y la No Formal se ofrecen de manera presencial, a distancia o mixta.',a:true,k:'tf-formal-noformal-ofrecen',fuente:'Guía (Aprende): El Sistema Nacional de Educación y sus tres componentes',tema:'sist',norma:'Ley, art. 18'},
   {q:'Además de la evaluación anual, cada ciclo de la Educación Básica será evaluado como un todo.',a:true,k:'tf-ciclo-como-un-todo',fuente:'Guía (Aprende): Los cuatro niveles de la Educación Formal',tema:'sist',norma:'Ley, art. 22'},
@@ -555,7 +555,7 @@ const critEffectBank=[
 // Los cuatro temas de la misión. Con ellos reparte sus preguntas el
 // diagnóstico y dice el panel de «qué falta» de qué tema es cada fallo.
 // `seccion` es la tarjeta de la guía de estudio donde empieza el tema;
-// `normas` dice los artículos y las páginas que abarca.
+// `normas` dice los artículos que abarca.
 const temasDirectiva=[
   {id:'sist',nombre:'El sistema: componentes, niveles y modalidades',emoji:'🧩',seccion:'Guía (Aprende): El Sistema Nacional de Educación y sus tres componentes',normas:'Ley, encabezado y arts. 8 y 15 a 25; Reglamento General, encabezado y arts. 22 a 25'},
   {id:'tipo',nombre:'Los tipos de centro educativo',emoji:'🏫',seccion:'Guía (Aprende): Las siete clasificaciones del artículo 7',normas:'Reglamento de Centros, encabezado y arts. 1, 2 y 7 a 20'},
@@ -567,8 +567,8 @@ const temasDirectiva=[
 // Cuarenta preguntas mixtas, diez por tema: verdadero o falso (`vf`),
 // selección (`sel`) y completar (`comp`). No son las del examen: aquí
 // se pregunta el dato de frente, para saber qué se trae antes de
-// estudiar. Cada una dice su `tema` y su `norma` (norma, artículo y
-// página); con eso el diagnóstico le dice a quien estudia qué le falta
+// estudiar. Cada una dice su `tema` y su `norma` (norma y
+// artículo); con eso el diagnóstico le dice a quien estudia qué le falta
 // y dónde está.
 const diagnosticoBanco=[
   // ── Tema 1 · El sistema: componentes, niveles y modalidades ──
@@ -619,8 +619,8 @@ const diagnosticoBanco=[
 
 // ===================== LABORATORIO DEL DIRECTOR =====================
 // Casos de director: «¿qué hace usted si…?». Cada uno se resuelve con
-// un artículo de las tres normas, y `norma` dice la norma, el artículo
-// y la página. Ninguna opción correcta afirma más de lo que el impreso
+// un artículo de las tres normas, y `norma` dice la norma y el
+// artículo. Ninguna opción correcta afirma más de lo que el impreso
 // dice: cuando el artículo no resuelve algo (cómo se organiza el
 // Consejo de Maestros, con qué reglamento se sanciona un cobro, cómo
 // se forma el Gobierno Escolar), la opción correcta lo dice así. Una

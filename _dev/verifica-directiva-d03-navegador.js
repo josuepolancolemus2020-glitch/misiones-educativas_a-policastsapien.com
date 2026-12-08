@@ -24,7 +24,7 @@
       dice que esos artículos no escriben «el director del centro». Con
       cada decisión equivocada sale un ✗ que dice por qué y NO regala ni
       la decisión correcta ni el artículo; con la correcta, un ✓ con su
-      razón, su artículo y su página.
+      razón, su norma y su artículo.
    5. ⚠️ EL DIAGNÓSTICO DICE POR TEMA QUÉ FALTA. Sin contestar nada no
       regala la estrella y dice cuántas quedaron; con todo bien da 40 de
       40; con tres fallos de un mismo tema, ese tema los lista con su
@@ -32,7 +32,7 @@
       mayúsculas y sin tilde. Al volver, recuerda el último resultado.
    6. ⚠️ LA EVALUACIÓN: se elige la forma con el dedo, hay 50, cada una
       trae 20 preguntas (5 por sección) y cada pregunta dice si su dato
-      es de la Ley o del Reglamento, con artículo y página. AL CALIFICAR
+      es de la Ley o del Reglamento, con su artículo. AL CALIFICAR
       SE DICE QUÉ FALTA PARA EL 100 %, sin nombrar un listón de
       aprobado, e «Ir a estudiarlo» lleva a la tarjeta de Aprende.
    7. LA PRUEBA DE PENSAMIENTO CRÍTICO va aparte y dice qué secciones no
@@ -79,10 +79,11 @@ const TITULO = 'El Estatuto del Docente visto desde la dirección';
 const TITULO_AREA = 'D03 · ' + TITULO;
 
 /* Cómo cita la misión: primero el texto (la Ley o el Reglamento), después
-   el artículo y la página del PDF. Sin el texto delante la cita no sirve:
-   los dos tienen un artículo 23 y un artículo 48, y no dicen lo mismo. */
+   el artículo. Sin el texto delante la cita no sirve: los dos tienen un
+   artículo 23 y un artículo 48, y no dicen lo mismo. La página queda en
+   Recursos: si una cita la vuelve a traer, no pasa. */
 const LISTA = '\\d+(?:(?:, | y | a )\\d+)*';
-const UNA_NORMA = '(?:Ley|Reglamento), (?:arts?\\. ' + LISTA + '(?:, numeral(?:es)? ' + LISTA + ')?|encabezado|firmas), págs?\\. \\d+';
+const UNA_NORMA = '(?:Ley|Reglamento), (?:arts?\\. ' + LISTA + '(?:, numeral(?:es)? ' + LISTA + ')?|encabezado|firmas)(?!\\d)(?![^;]*págs?\\. \\d)';
 const NORMA = new RegExp(UNA_NORMA);
 const NORMA_AL_EMPEZAR = new RegExp('^' + UNA_NORMA);
 /* Cómo dice la pantalla dónde se estudia: el dato guarda «Guía (Aprende):
@@ -379,7 +380,7 @@ async function parteLab(page, L) {
     if (!pintado.includes('Caso ' + (i + 1) + ' de ' + N) || !pintado.includes(c.titulo)) mal.push((i + 1) + ': no pinta el caso');
     const iBien = c.ops.findIndex(o => o.ok);
     if (c.ops.filter(o => o.ok).length !== 1) mal.push((i + 1) + ': no tiene una sola decisión correcta');
-    if (!NORMA_AL_EMPEZAR.test(c.norma)) mal.push((i + 1) + ': su norma no dice Ley o Reglamento, artículo y página');
+    if (!NORMA_AL_EMPEZAR.test(c.norma)) mal.push((i + 1) + ': su norma no dice Ley o Reglamento y su artículo, sin página');
     /* Se prueban TODAS las equivocadas, no la primera: cada una tiene su
        propia razón, y una sola que regale el artículo ya enseña a adivinar. */
     for (let j = 0; j < c.ops.length; j++) {
@@ -399,7 +400,7 @@ async function parteLab(page, L) {
     if (!/^✓/.test(acierto.txt.trim()) || !acierto.txt.includes(c.ops[iBien].porque) || !acierto.txt.includes(c.norma)) mal.push((i + 1) + ': el acierto no trae ✓, razón y artículo');
     if (!/^✓/.test(acierto.chip.trim()) || !/resuelto/.test(acierto.nombre)) mal.push((i + 1) + ': la tira no anota el caso resuelto');
   }
-  L.ok(!mal.length, 'los ' + N + ' casos se resuelven: cada fallo lleva ✗ y su razón y no regala nada; el acierto lleva ✓, razón, artículo y página', [...new Set(mal)].slice(0, 5));
+  L.ok(!mal.length, 'los ' + N + ' casos se resuelven: cada fallo lleva ✗ y su razón y no regala nada; el acierto lleva ✓, razón, norma y artículo', [...new Set(mal)].slice(0, 5));
   const fin = await page.locator('#labDirector .dd-res').innerText();
   L.ok(!estrellaAntes && fin.includes('Resolvió los ' + N + ' casos') && await estrella(page, 's-lab'), 'la estrella del laboratorio llega al resolver el último caso, no antes', [estrellaAntes, fin.slice(-80)]);
   const pequenos = await chicos(page, '#s-lab button');
@@ -534,7 +535,7 @@ async function parteFormas(page, L) {
   L.ok(elegida.cp === 5 && elegida.tf === 5 && elegida.mc === 5 && elegida.pr === 5, 'la forma trae 20 preguntas, 5 por sección', elegida);
 
   /* Las 50, una por una: cada una con sus 20 preguntas distintas, y cada
-     pregunta con su tema, con su artículo (Ley o Reglamento, y página) y
+     pregunta con su tema, con su artículo (Ley o Reglamento, sin página) y
      con una tarjeta de Aprende que existe. */
   const repaso = await page.evaluate(([patron, total]) => {
     const re = new RegExp('^' + patron), titulos = [...document.querySelectorAll('#s-aprende .card h2')].map(h => h.textContent), temas = temasDirectiva.map(t => t.id), mal = [], firmas = new Set(), anchas = [];
@@ -554,7 +555,7 @@ async function parteFormas(page, L) {
       if (sobra > 1) anchas.push(f + ' (' + sobra + ' px)');
       items.forEach(it => {
         const donde = String(it.estudia || it.fuente || ''), tarjeta = donde.replace(/^Guía \(Aprende\):\s*/, '');
-        if (!re.test(it.norma || '')) mal.push('forma ' + f + ', ' + it.k + ': sin artículo y página («' + (it.norma || '') + '»)');
+        if (!re.test(it.norma || '')) mal.push('forma ' + f + ', ' + it.k + ': sin norma y artículo («' + (it.norma || '') + '»)');
         if (!/^Guía \(Aprende\): /.test(donde) || !titulos.some(t => t.indexOf(tarjeta) >= 0)) mal.push('forma ' + f + ', ' + it.k + ': manda a una tarjeta que no existe («' + donde + '»)');
         if (temas.indexOf(it.tema) < 0) mal.push('forma ' + f + ', ' + it.k + ': sin tema');
       });
@@ -562,7 +563,7 @@ async function parteFormas(page, L) {
     temasDirectiva.forEach(t => { const tarjeta = t.seccion.replace(/^Guía \(Aprende\):\s*/, ''); if (!titulos.some(x => x.indexOf(tarjeta) >= 0)) mal.push('tema ' + t.id + ': su tarjeta no existe'); });
     return { mal: [...new Set(mal)].slice(0, 5), distintas: firmas.size, conNuevas, anchas };
   }, [UNA_NORMA, 50]);
-  L.ok(!repaso.mal.length, 'cada pregunta de las 50 formas dice su tema, su artículo de la Ley o del Reglamento con su página y una tarjeta de Aprende que existe', repaso.mal);
+  L.ok(!repaso.mal.length, 'cada pregunta de las 50 formas dice su tema, su artículo de la Ley o del Reglamento y una tarjeta de Aprende que existe', repaso.mal);
   L.ok(repaso.distintas === 50 && repaso.conNuevas === 20, 'las 50 formas son distintas entre sí, y de la 31 a la 50 traen preguntas del banco grande', { distintas: repaso.distintas, conNuevas: repaso.conNuevas });
   L.ok(!repaso.anchas.length, 'las 50 formas caben en el teléfono: ni los pareados ni ninguna otra sección se salen de su tarjeta', repaso.anchas.length + ' de 50 se salen: forma ' + repaso.anchas.slice(0, 6).join(', forma '));
   const pequenos = await chicos(page, '#s-evaluacion .eval-controls button, #s-evaluacion .eval-mode-btn, #evalOut .eval-cp-input, #evalOut .eval-match-select');
@@ -581,7 +582,7 @@ async function parteEval(page, L) {
     'con 90 dice que la meta es 100 y que faltan 10 puntos: no se queda en la nota', p.txt.slice(0, 220));
   L.ok(!/75/.test(p.txt) && !/list[óo]n|aprob|reprob/i.test(p.txt), 'y no nombra ningún listón de aprobado', p.txt.slice(0, 160));
   const bienListados = dos.fallos.every(f => p.filas.some(x => x.txt.includes('Pregunta ' + f.n + '.') && NORMA_AL_EMPEZAR.test(f.norma) && x.txt.includes('Lo dice: ' + f.norma) && x.txt.includes('Se estudia en: ' + dondeSeLee(f.donde)) && x.tema === f.tema && x.boton && /^✗/.test(x.txt.trim())));
-  L.ok(p.filas.length === 2 && p.temas === 4 && bienListados, 'y lista cada fallo en su tema, con su número, su ✗, su artículo (Ley o Reglamento, y página), dónde se estudia y un botón para ir', p.filas.map(x => x.txt.slice(0, 90)));
+  L.ok(p.filas.length === 2 && p.temas === 4 && bienListados, 'y lista cada fallo en su tema, con su número, su ✗, su artículo (Ley o Reglamento), dónde se estudia y un botón para ir', p.filas.map(x => x.txt.slice(0, 90)));
 
   await contesta(page, 5, [['cp', 0], ['cp', 1], ['tf', 0], ['mc', 0], ['pr', 0], ['pr', 1]]);
   await calificar.tap();
@@ -925,7 +926,7 @@ const ENSAYOS = [
   ['un fallo del laboratorio regala el artículo', /los \d+ casos se resuelven/, PROPIO, t => cambia(t, "op.porque+' Pruebe con otra opción.'", "op.porque+' Pruebe con otra opción. Lea '+caso.norma+'.'"), conPagina(parteLab)],
   ['el fallo del laboratorio solo cambia de color', /los \d+ casos se resuelven/, PROPIO, t => cambia(t, "ddAviso('lt-no','✗','Eso no sale de la Ley ni del Reglamento. '", "ddAviso('lt-no','','Eso no sale de la Ley ni del Reglamento. '"), conPagina(parteLab)],
   ['un botón del laboratorio deja de decir que está marcado', /los \d+ casos se resuelven/, PROPIO, t => cambia(t, "b.setAttribute('aria-pressed','true');", ''), conPagina(parteLab)],
-  ['el acierto del laboratorio calla el artículo y la página', /los \d+ casos se resuelven/, PROPIO, t => cambia(t, "res.appendChild(ddNodo('p','dd-norma','📜 '+caso.norma));", ''), conPagina(parteLab)],
+  ['el acierto del laboratorio calla la norma y el artículo', /los \d+ casos se resuelven/, PROPIO, t => cambia(t, "res.appendChild(ddNodo('p','dd-norma','📜 '+caso.norma));", ''), conPagina(parteLab)],
   ['un caso se queda sin decisión correcta', /los \d+ casos se resuelven|estrella del laboratorio/, DATOS, t => cambia(t, /(k:'lab-reciprocidad'[\s\S]*?),ok:true/, '$1,ok:false'), aunqueReviente(conPagina(parteLab), 'los 16 casos se resuelven')],
   ['el laboratorio deja de decir que su centro es inventado', /centro inventado/, RUTA_MISION, t => cambia(t, 'Ese centro es inventado:', 'Ese centro queda cerca:'), conPagina(parteLab)],
   ['el laboratorio pone al director del centro a decidir', /no escriben «el director del centro»/, RUTA_MISION, t => cambia(t, /<strong>[^<]*no escriben «el director del centro»:<\/strong>/, '<strong>El director del centro decide los permisos, los movimientos y las sanciones:</strong>'), conPagina(parteLab)],
@@ -950,8 +951,9 @@ const ENSAYOS = [
   ['el banco grande se pierde y quedan 30 formas', /tiene 50 formas/, DATOS, t => cambia(t, /const (eval(?:TF|MC|CP|PR)Bank)Nuevo=/g, 'const $1NuevoPerdido='), aunqueReviente(conPagina(parteFormas), 'la evaluación tiene 50 formas')],
   ['la página deja de decir que hay 50 formas', /tiene 50 formas/, RUTA_MISION, t => cambia(t, 'Hay <strong>50 formas</strong> distintas.', 'Hay varias formas distintas.'), conPagina(parteFormas)],
   ['los pareados del examen dejan de partir sus renglones', /las 50 formas caben en el teléfono/, CSS, t => t + '\n.eval-match-item{white-space:nowrap !important}', conPagina(parteFormas)],
-  ['una pregunta del examen pierde su artículo', /cada pregunta de las 50 formas/, DATOS, t => cambia(t, "tema:'ingr',norma:'Ley, art. 7, numeral 1, pág. 3',estudia:", "tema:'ingr',norma:'',estudia:"), conPagina(parteFormas)],
-  ['una pregunta cita el artículo sin decir si es de la Ley o del Reglamento', /cada pregunta de las 50 formas/, DATOS, t => cambia(t, "tema:'ingr',norma:'Ley, art. 19, pág. 11',estudia:", "tema:'ingr',norma:'art. 19, pág. 11',estudia:"), conPagina(parteFormas)],
+  ['una pregunta del examen pierde su artículo', /cada pregunta de las 50 formas/, DATOS, t => cambia(t, "tema:'ingr',norma:'Ley, art. 7, numeral 1',estudia:", "tema:'ingr',norma:'',estudia:"), conPagina(parteFormas)],
+  ['una pregunta cita el artículo sin decir si es de la Ley o del Reglamento', /cada pregunta de las 50 formas/, DATOS, t => cambia(t, "tema:'ingr',norma:'Ley, art. 19',estudia:", "tema:'ingr',norma:'art. 19',estudia:"), conPagina(parteFormas)],
+  ['una pregunta del examen vuelve a dar la página', /cada pregunta de las 50 formas/, DATOS, t => cambia(t, "tema:'ingr',norma:'Ley, art. 19',estudia:", "tema:'ingr',norma:'Ley, art. 19, pág. 11',estudia:"), conPagina(parteFormas)],
   ['una pregunta manda a una tarjeta de Aprende que no existe', /cada pregunta de las 50 formas/, DATOS, t => cambia(t, "estudia:'Guía (Aprende): Ingreso a la carrera docente'", "estudia:'Guía (Aprende): Ingreso al magisterio'"), conPagina(parteFormas)],
   ['el panel de «qué falta» no aparece al calificar', /aparece el panel/, PROPIO, t => cambia(t, "despues('gradeEval',ddPintaFalta);", ''), conPagina(parteEval)],
   ['el panel calla cuántos puntos faltan', /faltan 10 puntos/, PROPIO, t => cambia(t, "le faltan '+(100-nota)+' puntos, que son '", "revise: '"), conPagina(parteEval)],

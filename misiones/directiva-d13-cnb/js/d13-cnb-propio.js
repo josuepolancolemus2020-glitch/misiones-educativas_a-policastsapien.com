@@ -10,8 +10,8 @@
       Casos de director: quien estudia dirige un centro inventado y
       decide qué hacer en cada situación. No se pregunta de memoria: se
       decide. Al tocar una opción, el laboratorio dice por qué sí o por
-      qué no, y cuando se acierta enseña el apartado, la página impresa
-      y la hoja que resuelven el caso. Si se falla no se cierra el caso: se deja
+      qué no, y cuando se acierta enseña el documento y el apartado
+      que resuelven el caso. Si se falla no se cierra el caso: se deja
       probar otra vez, porque la razón de cada opción equivocada ya
       enseña algo. No da XP ni lo quita. La estrella de la sección se
       gana resolviendo todos.
@@ -25,8 +25,8 @@
 
    2. EL DIAGNÓSTICO DE ENTRADA. Cuarenta preguntas mixtas, diez por
       tema, salteadas para que no se sepa de qué tema es cada una. Al
-      calificar dice, tema por tema, cuántas faltan, en qué apartado,
-      página impresa y hoja está cada una y dónde se estudia. Lo que
+      calificar dice, tema por tema, cuántas faltan, en qué documento
+      y apartado está cada una y dónde se estudia. Lo que
       no se contesta cuenta como no sabido: en un diagnóstico, no saber también es un dato. Guarda solo el último
       resultado (aciertos por tema y fecha) en su propia llave, para
       que al volver se vea de dónde se partió.
@@ -34,7 +34,7 @@
    3. EL PANEL DE «QUÉ FALTA PARA EL 100 %». Quien se prepara para
       ganar necesita saber qué le faltó, no solo cuánto sacó. Después
       de cada calificación de la prueba, el panel lista cada fallo con
-      su tema, su apartado y página y la tarjeta donde se estudia. En
+      su tema, su documento y su apartado y la tarjeta donde se estudia. En
       la prueba de pensamiento crítico dice qué secciones no llegaron
       a 20. Aquí no se nombra ningún listón de aprobación para quien
       estudia: el listón del concurso se estudia en la misión D01.
@@ -48,8 +48,8 @@
    del PEC de 2008, D14, D03, D09 y D04 (mismo laboratorio, mismo diagnóstico,
    mismo panel). Va copiado y no compartido a propósito: cada misión
    carga solo sus dos archivos y se puede corregir una sin mover la
-   otra. El campo `norma` de los datos guarda aquí el apartado del
-   CNB, la página impresa y la hoja del PDF.
+   otra. El campo `norma` de los datos guarda aquí el documento y el
+   apartado del CNB, sin página ni hoja: quedan en Recursos.
    ============================================================ */
 
 // ===================== UTILIDADES =====================
@@ -435,7 +435,7 @@ function ddPintaFaltaCritica(){
   const ul=ddNodo('ul','dg-faltas');
   notas.forEach((n,i)=>{if(n<20)ul.appendChild(ddNodo('li','',(ddSeccionesCriticas[i]||('Sección '+(i+1)))+'. Le faltan '+(20-n)+' de 20.'));});
   panel.appendChild(ul);
-  panel.appendChild(ddNodo('p','lt-nota','Vuelva a la pauta de esas secciones, anote qué apartado y qué página le faltó citar y repase el Laboratorio.'));
+  panel.appendChild(ddNodo('p','lt-nota','Vuelva a la pauta de esas secciones, anote qué apartado le faltó citar y repase el Laboratorio.'));
 }
 
 /* Se envuelven tres funciones del motor: calificar la prueba, calcular

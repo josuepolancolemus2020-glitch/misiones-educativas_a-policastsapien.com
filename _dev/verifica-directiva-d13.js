@@ -249,7 +249,7 @@ const BANCOS_NUEVOS = BANCOS_VIEJOS.map(b => b + 'Nuevo');
 const BANCOS_CRITICOS = { caso: 'critCaseBank', error: 'critErrorBank', 'decisión': 'critDecisionBank', 'comparación': 'critCompareBank', causa: 'critCauseBank', efecto: 'critEffectBank' };
 const SECCIONES = ['s-aprende', 's-estructura', 's-diagnostico', 's-lab', 's-flash', 's-quiz', 's-clasifica', 's-identifica', 's-completa', 's-widgets', 's-reto', 's-sopa', 's-tareas', 's-evaluacion', 's-recursos'];
 /* Las tarjetas de Aprende que no enseñan un dato del texto. */
-const TARJETAS_SIN_CITA = /Y eso en qué página del CNB está|Antes de empezar: dos misiones|Cómo se prepara este tema|Lo que el CNB completo no dice/;
+const TARJETAS_SIN_CITA = /Y eso en qué apartado del CNB está|Antes de empezar: dos misiones|Cómo se prepara este tema|Lo que el CNB completo no dice/;
 /* La teoría de la ficha termina donde empieza su práctica. */
 const CORTE_PRACTICA = /\d+\. Póngase a prueba/;
 

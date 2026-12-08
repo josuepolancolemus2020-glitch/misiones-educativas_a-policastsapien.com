@@ -82,8 +82,8 @@ const TEXTOS={
   impresion:{acento:'#6d28d9',fondo:'#f3eeff'},
   rutaEtiqueta:'Secuencia',
   widgetIdentifica:{paso:'Situación',fin:'🎉 ¡Todas las situaciones resueltas!'},
-  tareaIdentifica:['Copie cada situación en su cuaderno. Escriba al lado qué inciso del artículo 65 la resuelve, con sus palabras impresas y su página.','<strong>Ejemplo:</strong> Llega una donación de sillas al centro. → <span style="color:var(--jade);font-weight:700;">Inciso l): «Mantener actualizado el inventario y responder por los bienes del establecimiento» (Reglamento, art. 65, inciso l))</span>'],
-  tareaClasifica:{instruccion:'Copie la siguiente tabla en su cuaderno y complétela con cada situación.',columnas:['Situación','¿Qué dice el inciso?','Artículo, inciso y página','¿A quién se lo da el texto?','¿Qué queda escrito?']},
+  tareaIdentifica:['Copie cada situación en su cuaderno. Escriba al lado qué inciso del artículo 65 la resuelve, con sus palabras impresas.','<strong>Ejemplo:</strong> Llega una donación de sillas al centro. → <span style="color:var(--jade);font-weight:700;">Inciso l): «Mantener actualizado el inventario y responder por los bienes del establecimiento» (Reglamento, art. 65, inciso l))</span>'],
+  tareaClasifica:{instruccion:'Copie la siguiente tabla en su cuaderno y complétela con cada situación.',columnas:['Situación','¿Qué dice el inciso?','Artículo e inciso','¿A quién se lo da el texto?','¿Qué queda escrito?']},
   diploma:['Todavía falta: vuelva a la sección Aprende y repita el diagnóstico.','Va por buen camino. Repase los trece incisos con su letra.','Ya domina lo principal. Ahora vaya por las palabras exactas del impreso.','Muy bien. Repase lo que falló hasta que no falle nada.','¡Domina el artículo 65 con sus trece funciones! Siga con la próxima misión.']
 };
 
@@ -348,7 +348,7 @@ const sopaSets=[
 //  · `tema`, `norma` y `estudia` no los pinta el examen: los usa el
 //    panel de «qué falta para el 100 %»
 //    (js/d09-funciones-archivo-propio.js) para decir, de cada fallo,
-//    de qué tema es, en qué artículo, inciso y página está y dónde se
+//    de qué tema es, en qué artículo e inciso está y dónde se
 //    estudia. Los temas son los cuatro de `temasDirectiva`.
 const evalTFBank=[
   {q:'Las funciones del artículo 64 las cumple solamente quien dirige el centro.',a:false,k:'tf-64-comunes',tema:'quien',norma:'Reglamento, art. 64',estudia:'Guía (Aprende): Las funciones comunes del artículo 64'},
@@ -410,7 +410,7 @@ const EVAL_FORMAS = 30;
 //
 // `fuente` dice dónde lo enseña la misión (la tarjeta de la guía de
 // estudio): es la que pide `_dev/verifica-conceptual-banco-grande.js`.
-// `norma` dice de qué artículo, inciso y página sale.
+// `norma` dice de qué artículo e inciso sale.
 const evalTFBankNuevo=[
   {q:'El reglamento regula también el funcionamiento de los centros educativos no gubernamentales.',a:false,k:'tf-art2-no-gubernamentales',fuente:'Guía (Aprende): La fuente: el Reglamento de Centros Educativos',tema:'quien',norma:'Reglamento, art. 2'},
   {q:'Según el artículo 65, la gestión del centro se desarrolla según el criterio personal de quien lo dirige.',a:false,k:'tf-gestion-reglamentos',fuente:'Guía (Aprende): Gestión y plan: incisos a) y b)',tema:'gest',norma:'Reglamento, art. 65, inciso a)'},
@@ -488,7 +488,7 @@ const critCaseBank=[
 ];
 const critCaseQuestions=[
   '1. ¿Qué funciones del artículo 65 se dejaron de cumplir?',
-  '2. ¿Qué dice cada inciso? Cite el artículo, el inciso y la página.',
+  '2. ¿Qué dice cada inciso? Cite el artículo y el inciso.',
   '3. ¿A quién perjudica y por qué?',
   '4. ¿Qué haría usted si dirigiera ese centro? Proponga tres acciones, en orden.',
 ];
@@ -536,7 +536,7 @@ const critEffectBank=[
 // Los cuatro temas de la misión. Con ellos reparte sus preguntas el
 // diagnóstico y dice el panel de «qué falta» de qué tema es cada fallo.
 // `seccion` es la tarjeta de la guía de estudio donde empieza el tema;
-// `normas` dice los artículos y las páginas que abarca.
+// `normas` dice los artículos que abarca.
 const temasDirectiva=[
   {id:'quien',nombre:'El reglamento, a quién le habla y lo que deja para otros documentos',emoji:'📜',seccion:'Guía (Aprende): La fuente: el Reglamento de Centros Educativos',normas:'Reglamento, encabezado y arts. 1, 2, 64, 65, 66, 70, 71, 72, 75 y 76'},
   {id:'gest',nombre:'Gestión, plan y personal: incisos a) a e)',emoji:'🏫',seccion:'Guía (Aprende): Gestión y plan: incisos a) y b)',normas:'Reglamento, art. 65, incisos a) a e), y art. 61'},
@@ -548,8 +548,8 @@ const temasDirectiva=[
 // Cuarenta preguntas mixtas, diez por tema: verdadero o falso (`vf`),
 // selección (`sel`) y completar (`comp`). No son las del examen: aquí
 // se pregunta el dato de frente, para saber qué se trae antes de
-// estudiar. Cada una dice su `tema` y su `norma` (artículo, inciso y
-// página); con eso el diagnóstico le dice a quien estudia qué le falta
+// estudiar. Cada una dice su `tema` y su `norma` (artículo e
+// inciso); con eso el diagnóstico le dice a quien estudia qué le falta
 // y dónde está.
 const diagnosticoBanco=[
   // ── Tema 1 · El reglamento, a quién le habla y lo que deja para otros documentos ──
@@ -601,7 +601,7 @@ const diagnosticoBanco=[
 // ===================== LABORATORIO DEL DIRECTOR =====================
 // Casos de director: «¿qué hace usted si…?». Cada uno se resuelve con
 // un inciso del artículo 65, con el artículo 64 o con el 71, y `norma`
-// dice el artículo, el inciso y la página. Ninguna opción correcta
+// dice el artículo y el inciso. Ninguna opción correcta
 // afirma más de lo que el impreso dice: cuando el artículo no resuelve
 // algo (si un libro puede salir del centro, cuáles son los libros), la
 // opción correcta lo dice así. Una sola opción lleva `ok:true`. El

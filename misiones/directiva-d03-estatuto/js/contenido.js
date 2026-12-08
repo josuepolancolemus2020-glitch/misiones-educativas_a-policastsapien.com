@@ -126,7 +126,7 @@ const ACHIEVEMENTS={
 const lvls=[{t:0,n:'Aspirante 🌱'},{t:25,n:'Conoce el ingreso 🚪'},{t:55,n:'Otorga permisos con la tabla 📋'},{t:90,n:'Distingue los movimientos 🔄'},{t:130,n:'Evalúa con las dos partes 📊'},{t:165,n:'Aplica el debido proceso ⚖️'},{t:190,n:'Listo para dirigir 🏛️'}];
 
 // ===================== TARJETAS =====================
-// Cada tarjeta dice si es la Ley o el Reglamento, el artículo y la página del PDF.
+// Cada tarjeta dice si es la Ley o el Reglamento y el artículo, sin página.
 const fcData=[
   {w:'Ingreso a la carrera docente',a:'🚪 <strong>Cinco requisitos:</strong> ser hondureño por nacimiento; estar en el goce de los derechos civiles; acreditar la identidad y los requisitos para ocupar el puesto; estar afiliado a un colegio magisterial y solvente; y «Estar escrito en el Escalafón de la carrera docente». <em>Ley, art. 7.</em>'},
   {w:'«Estar escrito en el Escalafón»',a:'✍️ <strong>Así está impreso el numeral 5:</strong> dice «escrito», no «inscrito». Si se lo preguntan al pie de la letra, la palabra del impreso es «escrito». <em>Ley, art. 7, numeral 5.</em>'},
@@ -359,8 +359,8 @@ const sopaSets=[
 //    Reglamento.
 //  · `tema`, `norma` y `estudia` no los pinta el examen: los usa el
 //    panel de «qué falta para el 100 %» (js/d03-estatuto-propio.js)
-//    para decir, de cada fallo, de qué tema es, en qué artículo y
-//    página de la Ley o del Reglamento está y dónde se estudia. Los
+//    para decir, de cada fallo, de qué tema es, en qué artículo
+//    de la Ley o del Reglamento está y dónde se estudia. Los
 //    temas son los cuatro de `temasDirectiva`.
 const evalTFBank=[
   {q:'Para ingresar a la carrera docente, la Ley acepta ser hondureño por nacimiento o por naturalización.',a:false,k:'tf-nacimiento',tema:'ingr',norma:'Ley, art. 7, numeral 1',estudia:'Guía (Aprende): Ingreso a la carrera docente'},
@@ -422,7 +422,7 @@ const EVAL_FORMAS = 30;
 //
 // `fuente` dice dónde lo enseña la misión (la tarjeta de la guía de
 // estudio): es la que pide `_dev/verifica-conceptual-banco-grande.js`.
-// `norma` dice de qué texto, artículo y página sale.
+// `norma` dice de qué texto y artículo sale.
 const evalTFBankNuevo=[
   {q:'Los concursos generales se efectúan cada cuatro años.',a:false,k:'tf-concurso-cada-anio',fuente:'Guía (Aprende): Las cinco funciones y el concurso',tema:'ingr',norma:'Ley, art. 18'},
   {q:'Son nulos los nombramientos que se efectúen al margen de lo establecido en el Estatuto, su Reglamento y el Manual correspondiente.',a:true,k:'tf-nombramientos-nulos',fuente:'Guía (Aprende): La propiedad del puesto y el nombramiento',tema:'ingr',norma:'Ley, art. 22'},
@@ -544,7 +544,7 @@ const critEffectBank=[
 // Los cuatro temas de la misión. Con ellos reparte sus preguntas el
 // diagnóstico y dice el panel de «qué falta» de qué tema es cada fallo.
 // `seccion` es la tarjeta de la guía de estudio donde empieza el tema;
-// `normas` dice los artículos y las páginas de cada texto que abarca.
+// `normas` dice los artículos de cada texto que abarca.
 const temasDirectiva=[
   {id:'ingr',nombre:'Ingreso, concurso y Directiva Docente del centro',emoji:'🚪',seccion:'Guía (Aprende): Ingreso a la carrera docente',normas:'Ley, arts. 7, 8 y 16 a 24; Reglamento, arts. 62 a 65'},
   {id:'debe',nombre:'Obligaciones, prohibiciones, licencias y permisos',emoji:'📋',seccion:'Guía (Aprende): Obligaciones del personal',normas:'Ley, arts. 9 a 13; Reglamento, arts. 23, 24, 48, 49 y 59'},
@@ -556,8 +556,8 @@ const temasDirectiva=[
 // Cuarenta preguntas mixtas, diez por tema: verdadero o falso (`vf`),
 // selección (`sel`) y completar (`comp`). No son las del examen: aquí
 // se pregunta el dato de frente, para saber qué se trae antes de
-// estudiar. Cada una dice su `tema` y su `norma` (texto, artículo y
-// página); con eso el diagnóstico le dice a quien estudia qué le falta
+// estudiar. Cada una dice su `tema` y su `norma` (texto y
+// artículo); con eso el diagnóstico le dice a quien estudia qué le falta
 // y dónde está.
 const diagnosticoBanco=[
   // ── Tema 1 · Ingreso, concurso y Directiva Docente del centro ──
@@ -613,8 +613,8 @@ const diagnosticoBanco=[
 // inmediata superior», «jefe inmediato superior», «Director Distrital»
 // o «Director Departamental». Por eso ningún caso afirma una función
 // del director como norma: aplica una regla a una situación de un
-// centro, con las palabras del texto, y `norma` dice el artículo y la
-// página que la resuelve. Una sola opción lleva `ok:true`. El «Centro
+// centro, con las palabras del texto, y `norma` dice la norma y el
+// artículo que la resuelven. Una sola opción lleva `ok:true`. El «Centro
 // de Educación Básica Cerro Azul» no existe: es inventado, y la misión
 // lo dice.
 const laboratorioDirector={

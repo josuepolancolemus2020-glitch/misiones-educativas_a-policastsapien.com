@@ -136,7 +136,7 @@ const llano = s => String(s).toLowerCase().normalize('NFD').replace(/[^a-z0-9ñ 
     go('s-estructura');
     return { citas, deep: document.getElementById('pp-deepfake').innerText, veri: document.getElementById('pp-verificar').innerText };
   });
-  ok(guia.citas.length === 11 && guia.citas.every(c => c.visible && /hoja \d+ del PDF/.test(c.txt) && /pág\. \d+ impresa/.test(c.txt)), 'las 11 tarjetas de la guía muestran su cita, con página impresa y hoja del PDF', guia.citas.length);
+  ok(guia.citas.length === 11 && guia.citas.every(c => c.visible && /^📎 (Programa oficial de Español|Añadido de la plataforma): /.test(c.txt.trim()) && !/(?<![\p{L}])(págs?\.|hojas?) \d|\bPDF\b|impresa/u.test(c.txt)), 'las 11 tarjetas de la guía muestran su cita: el programa oficial y su apartado, o que es un añadido, sin página impresa ni hoja del PDF (esas quedan en Recursos)', guia.citas.map(c => c.txt.slice(0, 80)));
   ok(guia.citas.filter(c => /^📎 Añadido de la plataforma/.test(c.txt)).length === 3, 'y tres de ellas dicen que son un añadido de la plataforma');
   ok(guia.deep.includes(datos.deep.palabra) && guia.deep.includes(datos.deep.definicion) && guia.veri.includes(datos.veri.definicion),
     'la falsificación profunda y verificar se pintan con las palabras del vocabulario de Inteligencia Artificial', guia.deep);
