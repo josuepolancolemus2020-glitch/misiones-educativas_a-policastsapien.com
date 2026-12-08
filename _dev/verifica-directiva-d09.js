@@ -43,7 +43,9 @@
       de Información Educativa» y no lleva la sigla de ninguna
       plataforma. El inciso k) no enumera los libros: ninguna frase
       afirma un libro con su nombre. La palabra «archivo» es del
-      título, no del artículo.
+      título, no del artículo: «archivo» y «archivos», como palabra
+      entera, solo van entre comillas. «Archivero» sí pasa: es el
+      mueble de la dirección, y no dice nada del artículo.
    6. ⚠️ NO SE INVENTAN COMPETENCIAS. El artículo 71 deja el perfil de
       cada puesto para un Manual que no está entre las fuentes. Toda
       frase que diga «competencias» o «perfil» lo dice para negarlo o
@@ -184,27 +186,12 @@ const BANCOS_NUEVOS = BANCOS_VIEJOS.map(b => b + 'Nuevo');
 const BANCOS_CRITICOS = { caso: 'critCaseBank', error: 'critErrorBank', 'decisión': 'critDecisionBank', 'comparación': 'critCompareBank', causa: 'critCauseBank', efecto: 'critEffectBank' };
 const SECCIONES = ['s-aprende', 's-estructura', 's-diagnostico', 's-lab', 's-flash', 's-quiz', 's-clasifica', 's-identifica', 's-completa', 's-widgets', 's-reto', 's-sopa', 's-tareas', 's-evaluacion', 's-afianza', 's-recursos'];
 
-/* ⚠️ AVISADO, NO CORREGIDO. Los datos de «Afianza lo aprendido» se
-   copian tal cual, y el encargo pide no aflojar una regla de esta sonda
-   si tumba uno de ellos, sino avisarlo. La regla de «archivo» (el
-   artículo 65 no usa esa palabra: solo va entre comillas) busca la raíz
-   «archiv», y en la escena de Marta hay un mueble: el «archivero» de la
-   dirección. La regla no se toca y vale igual para todo lo demás. Aquí
-   van, una por una, las frases que la tropiezan, para que la sonda las
-   diga en cada corrida en vez de callarlas. Esta lista solo baja: una
-   frase nueva con esa raíz sale roja, y si una de estas se arregla, la
-   sonda pide quitar su línea. */
-const ARCHIVERO_AVISADO = 'dice «archivero» fuera de comillas: es el mueble de la escena de Marta, y la regla de «archivo» lo marca';
-const AVISADOS_ARCHIVO = [
-  'Al empezar el año, la profesora Marta ordena el archivero de la dirección del Centro Básico «».',
-  'Marta cierra el archivero: el j) para los datos, el k) para los papeles y el l) para los bienes.',
-  'Explore el archivero de la dirección',
-  'Marta rotuló los seis cajones del archivero de la dirección con lo que más se olvida del Reglamento de Centros Educativos.',
-  'Marta mira el archivero: una fuente, la página 8, los datos, los papeles, los bienes y lo que queda para otro documento.',
-  'Archivero de la dirección con seis cajones: la fuente, la página 8, información electrónica, libros y documentación, inventario y bienes, y otros documentos',
-  /* Los letreros del dibujo de la exploración, seguidos. */
-  'El archivero de la dirección La fuente 8 La página 8 Información electrónica Libros y documentación Inventario y bienes Otros documentos'
-];
+/* La palabra que el artículo 65 no usa. Se buscaba la raíz «archiv»,
+   y así también marcaba el «archivero» de la escena de Marta, que es el
+   mueble de la dirección y no afirma nada del artículo. Josué decidió
+   dejarlo pasar: se mira «archivo» y «archivos» como palabra entera, con
+   mayúscula o sin ella, y «archivero» y «archiveros» quedan fuera. */
+const PALABRA_ARCHIVO = /\barchivos?\b/i;
 
 /* Las páginas y los datos que abre el alumno o la familia: en ninguno
    puede asomar esta misión. Además se miran todos los `js/data/*.js`. */
@@ -818,17 +805,11 @@ function revisa(a) {
   ok(tarjetaK.includes('«' + INCISOS_65[10] + '»') && /No trae la lista de los libros: no los enumera uno por uno\./.test(tarjetaK) && /No dice quién revisa los papeles ni cada cuánto\./.test(tarjetaK) && /No fija por cuántos años se guardan\./.test(tarjetaK) && /fuente pendiente/.test(tarjetaK),
     'la tarjeta del inciso k) lo copia entero y dice lo que no trae: la lista de los libros, quién los revisa y por cuánto tiempo se guardan');
   const sinComillas = o => o.split(TITULO).join(' ').replace(/«[^«»]*»/g, '«»');
-  const dicenArchivo = queDicen(/archiv/i, null, sinComillas);
-  /* La regla es la misma para todo. De lo que marca en «Afianza lo
-     aprendido» se aparta, frase por frase, lo ya avisado (el «archivero»
-     de la escena): sale con su ⚠ y no en rojo. Cualquier otra frase,
-     también de Afianza, sigue saliendo roja. */
-  const archivoEnAfianza = [].concat(...dicenArchivo.filter(x => x[0] === 'afianza').map(x => x[1]));
-  const archivoNuevo = dicenArchivo.map(x => (x[0] === 'afianza' ? [x[0], x[1].filter(o => !AVISADOS_ARCHIVO.includes(o))] : x)).filter(x => x[1].length);
-  ok(!deMision(archivoNuevo).length && /El artículo 65 no usa la palabra «archivo»\. Esa palabra es del título del tema, no del artículo\./.test(tarjetaK), 'la palabra «archivo» solo va entre comillas, para decir que es del título y no del artículo' + (archivoEnAfianza.length - [].concat(...archivoNuevo.filter(x => x[0] === 'afianza').map(x => x[1])).length ? ' (menos lo ya avisado de «Afianza lo aprendido», abajo)' : ''), deMision(archivoNuevo));
-  const yaNoTropieza = AVISADOS_ARCHIVO.filter(o => !archivoEnAfianza.includes(o));
-  ok(!yaNoTropieza.length, 'la lista de lo avisado y sin corregir solo trae lo que sigue pendiente', yaNoTropieza);
-  AVISADOS_ARCHIVO.filter(o => archivoEnAfianza.includes(o)).forEach(o => filas.push({ aviso: 'Afianza · «' + (o.length > 90 ? o.slice(0, 88) + '…' : o) + '» ' + ARCHIVERO_AVISADO }));
+  const dicenArchivo = queDicen(a.palabraArchivo, null, sinComillas);
+  ok(!deMision(dicenArchivo).length && /El artículo 65 no usa la palabra «archivo»\. Esa palabra es del título del tema, no del artículo\./.test(tarjetaK), 'la palabra «archivo» solo va entre comillas, para decir que es del título y no del artículo', deMision(dicenArchivo));
+  /* La palabra entera, y nada más: se le pregunta a la regla misma. */
+  const lasMarca = ['archivo', 'Archivos', 'el ARCHIVO.'].filter(w => a.palabraArchivo.test(w)), lasDeja = ['archivero', 'Archiveros', 'el archivero de la dirección'].filter(w => !a.palabraArchivo.test(w));
+  ok(lasMarca.length === 3 && lasDeja.length === 3, 'esa regla mira «archivo» y «archivos» como palabra entera, con mayúscula o sin ella, y deja pasar «archivero» y «archiveros», el mueble', { marca: lasMarca, deja: lasDeja });
   okF(textoFicha.length > 2000 && !deFicha(dicenArchivo).length, 'y la teoría de la ficha tampoco usa «archivo» fuera de comillas', deFicha(dicenArchivo));
   const filasArchivo = filasDe(pagina, 'tabla-archivo');
   ok(filasArchivo.length === 3 && ['j', 'k', 'l'].every((l, i) => new RegExp('inciso ' + l + '\\)$').test(filasArchivo[i][0]) && /^No /.test(filasArchivo[i][2])) && filasArchivo[1][1] === INCISOS_65[10].replace(/;$/, ''),
@@ -1086,6 +1067,9 @@ function deVerdad() {
     otrosEnImg: (existe(IMG) ? fs.readdirSync(path.join(RAIZ, IMG)) : []).filter(f => !/\.svg$/.test(f)),
     piezasAfianza: fs.readdirSync(path.join(RAIZ, 'js/afianza')),
     retratoD01: existe(RETRATO_D01) ? lee(RETRATO_D01) : '',
+    /* La regla de «archivo» viaja con lo leído para que el ensayo pueda
+       romperla a ella también, y no solo al texto. */
+    palabraArchivo: PALABRA_ARCHIVO,
     /* La ficha se arma aparte. Si todavía no está, la sonda no revienta: sale
        roja en las filas de la ficha, que es lo que hay que ver. */
     ficha: existe(FICHA) ? lee(FICHA) : '',
@@ -1331,8 +1315,10 @@ const ENSAYOS = [
   ['Afianza escribe la sigla de una plataforma', /no se llama con la sigla de ninguna plataforma/, diceAfianza('La información se alimenta en el SACE.')],
   ['Afianza afirma un libro con su nombre', /ninguna frase afirma un libro con su nombre/, diceAfianza('El inciso k) manda llevar el libro de matrícula.')],
   ['Afianza usa «archivo» fuera de comillas', /la palabra «archivo» solo va entre comillas/, diceAfianza('Marta ordena el archivo escolar.')],
-  ['Afianza estrena otra frase con «archivero», que no está avisada', /la palabra «archivo» solo va entre comillas/, diceAfianza('Marta vuelve al archivero.')],
-  ['un «archivero» avisado se arregla y su línea sigue en la lista', /lo avisado y sin corregir solo trae lo que sigue pendiente/, a => { a.afianza = cambia(a.afianza, '"titulo":"Explore el archivero de la dirección"', '"titulo":"Explore el mueble de la dirección"'); }],
+  ['Afianza dice «archivos» fuera de comillas', /la palabra «archivo» solo va entre comillas/, diceAfianza('Marta ordena los archivos de la dirección.')],
+  ['la pantalla dice «Archivo» con mayúscula, fuera de comillas', /la palabra «archivo» solo va entre comillas/, dice('Archivo escolar: lo que manda el inciso k).')],
+  ['la regla vuelve a buscar la raíz y no la palabra', /esa regla mira «archivo» y «archivos» como palabra entera/, a => { a.palabraArchivo = /archiv/i; }],
+  ['la regla deja de ver el plural', /esa regla mira «archivo» y «archivos» como palabra entera/, a => { a.palabraArchivo = /\barchivo\b/i; }],
   ['Afianza afirma las competencias de quien dirige', /toda frase que dice «competencias» es para decir que el reglamento no las imprime/, diceAfianza('Estas son las competencias de quien dirige.')],
   ['Afianza da un perfil sin el artículo 71', /toda frase que habla del perfil del puesto/, diceAfianza('El perfil de quien dirige pide cinco años de experiencia.')],
   ['Afianza le arregla una errata al impreso', /nadie afirma una errata arreglada/, diceAfianza('El inciso d) dice «de acuerdo a las necesidades».')],
@@ -1347,6 +1333,14 @@ const ENSAYOS = [
   ['Afianza tutea', /se le habla de usted/, diceAfianza('Ya puedes seguir con la ficha.')]
 ];
 
+/* Y al revés: lo que se agrega y NO debe ponerse rojo. El «archivero» es
+   el mueble de la dirección; si la regla de «archivo» lo vuelve a marcar,
+   estos salen en rojo. Cada uno dice la fila que debe seguir en verde. */
+const SIGUEN_EN_VERDE = [
+  ['Afianza estrena otra frase con «archivero», el mueble', /la palabra «archivo» solo va entre comillas/, diceAfianza('Marta vuelve al archivero.')],
+  ['la pantalla dice «Archiveros», en plural y con mayúscula', /la palabra «archivo» solo va entre comillas/, dice('Archiveros y estantes: los muebles de la dirección.')]
+];
+
 /* ── a correr ────────────────────────────────────────────────── */
 {
   const real = deVerdad();
@@ -1355,7 +1349,6 @@ const ENSAYOS = [
   console.log('\n════════ DIRECTIVA DOCENTE · D09 · FUNCIONES DE LA DIRECCIÓN DOCENTE; DOCUMENTACIÓN Y ARCHIVO ESCOLAR ════════');
   filas.forEach(f => {
     if (f.titulo) { console.log('\n── ' + f.titulo + ' ──'); return; }
-    if (f.aviso) { console.log('  ⚠ avisado y sin corregir · ' + f.aviso); return; }
     if (!f.bien) { fallos++; if (f.ficha) deLaFicha++; }
     const extra = f.extra !== undefined && (!f.bien || typeof f.extra === 'number') ? '  → ' + JSON.stringify(f.extra) : '';
     console.log((f.bien ? '  ✓ ' : '  ✘ [ficha] '.slice(0, f.ficha ? 12 : 4)) + f.txt + extra);
@@ -1379,11 +1372,23 @@ const ENSAYOS = [
     console.log((vio ? '  ✓ ' : '  ✘ ') + 'se pone roja si ' + que + (vio ? '' : '  → salieron rojas: ' + JSON.stringify(rojas.map(f => f.txt))));
   });
 
-  if (fallos || ciegos || sinFicha) {
+  console.log('\n── Y lo que debe seguir en verde ──');
+  let demasiado = 0;
+  SIGUEN_EN_VERDE.forEach(([que, fila, rompe]) => {
+    let filasDeLaRegla;
+    try { const c = copia(real); rompe(c); filasDeLaRegla = revisa(c).filter(f => f.txt && fila.test(f.txt)); }
+    catch (e) { demasiado++; console.log('  ✘ ' + que + '  → ' + e.message); return; }
+    const verde = filasDeLaRegla.length > 0 && filasDeLaRegla.every(f => f.bien);
+    if (!verde) demasiado++;
+    console.log((verde ? '  ✓ ' : '  ✘ ') + 'sigue en verde si ' + que + (verde ? '' : '  → ' + JSON.stringify(filasDeLaRegla.map(f => f.extra))));
+  });
+
+  if (fallos || ciegos || sinFicha || demasiado) {
     const partes = [];
     if (fallos - deLaFicha) partes.push((fallos - deLaFicha) + ' fallo(s) en la misión');
     if (deLaFicha) partes.push(deLaFicha + ' fallo(s) de la ficha' + (real.ficha ? '' : ', que todavía no está armada'));
     if (ciegos) partes.push(ciegos + ' regla(s) que no se ponen rojas cuando deben');
+    if (demasiado) partes.push(demasiado + ' regla(s) que se ponen rojas con lo que deben dejar pasar');
     if (sinFicha) partes.push(sinFicha + ' ensayo(s) de la ficha sin correr');
     console.log('\n❌ ' + partes.join(', ') + '.\n');
     process.exit(1);
