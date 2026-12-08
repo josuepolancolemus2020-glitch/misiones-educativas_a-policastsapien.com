@@ -2,7 +2,7 @@
    M.E.T.A.S · «Afianza lo aprendido», abierta y tocada
    ------------------------------------------------------------
    verifica-afianza lee los archivos. Esta abre la sección en cada
-   misión que la estrena (la tabla MISIONES, abajo: D01, D03, D04, D08, D09 y D14), en un
+   misión que la estrena (la tabla MISIONES, abajo: D01, D03, D04, D08, D09, D13 y D14), en un
    teléfono de 360 px y en una tableta, y resuelve las 16 actividades
    como las resuelve un maestro: con el dedo. Para pasar otra misión se
    añade su fila a la tabla: no se copia la sonda. Lo que más se rompe de una actividad no se ve leyendo:
@@ -59,6 +59,7 @@
          node _dev/verifica-afianza-navegador-recorrido-2.js
          node _dev/verifica-afianza-navegador-ensayos-1.js
          node _dev/verifica-afianza-navegador-ensayos-2.js
+         node _dev/verifica-afianza-navegador-mixta-1.js
    ============================================================ */
 'use strict';
 
@@ -72,7 +73,7 @@ const BASE = process.env.METAS_BASE || process.env.BASE || 'http://localhost:812
    prueba; la última es la abierta). `falta` es la falta de ortografía
    que se le pone a la última palabra de los huecos, que no es la misma
    en todas: «lectibo» y «educatiba» cambian una v, «recuperasion» y
-   «sivil», una c, «akuerdo», otra, e «imbentario», una n y una v. `sinAviso` es cómo se le quita, en el ensayo, el aviso de que
+   «sivil», una c, «akuerdo», otra, «imbentario», una n y una v, y «medyda», una i. `sinAviso` es cómo se le quita, en el ensayo, el aviso de que
    el personaje es inventado. */
 const V_POR_B = w => w.replace(/v/, 'b');
 const MISIONES = [
@@ -96,12 +97,16 @@ const MISIONES = [
     escrita: { mala: 'son ocho', dice: ['Son trese', 'en el sistema nasional', 'en el manual de puestos', 'Que el inciso k) manda llevar los libros de registro y demás documentación oficial y responsabilizarse por su uso, pero no los enumera.'] },
     falta: w => w.replace('nv', 'mb'),
     sinAviso: t => cambia(t, '"aviso":"Personaje y centro son inventados; no hay ninguna persona real."', '"aviso":""') },
+  { id: 'D13', ruta: '/misiones/directiva-d13-cnb/d13-cnb.html', llave: 'afianza_d13_v1', datos: 'AFIANZA_D13', caja: 'afianzaD13', propio: '/js/d13-cnb-propio.js',
+    escrita: { mala: 'de la supervisión de la gestión educativa', dice: ['de la jestion educatiba', 'onze', 'en el alua', 'Que los ejes transversales no son áreas curriculares: no llevan hora propia, se trabajan en cada área, en el aula.'] },
+    falta: w => w.replace('i', 'y'),
+    sinAviso: t => cambia(t, '"aviso":"Personaje y centro son inventados; no hay ninguna persona real."', '"aviso":""') },
   { id: 'D14', ruta: '/misiones/directiva-d14-evaluacion-0158/d14-evaluacion-0158.html', llave: 'afianza_d14_v1', datos: 'AFIANZA_D14', caja: 'afianzaD14', propio: '/js/d14-evaluacion-0158-propio.js',
     escrita: { mala: 'son 60 puntos', dice: ['setnta puntos', 'una sola vez, al finalizar el año', 'en veinte semanas lectivas', 'Que en Prebásica no hay tabla de puntos: se evalúa de manera cualitativa y al final se entrega el informe pedagógico.'] },
     falta: w => w.replace('ción', 'sion'),
     sinAviso: t => cambia(t, '"aviso":"Personaje y centro son inventados; no hay ninguna persona real."', '"aviso":""') }
 ];
-/* «D01, D03, D04, D08, D09 y D14»: la tabla dicha de corrido. */
+/* «D01, D03, D04, D08, D09, D13 y D14»: la tabla dicha de corrido. */
 const NOMBRES = MISIONES.map(m => m.id).slice(0, -1).join(', ') + ' y ' + MISIONES[MISIONES.length - 1].id;
 const mision = id => MISIONES.find(m => m.id === id);
 /* La misión que se está recorriendo. Todo va en fila, una detrás de
@@ -1080,7 +1085,28 @@ const ENSAYOS = [
   /* La respuesta mala que se teclea en D04 es «son 180» (el año de antes
      de la Ley): el ensayo tiene que aceptar esa, no otra, o la pantalla
      no cambia y nada se pone rojo. */
-  ['en D04 la respuesta escrita acepta «180» por «200»', /al fallar sale ✗ con el porqué/, '/js/afianza-datos.js', t => cambia(t, '"claves":[["200"],["doscientos"]]', '"claves":[["200"],["180"],["doscientos"]]'), parteUna(['respuesta-escrita']), 'D04']
+  ['en D04 la respuesta escrita acepta «180» por «200»', /al fallar sale ✗ con el porqué/, '/js/afianza-datos.js', t => cambia(t, '"claves":[["200"],["doscientos"]]', '"claves":[["200"],["180"],["doscientos"]]'), parteUna(['respuesta-escrita']), 'D04'],
+  /* ── y en D13, con sus dibujos, su guion y sus citas por apartado ── */
+  ['un dibujo de la memoria de D13 no llega', /los dibujos cargan donde los datos los piden/, '/img/d13-m-pobreza.svg', NO_ES_DIBUJO, parteUna(['memoria'], false), 'D13'],
+  ['un dibujo de la asociación de D13 no llega', /los dibujos cargan donde los datos los piden/, '/img/d13-a-media.svg', NO_ES_DIBUJO, parteUna(['asociacion-simple'], false), 'D13'],
+  ['la cartelera de D13 no llega', /los dibujos cargan donde los datos los piden/, '/img/d13-cartelera.svg', NO_ES_DIBUJO, parteUna(['identificacion'], false), 'D13'],
+  ['el dibujo de un puzzle de D13 no llega', /el dibujo de los puzzles y el de la exploración llegaron/, '/img/d13-puzzle-ejes.svg', NO_ES_DIBUJO, parteUna(['puzzle-intercambio'], false), 'D13'],
+  ['el dibujo del puzzle de agujero de D13 no llega', /el dibujo de los puzzles y el de la exploración llegaron/, '/img/d13-puzzle-cnb.svg', NO_ES_DIBUJO, parteUna(['puzzle-agujero'], false), 'D13'],
+  ['el esquema de quién hace qué de D13 no llega', /el dibujo de los puzzles y el de la exploración llegaron/, '/img/d13-ejecucion.svg', NO_ES_DIBUJO, parteUna(['exploracion'], false), 'D13'],
+  ['la sección se cae de la página de D13', /lleva a «Afianza lo aprendido»/, mision('D13').ruta, SIN_SECCION, conPagina(parteAbre), 'D13'],
+  ['la tarjeta del personaje de D13 calla que es inventado', /dice que es inventada/, '/js/afianza-datos.js', mision('D13').sinAviso, conPagina(parteAbre), 'D13'],
+  ['el panel de D13 deja de sumar lo de Afianza', /suma por tema/, mision('D13').propio, t => cambia(t, '((enPrueba-fallosPrueba)+a.ok)', '(enPrueba-fallosPrueba)'), conPagina(partePanel), 'D13'],
+  ['el panel de D13 calla qué tema repasar', /qué tema repasar primero/, mision('D13').propio, t => cambia(t, "'Tema para repasar primero: '", "'Repase: '"), conPagina(partePanel), 'D13'],
+  ['el avance de D13 se guarda en la llave de D04', /al recargar, el avance sigue/, mision('D13').propio, t => cambia(t, "'afianza_d13_v1'", "'afianza_d04_v1'"), conPagina(parteGuardado), 'D13'],
+  ['en D13 la tolerancia deja de perdonar una falta en un hueco', /hace lo propio de su tipo|se resuelven solo tocando/, '/js/afianza/tolerancia.js', t => cambia(t, /function maxD\(w\) \{ return [^}]*\}/, 'function maxD(w) { return 0; }'), parteUna(['rellenar-huecos'], false), 'D13'],
+  /* La respuesta mala que se teclea en D13 es «de la supervisión de la
+     gestión educativa»: trae las dos palabras de una clave, y solo la
+     frena el «rechaza» de la primera pregunta. Sin él, pasa. Que la
+     segunda acepte «cuatro» por «once» no se puede ensayar aquí: la
+     mala solo se teclea en la primera, y la pantalla no cambiaría. Ese
+     ensayo va en _dev/verifica-afianza.js, que prueba la tolerancia
+     sin navegador. */
+  ['en D13 la primera respuesta escrita pierde su «rechaza» y la mala pasa', /al fallar sale ✗ con el porqué/, '/js/afianza-datos.js', t => cambia(t, '"rechaza":["normativa","supervision"]', '"rechaza":[]'), parteUna(['respuesta-escrita']), 'D13']
 ];
 
 /* ══════════════════════════════════════════════════════════════
@@ -1103,7 +1129,8 @@ const ENSAYOS = [
    andan entre cuatro y cinco minutos y pico.
    Con una misión nueva se le da su recorrido y sus ensayos a la
    parte que tenga menos (así entró D04: su recorrido con D01 y D03,
-   sus ensayos con D01 y D14), o se abre otra con su archivo;
+   sus ensayos con D01 y D14), o se abre otra con su archivo (así
+   entró D13, en «mixta-1», que recorre y ensaya una sola misión);
    ninguna debe pasar de la mitad de los 15 minutos. Cada parte dice
    al final cuánto tardó.
 
@@ -1119,7 +1146,11 @@ const PARTES = {
   'recorrido-2': { recorre: ['D08', 'D09', 'D14'] },
   /* D01 lleva, además de los suyos, los del motor (28 en total). */
   'ensayos-1':   { ensaya: ['D01', 'D14', 'D04'] },
-  'ensayos-2':   { ensaya: ['D03', 'D08', 'D09'] }
+  'ensayos-2':   { ensaya: ['D03', 'D08', 'D09'] },
+  /* D13 no cabía en ninguna de las cuatro sin dejarla al borde de la
+     mitad de los 15 minutos: lleva su recorrido y sus ensayos en una
+     parte suya. */
+  'mixta-1':     { recorre: ['D13'], ensaya: ['D13'] }
 };
 /* La misión de un ensayo: la que dice en su sexto lugar o, si no
    dice ninguna, la primera de la tabla. */
