@@ -18,7 +18,8 @@
      elaboración del Proyecto Educativo de Centro (PEC)», Secretaría de
      Educación, 2008, que está en `_dev/leyes/guia-metodologica-pec-2008.pdf`.
      Es una imagen escaneada y se leyó hoja por hoja. Cada dato lleva el
-     paso y la página IMPRESA (la hoja del PDF menos dos). Lo que la
+     paso, sin número de página (solo la misión, en Recursos, guarda
+     las páginas). Lo que la
      guía no trae no se afirma ni se pregunta: va en la sección 15.
 
    ► NO SE MEZCLA CON LOS REGLAMENTOS DE 2014. Lo que ellos dicen del
@@ -68,7 +69,7 @@ const FICHA = {
   .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; text-align: left; }
   .dos > div { border-radius: 8px; padding: 6px 10px; font-size: 10pt; border: 1.5px solid var(--linea); background: #fff; }
   .dos b { display: block; font-size: 10pt; margin-bottom: 2px; color: var(--materia-osc); }
-  /* El paso y la página que respaldan cada dato: se leen, pero no le quitan el sitio al dato */
+  /* El paso que respalda cada dato: se leen, pero no le quitan el sitio al dato */
   .norma { font-size: 9pt; font-weight: 700; color: var(--materia-osc); white-space: nowrap; }
   /* Las palabras de la guía, tal como están impresas */
   .cita { margin: 4px 0; padding: 6px 10px; border-left: 4px solid var(--materia); background: #fff; font-size: 10pt; border-radius: 0 8px 8px 0; }
@@ -83,7 +84,7 @@ const FICHA = {
     'Nombrar en orden los <strong>7 pasos</strong> y decir a cuál de las <strong>3 fases</strong> pertenece cada uno.',
     'Explicar las <strong>cinco dimensiones</strong> de la gestión y cómo se hace el diagnóstico.',
     'Distinguir <strong>visión, misión, principios, objetivos y compromisos de acción</strong>.',
-    'Citar cada dato con <strong>su paso y su página</strong>, y separar lo que es ejemplo de 2008.'
+    'Citar cada dato con <strong>su paso</strong>, y separar lo que es ejemplo de 2008.'
   ],
 
   hojas: [
@@ -92,41 +93,41 @@ const FICHA = {
       { objetivos: true },
       { caja: 'idea', html: '📗 <b>Una sola fuente.</b> Todo sale de la «Guía metodológica, proceso de elaboración del Proyecto Educativo de Centro (PEC)», Secretaría de Educación, Subsecretaría Técnico Pedagógica, Dirección General de Servicios Pedagógicos, 2008. Aquí la llamamos «la guía». Cada dato lleva el paso y la página impresa, para que usted lo compruebe.' },
       { h2: '📘 1. Qué es el PEC según la guía' },
-      { html: '<div class="cita">«El PEC, es una herramienta de <b>planificación estratégica</b> que guía la transformación del centro educativo para la implementación del Currículo Nacional y el logro de las metas educativas. El PEC, es construido con la <b>participación de la comunidad escolar</b>, a partir de un <b>diagnóstico exhaustivo</b> de todas las dimensiones de la gestión institucional. Plantea soluciones con un <b>sentido prospectivo</b>, y su implementación se logra a través de la ejecución de <b>proyectos específicos y el POA</b> de las organizaciones presentes en el centro.» <span class="norma">(paso 1, pág. 09)</span></div>' },
-      { p: 'La guía se basa en la metodología <strong>Investigación-Acción</strong>: trabajo cooperativo, reflexión permanente y trabajo en equipo. Dice que fue elaborada «a partir de experiencias hondureñas exitosas» <span class="norma">(Introducción, pág. 03)</span>.' },
+      { html: '<div class="cita">«El PEC, es una herramienta de <b>planificación estratégica</b> que guía la transformación del centro educativo para la implementación del Currículo Nacional y el logro de las metas educativas. El PEC, es construido con la <b>participación de la comunidad escolar</b>, a partir de un <b>diagnóstico exhaustivo</b> de todas las dimensiones de la gestión institucional. Plantea soluciones con un <b>sentido prospectivo</b>, y su implementación se logra a través de la ejecución de <b>proyectos específicos y el POA</b> de las organizaciones presentes en el centro.» <span class="norma">(paso 1)</span></div>' },
+      { p: 'La guía se basa en la metodología <strong>Investigación-Acción</strong>: trabajo cooperativo, reflexión permanente y trabajo en equipo. Dice que fue elaborada «a partir de experiencias hondureñas exitosas» <span class="norma">(Introducción)</span>.' },
       { h2: '🪜 2. Los 7 pasos y las 3 fases' },
       { tabla: { cab: ['Fase', 'Nombre de la fase', 'Pasos'], k: 'normal', filas: [
         ['I fase', 'Contextualización y determinación de necesidades', '1. Motivación · 2. Diagnóstico'],
         ['II fase', 'Definición del objeto de transformación', '3. Visión, Misión y Principios de Gestión'],
         ['III fase', 'Definición de estrategias de transformación', '4. Estrategias de Acción · 5. Instrumentos de Regulación · 6. Proyectos Específicos · 7. Evaluación del PEC']
       ] } },
-      { p: 'La guía sigue <strong>7 pasos</strong> y los agrupa en <strong>3 fases</strong> <span class="norma">(paso 7, págs. 52 y 53)</span>.' }
+      { p: 'La guía sigue <strong>7 pasos</strong> y los agrupa en <strong>3 fases</strong> <span class="norma">(paso 7)</span>.' }
     ],
 
     /* ───────── Hoja 2 ───────── */
     [
       { h2: '🔥 3. Paso 1: nos motivamos', pegado: true },
-      { p: 'Es una reunión de <strong>docentes y directivos</strong>. Reflexionan sobre su razón social, «lograr que todos los niños, las niñas y los jóvenes que ingresan a nuestro centro educativo, aprendan», y responden en parejas seis interrogantes sobre las metas educativas <span class="norma">(paso 1, págs. 07 y 08)</span>.' },
-      { p: '«Necesitamos pensar en forma estratégica»: planificar en función de <strong>prioridades estratégicas</strong> y buscar soluciones <strong>en forma integral</strong>. El paso termina cuando se organizan para elaborar el PEC: fijan la próxima reunión y cuántos padres, madres, alumnos y líderes comunitarios <strong>invitarán</strong> <span class="norma">(paso 1, págs. 09 y 10)</span>.' },
+      { p: 'Es una reunión de <strong>docentes y directivos</strong>. Reflexionan sobre su razón social, «lograr que todos los niños, las niñas y los jóvenes que ingresan a nuestro centro educativo, aprendan», y responden en parejas seis interrogantes sobre las metas educativas <span class="norma">(paso 1)</span>.' },
+      { p: '«Necesitamos pensar en forma estratégica»: planificar en función de <strong>prioridades estratégicas</strong> y buscar soluciones <strong>en forma integral</strong>. El paso termina cuando se organizan para elaborar el PEC: fijan la próxima reunión y cuántos padres, madres, alumnos y líderes comunitarios <strong>invitarán</strong> <span class="norma">(paso 1)</span>.' },
       { caja: 'regla', html: '📅 <b>Ojo con la fecha.</b> La guía es de 2008 y habla de metas educativas «para alcanzar en el año 2015». Estúdielas como el ejemplo de la guía, no como metas vigentes.' },
       { h2: '🖐️ 4. Paso 2: las cinco dimensiones de la gestión' },
-      { tabla: { cab: ['Dimensión', 'De qué trata (pág. 12)', 'Algunas variables a investigar (pág. 13)'], k: 'normal', filas: [
+      { tabla: { cab: ['Dimensión', 'De qué trata (paso 2)', 'Algunas variables a investigar (paso 2)'], k: 'normal', filas: [
         ['Pedagógico curricular', 'Todo lo relacionado con la enseñanza y el aprendizaje.', 'Metodología y recursos del aprendizaje, formas de evaluación, indicadores educativos del centro, acompañamiento docente.'],
         ['Organizativa', 'Estructura organizativa y funciones de cada organización existente en el centro.', 'Formas de organización y roles de cada ente, liderazgo directivo, programas de trabajo.'],
         ['Administrativo financiera', 'La administración de los recursos: humanos, financieros, materiales, tiempo, espacio.', 'Recursos materiales y financieros, procedimientos administrativos, planificación estratégica y operativa.'],
         ['Comunitaria', 'Relación escuela-familia y comunidad.', 'Participación de las familias en el aprendizaje, comunicación con padres y madres, proyección hacia la comunidad.'],
         ['Convivencial', 'Clima social, relaciones, cultura organizacional.', 'Clima social del centro, participación en la toma de decisiones, formas de comunicación, escuela de padres.']
       ] } },
-      { p: 'Se presentan separadas «con el único propósito de <strong>no olvidar algún aspecto</strong> que puede ser crítico»: la gestión educativa requiere una <strong>visión integral</strong> <span class="norma">(paso 2, pág. 14)</span>.' }
+      { p: 'Se presentan separadas «con el único propósito de <strong>no olvidar algún aspecto</strong> que puede ser crítico»: la gestión educativa requiere una <strong>visión integral</strong> <span class="norma">(paso 2)</span>.' }
     ],
 
     /* ───────── Hoja 3 ───────── */
     [
       { h2: '🩺 5. Paso 2: cómo se investiga el centro', pegado: true },
-      { p: 'Ahora se reúnen <strong>todos los actores</strong>: madres, padres, alumnos, alumnas, líderes comunitarios, docentes y directivos, que participan «desde el inicio hasta el final» <span class="norma">(paso 2, pág. 11)</span>.' },
-      { caja: 'idea', html: '🩺 <b>El médico.</b> La guía considera <b>sumamente grave</b> tomar, a partir de un análisis muy superficial, las decisiones que definen la vida del centro. Es como el médico que, con solo los síntomas externos, trata una malaria cuando el paciente tenía una tifoidea <span class="norma">(paso 2, pág. 12)</span>.' },
-      { p: 'Una forma posible de organizarse es hacer <strong>equipos integrados</strong> con padres, madres, alumnos(as), directivos y docentes. El ejemplo reparte el trabajo en seis: uno investiga la <strong>historia del centro</strong> y los otros cinco, <strong>una dimensión cada uno</strong> <span class="norma">(paso 2, págs. 14 y 15)</span>.' },
-      { p: 'La comisión de <strong>indicadores educativos</strong> (repitencia, reprobación, deserción, rendimiento académico, matrícula, sobre edad, ausentismo) revisa los libros de registro, tabula los datos de los <strong>últimos tres años</strong> y hace un <strong>gráfico de barras</strong> por cada indicador <span class="norma">(paso 2, págs. 15 y 16)</span>.' },
+      { p: 'Ahora se reúnen <strong>todos los actores</strong>: madres, padres, alumnos, alumnas, líderes comunitarios, docentes y directivos, que participan «desde el inicio hasta el final» <span class="norma">(paso 2)</span>.' },
+      { caja: 'idea', html: '🩺 <b>El médico.</b> La guía considera <b>sumamente grave</b> tomar, a partir de un análisis muy superficial, las decisiones que definen la vida del centro. Es como el médico que, con solo los síntomas externos, trata una malaria cuando el paciente tenía una tifoidea <span class="norma">(paso 2)</span>.' },
+      { p: 'Una forma posible de organizarse es hacer <strong>equipos integrados</strong> con padres, madres, alumnos(as), directivos y docentes. El ejemplo reparte el trabajo en seis: uno investiga la <strong>historia del centro</strong> y los otros cinco, <strong>una dimensión cada uno</strong> <span class="norma">(paso 2)</span>.' },
+      { p: 'La comisión de <strong>indicadores educativos</strong> (repitencia, reprobación, deserción, rendimiento académico, matrícula, sobre edad, ausentismo) revisa los libros de registro, tabula los datos de los <strong>últimos tres años</strong> y hace un <strong>gráfico de barras</strong> por cada indicador <span class="norma">(paso 2)</span>.' },
       { h2: '🌳 6. Paso 2: del árbol a los nudos críticos' },
       { tabla: { cab: ['', 'Lo que se hace en plenaria y en equipos', 'Pág.'], filas: [
         ['1', 'EL ÁRBOL: «el árbol que es el centro educativo», con sus principales fortalezas y debilidades.', '17'],
@@ -136,40 +137,40 @@ const FICHA = {
         ['5', 'LOS NUDOS CRÍTICOS: se identifican y priorizan los principales problemas, por cada dimensión.', '19'],
         ['6', 'CAUSA Y EFECTO: se ahonda en causas, efectos y posibles soluciones con el diagrama causa-efecto.', '20 y 21']
       ] } },
-      { p: 'Priorizar los problemas es «un paso importante… pero <strong>no suficiente</strong>». Al final, una comisión presenta el <strong>informe de diagnóstico</strong>, con tres partes: Datos Generales, Breve Historia del Centro y Diagnóstico Situacional del Centro Educativo <span class="norma">(paso 2, págs. 20 y 21)</span>.' },
-      { p: 'El <strong>anexo</strong> trae instrumentos para investigar: ficha de observación de procesos didácticos, análisis de los atributos de la organización, guía para la evaluación del clima, ficha de supervisión y encuestas de la dimensión Comunitaria. La guía dice: «Si es necesario <strong>adaptemos</strong> estos instrumentos y elaboremos otros si nos hacen falta» <span class="norma">(paso 2, pág. 16, y Anexo, págs. 59 a 72)</span>.' },
-      { caja: 'truco', html: '❓ <b>Las cuatro preguntas del PEC.</b> El diagnóstico responde <b>¿de dónde venimos?</b> y <b>¿dónde estamos?</b> Los pasos 3 a 7 responden <b>¿hacia dónde queremos ir?</b> y <b>¿cómo vamos a lograrlo?</b> <span class="norma">(paso 3, pág. 23, y paso 7, pág. 51)</span>.' }
+      { p: 'Priorizar los problemas es «un paso importante… pero <strong>no suficiente</strong>». Al final, una comisión presenta el <strong>informe de diagnóstico</strong>, con tres partes: Datos Generales, Breve Historia del Centro y Diagnóstico Situacional del Centro Educativo <span class="norma">(paso 2)</span>.' },
+      { p: 'El <strong>anexo</strong> trae instrumentos para investigar: ficha de observación de procesos didácticos, análisis de los atributos de la organización, guía para la evaluación del clima, ficha de supervisión y encuestas de la dimensión Comunitaria. La guía dice: «Si es necesario <strong>adaptemos</strong> estos instrumentos y elaboremos otros si nos hacen falta» <span class="norma">(paso 2 y Anexo)</span>.' },
+      { caja: 'truco', html: '❓ <b>Las cuatro preguntas del PEC.</b> El diagnóstico responde <b>¿de dónde venimos?</b> y <b>¿dónde estamos?</b> Los pasos 3 a 7 responden <b>¿hacia dónde queremos ir?</b> y <b>¿cómo vamos a lograrlo?</b> <span class="norma">(pasos 3 y 7)</span>.' }
     ],
 
     /* ───────── Hoja 4 ───────── */
     [
       { h2: '🌟 7. Paso 3: la visión', pegado: true },
-      { p: 'Una visión es «una imagen mental de un <strong>futuro estado posible y deseable</strong> de la organización». Tiene que ser <strong>imaginable, deseable, factible, flexible y comunicable</strong>, y sobre todo ser la máxima aspiración, no de los directivos, sino de <strong>toda la comunidad educativa</strong> <span class="norma">(paso 3, pág. 23)</span>.' },
-      { html: '<div class="cita"><b>Ejemplo de visión de la guía</b> (es de 2008, por eso dice 2015): «Para el año 2015 el centro educativo: ________, será una institución con tecnología incorporada, infraestructura acorde con las necesidades básicas, con personal dinámico, unido, creativo y con disposición para el trabajo, de donde egresan alumnos líderes, con una excelente calidad educativa, que les permite enfrentar los retos que la sociedad demanda.» <span class="norma">(paso 3, pág. 24)</span></div>' },
-      { p: 'Se puede formular <strong>con o sin la fecha</strong> de cumplimiento, porque el período del PEC ya va en sus datos generales <span class="norma">(paso 3, pág. 24)</span>.' },
+      { p: 'Una visión es «una imagen mental de un <strong>futuro estado posible y deseable</strong> de la organización». Tiene que ser <strong>imaginable, deseable, factible, flexible y comunicable</strong>, y sobre todo ser la máxima aspiración, no de los directivos, sino de <strong>toda la comunidad educativa</strong> <span class="norma">(paso 3)</span>.' },
+      { html: '<div class="cita"><b>Ejemplo de visión de la guía</b> (es de 2008, por eso dice 2015): «Para el año 2015 el centro educativo: ________, será una institución con tecnología incorporada, infraestructura acorde con las necesidades básicas, con personal dinámico, unido, creativo y con disposición para el trabajo, de donde egresan alumnos líderes, con una excelente calidad educativa, que les permite enfrentar los retos que la sociedad demanda.» <span class="norma">(paso 3)</span></div>' },
+      { p: 'Se puede formular <strong>con o sin la fecha</strong> de cumplimiento, porque el período del PEC ya va en sus datos generales <span class="norma">(paso 3)</span>.' },
       { h2: '⭐ 8. Paso 3: la misión y los principios de gestión' },
-      { p: 'La misión le permite al centro <strong>definir quién es y hacia dónde debe enfocar sus energías</strong>. Ayuda a construir la identidad institucional. Se define con la <strong>estrella de la misión</strong>, que tiene seis preguntas <span class="norma">(paso 3, págs. 24 y 25)</span>:' },
+      { p: 'La misión le permite al centro <strong>definir quién es y hacia dónde debe enfocar sus energías</strong>. Ayuda a construir la identidad institucional. Se define con la <strong>estrella de la misión</strong>, que tiene seis preguntas <span class="norma">(paso 3)</span>:' },
       { tabla: { cab: ['', 'Las seis preguntas de la estrella', '', ''], k: false, filas: [
         ['1', '¿Quiénes somos?', '4', '¿A quiénes queremos beneficiar?'],
         ['2', '¿Qué hacemos?', '5', '¿Qué actividades principales tenemos?'],
         ['3', '¿Qué objetivos generales desempeñamos?', '6', '¿Por qué o cuál es nuestra razón de ser?']
       ] } },
-      { html: '<div class="cita"><b>Ejemplo de misión de la guía:</b> «El centro educativo: ________ es una institución educativa pionera, responsable de formar y transformar a la niñez del municipio, ofreciendo una Educación Básica de calidad, en un clima de respeto, disciplina y compañerismo.» <span class="norma">(paso 3, pág. 26)</span></div>' },
-      { p: 'Los <strong>principios de gestión</strong> «son valores fundamentales, <strong>no negociables</strong>»: deben ser respetados y fortalecidos, son propios de la institución y le dan su sello característico. El ejemplo trae cuatro: <strong>Responsabilidad, Comunicación, Trabajo en equipo y Transparencia</strong> <span class="norma">(paso 3, pág. 26)</span>.' }
+      { html: '<div class="cita"><b>Ejemplo de misión de la guía:</b> «El centro educativo: ________ es una institución educativa pionera, responsable de formar y transformar a la niñez del municipio, ofreciendo una Educación Básica de calidad, en un clima de respeto, disciplina y compañerismo.» <span class="norma">(paso 3)</span></div>' },
+      { p: 'Los <strong>principios de gestión</strong> «son valores fundamentales, <strong>no negociables</strong>»: deben ser respetados y fortalecidos, son propios de la institución y le dan su sello característico. El ejemplo trae cuatro: <strong>Responsabilidad, Comunicación, Trabajo en equipo y Transparencia</strong> <span class="norma">(paso 3)</span>.' }
     ],
 
     /* ───────── Hoja 5 ───────── */
     [
       { h2: '🎯 9. Paso 4: las estrategias de acción', pegado: true },
-      { p: 'La guía imprime que «Koonts &amp; Weihrich (1994:123)» definen la estrategia como la determinación de los objetivos básicos a largo plazo, la adopción de los cursos de acción y la asignación de los recursos necesarios. Los autores son <strong>Koontz y Weihrich</strong>: la guía escribe el primer apellido con «s» <span class="norma">(paso 4, pág. 27)</span>.' },
-      { tabla: { cab: ['Qué es', 'Lo que dice la guía (paso 4, pág. 28)'], filas: [
+      { p: 'La guía imprime que «Koonts &amp; Weihrich (1994:123)» definen la estrategia como la determinación de los objetivos básicos a largo plazo, la adopción de los cursos de acción y la asignación de los recursos necesarios. Los autores son <strong>Koontz y Weihrich</strong>: la guía escribe el primer apellido con «s» <span class="norma">(paso 4)</span>.' },
+      { tabla: { cab: ['Qué es', 'Lo que dice la guía (paso 4)'], filas: [
         ['Objetivo general', 'El propósito que se desea alcanzar en correspondencia con la visión y la misión.'],
         ['Objetivo estratégico', 'Un resultado esperado: preciso, oportuno, factible y a la vez desafiante. Se formula a partir de los PROBLEMAS que se quieren resolver.'],
         ['Compromiso de acción', 'Manifestación consciente de los sujetos que desean comprometerse en acciones para resolver una causa crítica de un nudo crítico.']
       ] } },
       { html: `<div class="dos">
-        <div><b>🧩 El ejemplo de la guía</b>Problema: reprobación alta en primer grado. Objetivo estratégico: «La reprobación escolar se ha reducido en primer grado, aplicando metodologías que faciliten el aprendizaje». Un compromiso: capacitar al personal en técnicas y metodologías (págs. 28 y 29).</div>
-        <div><b>🤝 Por qué compromisos</b>Los objetivos estratégicos «por sí mismos no logran nada». El compromiso es un AUTO COMPROMISO de cada actor y no una delegación de los Directivos: por eso sus posibilidades de ejecución son altas (pág. 28).</div>
+        <div><b>🧩 El ejemplo de la guía</b>Problema: reprobación alta en primer grado. Objetivo estratégico: «La reprobación escolar se ha reducido en primer grado, aplicando metodologías que faciliten el aprendizaje». Un compromiso: capacitar al personal en técnicas y metodologías (paso 4).</div>
+        <div><b>🤝 Por qué compromisos</b>Los objetivos estratégicos «por sí mismos no logran nada». El compromiso es un AUTO COMPROMISO de cada actor y no una delegación de los Directivos: por eso sus posibilidades de ejecución son altas (paso 4).</div>
       </div>` },
       { h2: '📏 10. Paso 5: los instrumentos de regulación' },
       { tabla: { cab: ['Instrumento', 'Para qué sirve, según la guía', 'Pág.'], k: 'normal', filas: [
@@ -177,22 +178,22 @@ const FICHA = {
         ['Manual de Procedimientos Administrativos', 'Regula las acciones administrativas: establece los requisitos e indica los responsables de su ejecución y aprobación (matrícula, certificaciones, rectificación de nombres).', '33'],
         ['Reglamento de Convivencia', 'Norma la convivencia para reducir a un mínimo razonable los conflictos de las interacciones diarias. Parte de las leyes vigentes en el país y de los acuerdos consensuados por el centro.', '34']
       ] } },
-      { p: 'Para elaborarlos, la plenaria se organiza en <strong>3 equipos</strong> <span class="norma">(paso 5, pág. 35)</span>. El ejemplo de reglamento clasifica las faltas en leves, graves y muy graves: es un ejemplo, cada centro escribe el suyo <span class="norma">(paso 5, pág. 34)</span>.' }
+      { p: 'Para elaborarlos, la plenaria se organiza en <strong>3 equipos</strong> <span class="norma">(paso 5)</span>. El ejemplo de reglamento clasifica las faltas en leves, graves y muy graves: es un ejemplo, cada centro escribe el suyo <span class="norma">(paso 5)</span>.' }
     ],
 
     /* ───────── Hoja 6 ───────── */
     [
       { h2: '📚 11. Paso 6: los proyectos específicos', pegado: true },
-      { html: '<div class="cita">«El PEC es el <b>proyecto macro</b> de la institución, es <b>a largo plazo</b>, y se operativiza a través de los proyectos específicos. Entre estos se encuentran el Proyecto Curricular del Centro (PCC), el Proyecto Educativo de Supervisión (PES), el Proyecto de Aprendizaje en Servicio (PAS), los proyectos de mejoramiento, entre otros.» <span class="norma">(paso 6, pág. 37)</span></div>' },
+      { html: '<div class="cita">«El PEC es el <b>proyecto macro</b> de la institución, es <b>a largo plazo</b>, y se operativiza a través de los proyectos específicos. Entre estos se encuentran el Proyecto Curricular del Centro (PCC), el Proyecto Educativo de Supervisión (PES), el Proyecto de Aprendizaje en Servicio (PAS), los proyectos de mejoramiento, entre otros.» <span class="norma">(paso 6)</span></div>' },
       { tabla: { cab: ['Proyecto', 'Lo que dice la guía', 'Pág.'], k: 'normal', filas: [
         ['PCC', 'Concreta las señas de identidad del centro. Responde: ¿qué enseñar?, ¿por qué, cuándo y cómo enseñar? y ¿qué evaluar y cómo? Se elabora para un período de 3 A 5 AÑOS, aunque SE REVISA ANUALMENTE.', '38'],
         ['Proyectos de mejoramiento', 'Buscan soluciones a problemáticas identificadas en las dimensiones de la gestión. Ejemplo: «Caminemos Juntos hacia una Mejor Convivencia», con duración de 5 años.', '45'],
         ['Cronograma', 'Cuadro de todos los proyectos: denominación, dimensión, responsable y año de ejecución. Cada proyecto tiene un equipo responsable.', '48 y 49']
       ] } },
       { h2: '📊 12. Paso 7: cómo se evalúa el PEC' },
-      { p: 'En plenaria se definen las <strong>formas</strong> de evaluación y los <strong>tiempos</strong>. En el ejemplo hay evaluaciones <strong>de proceso y de resultados</strong>; el <strong>POA de cada año</strong> toma del PEC los compromisos de acción que aún no se han cumplido; su cumplimiento se revisa con <strong>reuniones mensuales</strong>, y al finalizar el año se hace una evaluación de resultados <span class="norma">(paso 7, pág. 51)</span>.' },
+      { p: 'En plenaria se definen las <strong>formas</strong> de evaluación y los <strong>tiempos</strong>. En el ejemplo hay evaluaciones <strong>de proceso y de resultados</strong>; el <strong>POA de cada año</strong> toma del PEC los compromisos de acción que aún no se han cumplido; su cumplimiento se revisa con <strong>reuniones mensuales</strong>, y al finalizar el año se hace una evaluación de resultados <span class="norma">(paso 7)</span>.' },
       { h2: '🗂️ 13. La estructura del documento del PEC' },
-      { tabla: { cab: ['Parte', 'El ejemplo de estructura de la guía (paso 7, pág. 54)'], filas: [
+      { tabla: { cab: ['Parte', 'El ejemplo de estructura de la guía (paso 7)'], filas: [
         ['I', 'DATOS GENERALES: institución, lugar, período de ejecución del PEC, Director(a), lugar y fecha.'],
         ['II', 'DIAGNÓSTICO: historia del centro y diagnóstico situacional.'],
         ['III', 'MISIÓN, VISIÓN Y PRINCIPIOS DE GESTIÓN.'],
@@ -202,7 +203,7 @@ const FICHA = {
         ['VII', 'EVALUACIÓN DEL PEC.']
       ] } },
       { h2: '🔤 14. El glosario de la guía' },
-      { p: 'Trae nueve términos <span class="norma">(Glosario, pág. 56)</span>. <strong>Adecuaciones curriculares:</strong> modificaciones al currículo para responder a las necesidades de una comunidad. <strong>Aprendizaje significativo:</strong> resultado de la interacción de los conocimientos previos y los nuevos. <strong>Asertividad:</strong> capacidad para transmitir hábilmente opiniones y sentimientos. <strong>Estrategia:</strong> señala el camino para llegar al futuro estado deseado. <strong>Gestión educativa estratégica:</strong> conjunto de procesos teórico-prácticos integrados dentro del sistema educativo. <strong>Holística:</strong> la manera de ver las cosas enteras, en su conjunto. <strong>Investigación acción:</strong> proceso orientado al cambio social, con participación activa y democrática. <strong>Planificar:</strong> decidir de manera anticipada y racional lo que se va a hacer. <strong>Planificación estratégica:</strong> proceso acucioso de recopilar información, analizarla y escudriñar el futuro.' }
+      { p: 'Trae nueve términos <span class="norma">(Glosario)</span>. <strong>Adecuaciones curriculares:</strong> modificaciones al currículo para responder a las necesidades de una comunidad. <strong>Aprendizaje significativo:</strong> resultado de la interacción de los conocimientos previos y los nuevos. <strong>Asertividad:</strong> capacidad para transmitir hábilmente opiniones y sentimientos. <strong>Estrategia:</strong> señala el camino para llegar al futuro estado deseado. <strong>Gestión educativa estratégica:</strong> conjunto de procesos teórico-prácticos integrados dentro del sistema educativo. <strong>Holística:</strong> la manera de ver las cosas enteras, en su conjunto. <strong>Investigación acción:</strong> proceso orientado al cambio social, con participación activa y democrática. <strong>Planificar:</strong> decidir de manera anticipada y racional lo que se va a hacer. <strong>Planificación estratégica:</strong> proceso acucioso de recopilar información, analizarla y escudriñar el futuro.' }
     ],
 
     /* ───────── Hoja 7: el trabajo de quien estudia ───────── */
@@ -210,7 +211,7 @@ const FICHA = {
       { h2: '⏳ 15. Las fechas de la guía y lo que la guía no dice', pegado: true },
       { caja: 'truco', html: '📌 <b>Léalo así.</b> Las metas al año 2015, la visión «Para el año 2015» y los cronogramas de 2003 a 2008 son <b>ejemplos de la guía de 2008</b>, no fechas vigentes. La guía no cita los reglamentos de 2014, que son posteriores (se estudian en la misión D08). No dice cuántos años dura un PEC: dice que es «a largo plazo». El temario del concurso de 2027 no está entre nuestras fuentes. Si la convocatoria o su departamento le entregan una guía más reciente, créale a ella.' },
       { h2: '🗂️ 16. Taller: empiece el PEC de su centro, paso por paso' },
-      { p: 'Escriba una primera idea para cada paso. No es el PEC: la guía pide construirlo <strong>con la participación de la comunidad escolar</strong> <span class="norma">(paso 1, pág. 09)</span>. Es su punto de partida para la primera reunión.' },
+      { p: 'Escriba una primera idea para cada paso. No es el PEC: la guía pide construirlo <strong>con la participación de la comunidad escolar</strong> <span class="norma">(paso 1)</span>. Es su punto de partida para la primera reunión.' },
       { html: `<div class="renglones"><div>Paso 1. A quiénes voy a invitar:</div><div>Paso 2. Qué equipo investiga qué dimensión:</div><div>Paso 2. Un nudo crítico que ya veo:</div><div>Paso 3. Una idea para nuestra visión:</div><div>Paso 3. ¿Quiénes somos y qué hacemos?:</div><div>Paso 4. Un objetivo estratégico:</div><div>Paso 4. Un compromiso de acción mío:</div><div>Paso 5. El instrumento que más nos falta:</div><div>Paso 6. Un proyecto de mejoramiento:</div><div>Paso 7. Cuándo y cómo vamos a evaluar:</div></div>` },
       { h2: '📈 17. Mi camino al 100 %' },
       { p: 'La meta no es pasar: es que no le falte nada. Anote aquí cada intento y lo que le quedó pendiente.' },
@@ -301,5 +302,5 @@ const FICHA = {
 
   felicitacion: '🏅 <b>Ya conoce el camino del PEC, paso por paso y página por página.</b> Sabe qué es el PEC con las palabras de la guía, cuáles son los 7 pasos y sus 3 fases, qué se hace en cada uno y qué partes lleva el documento. Lo que es ejemplo de 2008 quedó marcado como ejemplo, y lo que la guía no dice quedó dicho.',
 
-  notaDocente: 'esta ficha acompaña a la misión «Cómo se elabora el PEC, según la Guía metodológica de 2008», de las Misiones del maestro de M.E.T.A.S, y solo la ve el maestro registrado. Todo lo que afirma sale de una sola fuente, leída hoja por hoja en diciembre de 2026: la «Guía metodológica, proceso de elaboración del Proyecto Educativo de Centro (PEC)», Secretaría de Educación, Subsecretaría Técnico Pedagógica, Dirección General de Servicios Pedagógicos, 2008. Las páginas que se citan son las impresas en la guía. Las metas al año 2015 y los cronogramas de 2003 a 2008 son ejemplos de esa guía. No sustituye a la convocatoria oficial ni a una guía más reciente: si dicen otra cosa, valen ellas. Lo que dicen los reglamentos de 2014 sobre el PEC está en la misión D08. El centro y las personas de la práctica son inventados. En la misión, el diagnóstico de 40 preguntas y la evaluación le dicen, tema por tema, qué le falta para llegar al 100 %.'
+  notaDocente: 'esta ficha acompaña a la misión «Cómo se elabora el PEC, según la Guía metodológica de 2008», de las Misiones del maestro de M.E.T.A.S, y solo la ve el maestro registrado. Todo lo que afirma sale de una sola fuente, leída hoja por hoja en diciembre de 2026: la «Guía metodológica, proceso de elaboración del Proyecto Educativo de Centro (PEC)», Secretaría de Educación, Subsecretaría Técnico Pedagógica, Dirección General de Servicios Pedagógicos, 2008. Cada dato cita el paso de la guía. Las metas al año 2015 y los cronogramas de 2003 a 2008 son ejemplos de esa guía. No sustituye a la convocatoria oficial ni a una guía más reciente: si dicen otra cosa, valen ellas. Lo que dicen los reglamentos de 2014 sobre el PEC está en la misión D08. El centro y las personas de la práctica son inventados. En la misión, el diagnóstico de 40 preguntas y la evaluación le dicen, tema por tema, qué le falta para llegar al 100 %.'
 };

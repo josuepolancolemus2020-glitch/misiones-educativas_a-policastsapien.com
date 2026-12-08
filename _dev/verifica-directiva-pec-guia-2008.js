@@ -18,13 +18,15 @@
       lleva el candado y NO está en el catálogo del alumno, ni en
       ninguna ruta, ni en el índice público de fichas, ni en ninguna
       página que el alumno abra.
-   2. ⚠️ UNA SOLA FUENTE, Y SE CITA POR PASO Y PÁGINA. Todo sale de la
-      Guía metodológica del PEC de 2008, que está en `_dev/leyes/`. Es
-      una imagen sin capa de texto: una sonda no puede leerla, así que
-      lo que vigila es que cada dato diga su paso y su página impresa y
-      que esa página sea de ese paso (la tabla `PARTES`, que se copió
-      de la guía al leerla hoja por hoja). Una página en blanco, una de
-      la bibliografía o una de otro paso es una cita que nadie comprobó.
+   2. ⚠️ UNA SOLA FUENTE, Y SE CITA POR PASO. Todo sale de la Guía
+      metodológica del PEC de 2008, que está en `_dev/leyes/`. Es una
+      imagen sin capa de texto: una sonda no puede leerla, así que lo
+      que vigila es que cada dato diga su paso (o su parte: Introducción,
+      Glosario, Anexo) y que esa parte exista (la tabla `PARTES`, que se
+      copió de la guía al leerla hoja por hoja). Fuera de Recursos la
+      cita no lleva página; en Recursos sí, y ahí una página en blanco,
+      una de la bibliografía o una de otro paso es una cita que nadie
+      comprobó.
    3. LA GUÍA NO SE REPARTE. Su aviso pide permiso escrito de sus
       autores para reproducirla: la misión y la ficha la citan, y
       ninguna la enlaza ni nombra su archivo.
@@ -44,12 +46,12 @@
       tema, que no son las del examen, con la correcta repartida.
    9. EL LABORATORIO RECORRE LOS 7 PASOS: una situación, «¿qué hace
       usted?», una sola decisión correcta, la razón de cada opción y su
-      página.
+      paso.
   10. AL CALIFICAR SE DICE QUÉ FALTA PARA EL 100 %: cada pregunta del
-      examen lleva su tema, su página y dónde se estudia, y ese sitio
+      examen lleva su tema, su paso y dónde se estudia, y ese sitio
       existe en la sección Aprende.
   11. EL CAMINO DEL PEC tiene los siete pasos de la guía, en su orden y
-      con sus páginas.
+      con su cita.
   12. SE HABLA DE USTED Y SIN GUIONES LARGOS, en la pantalla y en la
       hoja, y ninguna lleva una marca de grado.
   13. LA FICHA es del maestro: candado, QR, su fuente, las fechas como
@@ -192,15 +194,21 @@ function numeros(lista) {
 }
 const LISTA = '\\d{2}(?:(?:, | y | a )\\d{2})*';
 
-/* El campo `norma` de una pregunta: «Guía del PEC (2008), paso 2, págs. 15
-   y 16», o dos partes separadas por punto y coma. Devuelve por qué está
-   mal, o '' si está bien: bien escrita y con cada página dentro de su parte. */
-const UNA_PARTE = new RegExp('^(' + NOMBRE_PARTE + '), (págs?)\\. (' + LISTA + ')$');
-function normaMal(s) {
+/* El campo `norma` de una pregunta: «Guía del PEC (2008), paso 2», o dos
+   partes separadas por punto y coma, SIN número de página: la página
+   cambia entre la edición impresa y la digital, y solo va en la pestaña
+   Recursos. Una parte que no está en `PARTES` (un «paso 8») no existe.
+   Con página (conPagina, como en Recursos), cada página tiene que estar
+   dentro de su parte. Devuelve por qué está mal, o '' si está bien. */
+const UNA_PARTE = new RegExp('^(' + NOMBRE_PARTE + ')(?:, (págs?)\\. (' + LISTA + '))?$');
+function normaMal(s, conPagina) {
   if (typeof s !== 'string' || !/^Guía del PEC \(2008\), /.test(s)) return 'no empieza por «Guía del PEC (2008), »';
   for (const trozo of s.replace(/^Guía del PEC \(2008\), /, '').split('; ')) {
     const m = UNA_PARTE.exec(trozo);
-    if (!m) return 'mal escrita: «' + trozo + '»';
+    if (!m) return 'mal escrita o es una parte que la guía no tiene: «' + trozo + '»';
+    if (!m[2] && !conPagina) continue;
+    if (!m[2]) return 'en Recursos la parte lleva su página: «' + trozo + '»';
+    if (!conPagina) return 'fuera de Recursos la cita no lleva página: «' + trozo + '»';
     const ns = numeros(m[3]);
     if ((m[2] === 'pág') !== (ns.length === 1)) return '«pág.» es para una página y «págs.» para varias';
     const [a, b] = PARTES[m[1]];
@@ -219,6 +227,9 @@ function citasMal(texto, donde) {
   const out = [];
   const t = String(texto);
   let m;
+  /* Sin página, la cita se comprueba igual: el paso es uno de los siete. */
+  const pasos = /(?<![\p{L}])[Pp]asos? (\d+(?:(?:, | y | a )\d+)*)/gu;
+  while ((m = pasos.exec(t))) numeros(m[1]).filter(n => n < 1 || n > 7).forEach(n => out.push(donde + ': «' + m[0] + '»: la guía no tiene paso ' + n));
   const suelta = new RegExp('\\bpágs?\\. (' + LISTA + ')', 'g');
   while ((m = suelta.exec(t))) numeros(m[1]).filter(n => !enAlguna(n)).forEach(n => out.push(donde + ': la página ' + n + ' está en blanco, es de la bibliografía o no existe'));
   const conParte = new RegExp('\\b(' + NOMBRE_PARTE + '|Paso [1-7]), págs?\\. (' + LISTA + ')', 'g');
@@ -229,7 +240,10 @@ function citasMal(texto, donde) {
   }
   return out;
 }
-const cuentaCitas = t => (String(t).match(new RegExp('\\bpágs?\\. ' + LISTA, 'g')) || []).length;
+/* Cuántas citas lleva un texto: antes se contaban las páginas; ahora, cada
+   parte de la guía nombrada como cita («2008), paso 2», «(paso 2)»,
+   «; Anexo»). */
+const cuentaCitas = t => (String(t).match(/(?:^|2008\), |\(|; )(?:pasos? \d|Introducción|Presentación|Glosario|Anexo)/g) || []).length;
 
 /* Los títulos de las tarjetas de la sección Aprende, llanos y sin su emoji. */
 function titulosGuia(pagina) {
@@ -298,8 +312,8 @@ function revisa(a) {
   ok(!/wa\.me|api\.whatsapp|whatsapp:\/\//i.test(pagina), 'ni trae botón para compartirla por WhatsApp');
   ok(/href="\.\.\/\.\.\/index\.html"/.test(pagina), 'y se vuelve a la portada, que es donde están las Misiones del maestro');
 
-  /* ── 2 · una sola fuente, por paso y página ────────────────── */
-  titulo('2 · Una sola fuente, citada por paso y página');
+  /* ── 2 · una sola fuente, por paso ──────────────────────────── */
+  titulo('2 · Una sola fuente, citada por paso');
   ok(a.hayPdf, 'la guía está en _dev/leyes/, que es donde se guardan las fuentes');
   ok(a.leeme.includes('guia-metodologica-pec-2008.pdf') && /sin capa de texto|imagen/i.test(a.leeme) && /menos dos|hoja − 2|hoja - 2|hoja menos/i.test(a.leeme), 'y el README de las fuentes dice que es una imagen y cómo se pasa de hoja a página impresa');
   const ref = sinEtiquetas(bloque(pagina, 'docente-referencia', 'div') || '');
@@ -313,16 +327,19 @@ function revisa(a) {
 
   const conNorma = examen.concat(diag.map(it => Object.assign({ banco: 'diagnóstico' }, it)), lab.map(it => Object.assign({ banco: 'laboratorio' }, it)));
   const sinNorma = conNorma.map(it => ({ it, mal: normaMal(it.norma) })).filter(x => x.mal).map(x => x.it.banco + ' ' + (x.it.k || x.it.q || x.it.term) + ': ' + x.mal);
-  ok(conNorma.length >= 130 && !sinNorma.length, 'cada pregunta del examen, del diagnóstico y del laboratorio dice su paso y su página, y la página es de ese paso (' + conNorma.length + ')', sinNorma.slice(0, 5));
+  ok(conNorma.length >= 130 && !sinNorma.length, 'cada pregunta del examen, del diagnóstico y del laboratorio dice su paso, sin página, y ese paso existe (' + conNorma.length + ')', sinNorma.slice(0, 5));
 
   const malDatos = [...new Set([].concat(...datos.map(s => citasMal(s, 'contenido'))))];
-  ok(cuentaCitas(textoDatos) >= 180 && !malDatos.length, 'ningún dato cita una página en blanco, de la bibliografía o de otro paso', malDatos.slice(0, 5));
+  ok(cuentaCitas(textoDatos) >= 180 && !malDatos.length, 'ningún dato cita un paso que la guía no tiene, ni una página en blanco o de la bibliografía', malDatos.slice(0, 5));
   /* La nota de Recursos que dice cuáles páginas están en blanco las nombra,
      y tiene que nombrarlas: se mira aparte. */
   const notaBlancas = /Las páginas 04, 06, 22, 30, 36, 50 y 55 son portadillas o están en blanco\. La bibliografía \(págs\. 57 y 58\) no se pregunta\./;
   ok(notaBlancas.test(textoPagina), 'Recursos avisa cuáles páginas están en blanco y que la bibliografía no se pregunta');
   const malPagina = [...new Set(citasMal(textoPagina.replace(notaBlancas, ''), 'página'))];
-  ok(cuentaCitas(textoPagina) >= 70 && !malPagina.length, 'ni la pantalla', malPagina.slice(0, 5));
+  /* La pantalla: antes se contaban 74 páginas y el mínimo era 70; con las
+     citas contadas por paso hay 53 (35 en main, porque muchas eran una
+     «pág.» suelta). El mínimo baja en la misma proporción: 50. */
+  ok(cuentaCitas(textoPagina) >= 50 && !malPagina.length, 'ni la pantalla', malPagina.slice(0, 5));
   const malFicha = [...new Set(citasMal(textoFicha, 'ficha'))];
   ok(cuentaCitas(textoFicha) >= 30 && !malFicha.length, 'ni la ficha', malFicha.slice(0, 5));
 
@@ -332,8 +349,8 @@ function revisa(a) {
   const guia = pagina.slice(iA, jA);
   const tarjetas = guia.split(/<h2[^>]*>/).slice(1).map(t => ({ titulo: sinEtiquetas(t.split('</h2>')[0]), cuerpo: t }));
   const sinCita = tarjetas.filter(t => !/por dónde se empieza|Cómo se prepara este tema|lo que la guía no dice/.test(t.titulo))
-    .filter(t => !/<p class="fuente-guia">[^<]*Guía metodológica del PEC \(Secretaría de Educación, 2008\), [^<]*págs?\. \d\d/.test(t.cuerpo)).map(t => t.titulo);
-  ok(tarjetas.length >= 20 && !sinCita.length, 'cada tarjeta de Aprende dice que sale de la Guía metodológica del PEC (Secretaría de Educación, 2008), con su página (' + tarjetas.length + ' tarjetas)', sinCita);
+    .filter(t => { const m = /<p class="fuente-guia">[^<]*Guía metodológica del PEC \(Secretaría de Educación, 2008\), ([^<]*)\.<\/p>/.exec(t.cuerpo); return !m || !/^(?:paso [1-7]|Introducción|Presentación|Glosario|Anexo)(?:(?:, | y )(?:paso [1-7]|Presentación|Glosario|Anexo))*$/.test(m[1]); }).map(t => t.titulo);
+  ok(tarjetas.length >= 20 && !sinCita.length, 'cada tarjeta de Aprende dice que sale de la Guía metodológica del PEC (Secretaría de Educación, 2008), con su paso y sin página (' + tarjetas.length + ' tarjetas)', sinCita);
   const tarjetasFc = (C.fcData || []).filter(f => !cuentaCitas(sinEtiquetas(f.a))).map(f => f.w);
   ok((C.fcData || []).length >= 12 && !tarjetasFc.length, 'y cada tarjeta de voltear, la suya', tarjetasFc);
 
@@ -424,7 +441,7 @@ function revisa(a) {
   const hay = s => { const t = sitio(s); return !!t && h2s.some(h => h.includes(t)); };
   const temaSinSitio = temas.filter(t => !/^Guía \(Aprende\): /.test(t.seccion || '') || !hay(t.seccion)).map(t => t.id);
   const temaMalCitado = temas.filter(t => !cuentaCitas(t.normas) || citasMal(t.normas, t.id).length).map(t => t.id);
-  ok(!temaSinSitio.length && !temaMalCitado.length, 'cada tema manda a una tarjeta de Aprende que existe y dice sus páginas', temaSinSitio.concat(temaMalCitado));
+  ok(!temaSinSitio.length && !temaMalCitado.length, 'cada tema manda a una tarjeta de Aprende que existe y dice sus pasos', temaSinSitio.concat(temaMalCitado));
   ok(['diagResumen', 'diagOut', 'diagCalificar', 'diagReiniciar', 'diagResultado'].every(id => new RegExp('id="' + id + '"').test(pagina)) && /id="s-diagnostico"/.test(pagina) && /data-s="s-diagnostico"/.test(pagina),
     'la página tiene su pestaña, su hoja de preguntas, sus dos botones y el sitio del resultado');
   ok(/function ddCalificaDiagnostico\(/.test(propio) && /temasDirectiva/.test(propio) && /ddBotonEstudiar\(/.test(propio), 'y el guion califica por tema y ofrece ir a estudiar lo que falta');
@@ -436,9 +453,9 @@ function revisa(a) {
   const pasosLab = [1, 2, 3, 4, 5, 6, 7].filter(n => !lab.some(c => new RegExp('^Paso ' + n + ' · ').test(c.titulo || '')));
   const ordenLab = lab.map(c => +((/^Paso (\d) · /.exec(c.titulo || '') || [0, 8])[1]));
   ok(!pasosLab.length && ordenLab.every((n, i) => i === 0 || n >= ordenLab[i - 1]), 'hay al menos un caso de cada paso, y van en el orden de la guía', pasosLab);
-  /* Cada caso se apoya en una página del paso que dice su título. */
-  const pasoCruzado = lab.filter(c => { const m = /^Paso (\d) · /.exec(c.titulo || ''); return m && !new RegExp('paso ' + m[1] + ', ').test(c.norma || ''); }).map(c => c.k);
-  ok(!pasoCruzado.length, 'y cada caso cita una página de su propio paso', pasoCruzado);
+  /* Cada caso se apoya en el paso que dice su título. */
+  const pasoCruzado = lab.filter(c => { const m = /^Paso (\d) · /.exec(c.titulo || ''); return m && !new RegExp('paso ' + m[1] + '(?!\\d)').test(c.norma || ''); }).map(c => c.k);
+  ok(!pasoCruzado.length, 'y cada caso cita su propio paso', pasoCruzado);
   const malCaso = lab.filter(c => !(c.titulo && c.situacion && c.situacion.length >= 80 && /usted/i.test(c.situacion + ' ' + c.pregunta) && /^¿Qué (hace|le dice|decide|responde|le responde|le conviene)/.test(c.pregunta || '') && TEMAS.includes(c.tema))).map(c => c.k);
   ok(!malCaso.length, 'cada caso cuenta una situación y pregunta qué hace usted: no pide un dato de memoria', malCaso);
   const malOpc = lab.filter(c => !(Array.isArray(c.opciones) && c.opciones.length >= 3 && c.opciones.filter(o => o.ok === true).length === 1 && c.opciones.every(o => o.t && o.porque && o.porque.length >= 30))).map(c => c.k);
@@ -463,7 +480,7 @@ function revisa(a) {
   ok(/id="faltaPanel"[^>]*\bhidden\b/.test(pagina) && /id="faltaCritPanel"[^>]*\bhidden\b/.test(pagina), 'la página guarda sitio para los dos paneles, y nacen escondidos');
   ok(/despues\('gradeEval',\s*ddPintaFalta\)/.test(propio) && /despues\('calcCritTotal',\s*ddPintaFaltaCritica\)/.test(propio), 'el guion los pinta al calificar la evaluación y la prueba crítica');
   const falta = (/function ddPintaFalta\(\)\{[\s\S]*?\n\}/.exec(propio) || [''])[0];
-  ok(/100/.test(falta) && /\.norma/.test(falta) && /estudia\s*\|\|[^;]*fuente/.test(falta), 'y el panel habla del 100 % y dice la página y dónde estudiar cada fallo');
+  ok(/100/.test(falta) && /\.norma/.test(falta) && /estudia\s*\|\|[^;]*fuente/.test(falta), 'y el panel habla del 100 % y dice el paso y dónde estudiar cada fallo');
   ok(!/\b75\b/.test(propio), 'sin nombrar un listón de aprobado, que la guía no trae');
   const flacos = criticos.filter(c => c.banco.length < 3).map(c => c.k);
   ok(!flacos.length && /id="evalCritOut"/.test(pagina), 'la prueba de Pensamiento Crítico va aparte, con sus seis bancos: caso, error, decisión, comparación, causa y efecto', flacos);
@@ -474,11 +491,11 @@ function revisa(a) {
   const pasos = camino.split(/<li\b/).slice(1);
   ok(pasos.length === 7, 'son los siete pasos de la guía', pasos.length);
   const pasoMal = pasos.map((p, i) => {
-    const n = i + 1, [x, y] = PARTES['paso ' + n];
-    const esperada = 'Guía del PEC (2008), paso ' + n + ', págs. ' + String(x).padStart(2, '0') + ' a ' + String(y).padStart(2, '0');
+    const n = i + 1;
+    const esperada = 'Guía del PEC (2008), paso ' + n;
     return sinEtiquetas((/<span class="norma"[^>]*>[\s\S]*?<\/span>/.exec(p) || [''])[0]) === esperada ? 0 : n;
   }).filter(Boolean);
-  ok(pasos.length > 0 && !pasoMal.length, 'cada paso lleva su número y las páginas que ocupa en la guía', pasoMal);
+  ok(pasos.length > 0 && !pasoMal.length, 'cada paso lleva su número y su cita', pasoMal);
   const orden = ['nos motivamos', 'elaboramos el diagnostico', 'elaboramos la vision', 'definimos las estrategias de accion', 'instrumentos de regulacion', 'proyectos especificos', 'como vamos a evaluar'].map(p => llano(sinEtiquetas(camino)).indexOf(p));
   ok(orden.every((x, i) => x >= 0 && (i === 0 || x > orden[i - 1])), 'y van en el orden de la guía, con el nombre que ella les pone', orden);
   const ordena = ((C.ordenaData || [])[0] || {}).steps || [];
@@ -552,7 +569,7 @@ function cambia(txt, de, a) {
   return txt.replace(de, a);
 }
 const URL_MISION = 'misiones/' + SLUG + '/pec-guia-2008.html';
-const TF_PARTICIPA = "k:'tf-participacion',tema:'base',norma:'Guía del PEC (2008), paso 1, pág. 09',estudia:'Guía (Aprende): Qué es el PEC según la guía'";
+const TF_PARTICIPA = "k:'tf-participacion',tema:'base',norma:'Guía del PEC (2008), paso 1',estudia:'Guía (Aprende): Qué es el PEC según la guía'";
 const H2_PCC = '<h2>📚 Paso 6: los proyectos específicos y el PCC</h2>';
 const ENSAYOS = [
   ['la misión entra al catálogo del alumno', /no está en el catálogo del alumno/, a => { a.catalogo = cambia(a.catalogo, 'const MISSIONS = [', "const MISSIONS = [\n  { id: 9999, title: 'Cómo se elabora el PEC', url: '" + URL_MISION + "' },"); }],
@@ -574,19 +591,21 @@ const ENSAYOS = [
   ['el README de las fuentes no nombra la guía', /README de las fuentes/, a => { a.leeme = cambia(a.leeme, /guia-metodologica-pec-2008\.pdf/g, 'otro.pdf'); }],
   ['Recursos calla la Subsecretaría', /la fuente entera/, a => { a.pagina = cambia(a.pagina, /(id="docente-referencia"[\s\S]*?)Subsecretaría Técnico Pedagógica, /, '$1'); }],
   ['Recursos cambia las páginas de un paso', /lista las partes de la guía/, a => { a.pagina = cambia(a.pagina, '<strong>Paso 3, págs. 23 a 26:</strong>', '<strong>Paso 3, págs. 22 a 26:</strong>'); }],
-  ['una pregunta del examen se queda sin página', /dice su paso y su página/, a => { a.contenido = cambia(a.contenido, TF_PARTICIPA, TF_PARTICIPA.replace("norma:'Guía del PEC (2008), paso 1, pág. 09'", "norma:''")); }],
-  ['una pregunta del examen cita «la guía» sin paso ni página', /dice su paso y su página/, a => { a.contenido = cambia(a.contenido, TF_PARTICIPA, TF_PARTICIPA.replace("norma:'Guía del PEC (2008), paso 1, pág. 09'", "norma:'Guía del PEC (2008)'")); }],
-  ['una pregunta cita una página que es de otro paso', /dice su paso y su página/, a => { a.contenido = cambia(a.contenido, TF_PARTICIPA, TF_PARTICIPA.replace('paso 1, pág. 09', 'paso 1, pág. 12')); }],
-  ['una pregunta cita una página en blanco', /dice su paso y su página/, a => { a.contenido = cambia(a.contenido, TF_PARTICIPA, TF_PARTICIPA.replace('paso 1, pág. 09', 'paso 2, pág. 22')); }],
-  ['una pregunta del diagnóstico cita con la hoja del PDF y no con la página impresa', /dice su paso y su página/, a => { a.contenido = cambia(a.contenido, /(k:'dg-o-01'[^\n]*?norma:'Guía del PEC \(2008\), paso \d, pág\. )\d\d/, '$174'); }],
-  ['un caso del laboratorio se queda sin página', /dice su paso y su página/, a => { a.contenido = cambia(a.contenido, /(k:'lab-vision'[\s\S]*?norma:')[^']+'/, "$1la guía'"); }],
-  ['una tarjeta de voltear cita la bibliografía', /ningún dato cita una página en blanco/, a => { a.contenido = cambia(a.contenido, /(const fcData=\[[\s\S]*?)pág\. \d\d/, '$1pág. 57'); }],
-  ['la pantalla cita una página en blanco', /^ni la pantalla/, a => { a.pagina = cambia(a.pagina, 'paso 3, págs. 23 y 24.</p>', 'paso 3, págs. 22 y 24.</p>'); }],
-  ['la pantalla manda un dato del paso 4 a una página del paso 5', /^ni la pantalla/, a => { a.pagina = cambia(a.pagina, 'paso 4, págs. 27 a 29.</p>', 'paso 4, págs. 27 a 31.</p>'); }],
+  ['una pregunta del examen se queda sin cita', /dice su paso, sin página/, a => { a.contenido = cambia(a.contenido, TF_PARTICIPA, TF_PARTICIPA.replace("norma:'Guía del PEC (2008), paso 1'", "norma:''")); }],
+  ['una pregunta del examen cita «la guía» sin paso', /dice su paso, sin página/, a => { a.contenido = cambia(a.contenido, TF_PARTICIPA, TF_PARTICIPA.replace("norma:'Guía del PEC (2008), paso 1'", "norma:'Guía del PEC (2008)'")); }],
+  ['una pregunta cita un paso que la guía no tiene', /dice su paso, sin página/, a => { a.contenido = cambia(a.contenido, TF_PARTICIPA, TF_PARTICIPA.replace("norma:'Guía del PEC (2008), paso 1'", "norma:'Guía del PEC (2008), paso 8'")); }],
+  ['una pregunta vuelve a citar la página', /dice su paso, sin página/, a => { a.contenido = cambia(a.contenido, TF_PARTICIPA, TF_PARTICIPA.replace("norma:'Guía del PEC (2008), paso 1'", "norma:'Guía del PEC (2008), paso 1, pág. 09'")); }],
+  ['una pregunta cita el paso sin decir que es de la guía', /dice su paso, sin página/, a => { a.contenido = cambia(a.contenido, TF_PARTICIPA, TF_PARTICIPA.replace("norma:'Guía del PEC (2008), paso 1'", "norma:'paso 1'")); }],
+  ['una pregunta del diagnóstico cita la bibliografía, que no se enseña', /dice su paso, sin página/, a => { a.contenido = cambia(a.contenido, /(k:'dg-o-01'[^\n]*?norma:'Guía del PEC \(2008\), )paso \d/, '$1Bibliografía'); }],
+  ['un caso del laboratorio se queda sin cita', /dice su paso, sin página/, a => { a.contenido = cambia(a.contenido, /(k:'lab-vision'[\s\S]*?norma:')[^']+'/, "$1la guía'"); }],
+  ['una tarjeta de voltear cita un paso que la guía no tiene', /ningún dato cita un paso que la guía no tiene/, a => { a.contenido = cambia(a.contenido, '<em>Guía del PEC (2008), paso 1.</em>', '<em>Guía del PEC (2008), paso 9.</em>'); }],
+  ['una tarjeta de voltear vuelve a citar una página en blanco', /ningún dato cita un paso que la guía no tiene/, a => { a.contenido = cambia(a.contenido, '<em>Guía del PEC (2008), paso 1.</em>', '<em>Guía del PEC (2008), paso 1, pág. 57.</em>'); }],
+  ['la pantalla cita un paso que la guía no tiene', /^ni la pantalla/, a => { a.pagina = cambia(a.pagina, 'Educación, 2008), paso 3.</p>', 'Educación, 2008), paso 8.</p>'); }],
+  ['la pantalla manda un dato a los pasos 4 a 9', /^ni la pantalla/, a => { a.pagina = cambia(a.pagina, 'Educación, 2008), paso 4.</p>', 'Educación, 2008), pasos 4 a 9.</p>'); }],
   ['Recursos deja de avisar cuáles páginas están en blanco', /cuáles páginas están en blanco/, a => { a.pagina = cambia(a.pagina, 'Las páginas 04, 06, 22, 30, 36, 50 y 55 son portadillas', 'Algunas páginas son portadillas'); }],
-  ['la ficha cita una página que no es de ese paso', /^ni la ficha/, a => { a.ficha = cambia(a.ficha, '(paso 1, pág. 09)', '(paso 1, pág. 19)'); }],
+  ['la ficha cita un paso que la guía no tiene', /^ni la ficha/, a => { a.ficha = cambia(a.ficha, '(paso 1)', '(paso 0)'); }],
   ['una tarjeta de Aprende afirma sin decir de dónde sale', /cada tarjeta de Aprende dice/, a => { a.pagina = cambia(a.pagina, /(<h2>[^<]*Paso 4: las estrategias de acción<\/h2>[\s\S]*?)<p class="fuente-guia">[\s\S]*?<\/p>/, '$1'); }],
-  ['una tarjeta de voltear se queda sin página', /cada tarjeta de voltear/, a => { a.contenido = cambia(a.contenido, /(const fcData=\[[\s\S]*?)\(?paso \d, págs?\. \d\d[^<)']*\)?/, '$1'); }],
+  ['una tarjeta de voltear se queda sin su cita', /cada tarjeta de voltear/, a => { a.contenido = cambia(a.contenido, ' <em>Guía del PEC (2008), paso 1.</em>', ''); }],
 
   ['Recursos calla el aviso de reproducción', /aviso de reproducción/, a => { a.pagina = cambia(a.pagina, 'con el permiso por escrito de sus autores', 'libremente'); }],
   ['Recursos ofrece la guía para descargar', /ni la misión ni la ficha enlazan la guía/, a => { a.pagina = cambia(a.pagina, '</main>', '<a href="../../_dev/leyes/guia-metodologica-pec-2008.pdf">Descargar la guía</a></main>'); }],
@@ -630,7 +649,8 @@ const ENSAYOS = [
   ['un completar del diagnóstico no acepta su respuesta', /acepta su propia respuesta/, a => { a.contenido = cambia(a.contenido, /(tipo:'comp',[^\n]*?,a:'[^']+',acc:)\[[^\]]*\]/, "$1['otra cosa']"); }],
   ['el diagnóstico copia una pregunta del examen', /ninguna es una pregunta del examen/, a => { a.contenido = cambia(a.contenido, /(\{k:'dg-b-\d\d',tema:'base',tipo:'vf',q:')[^']+'/, "$1Según la guía, el PEC lo construye la Dirección por su cuenta y después lo presenta a la comunidad escolar.'"); }],
   ['un tema manda a una tarjeta que Aprende no tiene', /cada tema manda a una tarjeta/, a => { a.contenido = cambia(a.contenido, "seccion:'Guía (Aprende): Paso 3: la visión'", "seccion:'Guía (Aprende): Los sueños'"); }],
-  ['un tema dice páginas que no son de su paso', /cada tema manda a una tarjeta/, a => { a.contenido = cambia(a.contenido, "normas:'paso 3, págs. 23 a 26;", "normas:'paso 3, págs. 21 a 26;"); }],
+  ['un tema cita un paso que la guía no tiene', /cada tema manda a una tarjeta/, a => { a.contenido = cambia(a.contenido, "normas:'paso 3; paso 4'", "normas:'paso 3; paso 8'"); }],
+  ['un tema se queda sin pasos', /cada tema manda a una tarjeta/, a => { a.contenido = cambia(a.contenido, "normas:'paso 3; paso 4'", "normas:'la visión y las estrategias'"); }],
   ['la página pierde el sitio del resultado del diagnóstico', /el sitio del resultado/, a => { a.pagina = cambia(a.pagina, 'id="diagResultado"', 'id="otro"'); }],
   ['el guion deja de ofrecer dónde estudiar', /califica por tema/, a => { a.propio = cambia(a.propio, /ddBotonEstudiar\(/g, 'ddOtro('); }],
 
@@ -638,7 +658,7 @@ const ENSAYOS = [
   ['al laboratorio le quedan dos casos', /ocho decisiones o más/, a => { a.contenido = cambia(a.contenido, /(const laboratorioDirector=\{[\s\S]*?casos:\[)([\s\S]*)(\]\s*\};?\s*)$/, (m, x, y, z) => x + y.split(/\n    \{k:'lab-/).slice(0, 3).join("\n    {k:'lab-").replace(/,\s*$/, '') + z); }],
   ['el laboratorio se salta el paso 5', /al menos un caso de cada paso/, a => { a.contenido = cambia(a.contenido, "titulo:'Paso 5 · Los instrumentos'", "titulo:'Paso 4 · Los instrumentos'"); }],
   ['los casos se desordenan', /al menos un caso de cada paso/, a => { a.contenido = cambia(a.contenido, "titulo:'Paso 1 · La primera reunión'", "titulo:'Paso 7 · La primera reunión'"); }],
-  ['un caso del paso 3 se apoya en una página del paso 2', /cita una página de su propio paso/, a => { a.contenido = cambia(a.contenido, /(k:'lab-vision'[\s\S]*?norma:')[^']+'/, "$1Guía del PEC (2008), paso 2, pág. 19'"); }],
+  ['un caso del paso 3 se apoya en una página del paso 2', /cita su propio paso/, a => { a.contenido = cambia(a.contenido, /(k:'lab-vision'[\s\S]*?norma:')[^']+'/, "$1Guía del PEC (2008), paso 2'"); }],
   ['un caso pregunta un dato de memoria', /no pide un dato de memoria/, a => { a.contenido = cambia(a.contenido, "pregunta:'¿Qué hace usted?'", "pregunta:'¿En qué página está?'"); }],
   ['un caso tiene dos decisiones correctas', /una sola correcta/, a => { a.contenido = cambia(a.contenido, /(k:'lab-motivar'[\s\S]*?),ok:false/, '$1,ok:true'); }],
   ['una decisión se queda sin su razón', /cada una con su razón/, a => { a.contenido = cambia(a.contenido, /(k:'lab-motivar'[\s\S]*?porque:')[^']+'/, "$1'"); }],
@@ -658,8 +678,9 @@ const ENSAYOS = [
   ['la prueba crítica pierde el banco de efectos', /seis bancos/, a => { a.contenido = cambia(a.contenido, 'const critEffectBank=[', 'const critEffectBank=[];const critOtro=['); }],
 
   ['al camino se le cae un paso', /son los siete pasos/, a => { a.pagina = cambia(a.pagina, /(id="camino-pec"[\s\S]*?)<li\b[\s\S]*?<\/li>/, '$1'); }],
-  ['un paso del camino se queda sin sus páginas', /su número y las páginas/, a => { a.pagina = cambia(a.pagina, /(id="camino-pec"[\s\S]*?)<span class="norma">[^<]*<\/span>/, '$1'); }],
-  ['un paso del camino lleva las páginas de otro', /su número y las páginas/, a => { a.pagina = cambia(a.pagina, '<span class="norma">Guía del PEC (2008), paso 4, págs. 27 a 29</span>', '<span class="norma">Guía del PEC (2008), paso 4, págs. 27 a 35</span>'); }],
+  ['un paso del camino se queda sin su cita', /su número y su cita/, a => { a.pagina = cambia(a.pagina, /(id="camino-pec"[\s\S]*?)<span class="norma">[^<]*<\/span>/, '$1'); }],
+  ['un paso del camino cita otro paso', /su número y su cita/, a => { a.pagina = cambia(a.pagina, '<span class="norma">Guía del PEC (2008), paso 4</span>', '<span class="norma">Guía del PEC (2008), paso 5</span>'); }],
+  ['un paso del camino vuelve a citar sus páginas', /su número y su cita/, a => { a.pagina = cambia(a.pagina, '<span class="norma">Guía del PEC (2008), paso 4</span>', '<span class="norma">Guía del PEC (2008), paso 4, págs. 27 a 29</span>'); }],
   ['dos pasos del camino se cambian de lugar', /van en el orden de la guía/, a => { a.pagina = cambia(a.pagina, /(id="camino-pec"[\s\S]*?)Nos motivamos([\s\S]*?)Elaboramos el diagnóstico/, '$1Elaboramos el diagnóstico$2Nos motivamos'); }],
   ['la actividad de ordenar cambia el orden de los pasos', /usa los mismos siete/, a => { a.contenido = cambia(a.contenido, "steps:['Motivación','Diagnóstico',", "steps:['Diagnóstico','Motivación',"); }],
 
@@ -714,4 +735,4 @@ if (fallos || ciegos) {
   console.log('\n❌ ' + (fallos ? fallos + ' fallo(s) en la misión' : '') + (fallos && ciegos ? ' y ' : '') + (ciegos ? ciegos + ' regla(s) que no se ponen rojas cuando deben' : '') + '.\n');
   process.exit(1);
 }
-console.log('\n✅ TODO EN VERDE: la misión es solo del maestro, cada dato lleva su paso y su página de la guía de 2008, la guía se cita y no se reparte, las fechas son del ejemplo, el centro es inventado, y el diagnóstico, el laboratorio y el panel del 100 % cumplen lo pedido.\n');
+console.log('\n✅ TODO EN VERDE: la misión es solo del maestro, cada dato lleva su paso de la guía de 2008, sin página fuera de Recursos, la guía se cita y no se reparte, las fechas son del ejemplo, el centro es inventado, y el diagnóstico, el laboratorio y el panel del 100 % cumplen lo pedido.\n');
