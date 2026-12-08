@@ -28,6 +28,10 @@
 <!-- Que las actividades se puedan hacer sin el dedo: el foco visible.
      Va con js/teclado-actividades.js. -->
 <link rel="stylesheet" href="../../css/teclado-actividades.css">
+<!-- «Afianza lo aprendido»: la hoja del motor compartido de js/afianza/.
+     Va DESPUÉS del CSS de la misión: de ahí saca sus colores y ahí apaga,
+     solo dentro de la sección, la regla que agranda la letra dos veces. -->
+<link rel="stylesheet" href="../../css/afianza.css?v=601">
 <!-- La estrella se gana: antes del primer toque no se marca ninguna
      sección y el XP no se vuelve a ganar recargando. VA EN EL <head> a
      propósito: así envuelve fin() antes de que el arranque lo llame. -->
@@ -743,6 +747,26 @@
   </div>
   </div>
   <div id="eval-pauta-sheet"></div>
+  <button class="next-sec-btn" aria-label="Ir a la siguiente sección: Afianza lo aprendido" onclick="go('s-afianza')">
+    <span class="nsb-icon">🎯</span>
+    <span class="nsb-label"><span class="nsb-hint">Para cerrar</span><span class="nsb-name">Afianza lo aprendido</span></span>
+    <span class="nsb-arrow">→</span>
+  </button>
+</div>
+
+<!-- ===== AFIANZA LO APRENDIDO =====
+     La última sección de estudio: actividades cortas de asimilación,
+     en dos tandas, con la profesora Marta (personaje inventado) y con
+     dibujos. Aquí solo está el sitio: los datos son js/afianza-datos.js,
+     quien pinta es el motor compartido de js/afianza/ y quien lo monta
+     es js/d09-funciones-archivo-propio.js. La tarjeta lleva `af-marco`
+     para que el porqué de cada respuesta pueda quedarse pegado abajo. -->
+<div class="sec" id="s-afianza" role="tabpanel">
+  <div class="card ac-purple af-marco">
+    <h2>🎯 Afianza lo aprendido</h2>
+    <p style="font-size:0.9rem;margin-bottom:0.8rem;">Actividades cortas para asentar lo que ya estudió: se arman, se relacionan y se escriben, todo tocando. Después de cada respuesta se le dice el porqué, con su texto del Reglamento, su artículo, su inciso si lo tiene y su página del PDF, y puede probar otra vez.</p>
+    <div id="afianzaD09"></div>
+  </div>
   <button class="next-sec-btn" onclick="openDiploma()" style="background:linear-gradient(135deg,var(--pri),var(--sec));">
     <span class="nsb-icon">🏅</span>
     <span class="nsb-label"><span class="nsb-hint">¡Misión completada!</span><span class="nsb-name">Ver mi Constancia</span></span>
@@ -858,6 +882,7 @@
   <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-sopa" data-s="s-sopa" onclick="go('s-sopa')"><span class="ico">🤍</span> Sopa</button>
   <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-tareas" data-s="s-tareas" onclick="go('s-tareas')"><span class="ico">📋</span> Tareas</button>
   <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-evaluacion" data-s="s-evaluacion" onclick="go('s-evaluacion')"><span class="ico">🎓</span> Evaluación</button>
+  <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-afianza" data-s="s-afianza" onclick="go('s-afianza')"><span class="ico">🎯</span> Afianza</button>
   <button class="nav-t" role="button" onclick="openDiploma()" style="border-color:var(--purple);" aria-haspopup="dialog"><span class="ico">🏅</span> Constancia</button>
   <button class="nav-t" role="tab" aria-selected="false" aria-controls="s-recursos" data-s="s-recursos" onclick="go('s-recursos')"><span class="ico">📁</span> Recursos</button>
 </nav>
@@ -885,12 +910,37 @@
   <!-- La misión son tres archivos. El motor compartido hace lo que toda
        misión hace; contenido.js es lo que esta dice y pregunta (solo
        datos); y d09-funciones-archivo-propio.js, lo que es solo suyo (el
-       laboratorio, el diagnóstico y el panel de qué falta para el 100).
+       laboratorio, el diagnóstico, el panel de qué falta para el 100 y
+       el montaje de «Afianza lo aprendido»).
        En ese orden. La ficha imprimible tiene su bloque en js/ficha.js,
        que esta página no carga. No se carga js/metas-registro.js: es el
        registro de evidencia del alumno, y esta misión es del maestro. -->
   <script src="../../js/motor-mision.js?v=601"></script>
   <script src="js/contenido.js?v=601"></script>
+  <!-- «Afianza lo aprendido»: el motor compartido (la tolerancia a
+       faltas, el núcleo y una pieza por tipo de actividad) y, después,
+       los datos de esta misión. Van ANTES de
+       d09-funciones-archivo-propio.js, que es quien monta la sección y
+       quien suma sus aciertos al panel de qué falta para el 100. -->
+  <script src="../../js/afianza/tolerancia.js?v=601"></script>
+  <script src="../../js/afianza/nucleo.js?v=601"></script>
+  <script src="../../js/afianza/puzzle-doble.js?v=601"></script>
+  <script src="../../js/afianza/puzzle-intercambio.js?v=601"></script>
+  <script src="../../js/afianza/puzzle-agujero.js?v=601"></script>
+  <script src="../../js/afianza/asociacion-simple.js?v=601"></script>
+  <script src="../../js/afianza/asociacion-compleja.js?v=601"></script>
+  <script src="../../js/afianza/memoria.js?v=601"></script>
+  <script src="../../js/afianza/completar-texto.js?v=601"></script>
+  <script src="../../js/afianza/rellenar-huecos.js?v=601"></script>
+  <script src="../../js/afianza/identificar-elementos.js?v=601"></script>
+  <script src="../../js/afianza/ordenar-elementos.js?v=601"></script>
+  <script src="../../js/afianza/respuesta-escrita.js?v=601"></script>
+  <script src="../../js/afianza/sopa-letras.js?v=601"></script>
+  <script src="../../js/afianza/crucigrama.js?v=601"></script>
+  <script src="../../js/afianza/exploracion.js?v=601"></script>
+  <script src="../../js/afianza/identificacion.js?v=601"></script>
+  <script src="../../js/afianza/pantalla-informacion.js?v=601"></script>
+  <script src="js/afianza-datos.js?v=601"></script>
   <script src="js/d09-funciones-archivo-propio.js?v=601"></script>
   <script src="../../js/metas-presentacion.js"></script>
 <script src="../../js/barra-secciones.js"></script>
