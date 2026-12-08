@@ -261,7 +261,7 @@ async function parteDiag(page, L) {
     return { res: document.getElementById('diagResultado').innerText, partes: t('basi'), otros: ['base', 'preb', 'medi'].map(t) };
   });
   L.ok(/37 de 40/.test(r.res) && /La meta aquí es 100/.test(r.res) && /Le faltan 3 preguntas para el 100 %/.test(r.res) && !/75/.test(r.res), 'con tres fallos dice 37 de 40 y que le faltan 3 para el 100 %, sin nombrar un listón de aprobado', r.res.slice(0, 160));
-  L.ok(r.partes && /7 de 10/.test(r.partes.txt) && r.partes.faltas.length === 3 && r.partes.faltas.every(f => NORMA_AL_EMPEZAR.test(f)) && r.partes.boton && /la sección Aprende, tarjeta «Básica: la Tabla Progresiva por ciclo»/.test(r.partes.txt) && /En el acuerdo: TERCERO, B, numerales 1 a 10, págs\. 4 y 5; CUARTO, pág\. 7/.test(r.partes.txt),
+  L.ok(r.partes && /7 de 10/.test(r.partes.txt) && r.partes.faltas.length === 3 && r.partes.faltas.every(f => NORMA_AL_EMPEZAR.test(f)) && r.partes.boton && /la sección Aprende, tarjeta «Básica: la Tabla Progresiva por ciclo»/.test(r.partes.txt) && /En el acuerdo: TERCERO, B, numerales 1 a 10; CUARTO\./.test(r.partes.txt) && !/págs?\. \d/.test(r.partes.txt),
     'el tema que falló lista por tema sus tres faltas, cada una con su numeral, y dice en qué tarjeta de Aprende se estudia y qué numerales del acuerdo abarca', r.partes);
   L.ok(r.otros.every(o => o && /10 de 10/.test(o.txt) && /✓/.test(o.txt) && /Tema completo/.test(o.txt) && !o.boton), 'y los otros tres temas salen completos, con su ✓');
   L.ok(!!sinTilde && await page.evaluate(k => /^✓/.test(document.getElementById('dg-fb-' + k).innerText.trim()), sinTilde), 'una respuesta escrita en mayúsculas y sin tilde vale', sinTilde);

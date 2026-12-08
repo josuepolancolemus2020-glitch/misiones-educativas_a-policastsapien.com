@@ -95,7 +95,7 @@ const TITULO_AREA = 'D13 · ' + TITULO;
 const AP = '(?:cap\\. \\d|\\d\\.\\d{1,2}(?:\\.\\d)?)';
 const LOC = AP + '(?: (?:a|y) ' + AP + ')?';
 const INC = '(?:, incisos? [a-n][).](?: y [a-n][).])?)?';
-const UNA_CITA = '(?:CNB, ' + LOC + INC + '(?:, y referencias bibliográficas)?|CNB, portada interior|CNB, referencias bibliográficas|Ley Fundamental de Educación, art\\. 90, numeral 1\\)|Versión Sintetizada, apartado \\d)(?![\\d.])(?![^;]*(?:págs?\\.|hojas?) \\d)';
+const UNA_CITA = '(?:CNB, ' + LOC + INC + '(?:, y referencias bibliográficas)?|CNB, portada interior|CNB, referencias bibliográficas|Ley Fundamental de Educación, art\\. 90, numeral 1\\)|Versión Sintetizada, apartado \\d)(?!\\d|\\.\\d)(?![^;]*(?:págs?\\.|hojas?) \\d)';
 const UNA_NORMA = UNA_CITA + '(?:; ' + UNA_CITA + ')*';
 const NORMA = new RegExp(UNA_NORMA);
 const NORMA_AL_EMPEZAR = new RegExp('^' + UNA_NORMA);
@@ -946,7 +946,7 @@ async function parteFicha(nav, L) {
     return { baja: [...document.querySelectorAll('a[href]')].map(e => e.getAttribute('href')).filter(h => /\.pdf(\?|#|$)|_dev\//i.test(h)), hojas: document.querySelectorAll('.pagina').length, qr: qr ? qr.naturalWidth : 0, txt: document.body.innerText };
   }, SLUG);
   L.ok(f.hojas >= 4 && f.txt.includes(TITULO), 'la ficha abre con sus hojas y lleva el título de la misión', f.hojas, true);
-  L.ok(!f.baja.length && /«Año 2003»/.test(f.txt) && /69 hojas/.test(f.txt) && /la hoja es el número impreso más uno/i.test(f.txt) && !hojasMal(f.txt).length, 'dice su fuente («Año 2003», 69 hojas), cada hoja que cita es la impresa más uno y tampoco enlaza la carpeta de fuentes', f.baja.concat(hojasMal(f.txt)).slice(0, 3), true);
+  L.ok(!f.baja.length && /«Año 2003»/.test(f.txt) && /69 hojas/.test(f.txt) && !/págs?\. \d|hojas? \d+ del PDF/.test(f.txt), 'dice su fuente («Año 2003», 69 hojas), no cita página ni hoja del PDF y tampoco enlaza la carpeta de fuentes', f.baja.concat(f.txt.match(/[^\n]{0,40}(?:págs?\. \d|hojas? \d+ del PDF)[^\n]{0,20}/g) || []).slice(0, 3), true);
   L.ok(f.qr > 0, 'su QR se pinta', f.qr, true);
   L.ok(/Pauta de Respuestas/.test(f.txt) && /conteste primero y compare después/.test(f.txt), 'trae una pauta para corregirse solo', undefined, true);
   L.ok(!/[—–]/.test(f.txt.replace(/0 – 3|3 – 6/g, '')) && !RESTO_AJENO.test(f.txt), 'no trae guiones largos (solo las rayas de «0 – 3», que son del impreso) ni restos de D04', undefined, true);
@@ -1086,7 +1086,7 @@ const ENSAYOS = [
   ['las fuentes pendientes callan el acuerdo que aprobó el CNB', /el acuerdo que aprobó el CNB/, RUTA_MISION, t => cambia(t, /(id="docente-pendientes"[\s\S]*?)El acuerdo con que se aprobó el CNB de 2003\./, '$1Otra cosa.'), parteFicha],
   ['Recursos deja de enlazar D04', /las otras siete misiones del concurso/, RUTA_MISION, t => { const i = t.indexOf('id="s-recursos"'); return t.slice(0, i) + cambia(t.slice(i), /\.\.\/directiva-d04-ley-fundamental\/d04-ley-fundamental\.html/g, '#'); }, parteFicha],
   ['la ficha enlaza el PDF de la carpeta de fuentes', /tampoco enlaza la carpeta de fuentes/, FICHA, t => cambia(t, '</body>', '<a href="../_dev/dcnb-pdf/cnb-2003-completo.pdf">El CNB</a></body>'), parteFicha, true],
-  ['la ficha da una hoja que no es la impresa más uno', /cada hoja que cita es la impresa más uno/, FICHA, t => cambia(t, '</body>', '<p>CNB, 2.4, pág. 16 impresa, hoja 16 del PDF.</p></body>'), parteFicha, true],
+  ['la ficha vuelve a dar la página y la hoja', /no cita página ni hoja del PDF/, FICHA, t => cambia(t, '</body>', '<p>CNB, 2.4, pág. 16 impresa, hoja 17 del PDF.</p></body>'), parteFicha, true],
   ['el QR de la ficha apunta a una imagen que no existe', /su QR se pinta/, FICHA, t => cambia(t, 'qr-mision-' + SLUG + '.png', 'qr-mision-' + SLUG + '-x.png'), aunqueReviente(parteFicha, 'su QR se pinta'), true],
   ['la ficha manda a subir el informe al SACE', /en la ficha el CNB también escribe/, FICHA, t => cambia(t, '</body>', '<p>El informe se sube al SACE.</p></body>'), parteFicha, true],
   ['la ficha pierde el aviso de la ley derogada', /en la ficha el CNB también escribe/, FICHA, t => cambia(t, /Aviso obligatorio\./g, 'Nota.'), parteFicha, true]
