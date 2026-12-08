@@ -44,10 +44,16 @@ const RAIZ = path.resolve(__dirname, '..');
 
 /* Las misiones que citan leyes, reglamentos, el CNB o un programa, y las
    dos de control. `recursos` es cuántas páginas («pág. N» o «págs. N…»)
-   trae hoy su pestaña Recursos: puede subir, no bajar. */
+   trae hoy su pestaña Recursos: puede subir, no bajar.
+   `excepciones` son trozos exactos que nombran una página y no son una
+   cita: preguntas cuyo dato ES la página (las preguntas no se tocan en
+   esta limpieza; las decide Josué, ver las dudas del PR de diciembre de
+   2026) o las hojas de la propia ficha. La lista solo baja: si un trozo
+   ya no está en la misión, la sonda pide quitarlo de aquí. */
 const MISIONES = [
   { carpeta: 'directiva-d03-estatuto', pagina: 'd03-estatuto.html', recursos: 63 },
-  { carpeta: 'directiva-d04-ley-fundamental', pagina: 'd04-ley-fundamental.html', recursos: 30 },
+  { carpeta: 'directiva-d04-ley-fundamental', pagina: 'd04-ley-fundamental.html', recursos: 30,
+    excepciones: ["{term:'Página 2 de la Ley'", 'Sin mirar las hojas 2 y 3'] },
   { carpeta: 'directiva-d09-funciones-archivo', pagina: 'd09-funciones-archivo.html', recursos: 21 },
   { carpeta: 'directiva-d13-cnb', pagina: 'd13-cnb.html', recursos: 36 },
   { carpeta: 'directiva-d14-evaluacion-0158', pagina: 'd14-evaluacion-0158.html', recursos: 16 },
@@ -128,11 +134,16 @@ function leeMision(m) {
 
 /* ── la revisión ────────────────────────────────────────────── */
 
-function busca(texto, donde, fallos) {
+function busca(texto, donde, fallos, excepciones) {
+  const perdonados = [];
+  for (const e of excepciones || []) {
+    for (let i = texto.indexOf(e); i >= 0; i = texto.indexOf(e, i + 1)) perdonados.push([i, i + e.length]);
+  }
   for (const [nombre, re] of REGLAS) {
     re.lastIndex = 0;
     let x;
     while ((x = re.exec(texto))) {
+      if (perdonados.some(([i, j]) => x.index >= i && x.index < j)) continue;
       const trozo = texto.slice(Math.max(0, x.index - 50), x.index + x[0].length + 20).replace(/\s+/g, ' ').trim();
       fallos.push(donde + ': ' + nombre + ': «…' + trozo + '…»');
     }
@@ -144,11 +155,14 @@ const cuentaPaginas = t => (t.match(/(?<![\p{L}])p[áa]gs?\.\s*\d/giu) || []).le
 function revisa(m, a) {
   const fallos = [];
   const dir = 'misiones/' + m.carpeta;
+  const ex = m.excepciones || [];
   const { fuera, recursos } = partePorRecursos(sinComentariosHtml(a.pagina));
-  busca(fuera, dir + '/' + m.pagina + ' (fuera de Recursos)', fallos);
-  for (const f of Object.keys(a.datos)) busca(sinComentariosJs(a.datos[f]), f, fallos);
-  for (const f of Object.keys(a.dibujos)) busca(sinComentariosHtml(a.dibujos[f]), f, fallos);
-  if (a.ficha) busca(sinPieDeHoja(sinComentariosHtml(a.ficha[1])), a.ficha[0], fallos);
+  busca(fuera, dir + '/' + m.pagina + ' (fuera de Recursos)', fallos, ex);
+  for (const f of Object.keys(a.datos)) busca(sinComentariosJs(a.datos[f]), f, fallos, ex);
+  for (const f of Object.keys(a.dibujos)) busca(sinComentariosHtml(a.dibujos[f]), f, fallos, ex);
+  if (a.ficha) busca(sinPieDeHoja(sinComentariosHtml(a.ficha[1])), a.ficha[0], fallos, ex);
+  const todo = [a.pagina].concat(Object.values(a.datos), Object.values(a.dibujos), a.ficha ? [a.ficha[1]] : []).join('\n');
+  ex.filter(e => !todo.includes(e)).forEach(e => fallos.push(dir + ': la excepción «' + e + '» ya no está en la misión: quítela de la lista'));
   const enRecursos = cuentaPaginas(recursos);
   const recursosMal = m.recursos && (!recursos || enRecursos < m.recursos)
     ? dir + '/' + m.pagina + ': la pestaña Recursos trae ' + enRecursos + ' páginas y debe traer al menos ' + m.recursos
@@ -186,7 +200,7 @@ const cambia = (texto, de, a, que) => {
   if (r === texto) throw new Error('el ensayo «' + que + '» no encontró dónde cambiar');
   return r;
 };
-const D03 = MISIONES[0], D13 = MISIONES[3], PUB = MISIONES[6];
+const D03 = MISIONES[0], D04 = MISIONES[1], D13 = MISIONES[3], PUB = MISIONES[6];
 const ENSAYOS = [
   ['una tarjeta de Aprende de D03 vuelve a citar «pág. 5»', D03, true,
     a => { a.pagina = cambia(a.pagina, /(<p class="fuente-guia">[^<]*?)(\.<\/p>)/, '$1, pág. 5$2', 'tarjeta'); }],
@@ -210,6 +224,8 @@ const ENSAYOS = [
     a => { const f = 'misiones/' + D13.carpeta + '/js/contenido.js'; a.datos[f] = cambia(a.datos[f], /norma:'/, "norma:'CNB, 2.1, la 13 impresa; ", 'impresa'); }],
   ['una cita de Publicidad vuelve a decir «hoja 8 del PDF»', PUB, true,
     a => { a.pagina = cambia(a.pagina, /(Programa oficial de Español: «Publicidad y propaganda»)/, '$1, hoja 8 del PDF', 'publicidad'); }],
+  ['una excepción de D04 no tapa otra página escrita igual', D04, true,
+    a => { const f = 'misiones/' + D04.carpeta + '/js/contenido.js'; a.datos[f] = cambia(a.datos[f], "{term:'Página 2 de la Ley'", "{term:'Página 3 de la Ley'", 'excepción'); }],
   ['la pestaña Recursos de D03 pierde sus páginas', D03, true,
     a => { const { recursos } = partePorRecursos(a.pagina); a.pagina = a.pagina.replace(recursos, recursos.replace(/, págs?\. \d+(?:(?:, | y | a )\d+)*/g, '')); }],
   // Los que tienen que quedar en verde: la excepción funciona.
