@@ -673,7 +673,7 @@ const laboratorioDirector={
      situacion:'Un docente le avisa que murió su madre y que será sepultada en otro departamento, fuera de su domicilio. Pide permiso.',
      pregunta:'¿Qué hace usted?',
      opciones:[
-       {t:'Le doy tres días, que es lo que se acostumbra.',ok:false,porque:'Tres días calendario son para otros parientes (Reglamento, art. 48, numeral 4). Por la madre, la tabla concede nueve, más tres si es sepultada fuera del domicilio.'},
+       {t:'Le doy tres días, que es lo que se acostumbra.',ok:false,porque:'Tres días calendario son los de otros parientes, en el numeral 4 de la tabla del Reglamento. Por la madre, esa tabla concede nueve, más tres si es sepultada fuera del domicilio.'},
        {t:'Aplico la tabla: nueve días calendario y, por ser sepultada fuera de su domicilio, tres días calendario adicionales. Dejo organizada la atención de sus alumnos.',ok:true,porque:'Es el numeral 3 de la tabla del artículo 48. El cierre del artículo dice que «la autoridad inmediata superior» califica cada caso y otorga el permiso, tomando las medidas necesarias para asegurar la atención del educando. Si usted es esa autoridad para el docente, eso le corresponde.'},
        {t:'Le digo que se tome el mes entero y después vemos.',ok:false,porque:'El Reglamento prohíbe a las autoridades conceder permisos por un tiempo mayor a lo estipulado (Reglamento, art. 23, numeral 8), y los permisos acumulados no pueden exceder de los 30 días.'}
      ],norma:'Reglamento, art. 48'},

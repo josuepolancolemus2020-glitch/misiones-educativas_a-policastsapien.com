@@ -443,7 +443,10 @@ const yaEstaba = (t, i, largo) => YA_SIN_FUENTE.some(re => re.test(t.slice(Math.
    anterior para saberlo, y que en diciembre de 2026 pasaron a llevar la
    norma dentro de su paréntesis. La regla de arriba no las ve rojas si se
    quita la norma, porque hereda la fuente de la última mención: por eso se
-   fijan aquí, cada una con el trozo que la rodea. */
+   fijan aquí, cada una con el trozo que la rodea. La del duelo no lleva
+   «Reglamento, art. 48»: es un fallo del caso del artículo 48, y un fallo
+   no nombra la norma de la decisión correcta (lo vigila la sonda de
+   navegador). Dice «el numeral 4 de la tabla del Reglamento». */
 const CITAS_CON_NORMA = [
   'Faltas leves (Reglamento, art. 135)', 'Faltas graves (Reglamento, art. 136)', 'Faltas muy graves (Reglamento, art. 137)',
   'amonestar públicamente al personal bajo su responsabilidad (Reglamento, art. 23, numeral 13)',
@@ -451,7 +454,7 @@ const CITAS_CON_NORMA = [
   'calificaciones y libros de registro (Ley, art. 11, numeral 2)',
   'calificaciones de los alumnos (Reglamento, art. 23, numeral 14)',
   'en la lista de faltas muy graves (Reglamento, art. 137, numeral 8)',
-  'son para otros parientes (Reglamento, art. 48, numeral 4)',
+  'son los de otros parientes, en el numeral 4 de la tabla del Reglamento',
   'por un tiempo mayor a lo estipulado (Reglamento, art. 23, numeral 8)'
 ];
 /* Y el clasificador: cada etiqueta, con su norma. */
@@ -1022,7 +1025,7 @@ const ENSAYOS = [
   // Las citas corregidas en diciembre de 2026 vuelven a su texto viejo: rojo.
   ['el clasificador vuelve a decir «Faltas leves (art. 135)», sin su norma', /llevan su norma dentro del paréntesis/, a => { a.contenido = a.contenido.replace(/Faltas (leves|graves|muy graves) \(Reglamento, art\. (13[5-7])\)/g, 'Faltas $1 (art. $2)'); }],
   ['una sola opción del clasificador pierde su norma', /llevan su norma dentro del paréntesis/, a => { a.contenido = cambia(a.contenido, "opts:['Faltas leves (Reglamento, art. 135)'", "opts:['Faltas leves (art. 135)'"); }],
-  ['el porqué del duelo vuelve a decir solo «(numeral 4)»', /llevan su norma dentro del paréntesis/, a => { a.contenido = cambia(a.contenido, 'son para otros parientes (Reglamento, art. 48, numeral 4)', 'son para otros parientes (numeral 4)'); }],
+  ['el porqué del duelo vuelve a decir solo «(numeral 4)»', /llevan su norma dentro del paréntesis/, a => { a.contenido = cambia(a.contenido, 'son los de otros parientes, en el numeral 4 de la tabla del Reglamento', 'son para otros parientes (numeral 4)'); }],
   ['un porqué vuelve a citar «(art. 39)» sin decir que es de la Ley', /llevan su norma dentro del paréntesis/, a => { a.contenido = cambia(a.contenido, '«la autoridad inmediata superior» (Ley, art. 39)', '«la autoridad inmediata superior» (art. 39)'); }],
   ['un porqué vuelve a citar «(art. 11, numeral 2)» sin decir que es de la Ley', /llevan su norma dentro del paréntesis/, a => { a.contenido = cambia(a.contenido, '(Ley, art. 11, numeral 2)', '(art. 11, numeral 2)'); }],
   ['un porqué vuelve a citar «(art. 23, numeral 14)» sin decir que es del Reglamento', /llevan su norma dentro del paréntesis/, a => { a.contenido = cambia(a.contenido, '(Reglamento, art. 23, numeral 14)', '(art. 23, numeral 14)'); }],
