@@ -96,8 +96,11 @@ const TITULO_AREA = 'D13 · ' + TITULO;
    Versión Sintetizada por su apartado. Una pregunta puede llevar varias
    citas, separadas por punto y coma. La página impresa y la hoja del PDF
    quedan en Recursos (donde la hoja sigue siendo la impresa más uno): si
-   una cita las vuelve a traer, no pasa. */
-const AP = '(?:cap\\. \\d|\\d\\.\\d{1,2}(?:\\.\\d)?)';
+   una cita las vuelve a traer, no pasa. El capítulo 9 se cita también por
+   su título, «Sistemas de Apoyo a la Ejecución Curricular»: las preguntas lo
+   nombran así para no soplar que el CNB tiene nueve capítulos. Solo ese
+   título, con sus mayúsculas. */
+const AP = '(?:cap\\. \\d|\\d\\.\\d{1,2}(?:\\.\\d)?|Sistemas de Apoyo a la Ejecución Curricular)';
 const LOC = AP + '(?: (?:a|y) ' + AP + ')?';
 const INC = '(?:, incisos? [a-n][).](?: y [a-n][).])?)?';
 const UNA_CITA = '(?:CNB, ' + LOC + INC + '(?:, y referencias bibliográficas)?|CNB, portada interior|CNB, referencias bibliográficas|Ley Fundamental de Educación, art\\. 90, numeral 1\\)|Versión Sintetizada, apartado \\d)(?!\\d|\\.\\d)(?![^;]*(?:págs?\\.|hojas?) \\d)';
