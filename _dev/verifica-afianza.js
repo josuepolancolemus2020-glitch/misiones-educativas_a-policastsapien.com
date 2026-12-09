@@ -13,8 +13,9 @@
      llave, su variable de datos, su contenedor, su guion propio, sus
      temas, sus normas (con la lista de Recursos que declara cada una
      y con su modelo de cita: por artículos, por artículos con su
-     página, por puntos y numerales o por apartados), lo que tiene
-     pendiente de fuente y sus dibujos. Todo lo que es de
+     página, por puntos y numerales, por apartados o por los pasos y
+     las partes de una guía), lo que tiene pendiente de fuente y sus
+     dibujos. Todo lo que es de
      una misión se comprueba para cada una; lo que es del motor, una
      vez. Para pasar otra misión se añade su fila: no se copia la sonda.
 
@@ -51,9 +52,14 @@
       que al apartado lo cubra una línea de Recursos, la suya o la de
       su apartado padre, que el inciso exista y que lo que el porqué
       copia entre comillas esté en ese apartado, donde la página lo
-      imprime con su número delante. Lo pendiente de fuente oficial
-      solo sale en la pantalla de información, marcado como no
-      afirmado.
+      imprime con su número delante. Con una guía que no tiene
+      artículos ni apartados numerados, se cita por paso o por parte
+      («Guía del PEC (2008), Paso 4», «Guía del PEC (2008), Paso 2;
+      Anexo»), con «Paso» en mayúscula, y se exige que la parte exista,
+      que la nombre una línea de Recursos y que lo que el porqué copia
+      entre comillas esté, tal cual, en la página de la misión. Lo
+      pendiente de fuente oficial solo sale en la pantalla de
+      información, marcado como no afirmado.
    4. ⚠️ SIN NOTA. Los textos fijos del motor no llevan cifras,
       porcentajes ni palabras que califiquen; los datos no felicitan ni
       regañan. Tampoco hay rayas largas, ni marcas de grado, ni tuteo.
@@ -77,9 +83,9 @@
       identificación) son opcionales: sin ellos todo cuadra como antes,
       y con ellos se exige que sean .svg, uno por elemento y con texto.
   11. LA SECCIÓN ESTÁ EN LAS MISIONES DE LA TABLA Y SOLO AHÍ: su
-      pestaña, su sitio al final, sus guiones en orden; ninguna otra
-      misión del concurso la carga todavía y el motor compartido no
-      sabe de ella.
+      pestaña, su sitio al final, sus guiones en orden; ya la tienen
+      todas las del Concurso de Directiva, ninguna otra misión la carga
+      y el motor compartido no sabe de ella.
 
    Al final se ensaya: se rompe cada regla a propósito sobre una copia
    en memoria y se comprueba que sale roja.
@@ -104,9 +110,20 @@ const SOLO_SE_COMPLETAN = ['exploracion', 'pantalla-informacion'];
 /* Los motores que comparten todas las misiones: esta sección no los toca. */
 const COMPARTIDOS = ['js/motor-mision.js', 'js/motor-interactivo.js'];
 
+/* Las partes de una guía no se copian en la tabla de abajo: se leen de
+   la tabla PARTES de la sonda propia de su misión, que las sacó del
+   impreso hoja por hoja. Esa sonda corre entera al cargarse, así que no
+   se pide con require: se lee su texto y se evalúa solo la tabla. Si la
+   tabla cambia de nombre o de forma, se dice y no se sigue. */
+function partesDeSonda(archivo) {
+  const tabla = /^const PARTES = (\{[\s\S]*?\n\});/m.exec(fs.readFileSync(path.join(__dirname, archivo), 'utf8'));
+  if (!tabla) throw new Error('no se encontró la tabla PARTES en _dev/' + archivo);
+  return Object.keys(vm.runInNewContext('(' + tabla[1] + ')'));
+}
+
 /* ══════════════════════════════════════════════════════════════
-   LAS MISIONES QUE YA ESTRENARON LA SECCIÓN. Las demás del concurso
-   se pasan después, una por una: al pasar una, se anota aquí su fila.
+   LAS MISIONES QUE YA ESTRENARON LA SECCIÓN: todas las del Concurso
+   de Directiva. Si otra misión la estrena, se anota aquí su fila.
 
    · normas: el nombre con que la misión cita cada norma y el id de la
      lista de su pestaña Recursos que dice qué artículos usa de ella.
@@ -170,8 +187,22 @@ const COMPARTIDOS = ['js/motor-mision.js', 'js/motor-interactivo.js'];
      con ellos lo que un porqué copia entre comillas; y `minimos`,
      cuántas líneas y cuántas citas hacen falta para dar por leída la
      misión (por defecto 20 y 60).
-     Una misión lleva uno solo de los cuatro: `normas`, `acuerdo`,
-     `articulosConPagina` o `apartados`.
+   · guia: el quinto modelo, para una guía que no tiene artículos ni
+     apartados numerados y se cita por paso o por parte. Lleva
+     `documento`, el nombre con que se cita, con su año («Guía del PEC
+     (2008)»); `lista`, el id de la lista de Recursos que trae una línea
+     por parte con sus páginas («Paso 4, págs. 27 a 29»); `partes`, las
+     partes que tiene la guía, con la forma de las claves de la tabla
+     PARTES de la sonda propia de la misión ('paso 1'… 'paso 7',
+     'Introducción', 'Glosario'…), que se leen de esa sonda y no se
+     copian aquí; y `minimos`, cuántas citas hacen falta para dar por
+     leída la misión (por defecto 60). En la cita el paso va con
+     mayúscula («Paso 4»): la minúscula solo es la forma de la clave.
+     Una misión lleva uno solo de los cinco: `normas`, `acuerdo`,
+     `articulosConPagina`, `apartados` o `guia`.
+   · palabrasDelCrucigrama: cuántas palabras tiene que traer, por lo
+     menos, el crucigrama de la misión para darlo por leído. Por defecto
+     seis; solo lo declara la misión cuyo crucigrama trae menos.
    · nombresDeNivel: palabras que en esa misión son el nombre de un
      nivel de desempeño y no un elogio. Solo pasan entre « y »; sin
      comillas, o en otra misión, siguen saliendo rojas.
@@ -394,10 +425,53 @@ const MISIONES = [
         'd14-a-registro.svg', 'd14-a-portafolio.svg', 'd14-a-dialogo.svg', 'd14-a-rubrica.svg'],
       dice: 'la cartelera y el archivo de 360 por 300, diez dibujos de 96 por 96 sin texto y el retrato'
     }
+  },
+  {
+    /* La misión de la guía del PEC no tiene número en el concurso: su
+       id es 'PEC', y sus llaves, afianza_pec_*. */
+    id: 'PEC', carpeta: 'directiva-pec-guia-2008', pagina: 'pec-guia-2008.html', propio: 'pec-guia-2008-propio.js',
+    llave: 'afianza_pec_v1', datos: 'AFIANZA_PEC', caja: 'afianzaPEC',
+    temas: ['base', 'diag', 'rumbo', 'oper'],
+    /* Un solo documento, sin artículos ni apartados numerados: se cita
+       por paso o por parte, sin página. Las partes son las de la tabla
+       PARTES de la sonda propia de la misión, leídas de su archivo. */
+    guia: { documento: 'Guía del PEC (2008)', lista: 'paginas-guia', partes: partesDeSonda('verifica-directiva-pec-guia-2008.js'), minimos: { citas: 100 } },
+    /* Su crucigrama trae cinco palabras y no ocho: se le quitaron tres
+       para que los cuatro temas pesaran parejo. */
+    palabrasDelCrucigrama: 5,
+    pendiente: /2027|temario|edición más reciente|siguen? vigentes?|guías? del (PCC|PES|PAS)/i,
+    pendienteDice: 'el temario de 2027, una edición más reciente de la guía, si sus metas siguen vigentes y las guías del PCC, del PES y del PAS',
+    avisados: {},
+    tolerancia: {
+      dice: '«3 a 5», «tres a cinco» y sus mezclas valen y «5 a 10» no (rechaza); «mensual», «mensuales», «mensualmente» y «cada mes» valen y «anual» y «semanal» no (rechaza); «3» y «tres» valen y «5», «6» y «7» no (rechaza); «factibel», «comunida», «Seis.», «negosiables» y «conpromisos» valen y «posible», «escuela», «siete», «cambiables» y «objetivos» no',
+      vale: [['3 a 5 años', 0, true], ['de tres a cinco años', 0, true], ['3 a cinco', 0, true], ['Para un período de 3 a 5 años, aunque se revisa cada año', 0, true], ['tres a sinco', 0, true], ['5 a 10 años', 0, false], ['cinco a diez', 0, false], ['3 años', 0, false], ['un año', 0, false], ['', 0, false],
+        /* El caso que solo frena la lista «rechaza»: «5 a 10 años» ya no
+           pasa por las claves (le falta el 3); esta respuesta trae el 3 y
+           el 5, y además el 10. Sin «rechaza», pasaría. */
+        ['de 3 a 5 o de 5 a 10 años', 0, false],
+        ['cada mes', 1, true], ['mensualmente', 1, true], ['Con reuniones mensuales', 1, true], ['mensaul', 1, true], ['cada año', 1, false], ['anual', 1, false], ['semanal', 1, false], ['cada semana', 1, false], ['', 1, false],
+        ['3', 2, true], ['tres', 2, true], ['En tres equipos', 2, true], ['5', 2, false], ['seis', 2, false], ['siete equipos', 2, false], ['2', 2, false], ['', 2, false]],
+      hueco: [['factible', '1', true], ['factibel', '1', true], ['Factible.', '1', true], ['posible', '1', false], ['comunidad', '2', true], ['comunida', '2', true], ['escuela', '2', false],
+        ['6', '3', true], ['seis', '3', true], ['Seis.', '3', true], ['5', '3', false], ['siete', '3', false], ['negociables', '4', true], ['negosiables', '4', true], ['negociable', '4', true], ['cambiables', '4', false],
+        ['compromisos', '5', true], ['compromiso', '5', true], ['conpromisos', '5', true], ['objetivos', '5', false],
+        ['energia', '6', true], ['Energía.', '6', true], ['fuerza', '6', false], ['identidad', '7', true], ['identida', '7', true], ['señas', '7', false], ['sello', '8', true], ['selo', '8', true], ['marca', '8', false], ['generales', '9', true], ['jenerales', '9', true], ['estratégicos', '9', false], ['', '1', false],
+        /* Dos letras seguidas cambiadas de lugar cuentan como una sola
+           falta: la sonda del navegador teclea «generlaes» en el último
+           hueco y cuenta con que valga. */
+        ['comrpomisos', '5', true], ['generlaes', '9', true]]
+    },
+    dibujos: {
+      grandes: ['pec-plenaria.svg', 'pec-archivo.svg'], retrato: 'pec-marta.svg', retratoDe: ['D01', 'd01-marta.svg'], etiquetados: true, campos: true,
+      /* Las notas de la cartelera de la plenaria miden lo mismo que las
+         puertas de D04 y las notas de D13: 96 por 80. */
+      nota: [96, 80],
+      chicos: ['pec-a-vision.svg', 'pec-a-mision.svg', 'pec-a-principios.svg', 'pec-a-estrategia.svg', 'pec-m-historia.svg', 'pec-m-administrativa.svg', 'pec-m-pedagogica.svg', 'pec-m-convivencial.svg', 'pec-m-organizativa.svg', 'pec-m-comunitaria.svg'],
+      dice: 'la cartelera de la plenaria y el archivo de 360 por 300, diez dibujos de 96 por 96 sin texto, los tres puzzles y el retrato'
+    }
   }
 ];
 const mision = id => MISIONES.find(m => m.id === id);
-/* «D01, D03, D04, D08, D09 y D14»: la tabla dicha de corrido. */
+/* «D01, D03, D04… y PEC»: la tabla dicha de corrido. */
 const enLista = (xs, y) => xs.length > 1 ? xs.slice(0, -1).join(', ') + ' ' + y + ' ' + xs[xs.length - 1] : String(xs[0] || '');
 
 /* Las dos rayas que no se escriben en lo que se lee. Van por su número
@@ -952,6 +1026,118 @@ function apartadosImpresos(pagina) {
   return de;
 }
 
+/* ══════════════════════════════════════════════════════════════
+   EL QUINTO MODELO DE CITA: UNA GUÍA POR PASOS Y PARTES. Una guía
+   metodológica no tiene artículos ni apartados numerados: se cita por
+   paso («Guía del PEC (2008), Paso 4») o por parte («Guía del PEC
+   (2008), Introducción»), y varias partes seguidas van con punto y
+   coma, sin repetir el documento («Guía del PEC (2008), Paso 2;
+   Anexo»). La página no va en la cita: solo la lista de Recursos la
+   trae, con una línea por parte («Paso 4, págs. 27 a 29») o dos partes
+   en una («Introducción, pág. 03, y Presentación, pág. 05»). En la
+   cita, «Paso» va con mayúscula; la tabla de partes guarda sus claves
+   en minúscula ('paso 4'), y antes de buscar en ella se pasa la parte
+   a esa forma. En el dibujo de un puzzle la cita es la parte sola
+   («Paso 7»), en el último renglón de cada pieza de abajo.
+   ══════════════════════════════════════════════════════════════ */
+/* La clave de una parte en la tabla, y la forma en que se cita. */
+const claveDeParte = p => String(p).replace(/^[Pp]asos? /, 'paso ');
+const parteEnCita = p => String(p).replace(/^paso /, 'Paso ');
+/* Una parte, leída con manga ancha (una palabra y, si lo lleva, su
+   número): así una que no existe o que va en minúscula se deja leer y
+   se puede decir qué le pasa. */
+const PARTE = '[A-Za-zÁÉÍÓÚÑáéíóúñ]+(?: \\d+)?';
+/* Las partes que nombra la lista de Recursos. Lo que no se deja leer, o
+   nombra algo que la guía no tiene, sale en `mal`. */
+function lineasDeGuia(pagina, N) {
+  const nombradas = new Set(), mal = [], existen = N.partes.map(parteEnCita);
+  const tramo = new RegExp('^(' + PARTE + '), (págs?)\\. (\\d+)(?: (y|a) (\\d+))?$');
+  (bloque(pagina, N.lista, 'ul') || '').split(/<li\b[^>]*>/).slice(1).forEach(li => {
+    const cab = /^\s*<strong>([^<]*):<\/strong>/.exec(li);
+    if (!cab) { mal.push(sinEtiquetas(li).slice(0, 40)); return; }
+    cab[1].split(', y ').forEach(t => {
+      const m = tramo.exec(t.trim());
+      if (!m || !paginas(m[2], m[3], m[4], m[5])) { mal.push(t.trim()); return; }
+      if (existen.indexOf(m[1]) < 0) { mal.push(t.trim() + ' (no es una parte de la guía)'); return; }
+      nombradas.add(m[1]);
+    });
+  });
+  return { nombradas, mal };
+}
+/* Las citas de un texto: desde el nombre del documento, una parte
+   detrás de otra separadas por punto y coma. El nombre corto («Guía del
+   PEC») no anda suelto: donde sale, o sigue con su año y su parte, o
+   está mal. Lo que empieza como cita y no se deja leer entero sale como
+   `mal`. La página se deja leer para poder decir que sobra. Cada cita
+   guarda dónde empieza y dónde acaba: así se mira después lo que queda
+   suelto fuera de ellas. */
+function citasDeGuia(texto, N, enDibujo) {
+  const out = [], corto = N.documento.replace(/ \(\d{4}\)$/, ''), cola = N.documento.slice(corto.length) + ', ';
+  const ancla = new RegExp('(?<![A-Za-zÁÉÍÓÚÑáéíóúñ])' + literal(corto), 'g'), pieza = new RegExp(PARTE, 'y'), conPagina = /, (?:págs?\.|hojas?) \d+(?: (?:y|a) \d+)?/y;
+  texto = String(texto);
+  let a;
+  while ((a = ancla.exec(texto))) {
+    let p = ancla.lastIndex, bien = true;
+    if (texto.slice(p, p + cola.length) !== cola) { out.push({ mal: texto.slice(a.index, a.index + 40) + ' («' + corto + '» no anda suelto: o va en una cita, con su año y su parte, o no va)' }); continue; }
+    p += cola.length;
+    const cita = { partes: [], desde: a.index };
+    for (;;) {
+      pieza.lastIndex = p;
+      const m = pieza.exec(texto);
+      if (!m) { out.push({ mal: texto.slice(a.index, p + 24) }); bien = false; break; }
+      p = pieza.lastIndex;
+      conPagina.lastIndex = p;
+      const pag = conPagina.exec(texto);
+      if (pag) p = conPagina.lastIndex;
+      cita.partes.push({ nombre: m[0], conPagina: !!pag });
+      if (texto.slice(p, p + 2) !== '; ') break;
+      p += 2;
+    }
+    if (!bien) continue;
+    cita.hasta = p; cita.dice = texto.slice(a.index, p);
+    out.push(cita);
+    ancla.lastIndex = p;
+    /* Tras la última parte se cierra el paréntesis o se acaba el texto:
+       dos partes unidas con una coma no son una cita. */
+    if (!enDibujo && p < texto.length && texto[p] !== ')') out.push({ mal: texto.slice(Math.max(0, p - 30), p + 16) + ' (las partes van separadas con punto y coma, y tras la última se cierra la cita)' });
+  }
+  return out;
+}
+/* Por qué una cita no cuadra con la guía o con la lista de Recursos; una
+   lista vacía si cuadra. */
+function fueraDeGuia(c, L, N) {
+  if (c.mal) return ['cita mal escrita: «' + c.mal + '»'];
+  const existen = N.partes.map(parteEnCita), out = [];
+  c.partes.forEach(q => {
+    if (q.conPagina) out.push(c.dice + ': fuera de Recursos una cita no lleva página');
+    if (existen.indexOf(q.nombre) >= 0) { if (!L.nombradas.has(q.nombre)) out.push(c.dice + ': ninguna línea de Recursos nombra «' + q.nombre + '»'); return; }
+    /* «paso 4» es la clave de la tabla, no la forma de citar. */
+    const clave = claveDeParte(q.nombre);
+    out.push(c.dice + (N.partes.indexOf(clave) >= 0 ? ': en una cita se escribe «' + parteEnCita(clave) + '», con mayúscula y en singular' : ': la guía no tiene «' + q.nombre + '»'));
+  });
+  return out;
+}
+/* El último renglón de cada pieza de abajo del dibujo de un puzzle, de
+   izquierda a derecha. Las celdas miden 114 y empiezan en 3, 123 y 243:
+   el texto de cada una va centrado 57 más allá, y los renglones de la
+   fila de abajo quedan por debajo de 123. */
+function renglonesDeAbajo(svg) {
+  return [3, 123, 243].map(x => {
+    const re = new RegExp('<text x="' + (x + 57) + '" y="(\\d+)"[^>]*>([^<]*)</text>', 'g');
+    let m, ultimo = null;
+    while ((m = re.exec(svg))) if (+m[1] > 123 && (!ultimo || +m[1] > ultimo.y)) ultimo = { y: +m[1], txt: m[2].trim() };
+    return ultimo ? ultimo.txt : '';
+  });
+}
+/* Lo que la página imprime fuera de Recursos, sin etiquetas. Las de
+   dentro de una frase (negritas, cursivas) se quitan sin dejar hueco:
+   si no, «<strong>años</strong>,» queda «años ,» y una cita al pie de
+   la letra deja de encontrarse. */
+function impresoFueraDeRecursos(pagina) {
+  const recursos = bloque(pagina, 's-recursos', 'div');
+  return sinEtiquetas((recursos ? pagina.split(recursos).join(' ') : pagina).replace(/<script\b[\s\S]*?<\/script>/gi, ' ').replace(/<\/?(?:strong|b|em|i|span|a)\b[^>]*>/gi, ''));
+}
+
 /* Los dibujos que piden los datos: el de los puzzles y la exploración,
    los de las tarjetas de la memoria, los de la primera columna de la
    asociación, la escena de la identificación y el retrato. */
@@ -1361,6 +1547,100 @@ function revisaApartados(x, m, filas) {
   Object.keys(m.avisados).filter(y => fuera.has(y)).forEach(y => filas.push({ aviso: m.id + ' · ' + y + ': ' + m.avisados[y] }));
 }
 
+/* Lo que no es de una guía: un artículo o una norma de otra misión. El
+   «Reglamento de Convivencia» sí es suyo: es un instrumento que la
+   guía enseña a escribir. */
+const OTRA_NORMA = /(?<![\p{L}])(?:arts?\.|art[ií]culos?(?![\p{L}])|Reglamento (?:General|de (?:la )?Gesti[oó]n|de Centros|de Financiamiento|de (?:la )?Carrera Docente)|Ley Fundamental|Estatuto del Docente|Acuerdo \d)/u;
+
+/* La parte 3 para una misión que cita una guía por pasos y partes. Es
+   lo mismo que en los otros cuatro modelos (cada porqué con su cita, y
+   todo lo citado dentro de lo que Recursos declara), leído con el suyo. */
+function revisaGuia(x, m, filas) {
+  const acts = x.acts, N = m.guia, L = lineasDeGuia(x.pagina, N);
+  const min = Object.assign({ citas: 60 }, N.minimos);
+  const existen = N.partes.map(parteEnCita), corto = N.documento.replace(/ \(\d{4}\)$/, ''), anio = (/\((\d{4})\)$/.exec(N.documento) || [])[1];
+  const lleva = t => citasDeGuia(t, N).some(c => !c.mal && c.partes.every(q => !q.conPagina && existen.indexOf(q.nombre) >= 0));
+  const sinNorma = [];
+  acts.forEach(act => {
+    itemsDe(act).forEach(id => {
+      /* En una secuencia cada paso trae el suyo, y cada uno dice su cita. */
+      const trozos = act.tipo === 'ordenar-elementos' ? porquesDe(act, id) : [normaDe(act, id)];
+      if (!trozos.every(lleva)) sinNorma.push(act.tipo + ' · ' + id);
+    });
+    /* En las dos de solo mirar la cita va en la fuente de cada tarjeta:
+       cada una lleva la suya, no basta con que la lleve la de al lado. */
+    if (act.tipo === 'exploracion') (act.items.puntos || []).forEach(p => { if (!lleva(p.fuente || '')) sinNorma.push('exploracion · la fuente de «' + p.id + '»'); });
+    if (act.tipo === 'pantalla-informacion') (act.items.bloques || []).forEach((b, i) => { if (b.pendiente !== true && !lleva(b.fuente || '')) sinNorma.push('pantalla-informacion · la fuente del bloque ' + (i + 1)); });
+  });
+  x.ok(acts.length && !sinNorma.length, 'cada porqué lleva «' + N.documento + ', » con su paso o su parte, sin página, y también la fuente de cada punto de la exploración y de cada bloque firme de la pantalla de información', sinNorma);
+  const fuera = new Set();
+  let citadas = 0;
+  const mira = (ruta, txt, enDibujo) => {
+    const suyas = citasDeGuia(txt, N, enDibujo);
+    /* Se cuenta lo que cada cita nombra y aquí se comprueba: sus partes. */
+    suyas.forEach(y => { citadas += y.mal ? 1 : y.partes.length; fueraDeGuia(y, L, N).forEach(f => fuera.add((enDibujo ? ruta + ' · ' : '') + f)); });
+    /* El texto sin sus citas: lo que queda es lo que anda suelto. */
+    let resto = txt;
+    suyas.filter(y => !y.mal).sort((p, q) => q.desde - p.desde).forEach(y => { resto = resto.slice(0, y.desde) + '§' + resto.slice(y.hasta); });
+    /* Una página no va fuera de Recursos, ni en una cita ni suelta. */
+    if (/(?<![\p{L}])(?:págs?\.|páginas?(?![\p{L}])|hojas?(?![\p{L}]))|del PDF/u.test(resto)) fuera.add(ruta + ': nombra una página o una hoja, y fuera de Recursos no va');
+    /* El paso que se nombra de pasada («el Paso 2», «los Pasos 4 a 7»,
+       «del Paso 3 al 7») también tiene que existir, y va con mayúscula. */
+    (resto.match(/(?<![\p{L}])[Pp]asos? \d+(?:(?:, | y | a | al (?:[Pp]aso )?)\d+)*/gu) || []).forEach(t => {
+      if (/^p/.test(t)) fuera.add(ruta + ': escribe «' + t + '», y el paso va con mayúscula');
+      (t.match(/\d+/g) || []).forEach(n => { if (N.partes.indexOf('paso ' + n) < 0) fuera.add(ruta + ': nombra el Paso ' + n + ', que la guía no tiene'); });
+    });
+    if (OTRA_NORMA.test(resto)) fuera.add(ruta + ': nombra un artículo u otra norma, y esta misión solo cita su guía');
+    /* El único año que se afirma es el de la guía. El que es de lo
+       pendiente (el del temario) lo vigila su propia fila, más abajo. */
+    (resto.match(/(?<!\d)(?:19|20)\d\d(?!\d)/g) || []).forEach(n => { if (n !== anio && !m.pendiente.test(n)) fuera.add(ruta + ': nombra el año ' + n + ', y el único que se afirma es el de la guía (' + anio + ')'); });
+  };
+  acts.forEach(act => cadenas(act, act.tipo).forEach(c => mira(c.ruta, c.txt, false)));
+  cadenas(x.meta, 'meta').forEach(c => mira(c.ruta, c.txt, false));
+  /* Los dibujos también hablan. En el de un puzzle la cita es la parte
+     sola, en el último renglón de cada pieza de abajo: tiene que ser una
+     parte que exista, que Recursos nombre y que cite un porqué de esa
+     pieza (en el puzzle de agujero, el de su columna). */
+  Object.keys(x.d.svg).forEach(n => {
+    mira(n, sinEtiquetas(x.d.svg[n]), true);
+    if (!/puzzle/.test(n)) return;
+    const act = acts.find(y => y.items && y.items.imagen === 'img/' + n), pos = act && act.respuestas ? act.respuestas.posiciones || {} : {};
+    renglonesDeAbajo(x.d.svg[n]).forEach((parte, c) => {
+      const donde = n + ' · la pieza de abajo de la columna ' + (c + 1);
+      citadas++;
+      if (existen.indexOf(parte) < 0) { fuera.add(donde + ': su último renglón («' + parte + '») no es una parte de la guía, sola y con mayúscula'); return; }
+      if (!L.nombradas.has(parte)) { fuera.add(donde + ': ninguna línea de Recursos nombra «' + parte + '»'); return; }
+      const id = Object.keys(pos).find(k => pos[k][0] === 1 && pos[k][1] === c);
+      const suyos = !act ? [] : act.tipo === 'puzzle-agujero' ? porquesDe(act, 'col' + (c + 1)) : porquesDe(act, id);
+      const citan = [].concat(...suyos.map(p => [].concat(...citasDeGuia(String(p || ''), N).filter(y => !y.mal).map(y => y.partes.map(q => q.nombre)))));
+      if (citan.indexOf(parte) < 0) fuera.add(donde + ': dice «' + parte + '», y ningún porqué de su pieza cita esa parte');
+    });
+  });
+  const nuevos = [...fuera].filter(y => !m.avisados[y]).concat(L.mal.map(l => 'una línea de Recursos no se deja leer: «' + l + '»'));
+  const yaNo = Object.keys(m.avisados).filter(y => !fuera.has(y)), yaAvisado = fuera.size - [...fuera].filter(y => !m.avisados[y]).length;
+  x.ok(N.partes.length >= 5 && L.nombradas.size >= 5 && citadas > min.citas && !nuevos.length,
+    'todas las citas de las actividades nombran una parte de la guía que existe y que nombra una línea de la lista de Recursos de ' + m.id + ' (un «Paso N», con mayúscula, o una parte por su nombre), sin página y separadas con punto y coma; en el dibujo de cada puzzle, el último renglón de cada pieza de abajo es la parte sola que cita un porqué de su pieza'
+    + '; y ni una página, ni una hoja, ni un «' + corto + '» suelto, ni un paso que no exista, ni un artículo u otra norma, ni un año que no sea el de la guía andan sueltos' + (yaAvisado ? ' (menos ' + yaAvisado + ' ya avisado, abajo)' : ''), nuevos.length ? nuevos : citadas);
+  /* Lo que atrapa un dato copiado con otras palabras: lo que un porqué
+     pone entre comillas tiene que estar, tal cual, en la página de la
+     misión, fuera de Recursos. Lo único que se perdona es la mayúscula
+     de la primera letra: lo que el porqué copia a media frase («una
+     forma posible») puede abrir la frase en la página («Una forma
+     posible es…»). */
+  const impreso = impresoFueraDeRecursos(x.pagina), noImpresas = [];
+  let comparadas = 0;
+  const estaImpreso = q => impreso.indexOf(q) >= 0 || impreso.indexOf(q.charAt(0).toUpperCase() + q.slice(1)) >= 0;
+  const enLaPagina = (ruta, txt) => textuales(txt).forEach(q => { comparadas++; if (!estaImpreso(q)) noImpresas.push(ruta + ': «' + q + '» no está en la página de la misión'); });
+  acts.forEach(act => {
+    itemsDe(act).forEach(id => porquesDe(act, id).forEach(p => enLaPagina(act.tipo + ' · ' + id, String(p || ''))));
+    if (act.tipo === 'exploracion') (act.items.puntos || []).forEach(p => enLaPagina('exploracion · el texto de «' + p.id + '»', String(p.texto || '')));
+    if (act.tipo === 'pantalla-informacion') (act.items.bloques || []).forEach((b, i) => { if (b.pendiente !== true) enLaPagina('pantalla-informacion · el texto del bloque ' + (i + 1), String(b.texto || '')); });
+  });
+  x.ok(impreso.length > 2000 && comparadas >= 30 && !noImpresas.length, 'y lo que un porqué copia entre comillas (dos palabras o más) está, tal cual, en la página de ' + m.id + ', fuera de Recursos', noImpresas.length ? noImpresas : comparadas);
+  x.ok(!yaNo.length, 'la lista de lo avisado y sin corregir solo trae lo que sigue pendiente', yaNo);
+  Object.keys(m.avisados).filter(y => fuera.has(y)).forEach(y => filas.push({ aviso: m.id + ' · ' + y + ': ' + m.avisados[y] }));
+}
+
 /* ══════════════════════════════════════════════════════════════
    La revisión. Recibe los textos (los de verdad, o una copia rota en el
    ensayo) y devuelve la lista de lo que comprobó, con su resultado.
@@ -1441,11 +1721,11 @@ function revisa(a) {
   });
 
   /* ── 3 · normas y artículos ────────────────────────────────── */
-  titulo('3 · Cada porqué con su norma, y solo lo que la misión ya usa: artículos (con su página solo en Recursos), puntos y numerales, o apartados e incisos');
+  titulo('3 · Cada porqué con su norma, y solo lo que la misión ya usa: artículos (con su página solo en Recursos), puntos y numerales, apartados e incisos, o los pasos y las partes de una guía');
   cada((x, m) => {
     const acts = x.acts;
     /* Cada misión, con su modelo de cita. Lo pendiente, abajo, es igual
-       para los cuatro: solo cambia cómo se sabe que un texto cita la norma. */
+       para los cinco: solo cambia cómo se sabe que un texto cita la norma. */
     let citaLaNorma;
     if (m.acuerdo) {
       revisaAcuerdo(x, m, filas);
@@ -1456,6 +1736,9 @@ function revisa(a) {
     } else if (m.apartados) {
       revisaApartados(x, m, filas);
       citaLaNorma = t => citasDeApartados(t, m.apartados).length > 0;
+    } else if (m.guia) {
+      revisaGuia(x, m, filas);
+      citaLaNorma = t => citasDeGuia(t, m.guia).length > 0;
     } else {
     const nombres = Object.keys(m.normas), hayNorma = new RegExp(nombres.join('|'));
     citaLaNorma = t => citas(t, nombres).length > 0;
@@ -1529,7 +1812,10 @@ function revisa(a) {
 
   /* ── 5 · sopa y crucigrama ─────────────────────────────────── */
   titulo('5 · La sopa de letras y el crucigrama son coherentes');
-  cada(x => {
+  cada((x, m) => {
+    /* Cuántas palabras hacen falta para dar por leído el crucigrama: seis,
+       salvo en la misión que declara que el suyo trae menos. */
+    const minCrucigrama = m.palabrasDelCrucigrama || 6;
     const sopa = x.de('sopa-letras'), S = sopa && sopa.items ? sopa.items : {}, cuad = S.cuadricula || [], pos = sopa && sopa.respuestas ? sopa.respuestas.posiciones || {} : {};
     x.ok(cuad.length === S.tamano && cuad.length > 0 && cuad.every(f => typeof f === 'string' && f.length === S.tamano && /^[A-Z]+$/.test(f)), 'la sopa es un cuadro de letras mayúsculas sin tildes, del tamaño que dice', S.tamano);
     const malSitio = [], repetidas = [];
@@ -1553,8 +1839,8 @@ function revisa(a) {
     const declaradas = (C.palabras || []).map(p => p.direccion + '|' + p.fila + '|' + p.columna + '|' + p.palabra);
     const halladas = corridas(cc);
     const sobran = halladas.filter(y => declaradas.indexOf(y) < 0), faltan = declaradas.filter(y => halladas.indexOf(y) < 0);
-    x.ok(declaradas.length >= 6 && !faltan.length, 'cada palabra del crucigrama está en su sitio, con las letras de la cuadrícula', faltan);
-    x.ok(halladas.length >= 6 && !sobran.length, 'y toda corrida de dos letras o más es una palabra de la lista: no quedan letras pegadas que no dicen nada', sobran);
+    x.ok(declaradas.length >= minCrucigrama && !faltan.length, 'cada palabra del crucigrama está en su sitio, con las letras de la cuadrícula', faltan.length ? faltan : declaradas.length + ' palabras');
+    x.ok(halladas.length >= minCrucigrama && !sobran.length, 'y toda corrida de dos letras o más es una palabra de la lista: no quedan letras pegadas que no dicen nada', sobran);
     const nums = (C.palabras || []).map(p => p.numero), sinPista = (S.palabras || []).concat(C.palabras || []).filter(p => typeof p.pista !== 'string' || p.pista.length < 8 || new RegExp(p.palabra, 'i').test(p.pista)).map(p => p.palabra);
     x.ok(new Set(nums).size === nums.length && nums.length > 0 && !sinPista.length, 'cada palabra lleva su número y su pista, y la pista no dice la palabra', sinPista);
   });
@@ -1758,16 +2044,18 @@ function revisa(a) {
   });
   const CON_AFIANZA = MISIONES.map(m => m.carpeta);
   const cargan = Object.keys(a.misiones).filter(c => /js\/afianza\/|css\/afianza\.css|afianza-datos/.test(a.misiones[c])).sort();
-  ok(Object.keys(a.misiones).length > 60 && cargan.join() === CON_AFIANZA.slice().sort().join(), 'ninguna otra misión carga la sección: son ' + enLista(MISIONES.map(m => m.id), 'y') + ', y las demás del concurso se pasan después, una por una', cargan);
+  ok(Object.keys(a.misiones).length > 60 && cargan.join() === CON_AFIANZA.slice().sort().join(), 'ninguna otra misión carga la sección: son ' + enLista(MISIONES.map(m => m.id), 'y') + ', todas las del Concurso de Directiva', cargan);
   const metido = Object.keys(a.compartidos).filter(f => /afianza/i.test(a.compartidos[f]));
   ok(Object.keys(a.compartidos).length === COMPARTIDOS.length && !metido.length, 'el motor compartido (motor-mision y motor-interactivo) no sabe de la sección', metido);
   /* Y en la rama: un cambio que toca la sección no toca además el motor
-     compartido ni otra misión del concurso. Solo se puede mirar con git y
-     con la rama main a mano; si no, se dice. */
+     compartido ni otra misión, sea o no del concurso: cuenta cualquier
+     carpeta de misiones/ y cualquier ficha que no sea de una misión con
+     la sección. Solo se puede mirar con git y con la rama main a mano;
+     si no, se dice. */
   const T = a.tocados, deLaSeccion = f => /^js\/afianza\/|^css\/afianza\.css$|\/afianza-datos\.js$/.test(f);
-  const ajenos = T.lista.filter(f => COMPARTIDOS.indexOf(f) >= 0 || (/^misiones\/directiva-[^/]+\//.test(f) && CON_AFIANZA.indexOf(f.split('/')[1]) < 0)
-    || (/^fichas\/ficha-directiva-/.test(f) && !CON_AFIANZA.some(c => f === 'fichas/ficha-' + c + '.html')));
-  ok(!(T.lista.some(deLaSeccion) && ajenos.length), 'el cambio que trae la sección no toca el motor compartido ni otra misión del concurso' + (T.pudo ? '' : ' (sin la rama main a mano no se pudo comparar)'), ajenos);
+  const ajenos = T.lista.filter(f => COMPARTIDOS.indexOf(f) >= 0 || (/^misiones\/[^/]+\//.test(f) && CON_AFIANZA.indexOf(f.split('/')[1]) < 0)
+    || (/^fichas\/ficha-[^/]+\.html$/.test(f) && !CON_AFIANZA.some(c => f === 'fichas/ficha-' + c + '.html')));
+  ok(!(T.lista.some(deLaSeccion) && ajenos.length), 'el cambio que trae la sección no toca el motor compartido ni otra misión' + (T.pudo ? '' : ' (sin la rama main a mano no se pudo comparar)'), ajenos);
 
   return filas;
 }
@@ -1821,6 +2109,10 @@ const R_IMPRESO_D04 = /D04 · y cuando un porqué cita un solo inciso o un solo 
 /* Y las dos de D13. */
 const R_D13 = /nombran un apartado que cubre una línea de la lista de Recursos de D13/;
 const R_IMPRESO_D13 = /D13 · y cuando un porqué cita un solo apartado/;
+/* Y las tres del PEC. */
+const R_PEC = /nombran una parte de la guía que existe y que nombra una línea de la lista de Recursos de PEC/;
+const R_LLEVA_PEC = /PEC · cada porqué lleva «Guía del PEC \(2008\), »/;
+const R_IMPRESO_PEC = /PEC · y lo que un porqué copia entre comillas/;
 
 /* Cada ensayo: qué se rompe, la fila que debe ponerse roja y cómo se
    rompe. `a` es todo (el motor, la hoja, las páginas, lo tocado en la
@@ -1897,10 +2189,11 @@ const ENSAYOS = [
   ['la sección se pone antes de Evaluación', /después de Evaluación/, (a, d) => { d.pagina = cambia(d.pagina, 'id="s-evaluacion"', 'id="s-x"').replace('id="s-afianza"', 'id="s-evaluacion"').replace('id="s-x"', 'id="s-afianza"'); }],
   ['la flecha de Evaluación se la salta', /lleva a ella/, (a, d) => { d.pagina = cambia(d.pagina, /onclick="go\('s-afianza'\)">\s*<span class="nsb-icon">/, m => m.replace("go('s-afianza')", 'openDiploma()')); }],
   ['el guion de D01 no avisa si no carga', /lo dice en vez de dejar un hueco/, (a, d) => { d.propio = cambia(d.propio, /Esta sección no cargó/g, ''); }],
-  ['otra misión del concurso carga la sección sin anotarse', /ninguna otra misión carga la sección/, (a, d) => { a.misiones['directiva-pec-guia-2008'] += '<script src="../../js/afianza/nucleo.js"></script>'; }],
+  ['otra misión carga la sección sin anotarse', /ninguna otra misión carga la sección/, (a, d) => { if (!a.misiones['docente-cnb-dcnb-programacion']) throw new Error('falta la misión del ensayo'); a.misiones['docente-cnb-dcnb-programacion'] += '<script src="../../js/afianza/nucleo.js"></script>'; }],
   ['el motor compartido aprende de la sección', /no sabe de la sección/, (a, d) => { a.compartidos['js/motor-mision.js'] += '\nif (window.MetasAfianza) MetasAfianza.montarSeccion();'; }],
   ['el cambio toca además el motor compartido', /no toca el motor compartido/, (a, d) => { a.tocados = { pudo: true, lista: ['js/afianza/nucleo.js', 'js/motor-mision.js'] }; }],
-  ['el cambio toca además otra misión del concurso', /ni otra misión del concurso/, (a, d) => { a.tocados = { pudo: true, lista: ['css/afianza.css', 'misiones/directiva-pec-guia-2008/js/contenido.js'] }; }],
+  ['el cambio toca además otra misión', /ni otra misión/, (a, d) => { a.tocados = { pudo: true, lista: ['css/afianza.css', 'misiones/docente-cnb-dcnb-programacion/js/contenido.js'] }; }],
+  ['el cambio toca además la ficha de otra misión', /ni otra misión/, (a, d) => { a.tocados = { pudo: true, lista: ['css/afianza.css', 'fichas/ficha-docente-cnb-dcnb-programacion.html'] }; }],
   /* ── los tres campos de dibujo, y D08, que los estrena ── */
   ['la memoria deja de exigir que el dibujo sea .svg', /la memoria no acepta un dibujo que no sea \.svg/, a => { a.motor['memoria.js'] = cambia(a.motor['memoria.js'], "typeof x === 'string' && /\\.svg$/.test(x)", "typeof x === 'string'"); }],
   ['la asociación deja de contar sus dibujos', /uno por elemento de la primera columna/, a => { a.motor['asociacion-simple.js'] = cambia(a.motor['asociacion-simple.js'], 'im.length === n && ', ''); }],
@@ -2318,6 +2611,84 @@ const ENSAYOS = [
   ['D13 monta la sección en la caja de D04', /el guion de D13 la monta/, (a, d) => { d.propio = cambia(d.propio, "getElementById('afianzaD13')", "getElementById('afianzaD04')"); }, 'D13'],
   ['el panel de D13 deja de usar el resumen', /D13 lo usa para decir qué tema repasar/, (a, d) => { d.propio = cambia(d.propio, /MetasAfianza\.resumenPorTema\(/g, 'MetasAfianza.leer('); }, 'D13'],
   ['D13 pierde la sección y sigue en la tabla', /ninguna otra misión carga la sección/, a => { a.misiones['directiva-d13-cnb'] = 'sin nada'; }],
+  /* ── PEC: una guía por pasos y partes, sin página ── */
+  ['el PEC cita un paso que la guía no tiene', R_PEC, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice la guía. (Guía del PEC (2008), Paso 8)';"); }, 'PEC'],
+  ['el PEC cita una parte que la guía no tiene', R_PEC, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice la guía. (Guía del PEC (2008), Bibliografía)';"); }, 'PEC'],
+  ['Recursos del PEC deja de nombrar el Glosario, que se cita', R_PEC, (a, d) => { d.pagina = cambia(d.pagina, /\n *<li><strong>Glosario, pág\. 56:<\/strong>[^\n]*/, ''); }, 'PEC'],
+  ['al PEC se le cuela una página en una cita', R_PEC, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice la guía. (Guía del PEC (2008), Paso 2, pág. 13)';"); }, 'PEC'],
+  ['al PEC se le cuela una hoja en una cita', R_PEC, (a, d) => { enDatos(d, "de('exploracion').items.puntos[1].fuente = 'Guía del PEC (2008), Paso 2, hoja 15';"); }, 'PEC'],
+  ['el PEC cita «paso 4» con minúscula', R_PEC, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice la guía. (Guía del PEC (2008), paso 4)';"); }, 'PEC'],
+  ['el PEC junta dos partes con coma en vez de punto y coma', R_PEC, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice la guía. (Guía del PEC (2008), Paso 2, Anexo)';"); }, 'PEC'],
+  ['el PEC cita un tramo de pasos, que su forma no lee', R_PEC, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice la guía. (Guía del PEC (2008), Pasos 4 a 7)';"); }, 'PEC'],
+  ['un porqué del PEC nombra la guía sin su año ni su parte', R_PEC, (a, d) => { enDatos(d, "de('memoria').porque[0] += ' Lo repite la Guía del PEC en otro lado.';"); }, 'PEC'],
+  ['un porqué del PEC copia la guía con otras palabras', R_IMPRESO_PEC, (a, d) => { enDatos(d, "var p = de('puzzle-agujero').porque; if (p.col1.indexOf('aunque se revisa anualmente') < 0) throw new Error('sin la cita'); p.col1 = p.col1.replace('aunque se revisa anualmente', 'aunque se revisa cada año');"); }, 'PEC'],
+  ['la página del PEC cambia una palabra de lo que un porqué copia', R_IMPRESO_PEC, (a, d) => { d.pagina = cambia(d.pagina, 'aunque <strong>se revisa anualmente</strong>', 'aunque <strong>se revisa cada año</strong>'); }, 'PEC'],
+  ['lo que un porqué del PEC copia solo queda en Recursos', R_IMPRESO_PEC, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'La lista dice «para qué es la guía y la metodología de investigación acción» y nada más. (Guía del PEC (2008), Introducción)';"); }, 'PEC'],
+  ['un dibujo de puzzle del PEC lleva otra parte, que no existe', R_PEC, (a, d) => { d.svg['pec-puzzle-fases.svg'] = cambia(d.svg['pec-puzzle-fases.svg'], '>Paso 7<', '>Paso 9<'); }, 'PEC'],
+  ['un dibujo de puzzle del PEC lleva una parte que el porqué de su pieza no cita', R_PEC, (a, d) => { d.svg['pec-puzzle-fases.svg'] = cambia(d.svg['pec-puzzle-fases.svg'], '>Paso 7<', '>Paso 6<'); }, 'PEC'],
+  ['un dibujo de puzzle del PEC lleva página', R_PEC, (a, d) => { d.svg['pec-puzzle-fases.svg'] = cambia(d.svg['pec-puzzle-fases.svg'], '>Paso 7<', '>Paso 7, pág. 53<'); }, 'PEC'],
+  ['un dibujo de puzzle del PEC escribe su parte con minúscula', R_PEC, (a, d) => { d.svg['pec-puzzle-estrategias.svg'] = cambia(d.svg['pec-puzzle-estrategias.svg'], '>Paso 4<', '>paso 4<'); }, 'PEC'],
+  ['una pieza de abajo de un puzzle del PEC pierde el renglón de su parte', R_PEC, (a, d) => { d.svg['pec-puzzle-proyectos.svg'] = cambia(d.svg['pec-puzzle-proyectos.svg'], />Paso 6<\/text>/, '></text>'); }, 'PEC'],
+  ['una línea de Recursos del PEC no se deja leer', R_PEC, (a, d) => { d.pagina = cambia(d.pagina, '<li><strong>Paso 4, págs. 27 a 29:</strong>', '<li><strong>Paso 4, en las págs. 27 a 29:</strong>'); }, 'PEC'],
+  ['una línea de Recursos del PEC nombra un paso que la guía no tiene', R_PEC, (a, d) => { d.pagina = cambia(d.pagina, '<li><strong>Paso 4, págs. 27 a 29:</strong>', '<li><strong>Paso 8, págs. 27 a 29:</strong>'); }, 'PEC'],
+  ['el PEC nombra una página fuera de una cita', R_PEC, (a, d) => { enDatos(d, "de('memoria').porque[0] += ' Véase también la pág. 13.';"); }, 'PEC'],
+  ['el PEC nombra una hoja fuera de una cita', R_PEC, (a, d) => { enDatos(d, "de('memoria').cierre = 'Marta reparte el trabajo y abre la hoja 15.';"); }, 'PEC'],
+  ['el PEC nombra de pasada un paso que no existe', R_PEC, (a, d) => { enDatos(d, "de('memoria').cierre = 'Marta reparte el trabajo y repasa el Paso 8.';"); }, 'PEC'],
+  ['el PEC escribe de pasada «paso 2» con minúscula', R_PEC, (a, d) => { enDatos(d, "de('memoria').cierre = 'Marta reparte el trabajo y repasa el paso 2.';"); }, 'PEC'],
+  ['un porqué del PEC nombra un año que no es el de la guía', R_PEC, (a, d) => { enDatos(d, "de('memoria').porque[0] += ' Así se hacía en 2015.';"); }, 'PEC'],
+  ['un porqué del PEC nombra el Reglamento General', R_PEC, (a, d) => { enDatos(d, "de('memoria').porque[0] += ' Lo repite el Reglamento General.';"); }, 'PEC'],
+  ['un porqué del PEC nombra un «art.»', R_PEC, (a, d) => { enDatos(d, "de('memoria').porque[0] += ' Lo repite el art. 17.';"); }, 'PEC'],
+  ['un porqué del PEC va sin su cita', R_LLEVA_PEC, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Porque así se ha hecho siempre en los centros de cada municipio.';"); }, 'PEC'],
+  ['un porqué del PEC cita con el modelo de otra misión', R_LLEVA_PEC, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (CNB, 2.1)';"); }, 'PEC'],
+  ['un paso de la secuencia del PEC pierde su cita', R_LLEVA_PEC, (a, d) => { enDatos(d, "de('ordenar-elementos').porque[0][2] = 'Paso 3: Visión, Misión y Principios de Gestión, que va en tercer lugar.';"); }, 'PEC'],
+  ['un punto de la exploración del PEC pierde su fuente', R_LLEVA_PEC, (a, d) => { enDatos(d, "de('exploracion').items.puntos[3].fuente = 'El arranque de la guía';"); }, 'PEC'],
+  ['un bloque firme de la pantalla del PEC pierde su fuente', R_LLEVA_PEC, (a, d) => { enDatos(d, "de('pantalla-informacion').items.bloques[1].fuente = 'Lo impreso, tal como está';"); }, 'PEC'],
+  ['en el PEC un cierre afirma que hay una edición más reciente', /PEC · lo pendiente de fuente oficial/, (a, d) => { enDatos(d, "de('memoria').cierre = 'Marta lo recuerda: hay una edición más reciente.';"); }, 'PEC'],
+  ['en el PEC un porqué da por sabida la guía del PCC', /PEC · lo pendiente de fuente oficial/, (a, d) => { enDatos(d, "de('identificacion').porque.A += ' Lo detalla la guía del PCC.';"); }, 'PEC'],
+  ['en el PEC un cierre da por sabido el temario', /PEC · lo pendiente de fuente oficial/, (a, d) => { enDatos(d, "de('sopa-letras').cierre = 'Marta cierra la sopa: todo esto entra en el temario.';"); }, 'PEC'],
+  ['el bloque pendiente del PEC pasa por dato firme', /PEC · lo pendiente de fuente oficial/, (a, d) => { enDatos(d, "de('pantalla-informacion').items.bloques[3].pendiente = false;"); }, 'PEC'],
+  ['el bloque pendiente del PEC cita la guía como fuente', /PEC · lo pendiente de fuente oficial/, (a, d) => { enDatos(d, "de('pantalla-informacion').items.bloques[3].fuente = 'Guía del PEC (2008), Paso 1';"); }, 'PEC'],
+  ['un porqué del PEC califica con «Excelente»', /PEC · los textos de las actividades no felicitan ni regañan/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Excelente: son seis equipos. (Guía del PEC (2008), Paso 2)';"); }, 'PEC'],
+  ['el PEC usa «Excelente» entre comillas, que solo pasa en D14', /PEC · los textos de las actividades no felicitan ni regañan/, (a, d) => { enDatos(d, "de('memoria').cierre = 'Marta llegó al nivel «Excelente».';"); }, 'PEC'],
+  ['un enunciado del PEC lleva una marca de grado', /PEC · sin marcas de grado/, (a, d) => { enDatos(d, "de('memoria').enunciado += ' Es para primer grado.';"); }, 'PEC'],
+  ['un cierre del PEC tutea', /PEC · se habla de usted/, (a, d) => { enDatos(d, "de('memoria').cierre = 'Marta reparte el trabajo: ya puedes seguir.';"); }, 'PEC'],
+  ['una llave de XP del PEC lleva el nombre de D13', /ninguna es de las que ya usa PEC/, (a, d) => { enDatos(d, "de('memoria').xp_clave = 'afianza_d13_memoria';"); }, 'PEC'],
+  ['el PEC guarda en la llave de D13', /PEC · guarda en afianza_pec_v1/, (a, d) => { d.propio = cambia(d.propio, "'afianza_pec_v1'", "'afianza_d13_v1'"); }, 'PEC'],
+  ['el total de secciones del PEC se queda en el de antes', /PEC cuenta la nueva/, (a, d) => { d.contenido = cambia(d.contenido, /const TOTAL_SECTIONS=\d+;/, 'const TOTAL_SECTIONS=14;'); }, 'PEC'],
+  ['la primera respuesta escrita del PEC pierde su «rechaza»: pasa «de 3 a 5 o de 5 a 10 años»', /PEC · las pruebas del encargo/, (a, d) => { d.datos = cambia(d.datos, '"rechaza":["10","diez"]', '"rechaza":[]'); }, 'PEC'],
+  ['la tolerancia del PEC acepta «5» por «3»', /PEC · las pruebas del encargo/, (a, d) => { d.datos = cambia(d.datos, '"rechaza":["5","cinco","6","seis","7","siete"]', '"rechaza":["6","seis","7","siete"]'); d.datos = cambia(d.datos, '"claves":[["3"],["tres"]]', '"claves":[["3"],["tres"],["5"]]'); }, 'PEC'],
+  ['el PEC acepta «anual» por «mensual»', /PEC · las pruebas del encargo/, (a, d) => { enDatos(d, "de('respuesta-escrita').items[1].rechaza = []; de('respuesta-escrita').items[1].claves.push(['anual']);"); }, 'PEC'],
+  ['un hueco del PEC acepta «posible» por «factible»', /PEC · un hueco perdona una falta/, (a, d) => { enDatos(d, "de('rellenar-huecos').respuestas.huecos['1'].push('posible');"); }, 'PEC'],
+  ['el crucigrama del PEC se queda con cuatro palabras', /PEC · cada palabra del crucigrama está en su sitio/, (a, d) => { enDatos(d, "de('crucigrama').items.palabras.pop();"); }, 'PEC'],
+  ['un dibujo pequeño del PEC lleva texto', /los dibujos de PEC son propios/, (a, d) => { d.svg['pec-a-mision.svg'] = cambia(d.svg['pec-a-mision.svg'], '</svg>', '<text x="8" y="90" font-size="11" font-family="Arial, Helvetica, sans-serif">Misión</text></svg>'); }, 'PEC'],
+  ['un dibujo pequeño del PEC pasa de 1 KB', /los dibujos de PEC son propios/, (a, d) => { d.svg['pec-m-convivencial.svg'] = cambia(d.svg['pec-m-convivencial.svg'], '</svg>', '<!-- ' + 'relleno '.repeat(80) + '--></svg>'); }, 'PEC'],
+  ['la cartelera de la plenaria del PEC cambia de medida', /los dibujos de PEC son propios/, (a, d) => { d.svg['pec-plenaria.svg'] = cambia(d.svg['pec-plenaria.svg'], 'viewBox="0 0 360 300"', 'viewBox="0 0 360 280"'); }, 'PEC'],
+  ['un puzzle del PEC pierde una celda', /los dibujos de PEC son propios/, (a, d) => { d.svg['pec-puzzle-estrategias.svg'] = cambia(d.svg['pec-puzzle-estrategias.svg'], 'width="114" height="114" rx="14"', 'width="110" height="110" rx="14"'); }, 'PEC'],
+  ['un dibujo del PEC pierde su aria-label', /los dibujos de PEC son propios/, (a, d) => { d.svg['pec-archivo.svg'] = cambia(d.svg['pec-archivo.svg'], / aria-label="[^"]*"/, ''); }, 'PEC'],
+  ['un dibujo del PEC trae letra de 9 px', /los dibujos de PEC son propios/, (a, d) => { d.svg['pec-archivo.svg'] = cambia(d.svg['pec-archivo.svg'], 'font-size="16"', 'font-size="9"'); }, 'PEC'],
+  ['un dibujo del PEC cambia de letra', /los dibujos de PEC son propios/, (a, d) => { d.svg['pec-plenaria.svg'] = cambia(d.svg['pec-plenaria.svg'], 'font-family="Arial, Helvetica, sans-serif"', 'font-family="Georgia, serif"'); }, 'PEC'],
+  ['el retrato de Marta en el PEC deja de ser el de D01', /los dibujos de PEC son propios/, (a, d) => { d.svg['pec-marta.svg'] = cambia(d.svg['pec-marta.svg'], '</svg>', '<circle cx="4" cy="4" r="2"/></svg>'); }, 'PEC'],
+  ['el PEC pide un dibujo que no está en su carpeta', /PEC · los dibujos que piden los datos/, (a, d) => { delete d.svg['pec-a-principios.svg']; }, 'PEC'],
+  ['el PEC deja de usar los dibujos de la memoria', /PEC · usa los tres/, (a, d) => { enDatos(d, "de('memoria').items.pares.forEach(function (p) { delete p.ia; });"); }, 'PEC'],
+  ['una carpeta del archivo del PEC lleva una letra que no es de ninguna tarjeta', /PEC · cada letra del dibujo de la escena/, (a, d) => { d.svg['pec-archivo.svg'] = cambia(d.svg['pec-archivo.svg'], '>H</text>', '>J</text>'); }, 'PEC'],
+  ['una nota de la cartelera del PEC se corre de su punto', /PEC · cada punto de la exploración cae/, (a, d) => { d.svg['pec-plenaria.svg'] = cambia(d.svg['pec-plenaria.svg'], '<rect x="22" y="70" width="96" height="80"', '<rect x="22" y="71" width="96" height="80"'); }, 'PEC'],
+  ['una nota de la cartelera del PEC cambia de nombre', /PEC · cada punto de la exploración cae/, (a, d) => { d.svg['pec-plenaria.svg'] = cambia(d.svg['pec-plenaria.svg'], '>Paso 1</text>', '>Primer paso</text>'); }, 'PEC'],
+  ['un punto de la exploración del PEC se sale del centro de su nota', /PEC · cada punto de la exploración cae/, (a, d) => { enDatos(d, "de('exploracion').items.puntos[0].x = 100;"); }, 'PEC'],
+  ['el PEC deja de cargar una pieza', /PEC · carga la tolerancia/, (a, d) => { d.pagina = cambia(d.pagina, /<script src="\.\.\/\.\.\/js\/afianza\/memoria\.js\?v=\d+"><\/script>/, ''); }, 'PEC'],
+  ['el PEC carga sus datos después de su guion', /PEC · carga la tolerancia/, (a, d) => { const s = /  <script src="js\/afianza-datos\.js\?v=\d+"><\/script>\n/.exec(d.pagina); d.pagina = cambia(d.pagina, s[0], '').replace(/(  <script src="js\/pec-guia-2008-propio\.js\?v=\d+"><\/script>\n)/, '$1' + s[0]); }, 'PEC'],
+  ['la hoja de estilos del PEC va sin sello', /PEC · y su hoja de estilos/, (a, d) => { d.pagina = cambia(d.pagina, /css\/afianza\.css\?v=\d+/, 'css/afianza.css'); }, 'PEC'],
+  ['la pestaña de Afianza del PEC no va después de Evaluación', /PEC · la sección «Afianza lo aprendido» va después de Evaluación/, (a, d) => { const b = /  <button class="nav-t"[^\n]*data-s="s-afianza"[^\n]*\n/.exec(d.pagina); d.pagina = cambia(d.pagina, b[0], '').replace(/(  <button class="nav-t"[^\n]*data-s="s-tareas"[^\n]*\n)/, b[0] + '$1'); }, 'PEC'],
+  ['la flecha de Evaluación del PEC se salta la sección', /PEC · la flecha del final de Evaluación lleva a ella/, (a, d) => { d.pagina = cambia(d.pagina, /onclick="go\('s-afianza'\)">\s*<span class="nsb-icon">/, t => t.replace("go('s-afianza')", 'openDiploma()')); }, 'PEC'],
+  ['el PEC monta la sección en la caja de D13', /el guion de PEC la monta/, (a, d) => { d.propio = cambia(d.propio, "getElementById('afianzaPEC')", "getElementById('afianzaD13')"); }, 'PEC'],
+  ['el panel del PEC deja de usar el resumen', /PEC lo usa para decir qué tema repasar/, (a, d) => { d.propio = cambia(d.propio, /MetasAfianza\.resumenPorTema\(/g, 'MetasAfianza.leer('); }, 'PEC'],
+  ['el PEC pierde la sección y sigue en la tabla', /ninguna otra misión carga la sección/, a => { a.misiones['directiva-pec-guia-2008'] = 'sin nada'; }],
+  /* El modelo de la guía solo lo lee la misión que lo declara, y el
+     crucigrama de cinco palabras solo vale en ella: las demás siguen
+     leyendo como antes. */
+  ['D13 cita un paso de la guía del PEC, que su modelo no lee', /D13 · cada porqué lleva «CNB, »/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Guía del PEC (2008), Paso 4)';"); }, 'D13'],
+  ['D08 cita un paso de la guía del PEC, que su modelo no lee', /D08 · cada porqué dice su norma/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Guía del PEC (2008), Paso 4)';"); }, 'D08'],
+  ['D14 cita un paso de la guía del PEC, que su modelo no lee', /D14 · cada porqué lleva «Acuerdo 0158-SE-2025, »/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (Guía del PEC (2008), Paso 4)';"); }, 'D14'],
+  ['el crucigrama de D13 se queda con cinco palabras, que solo valen en el PEC', /D13 · cada palabra del crucigrama está en su sitio/, (a, d) => { enDatos(d, "de('crucigrama').items.palabras.splice(5);"); }, 'D13'],
   /* El modelo por apartados solo lo lee la misión que lo declara: las
      demás siguen leyendo como antes. */
   ['D04 cita un apartado del CNB, que su modelo no lee', /D04 · cada porqué lleva «Ley, »/, (a, d) => { enDatos(d, "de('memoria').porque[0] = 'Así lo dice el texto. (CNB, 2.1)';"); }, 'D04'],
@@ -2367,4 +2738,4 @@ if (fallos || ciegos) {
   console.log('\n❌ ' + (fallos ? fallos + ' fallo(s) en la sección' : '') + (fallos && ciegos ? ' y ' : '') + (ciegos ? ciegos + ' regla(s) que no se ponen rojas cuando deben' : '') + '.\n');
   process.exit(1);
 }
-console.log('\n✅ TODO EN VERDE: los 16 tipos tienen su pieza, cada ítem su porqué y su norma (por artículo, por punto y numeral o por apartado, sin página fuera de Recursos), no hay nota ni rayas, la sopa y el crucigrama cuadran, el puzzle de agujero siempre se arma, los dibujos opcionales se validan y la sección está solo en ' + NOMBRES + '.\n');
+console.log('\n✅ TODO EN VERDE: los 16 tipos tienen su pieza, cada ítem su porqué y su norma (por artículo, por punto y numeral, por apartado o por paso de una guía, sin página fuera de Recursos), no hay nota ni rayas, la sopa y el crucigrama cuadran, el puzzle de agujero siempre se arma, los dibujos opcionales se validan y la sección está solo en ' + NOMBRES + '.\n');
