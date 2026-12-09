@@ -232,6 +232,88 @@ antes y el después está contado en `INVESTIGACION-ESTATUTO-DOCENTE.md`: leer e
 documento corrigió media docena de números de artículo que la búsqueda web daba
 por buenos, y destapó un error ya publicado en la primera misión.
 
+### Para la misión D11 del Concurso de Directiva (entraron en diciembre de 2026)
+
+Llegaron en diciembre de 2026 para la misión D11, «Participación de la
+comunidad educativa». Esa misión todavía no se escribe. Cada PDF se
+comprobó con `pdfinfo` y `pdftotext -layout` antes de anotarlo. Donde no
+hay capa de texto, la hoja se miró como imagen (`pdftoppm -r 150 -png`).
+Dos de estas normas (este reglamento de participación y la ley de
+fortalecimiento) son las que la misión D04 dejó pendientes: el PDF ya
+está, y D04 no se reescribe aquí.
+
+- [x] **Reglamento de Participación de la Comunidad Educativa**, Acuerdo
+      Ejecutivo 1373-SE-2014
+      (`reglamento-participacion-comunidad-educativa-acuerdo-1373-se-2014.pdf`),
+      recorte de 6 hojas de La Gaceta n.º 33,533, del 17 de septiembre de
+      2014. El pie impreso va de A. 136 a A. 141. En la hoja 1, columna
+      derecha, el encabezado «ACUERDO EJECUTIVO No. 1373-SE-2014». Tiene
+      31 artículos. Hay dos «TÍTULO II», así está impreso: «ESTRUCTURA
+      ORGANIZATIVA» y «DE LAS DISPOSICIONES FINALES». Texto digital a dos
+      columnas: se extrae por columna, porque `pdftotext` sin recorte
+      mezcla las columnas. La columna izquierda de la hoja 1 cierra otro
+      acuerdo (deporte educativo, artículos 49 a 52, dado en Choluteca el
+      22 de agosto de 2013): este reglamento empieza en la columna derecha.
+- [x] **Reglamento de las Asociaciones de Padres y Madres de Familia de
+      Honduras**, Acuerdo Ejecutivo 0600-SE-2017
+      (`reglamento-asociaciones-padres-madres-familia-acuerdo-0600-se-2017.pdf`),
+      La Gaceta n.º 34,359, jueves 8 de junio de 2017, 8 hojas. La hoja 1
+      es la portada de la Gaceta. El acuerdo está fechado en Comayagüela,
+      el 22 de mayo de 2017, y el sumario lo da en A. 1 a A. 8. Tiene 45
+      artículos. El POR TANTO cita el Acuerdo Ministerial No. 1395-SE-2015.
+      Texto digital, a dos columnas en las ocho hojas (también la 7 y la
+      8): `pdftotext` sin recorte mezcla las columnas.
+- [x] **Reglamento de Gobiernos Estudiantiles**, Acuerdo Ministerial
+      0501-SE-2018
+      (`reglamento-gobiernos-estudiantiles-acuerdo-0501-se-2018.pdf`),
+      La Gaceta n.º 34,789, jueves 8 de noviembre de 2018, 13 hojas.
+      Comayagüela, 11 de junio de 2018. Diez capítulos y 50 artículos, más
+      los puntos SEGUNDO y TERCERO. Imagen sin capa de texto (lo único que
+      sale es «Scanned by CamScanner»): se lee hoja por hoja. El sumario
+      de la hoja 1 dice que el acuerdo ocupa A. 1 a A. 12, y el archivo
+      tiene 13 hojas; el articulado sigue en la hoja 13.
+
+      Existe además un folleto de la Secretaría de Educación, «Reglamento
+      de Gobiernos Estudiantiles», con «Edición 2018» en su página de
+      créditos (el temario lo llama folleto de diciembre de 2017). Ese
+      folleto no es la publicación oficial y no entra aquí. La norma que
+      se cita es el Acuerdo 0501-SE-2018 publicado en La Gaceta.
+- [x] **Acuerdo de creación del Programa de Escuela para Padres, Madres
+      de Familia y Tutores**, Acuerdo 2113-SE-2014
+      (`acuerdo-2113-se-2014-programa-escuela-para-padres.pdf`), La Gaceta
+      n.º 33,608, del 16 de diciembre de 2014, 4 hojas. Comayagüela, 04 de
+      diciembre de 2014. Diez puntos, de PRIMERO a DÉCIMO. El PRIMERO crea
+      el «Programa de Escuela para Padres, Madres de Familia y Tutores».
+      Es un escaneo: trae capa de texto de un OCR (EPSON Scan) que no
+      sirve para citar, porque el número «2113-SE-2014» no sale en
+      `pdftotext` y se lee en la imagen de la hoja 1. La hoja 3 repite la
+      hoja 2. En la hoja 4, la columna derecha ya abre otros avisos.
+- [x] **Normativa del Programa de Escuela para Padres, Madres de Familia,
+      Tutores y/o Encargados**, Primera Edición 2015
+      (`normativa-programa-escuela-para-padres-madres-tutores-encargados-2015.pdf`),
+      34 páginas. Documento normativo de la Secretaría, no publicado en
+      La Gaceta. Texto digital. Su lista de siglas no trae EPMFTE.
+
+      La portada prohíbe la reproducción parcial o total sin permiso de
+      la Secretaría, y dice «DISTRIBUCIÓN GRATUITA». Está aquí porque es
+      la fuente de la misión, que la cita; no se enlaza desde la misión
+      ni desde la ficha.
+- [x] **Ley de Fortalecimiento a la Educación Pública y la Participación
+      Comunitaria**, Decreto 35-2011
+      (`ley-fortalecimiento-educacion-publica-participacion-comunitaria-decreto-35-2011.pdf`),
+      La Gaceta n.º 32,524, miércoles 25 de mayo de 2011, 7 hojas (el
+      sumario las da en A. 1 a A. 7). Artículos 1 a 24. Imagen sin capa
+      de texto: se lee hoja por hoja.
+
+La sigla E.P.M.T.E. del temario no aparece en estos seis documentos. El
+Acuerdo 2113-SE-2014, en el PRIMERO, crea el «Programa de Escuela para
+Padres, Madres de Familia y Tutores». En los puntos siguientes de ese
+acuerdo, y en la Normativa de 2015, el programa se nombra también
+«Programa de Escuela para Padres, Madres de Familia, Tutores y/o
+Encargados» (en la portada de la normativa: «Programa Escuela para
+Padres, Madres de Familia, Tutores y/o Encargados»). De estos documentos
+no se saca la expansión de la sigla.
+
 ## Lo que haría falta después
 
 Para cerrar la vigencia de hoy (régimen económico y carrera docente):
