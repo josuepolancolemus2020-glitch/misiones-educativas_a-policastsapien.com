@@ -432,7 +432,7 @@ const evalTFBankNuevo=[
   {q:'El CNB enumera ocho objetivos de la adecuación curricular.',a:false,k:'tf-objetivos-adecuacion',fuente:'Guía (Aprende): La adecuación curricular',tema:'concr',norma:'CNB, 2.10'},
   {q:'Según el CNB, la concreción curricular se logra a través de la adecuación curricular.',a:true,k:'tf-concrecion-por-adecuacion',fuente:'Guía (Aprende): Los tres ámbitos de concreción',tema:'concr',norma:'CNB, 2.9'},
   {q:'La tabla de la Educación Prebásica imprime «1 a 3 Años de Edad» bajo el I Ciclo.',a:true,k:'tf-tabla-prebasica',fuente:'Guía (Aprende): Niveles y modalidades: la mirada del CNB completo',tema:'estr',norma:'CNB, 3.1.1'},
-  {q:'En la página impresa 34, la Educación Técnica va en línea continua, igual que las demás áreas.',a:false,k:'tf-tecnica-punteada',fuente:'Guía (Aprende): Las áreas de Educación Básica',tema:'estr',norma:'CNB, 5.1'}
+  {q:'En el esquema de las áreas de Educación Básica (CNB, 5.1), la Educación Técnica va en línea continua, igual que las demás áreas.',a:false,k:'tf-tecnica-punteada',fuente:'Guía (Aprende): Las áreas de Educación Básica',tema:'estr',norma:'CNB, 5.1'}
 ];
 const evalMCBankNuevo=[
   {q:'¿Cuál es el primero de los fundamentos curriculares, en el orden del CNB?',o:['a) Los filosóficos','b) Los psicológicos','c) Los legales','d) Los sociológicos'],a:2,k:'mc-primer-fundamento',fuente:'Guía (Aprende): Los nueve fundamentos curriculares',tema:'nat',norma:'CNB, 2.2, inciso a)'},
@@ -449,7 +449,7 @@ const evalMCBankNuevo=[
 const evalCPBankNuevo=[
   {q:'Los fundamentos curriculares del CNB son ___.',a:'nueve',acc:['nueve','9'],k:'cp-nueve-fundamentos',fuente:'Guía (Aprende): Los nueve fundamentos curriculares',tema:'nat',norma:'CNB, 2.2'},
   {q:'El CNB dice que los pilares de la educación están plasmados en el documento «La educación encierra un ___».',a:'tesoro',acc:['tesoro'],k:'cp-tesoro',fuente:'Guía (Aprende): Fundamentos psicológicos y pedagógicos: los cuatro pilares',tema:'nat',norma:'CNB, 2.2, inciso e)'},
-  {q:'En este PDF, la página impresa 13 es la hoja ___.',a:'14',acc:['14','catorce'],k:'cp-hoja-14',fuente:'Guía (Aprende): El documento: el CNB completo',tema:'nat',norma:'CNB, 2.1'},
+  {q:'El CNB completo tiene ___ capítulos.',a:'nueve',acc:['nueve','9'],k:'cp-nueve-capitulos',fuente:'Guía (Aprende): El documento: el CNB completo',tema:'nat',norma:'CNB, portada interior'},
   {q:'El objetivo j) del CNB habla de una administración y gestión educativa ___ y eficiente.',a:'descentralizada',acc:['descentralizada'],k:'cp-descentralizada',fuente:'Guía (Aprende): Los once objetivos del CNB',tema:'rumbo',norma:'CNB, 2.4'},
   {q:'La política 2.6.6 se llama «Altos niveles de ___».',a:'desempeño',acc:['desempeño','desempeno'],k:'cp-desempeno',fuente:'Guía (Aprende): Las seis políticas',tema:'rumbo',norma:'CNB, 2.6.6'},
   {q:'El principio de Participación posibilita el protagonismo profesional del ___ y la expresión de la comunidad educativa.',a:'profesorado',acc:['profesorado'],k:'cp-profesorado',fuente:'Guía (Aprende): Los doce principios',tema:'rumbo',norma:'CNB, 2.5, inciso f)'},
@@ -577,7 +577,7 @@ const diagnosticoBanco=[
   {k:'dg-a-06',tema:'nat',tipo:'vf',q:'La portada interior del CNB completo dice «Año 2003».',a:true,norma:'CNB, portada interior'},
   {k:'dg-a-07',tema:'nat',tipo:'vf',q:'El fundamento ecológico es el primero de la lista de fundamentos.',a:false,norma:'CNB, 2.2'},
   {k:'dg-a-08',tema:'nat',tipo:'comp',q:'El fundamento psicológico cita los planteamientos de Piaget, ___ y «Vygoysky».',a:'Bruner',acc:['bruner'],norma:'CNB, 2.2, inciso d)'},
-  {k:'dg-a-09',tema:'nat',tipo:'comp',q:'El apartado 2.1 del CNB está en la página impresa ___.',a:'13',acc:['13','trece'],norma:'CNB, 2.1'},
+  {k:'dg-a-09',tema:'nat',tipo:'comp',q:'Los fundamentos del CNB se enumeran en el apartado 2.___.',a:'2',acc:['2','dos','2.2'],norma:'CNB, 2.2'},
   {k:'dg-a-10',tema:'nat',tipo:'comp',q:'Los fundamentos que reconocen la pluriculturalidad y el multilingüismo son los ___.',a:'antropológicos',acc:['antropologicos','antropológicos','antropologico','antropológico'],norma:'CNB, 2.2, inciso c)'},
   // ── Tema 2 · Fines, objetivos, principios y políticas ──
   {k:'dg-b-01',tema:'rumbo',tipo:'sel',q:'¿Cuántos fines de la educación nacional trae el CNB?',o:['Cuatro','Seis','Nueve','Once'],a:0,norma:'CNB, 2.3'},
@@ -588,7 +588,7 @@ const diagnosticoBanco=[
   {k:'dg-b-06',tema:'rumbo',tipo:'vf',q:'La política de Reducción de la pobreza entiende que el factor educativo es clave para mejorar la calidad de vida de la población.',a:true,norma:'CNB, 2.6.4'},
   {k:'dg-b-07',tema:'rumbo',tipo:'vf',q:'El principio de Equidad no dice nada de las relaciones de género.',a:false,norma:'CNB, 2.5, inciso b)'},
   {k:'dg-b-08',tema:'rumbo',tipo:'comp',q:'La política 2.6.5 se llama «Desarrollo ___ docente».',a:'profesional',acc:['profesional'],norma:'CNB, 2.6.5'},
-  {k:'dg-b-09',tema:'rumbo',tipo:'comp',q:'Los doce principios, definidos uno por uno, están en la página impresa ___.',a:'17',acc:['17','diecisiete'],norma:'CNB, 2.5'},
+  {k:'dg-b-09',tema:'rumbo',tipo:'comp',q:'Los doce principios del CNB están en el apartado 2.___.',a:'5',acc:['5','cinco','2.5'],norma:'CNB, 2.5'},
   {k:'dg-b-10',tema:'rumbo',tipo:'comp',q:'El principio de ___ identifica las experiencias de aprendizaje integradas desde la filosofía, la psicología, la pedagogía, la lingüística, la sociología y otras disciplinas científicas.',a:'Interdisciplinariedad',acc:['interdisciplinariedad'],norma:'CNB, 2.5, inciso i)'},
   // ── Tema 3 · Concreción, adecuación y quién hace qué ──
   {k:'dg-c-01',tema:'concr',tipo:'sel',q:'¿En cuántos ámbitos se concreta el CNB?',o:['Dos','Tres','Cuatro','Cinco'],a:1,norma:'CNB, 2.9'},
@@ -599,7 +599,7 @@ const diagnosticoBanco=[
   {k:'dg-c-06',tema:'concr',tipo:'vf',q:'El Perfil del y la Docente pide «un espíritu de innovación e investigación».',a:true,norma:'CNB, 2.8, inciso c)'},
   {k:'dg-c-07',tema:'concr',tipo:'vf',q:'Según el CNB, la adecuación curricular se hace sin participación de la comunidad.',a:false,norma:'CNB, 2.11.2'},
   {k:'dg-c-08',tema:'concr',tipo:'comp',q:'La sigla ADEL quiere decir asociaciones de Desarrollo Educativo ___.',a:'Local',acc:['local'],norma:'CNB, 2.9'},
-  {k:'dg-c-09',tema:'concr',tipo:'comp',q:'El capítulo 9 del CNB empieza en la página impresa ___.',a:'63',acc:['63','sesenta y tres'],norma:'CNB, cap. 9'},
+  {k:'dg-c-09',tema:'concr',tipo:'comp',q:'El Perfil del y la Docente está en el apartado 2.___ del CNB.',a:'8',acc:['8','ocho','2.8'],norma:'CNB, 2.8'},
   {k:'dg-c-10',tema:'concr',tipo:'comp',q:'La última etapa del proceso participativo es la elaboración de la estrategia educativa y ___.',a:'seguimiento',acc:['seguimiento'],norma:'CNB, 2.11.3'},
   // ── Tema 4 · Estructura: niveles, áreas, ejes y estándares ──
   {k:'dg-d-01',tema:'estr',tipo:'sel',q:'¿Cuántos elementos importantes se consideraron en la estructuración del CNB?',o:['Dos','Tres','Cuatro','Seis'],a:2,norma:'CNB, cap. 3'},
@@ -611,7 +611,7 @@ const diagnosticoBanco=[
   {k:'dg-d-07',tema:'estr',tipo:'vf',q:'El CNB completo dice que el sistema educativo hondureño comprende tres niveles.',a:false,norma:'CNB, 3.1'},
   {k:'dg-d-08',tema:'estr',tipo:'comp',q:'La Educación Básica se organiza en ___ ciclos de tres años cada uno.',a:'tres',acc:['tres','3'],norma:'CNB, 3.1.2'},
   {k:'dg-d-09',tema:'estr',tipo:'comp',q:'El Bachillerato en Ciencias y Letras será sustituido por la modalidad Científico ___.',a:'Humanista',acc:['humanista'],norma:'CNB, 3.1.3'},
-  {k:'dg-d-10',tema:'estr',tipo:'comp',q:'El esquema de las áreas de Educación Básica está en la página impresa ___.',a:'34',acc:['34','treinta y cuatro'],norma:'CNB, 5.1'}
+  {k:'dg-d-10',tema:'estr',tipo:'comp',q:'Los ejes transversales del CNB están en el apartado 3.___.',a:'3',acc:['3','tres','3.3'],norma:'CNB, 3.3'}
 ];
 
 // ===================== LABORATORIO DEL DIRECTOR =====================

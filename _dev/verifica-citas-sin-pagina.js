@@ -23,7 +23,8 @@
      · «página N» u «hoja N» como lugar de una cita (la «Hoja 2 de 4»
        de una ficha impresa es la hoja del papel y no cuenta);
      · «impresa» o «impresas» junto a un número de página;
-     · «del PDF» después de una cita o de una página.
+     · «del PDF» después de una cita o de una página;
+     · «página ___» u «hoja ___»: una pregunta que pide la página.
    Y comprueba que cada pestaña Recursos siga trayendo sus páginas, para
    que nadie las borre sin querer al limpiar lo demás.
 
@@ -45,20 +46,20 @@ const RAIZ = path.resolve(__dirname, '..');
 /* Las misiones que citan leyes, reglamentos, el CNB o un programa, y las
    dos de control. `recursos` es cuántas páginas («pág. N» o «págs. N…»)
    trae hoy su pestaña Recursos: puede subir, no bajar.
-   `excepciones` son trozos exactos que nombran una página y no son una
-   cita: preguntas cuyo dato ES la página (las preguntas no se tocan en
-   esta limpieza; las decide Josué, ver las dudas del PR de diciembre de
-   2026) o las hojas de la propia ficha. La lista solo baja: si un trozo
-   ya no está en la misión, la sonda pide quitarlo de aquí. */
+   `excepciones` son trozos exactos que nombran una hoja y no son una
+   cita: las hojas de la propia ficha («Sin mirar la hoja 2…»). Las
+   preguntas cuyo dato era la página (D04, D09 y D13) ya piden el
+   artículo, el numeral, el inciso o el apartado, y salieron de esta
+   lista. La lista solo baja: si un trozo ya no está en la misión, la
+   sonda pide quitarlo de aquí. */
 const MISIONES = [
   { carpeta: 'directiva-d03-estatuto', pagina: 'd03-estatuto.html', recursos: 63 },
   { carpeta: 'directiva-d04-ley-fundamental', pagina: 'd04-ley-fundamental.html', recursos: 30,
-    excepciones: ["{term:'Página 2 de la Ley'", 'Sin mirar las hojas 2 y 3'] },
+    excepciones: ['Sin mirar las hojas 2 y 3'] },
   { carpeta: 'directiva-d09-funciones-archivo', pagina: 'd09-funciones-archivo.html', recursos: 21,
-    excepciones: ["{q:'El artículo 65 está en la página 8 del PDF, en la columna derecha.'", 'El artículo 65 está en la columna izquierda de la página 9 del PDF.',
-      'La hoja del PDF donde están los artículos 64 y 65', 'Sin mirar la hoja 2'] },
+    excepciones: ['Sin mirar la hoja 2'] },
   { carpeta: 'directiva-d13-cnb', pagina: 'd13-cnb.html', recursos: 36,
-    excepciones: ["{q:'En la página impresa 34, la Educación Técnica", "{q:'En este PDF, la página impresa 13 es la hoja ___.'", 'Sin mirar las hojas 2 a 5'] },
+    excepciones: ['Sin mirar las hojas 2 a 5'] },
   { carpeta: 'directiva-d14-evaluacion-0158', pagina: 'd14-evaluacion-0158.html', recursos: 16 },
   { carpeta: 'directiva-pec-guia-2008', pagina: 'pec-guia-2008.html', recursos: 20 },
   { carpeta: 'media-publicidad-propaganda', pagina: 'publicidad-propaganda.html', recursos: 20, ficha: 'fichas/ficha-publicidad-propaganda.html',
@@ -75,7 +76,11 @@ const REGLAS = [
   ['«página N» como lugar de una cita', new RegExp('(?<![\\p{L}])p[áa]ginas?\\s+(?:impresas?\\s+)?' + NUM + '(?!\\s+de\\s+\\d)', 'giu')],
   ['«hoja N» como lugar de una cita', new RegExp('(?<![\\p{L}])hojas?\\s+' + NUM + '(?!\\s+de\\s+\\d)', 'giu')],
   ['«impresa» junto a una página', /\d+\s+impresas?(?![\p{L}])/giu],
-  ['«del PDF» después de una cita', /(?:\d|[)\]]|(?<![\p{L}])(?:p[áa]ginas?|hojas?))\s*del PDF/giu]
+  ['«del PDF» después de una cita', /(?:\d|[)\]]|(?<![\p{L}])(?:p[áa]ginas?|hojas?))\s*del PDF/giu],
+  /* Una pregunta cuyo dato es la página: «está en la página ___ del PDF»,
+     «en la página impresa ___». El espacio para escribir no es un número,
+     y por eso las reglas de arriba no lo veían. */
+  ['«página ___» como dato de una pregunta', /(?<![\p{L}])(?:p[áa]ginas?|hojas?)\s+(?:impresas?\s+)?_{2,}/giu]
 ];
 
 /* ── lo visible de cada archivo ─────────────────────────────── */
@@ -204,7 +209,13 @@ const cambia = (texto, de, a, que) => {
   if (r === texto) throw new Error('el ensayo «' + que + '» no encontró dónde cambiar');
   return r;
 };
-const D03 = MISIONES[0], D04 = MISIONES[1], D13 = MISIONES[3], PUB = MISIONES[6];
+const D03 = MISIONES[0], D04 = MISIONES[1], D09 = MISIONES[2], D13 = MISIONES[3], PUB = MISIONES[6];
+/* Cambia una pregunta de contenido.js (o un renglón de ficha.js) por el
+   texto que tenía antes de diciembre de 2026, cuando su dato era la página. */
+const vuelve = (m, archivo, nuevo, viejo) => a => {
+  const f = 'misiones/' + m.carpeta + '/js/' + archivo;
+  a.datos[f] = cambia(a.datos[f], nuevo, viejo, nuevo);
+};
 const ENSAYOS = [
   ['una tarjeta de Aprende de D03 vuelve a citar «pág. 5»', D03, true,
     a => { a.pagina = cambia(a.pagina, /(<p class="fuente-guia">[^<]*?)(\.<\/p>)/, '$1, pág. 5$2', 'tarjeta'); }],
@@ -230,8 +241,31 @@ const ENSAYOS = [
     a => { const f = 'misiones/' + D13.carpeta + '/js/contenido.js'; a.datos[f] = cambia(a.datos[f], /norma:'/, "norma:'CNB, 2.5, en la página impresa 17; ", 'pagina-impresa'); }],
   ['una cita de Publicidad vuelve a decir «hoja 8 del PDF»', PUB, true,
     a => { a.pagina = cambia(a.pagina, /(Programa oficial de Español: «Publicidad y propaganda»)/, '$1, hoja 8 del PDF', 'publicidad'); }],
-  ['una excepción de D04 no tapa otra página escrita igual', D04, true,
-    a => { const f = 'misiones/' + D04.carpeta + '/js/contenido.js'; a.datos[f] = cambia(a.datos[f], "{term:'Página 2 de la Ley'", "{term:'Página 3 de la Ley'", 'excepción'); }],
+  ['una excepción de D04 no tapa otra hoja escrita igual', D04, true,
+    a => { const f = 'misiones/' + D04.carpeta + '/js/ficha.js'; a.datos[f] = cambia(a.datos[f], 'Sin mirar las hojas 2 y 3', 'Sin mirar las hojas 2 y 3. Repase la hoja 4', 'excepción'); }],
+  // Las preguntas que pedían una página vuelven a su texto viejo: rojo.
+  ['D04 vuelve a preguntar «el artículo 7 del Reglamento de Centros está en la página ___ del PDF»', D04, true,
+    vuelve(D04, 'contenido.js', "q:'La clasificación «por su ubicación» es el numeral ___ del artículo 7 del Reglamento de Centros.'", "q:'El artículo 7 del Reglamento de Centros está en la página ___ del PDF.'")],
+  ['D04 vuelve a preguntar «los artículos 44 y 45 de la Ley están en la página ___ del PDF»', D04, true,
+    vuelve(D04, 'contenido.js', /q:'El artículo ___ de la Ley nombra la participación[^']*'/, "q:'Los artículos 44 y 45 de la Ley están en la página ___ del PDF.'")],
+  ['D04 vuelve a preguntar «el artículo 16 de la Ley está en la página ___ del PDF»', D04, true,
+    vuelve(D04, 'contenido.js', "q:'El año lectivo se regula en el artículo ___ de la Ley.'", "q:'El artículo 16 de la Ley está en la página ___ del PDF.'")],
+  ['D04 vuelve a parear «Página 2 de la Ley»', D04, true,
+    vuelve(D04, 'contenido.js', "{term:'Artículo 7 de la Ley',def:'Dice que la educación en los establecimientos oficiales es gratuita'", "{term:'Página 2 de la Ley',def:'Allí está el artículo de la gratuidad'")],
+  ['D09 vuelve a preguntar «el artículo 65 está en la página ___ del PDF»', D09, true,
+    vuelve(D09, 'contenido.js', /q:'El artículo 65 suma sus funciones[^']*'/, "q:'El artículo 65 está en la página ___ del PDF.'")],
+  ['D09 vuelve a afirmar «el artículo 65 está en la página 8 del PDF, en la columna derecha»', D09, true,
+    vuelve(D09, 'contenido.js', "{q:'El artículo 65 pertenece al Título III del reglamento.'", "{q:'El artículo 65 está en la página 8 del PDF, en la columna derecha.'")],
+  ['la ficha de D09 vuelve a decir «la columna izquierda de la página 9 del PDF»', D09, true,
+    vuelve(D09, 'ficha.js', "{ q: 'El artículo 65 forma parte del Título IV del reglamento.'", "{ q: 'El artículo 65 está en la columna izquierda de la página 9 del PDF.'")],
+  ['la ficha de D09 vuelve a preguntar el pie «A. ___» de «la hoja del PDF»', D09, true,
+    vuelve(D09, 'ficha.js', /\{ q: 'Para leer el reglamento en el diario oficial[^']*'/, "{ q: 'La hoja del PDF donde están los artículos 64 y 65 lleva impreso al pie «A. ___».'")],
+  ['D13 vuelve a preguntar «la página impresa 13 es la hoja ___»', D13, true,
+    vuelve(D13, 'contenido.js', "{q:'El CNB completo tiene ___ capítulos.'", "{q:'En este PDF, la página impresa 13 es la hoja ___.'")],
+  ['D13 vuelve a preguntar «los doce principios están en la página impresa ___»', D13, true,
+    vuelve(D13, 'contenido.js', "q:'Los doce principios del CNB están en el apartado 2.___.'", "q:'Los doce principios, definidos uno por uno, están en la página impresa ___.'")],
+  ['D13 vuelve a decir «En la página impresa 34, la Educación Técnica…»', D13, true,
+    vuelve(D13, 'contenido.js', "{q:'En el esquema de las áreas de Educación Básica (CNB, 5.1), la Educación Técnica", "{q:'En la página impresa 34, la Educación Técnica")],
   ['la pestaña Recursos de D03 pierde sus páginas', D03, true,
     a => { const { recursos } = partePorRecursos(a.pagina); a.pagina = a.pagina.replace(recursos, recursos.replace(/, págs?\. \d+(?:(?:, | y | a )\d+)*/g, '')); }],
   // Los que tienen que quedar en verde: la excepción funciona.
