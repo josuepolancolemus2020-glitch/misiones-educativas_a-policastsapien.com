@@ -12,6 +12,19 @@
 # cuenta en cada empujón a `main`, sin depender de este archivo:
 # aquí solo se avisa de lo que salió mal, y se avisa aparte.
 # Un maestro no se queda sin su cambio porque una sonda se caiga.
+#
+# Las de navegador ya no van en una sola fila. El 9 de diciembre
+# de 2026 esa fila tardó 88 minutos (corrida 48220960031) y la de
+# la noche se canceló a los 90, cuando iban 81 de 86, sin ninguna
+# roja: la tanda completa ya no cabe en 90 minutos. Ahora son 10
+# fragmentos a la vez. Cada uno tiene tope de 20 minutos, reparte
+# por el tiempo medido (_dev/tiempos-sondas.json) y levanta su
+# propio servidor. No se quita ninguna sonda.
+#
+# Un commit nuevo en la misma rama cancela la corrida vieja del
+# mismo evento. La de main no se cancela, ni la de la noche, ni
+# un empujón cancela el pull request del mismo commit: el grupo
+# lleva el tipo de evento.
 # ============================================================
 name: Sondas
 
@@ -26,13 +39,24 @@ on:
   schedule:
     - cron: '0 7 * * *'
 
+# El grupo lleva el evento para que el empujón de un commit no
+# cancele el pull request de ese mismo commit. cancel-in-progress
+# solo en pull request y en empujones que no son main: un commit
+# nuevo tira la corrida vieja de esa rama, y ni main ni la
+# nocturna (schedule) ni la que se pide a mano se cancelan solas.
+concurrency:
+  group: sondas-${{ github.workflow }}-${{ github.event_name }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref != 'refs/heads/main') }}
+
 jobs:
 
-  # ── Las rápidas: solo leen archivos. Tardan segundos, así que
-  #    van en CADA empujón. ────────────────────────────────────
+  # ── Las rápidas: solo leen archivos. Tardan unos minutos, así
+  #    que van en CADA empujón. El tope de 15 minutos es holgura:
+  #    hoy andan por los 4. ───────────────────────────────────
   rapidas:
     name: Sondas rápidas
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -44,21 +68,28 @@ jobs:
         run: node _dev/corre-sondas.js
 
   # ── Las de Playwright: abren Chromium, imprimen a PDF y
-  #    cuentan páginas. Tardan mucho, así que van de noche o
-  #    cuando alguien las pide a mano. ─────────────────────────
+  #    cuentan páginas. Van en 10 fragmentos a la vez, de noche,
+  #    a mano, o en un pull request. De noche y a mano, entre los
+  #    diez, van TODAS; en un pull request, solo las que tienen
+  #    que ver con lo que cambió, y esa lista se reparte después.
+  #    En un empujón no se corren. ─────────────────────────────
   navegador:
-    name: Sondas de navegador
+    name: Sondas de navegador (fragmento ${{ matrix.fragmento }} de 10)
     runs-on: ubuntu-latest
     # En un empujón cualquiera no se corren: solo de noche, a
-    # mano, o en un pull request. De noche y a mano van TODAS; en
-    # un pull request, solo las que tienen que ver con lo que
-    # cambió (ver el último paso).
+    # mano, o en un pull request.
     if: github.event_name != 'push'
-    # Con cada misión nueva del maestro entra otra sonda de
-    # navegador. Con D14 la batería ya tardaba 56 minutos y con
-    # D03 pasó de la hora: el tope la cancelaba sin decir si
-    # algo estaba roto. Se deja holgura para las que vienen.
-    timeout-minutes: 90
+    # Un fragmento, con el reparto por tiempo, anda por los 9
+    # minutos de sondas más el arranque. 20 minutos alcanza para
+    # una que se alargue y corta a la que se quedó colgada, en
+    # vez de esperar los 90 de antes. fail-fast en falso: si uno
+    # se pone rojo, los otros nueve siguen, para ver el cuadro
+    # entero.
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        fragmento: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
     steps:
       # Con la historia entera: en un pull request hay que comparar
       # contra la rama base, y con la copia corta de siempre (un
@@ -71,19 +102,40 @@ jobs:
           node-version: '22'
       # Playwright NO se guarda en el repositorio: se instala en
       # cada corrida y `node_modules/` está en `.gitignore`. Es la
-      # misma regla que se sigue a mano.
+      # misma regla que se sigue a mano. La versión va fijada en
+      # 1.65.2, que es la que `npm install playwright` instaló el
+      # 9 de diciembre de 2026 (Chromium 159.0.8154.6, revisión
+      # 1255, la de la corrida 48220960031). Sin el número, cada
+      # corrida podría bajar otro Chromium y la caché no serviría.
       - name: Instalar Playwright (aparte, no se versiona)
+        run: npm install --no-save playwright@1.65.2
+      # El navegador pesa; el paquete no. Se guarda solo la carpeta
+      # de los navegadores, con el sistema y la versión en la clave
+      # para no reutilizar un Chromium de otra.
+      - name: Caché de Chromium
+        id: cache-playwright
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-1.65.2
+      # Con la caché caliente no se vuelve a bajar. install-deps
+      # pone las librerías del sistema (esas no van en la caché) e
+      # install no descarga si el Chromium ya está.
+      - name: Chromium ya en la caché (no se vuelve a bajar)
+        if: steps.cache-playwright.outputs.cache-hit == 'true'
         run: |
-          npm install --no-save playwright
-          npx playwright install --with-deps chromium
-      # La tanda entera tardaba 65-70 minutos en cada pull request,
-      # aunque el cambio tocara una sola misión. En un pull request
-      # se corren solo las sondas relacionadas con lo que cambió; si
-      # cambió algo compartido (js/, css/, sw.js, index.html, las
-      # bibliotecas de las sondas, este flujo) o no se puede decidir,
-      # van todas. El registro empieza diciendo cuáles y por qué. La
-      # de la noche y la manual siguen corriendo TODAS.
-      - name: Correr las sondas de navegador (solo las del cambio)
+          npx playwright install-deps chromium
+          npx playwright install chromium
+      - name: Bajar Chromium (la primera vez queda en la caché)
+        if: steps.cache-playwright.outputs.cache-hit != 'true'
+        run: npx playwright install --with-deps chromium
+      # En un pull request se elige por lo que cambió y ESA lista se
+      # reparte en el fragmento. Si cambió algo compartido (js/, css/,
+      # sw.js, index.html, las bibliotecas de las sondas, este flujo)
+      # o no se puede decidir, la lista es la tanda completa y también
+      # se reparte. El registro dice cuáles y por qué. La de la noche
+      # y la manual reparten la tanda completa, sin --cambios.
+      - name: Correr las sondas de navegador (solo las del cambio, este fragmento)
         if: github.event_name == 'pull_request'
         # ⚠️ NO se llama BASE: diecinueve sondas leen process.env.BASE
         #    como la dirección del servidor, y con «origin/main» ahí
@@ -91,7 +143,40 @@ jobs:
         #    nombre largo no lo lee ninguna sonda.
         env:
           METAS_RAMA_BASE: origin/${{ github.base_ref }}
-        run: node _dev/corre-sondas.js navegador --cambios "$METAS_RAMA_BASE"
-      - name: Correr las sondas de navegador (todas)
+        run: node _dev/corre-sondas.js navegador --cambios "$METAS_RAMA_BASE" --fragmento ${{ matrix.fragmento }}/10
+      - name: Correr las sondas de navegador (todas, este fragmento)
         if: github.event_name != 'pull_request'
-        run: node _dev/corre-sondas.js navegador
+        run: node _dev/corre-sondas.js navegador --fragmento ${{ matrix.fragmento }}/10
+
+  # ── El chequeo que puede exigir la protección de main sigue
+  #    llamándose «Sondas de navegador». Los diez fragmentos tienen
+  #    otro nombre. Este junta el resultado: rojo si alguno falló,
+  #    se canceló o no corrió; verde si los diez pasaron, o si la
+  #    matriz no corría (un empujón solo lleva las rápidas).
+  resultado:
+    name: Sondas de navegador
+    needs: navegador
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ver que cada fragmento terminó en verde
+        env:
+          EVENTO: ${{ github.event_name }}
+          RESULTADO: ${{ needs.navegador.result }}
+        run: |
+          echo "Evento: $EVENTO"
+          echo "Resultado de la matriz: $RESULTADO"
+          if [ "$EVENTO" = "push" ]; then
+            echo "En un empujón la matriz no corre: este chequeo queda en verde."
+            if [ "$RESULTADO" != "skipped" ] && [ "$RESULTADO" != "success" ]; then
+              echo "En un empujón la matriz no debía fallar ni cancelarse ($RESULTADO)."
+              exit 1
+            fi
+            exit 0
+          fi
+          if [ "$RESULTADO" = "success" ]; then
+            echo "Los 10 fragmentos terminaron en verde."
+            exit 0
+          fi
+          echo "Un fragmento falló, se canceló o no corrió ($RESULTADO)."
+          exit 1
