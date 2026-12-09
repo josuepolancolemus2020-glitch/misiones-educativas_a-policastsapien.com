@@ -38,6 +38,12 @@
    8. LA FICHA ABRE con sus hojas y su QR pintado, y Recursos lleva a
       ella. Ni la misión ni la ficha ofrecen la guía para descargar: su
       aviso pide permiso escrito de sus autores.
+   9. «AFIANZA LO APRENDIDO» TIENE SU PESTAÑA, entre «Evaluación» y
+      «Constancia», y al tocarla abre su sección ya montada: la tarjeta
+      de Marta, las dos tandas y las ocho actividades de la primera. La
+      Constancia sigue abriendo, desde la barra y desde el botón con
+      que termina la sección. Lo de dentro de cada actividad lo recorre
+      verifica-afianza-navegador-mixta-2.
 
    AL FINAL SE ENSAYA, Y EN EL NAVEGADOR DE VERDAD: se intercepta un
    archivo de la misión, se le rompe una regla y se vuelve a recorrer la
@@ -419,6 +425,36 @@ async function parteFicha(nav, L) {
   await contexto.close();
 }
 
+/* ── 9 · la pestaña de Afianza y la Constancia ───────────────── */
+async function parteAfianza(page, L) {
+  /* Con el dedo, como el maestro: la pestaña de la barra, no go(). */
+  await page.locator('.nav .nav-t[data-s="s-afianza"]').tap({ timeout: 5000 });
+  await page.waitForSelector('#s-afianza.active', { timeout: 3000 }).catch(() => {});
+  await quitaAviso(page);
+  const af = await page.evaluate(() => {
+    const s = document.getElementById('s-afianza'), b = document.querySelector('.nav .nav-t[data-s="s-afianza"]');
+    const barra = [...document.querySelectorAll('.nav .nav-t')].map(x => x.dataset.s || (x.getAttribute('aria-haspopup') === 'dialog' ? 'constancia' : '?'));
+    const n = barra.indexOf('s-evaluacion');
+    return { abierta: !!s && s.classList.contains('active') && document.querySelectorAll('.sec.active').length === 1, dicha: b ? b.getAttribute('aria-selected') : null, alto: b ? b.offsetHeight : 0, orden: barra.slice(n, n + 4),
+      personaje: ((s && s.querySelector('.af-personaje')) || {}).innerText || '', retrato: ((s && s.querySelector('.af-personaje img')) || {}).naturalWidth || 0,
+      tandas: s ? s.querySelectorAll('.af-tanda').length : 0, actividades: s ? s.querySelectorAll('.af-item').length : 0, constancia: !!(s && s.querySelector(':scope > .next-sec-btn[onclick="openDiploma()"]')),
+      noCargo: /Esta sección no cargó/.test(s ? s.innerText : ''), ancho: document.documentElement.scrollWidth <= innerWidth + 1, secciones: typeof TOTAL_SECTIONS === 'number' ? TOTAL_SECTIONS : null };
+  });
+  L.ok(af.abierta && af.dicha === 'true' && af.alto >= 44 && af.orden.join() === 's-evaluacion,s-afianza,constancia,s-recursos', 'la pestaña «Afianza» va entre «Evaluación» y «Constancia», mide 44 px o más y abre su sección', af.orden.concat([af.alto]));
+  L.ok(af.abierta && !af.noCargo && /profesora Marta/.test(af.personaje) && /inventados/.test(af.personaje) && af.retrato > 0 && af.tandas === 2 && af.actividades === 8 && af.constancia && af.ancho && af.secciones === 15,
+    '«Afianza lo aprendido» abre montada: la tarjeta de Marta (que dice que es inventada) con su retrato, las dos tandas, las ocho actividades de la primera y, al final, el botón de la Constancia; la misión cuenta quince secciones', { ...af, personaje: af.personaje.slice(0, 60) });
+  const boton = page.locator('#s-afianza > .next-sec-btn');
+  if (await boton.count()) await boton.tap({ timeout: 5000 }).catch(() => {});
+  await page.waitForTimeout(300);
+  const desdeAfianza = await page.evaluate(() => { const o = document.getElementById('diplomaOverlay'); const abierta = o.classList.contains('open') && o.offsetHeight > 0; closeDiploma(); return abierta; });
+  L.ok(desdeAfianza, 'y el botón con que termina «Afianza lo aprendido» abre la Constancia');
+  await page.locator('.nav .nav-t[aria-haspopup="dialog"]').tap({ timeout: 5000 });
+  await page.waitForTimeout(300);
+  const dip = await page.evaluate(() => { const o = document.getElementById('diplomaOverlay'); return { abierta: o.classList.contains('open') && o.offsetHeight > 0, txt: o.innerText, botones: [...o.querySelectorAll('button')].map(b => b.offsetHeight), ancho: document.documentElement.scrollWidth <= innerWidth + 1 }; });
+  L.ok(dip.abierta && /CONSTANCIA DE LOGRO/.test(dip.txt) && dip.txt.includes(TITULO) && dip.botones.every(h => h >= 44) && dip.ancho, 'la Constancia sigue abriendo desde la barra, nombra la misión y sus botones se pueden tocar', { ...dip, txt: dip.txt.slice(0, 60) });
+  await page.evaluate(() => closeDiploma());
+}
+
 /* ══════════════════════════════════════════════════════════════
    El ensayo. Cada uno intercepta un archivo de la misión, le rompe una
    regla y vuelve a correr la parte que la vigila, en un navegador limpio.
@@ -464,7 +500,14 @@ const ENSAYOS = [
   ['un párrafo de Aprende se sale de la pantalla', /se sale a lo ancho en el teléfono/, CSS, t => t + '\n#s-aprende .card p{white-space:nowrap !important}', (nav, L) => parteAncho(nav, L, [['en el teléfono', TELEFONO]])],
   ['Recursos ofrece la guía para descargar', /no la ofrece para descargar/, RUTA_MISION, t => cambia(t, 'id="docente-pendientes">', 'id="docente-pendientes"><li><a href="../../_dev/leyes/guia-metodologica-pec-2008.pdf">Descargar la guía</a></li>'), parteFicha],
   ['Recursos calla el aviso de reproducción', /aviso de reproducción/, RUTA_MISION, t => cambia(t, 'con el permiso por escrito de sus autores', 'libremente'), parteFicha],
-  ['la ficha ofrece la guía para descargar', /tampoco la ofrece para descargar/, '/fichas/ficha-directiva-pec-guia-2008.html', t => cambia(t, '</body>', '<a href="../_dev/leyes/guia-metodologica-pec-2008.pdf">La guía</a></body>'), parteFicha]
+  ['la ficha ofrece la guía para descargar', /tampoco la ofrece para descargar/, '/fichas/ficha-directiva-pec-guia-2008.html', t => cambia(t, '</body>', '<a href="../_dev/leyes/guia-metodologica-pec-2008.pdf">La guía</a></body>'), parteFicha],
+  ['la pestaña de Afianza deja de abrir', /la pestaña «Afianza» va entre «Evaluación» y «Constancia»/, RUTA_MISION, t => cambia(t, 'data-s="s-afianza" onclick="go(\'s-afianza\')"', 'data-s="s-afianza" onclick=""'), conPagina(parteAfianza)],
+  ['la pestaña de Afianza se va detrás de la Constancia', /la pestaña «Afianza» va entre «Evaluación» y «Constancia»/, RUTA_MISION, t => { const b = /  <button class="nav-t"[^\n]*data-s="s-afianza"[^\n]*\n/.exec(t); if (!b) throw new Error('el ensayo no encontró qué romper: la pestaña'); return cambia(t.replace(b[0], ''), /(  <button class="nav-t"[^\n]*data-s="s-recursos"[^\n]*\n)/, b[0] + '$1'); }, conPagina(parteAfianza)],
+  ['los datos de Afianza no llegan y la sección queda sin montar', /«Afianza lo aprendido» abre montada/, RUTA_MISION, t => cambia(t, /<script src="js\/afianza-datos\.js\?v=\d+"><\/script>\n/, ''), conPagina(parteAfianza)],
+  ['el guion propio monta la sección en la caja de D13', /«Afianza lo aprendido» abre montada/, PROPIO, t => cambia(t, "getElementById('afianzaPEC')", "getElementById('afianzaD13')"), conPagina(parteAfianza)],
+  ['el retrato de Marta no llega', /«Afianza lo aprendido» abre montada/, '/img/pec-marta.svg', () => 'esto no es un dibujo', conPagina(parteAfianza)],
+  ['el botón del final de Afianza deja de abrir la Constancia', /«Afianza lo aprendido» abre montada|abre la Constancia$/, RUTA_MISION, t => { const i = t.indexOf('<div id="afianzaPEC"></div>'); if (i < 0) throw new Error('el ensayo no encontró qué romper: la caja'); return t.slice(0, i) + cambia(t.slice(i), 'onclick="openDiploma()"', 'onclick="go(\'s-recursos\')"'); }, conPagina(parteAfianza)],
+  ['el botón de la Constancia de la barra deja de abrirla', /la Constancia sigue abriendo desde la barra/, RUTA_MISION, t => cambia(t, '<button class="nav-t" role="button" onclick="openDiploma()"', '<button class="nav-t" role="button" onclick=""'), conPagina(parteAfianza)]
 ];
 
 /* ── a correr ────────────────────────────────────────────────── */
@@ -490,6 +533,7 @@ const ENSAYOS = [
   await paso('6 · Pensamiento crítico', () => parteCrit(page, L));
   await paso('7 · Cabe en el teléfono y en la tableta', () => parteAncho(nav, L, [['en el teléfono', TELEFONO], ['en la tableta', TABLETA]]));
   await paso('8 · La ficha', () => parteFicha(nav, L));
+  await paso('9 · La pestaña de «Afianza lo aprendido» y la Constancia', () => parteAfianza(page, L));
   L.ok(!errores.length, 'en todo el recorrido no hubo errores de guion ni archivos que no llegaran', errores.slice(0, 6));
   console.log((errores.length ? '  ✘ ' : '  ✓ ') + 'en todo el recorrido no hubo errores de guion ni archivos que no llegaran' + (errores.length ? '  → ' + JSON.stringify(errores.slice(0, 6)) : ''));
   await contexto.close();
@@ -528,5 +572,5 @@ const ENSAYOS = [
     console.log('\n❌ ' + (fallos ? fallos + ' fallo(s) en la misión' : '') + (fallos && ciegos ? ' y ' : '') + (ciegos ? ciegos + ' regla(s) que no se ponen rojas cuando deben' : '') + '.\n');
     process.exit(1);
   }
-  console.log('\n✅ TODO EN VERDE: la misión solo abre con cuenta, el laboratorio y el diagnóstico se resuelven con el dedo, al calificar se dice qué falta para el 100 % y la guía se cita sin ofrecerse para descargar.\n');
+  console.log('\n✅ TODO EN VERDE: la misión solo abre con cuenta, el laboratorio y el diagnóstico se resuelven con el dedo, al calificar se dice qué falta para el 100 %, la guía se cita sin ofrecerse para descargar, y la pestaña de «Afianza lo aprendido» abre su sección sin estorbar a la Constancia.\n');
 })().catch(e => { console.error('\n✘ La sonda reventó: ' + (e && e.stack || e)); process.exit(1); });

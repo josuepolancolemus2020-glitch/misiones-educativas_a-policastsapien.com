@@ -2,7 +2,7 @@
    M.E.T.A.S · «Afianza lo aprendido», abierta y tocada
    ------------------------------------------------------------
    verifica-afianza lee los archivos. Esta abre la sección en cada
-   misión que la estrena (la tabla MISIONES, abajo: D01, D03, D04, D08, D09, D13 y D14), en un
+   misión que la estrena (la tabla MISIONES, abajo: D01, D03, D04, D08, D09, D13, D14 y PEC), en un
    teléfono de 360 px y en una tableta, y resuelve las 16 actividades
    como las resuelve un maestro: con el dedo. Para pasar otra misión se
    añade su fila a la tabla: no se copia la sonda. Lo que más se rompe de una actividad no se ve leyendo:
@@ -60,6 +60,7 @@
          node _dev/verifica-afianza-navegador-ensayos-1.js
          node _dev/verifica-afianza-navegador-ensayos-2.js
          node _dev/verifica-afianza-navegador-mixta-1.js
+         node _dev/verifica-afianza-navegador-mixta-2.js
    ============================================================ */
 'use strict';
 
@@ -73,8 +74,18 @@ const BASE = process.env.METAS_BASE || process.env.BASE || 'http://localhost:812
    prueba; la última es la abierta). `falta` es la falta de ortografía
    que se le pone a la última palabra de los huecos, que no es la misma
    en todas: «lectibo» y «educatiba» cambian una v, «recuperasion» y
-   «sivil», una c, «akuerdo», otra, «imbentario», una n y una v, y «medyda», una i. `sinAviso` es cómo se le quita, en el ensayo, el aviso de que
-   el personaje es inventado. */
+   «sivil», una c, «akuerdo», otra, «imbentario», una n y una v, «medyda», una i, y «generlaes» cambia de lugar dos letras
+   seguidas (una transposición, que cuenta como una sola falta, igual que
+   «comrpomisos» en el quinto hueco del PEC; la falta va en el último,
+   que desde que los huecos son nueve es «generales»). `sinAviso` es cómo se le quita, en el ensayo, el aviso de que
+   el personaje es inventado.
+   `escrita.tambien` es opcional: otras respuestas malas que se teclean
+   en el teléfono, cada una con el número de su pregunta (desde 0), antes
+   de la buena. Hacen falta cuando la mala de siempre no alcanza para
+   ver una regla: en el PEC, «5 a 10 años» sale mal con «rechaza» o sin
+   él (le falta el «3»), así que lo que el «rechaza» frena se prueba con
+   una que trae las dos claves y además el «10»; y la tercera pregunta
+   solo se puede ver fallar si ahí se teclea una mala. */
 const V_POR_B = w => w.replace(/v/, 'b');
 const MISIONES = [
   { id: 'D01', ruta: '/misiones/directiva-d01-concurso/d01-concurso.html', llave: 'afianza_d01_v1', datos: 'AFIANZA_D01', caja: 'afianzaD01', propio: '/js/d01-concurso-propio.js',
@@ -104,9 +115,14 @@ const MISIONES = [
   { id: 'D14', ruta: '/misiones/directiva-d14-evaluacion-0158/d14-evaluacion-0158.html', llave: 'afianza_d14_v1', datos: 'AFIANZA_D14', caja: 'afianzaD14', propio: '/js/d14-evaluacion-0158-propio.js',
     escrita: { mala: 'son 60 puntos', dice: ['setnta puntos', 'una sola vez, al finalizar el año', 'en veinte semanas lectivas', 'Que en Prebásica no hay tabla de puntos: se evalúa de manera cualitativa y al final se entrega el informe pedagógico.'] },
     falta: w => w.replace('ción', 'sion'),
+    sinAviso: t => cambia(t, '"aviso":"Personaje y centro son inventados; no hay ninguna persona real."', '"aviso":""') },
+  { id: 'PEC', ruta: '/misiones/directiva-pec-guia-2008/pec-guia-2008.html', llave: 'afianza_pec_v1', datos: 'AFIANZA_PEC', caja: 'afianzaPEC', propio: '/js/pec-guia-2008-propio.js',
+    escrita: { mala: '5 a 10 años', dice: ['tres a sinco', 'mensaul', 'tres', 'Que la guía dice lo contrario: el PEC es construido con la participación de la comunidad escolar, a partir de un diagnóstico exhaustivo, y se hace en 7 pasos, en equipos y en plenaria.'],
+      tambien: [[0, 'de 3 a 5 o de 5 a 10 años'], [2, '5']] },
+    falta: w => w.replace('al', 'la'),
     sinAviso: t => cambia(t, '"aviso":"Personaje y centro son inventados; no hay ninguna persona real."', '"aviso":""') }
 ];
-/* «D01, D03, D04, D08, D09, D13 y D14»: la tabla dicha de corrido. */
+/* «D01, D03, D04, D08, D09, D13, D14 y PEC»: la tabla dicha de corrido. */
 const NOMBRES = MISIONES.map(m => m.id).slice(0, -1).join(', ') + ' y ' + MISIONES[MISIONES.length - 1].id;
 const mision = id => MISIONES.find(m => m.id === id);
 /* La misión que se está recorriendo. Todo va en fila, una detrás de
@@ -582,6 +598,14 @@ async function sRespuestaEscrita(page, act, falla, R) {
       await anota(page, R, 'fallos', act.porque[0]);
       await campo.fill('');
     }
+    /* Las otras malas de la misión, si las declara: cada una tiene que
+       salir con su ✗ y el porqué de su pregunta. */
+    for (const [, otra] of (falla && Mi.escrita.tambien || []).filter(x => x[0] === i)) {
+      await toca(campo); await page.keyboard.type(otra);
+      await toca(boton('Comprobar'));
+      await anota(page, R, 'fallos', act.porque[i]);
+      await campo.fill('');
+    }
     await toca(campo); await page.keyboard.type(DICE[i]);
     if (q.abierta) {
       await toca(boton('Comparar con la respuesta modelo'));
@@ -679,7 +703,10 @@ const RESUELVE = {
 const PIERDE = { 'puzzle-doble': 1, 'puzzle-intercambio': 1, 'puzzle-agujero': 1, 'asociacion-simple': 1, 'asociacion-compleja': 1, 'memoria': 1,
   'exploracion': 0, 'identificacion': 1, 'completar-texto': 1, 'rellenar-huecos': 1, 'ordenar-elementos': 1,
   'respuesta-escrita': 1, 'sopa-letras': 1, 'crucigrama': 1, 'pantalla-informacion': 0 };
-const pierde = act => act.tipo === 'identificar-elementos' ? act.items.texto.filter(x => typeof x === 'object' && x.k === act.items.rondas[0].objetivo).length : PIERDE[act.tipo];
+/* En la respuesta escrita deja de contar cada pregunta en la que se
+   teclea una mala: la primera siempre, y las de `escrita.tambien`. */
+const pierde = act => act.tipo === 'identificar-elementos' ? act.items.texto.filter(x => typeof x === 'object' && x.k === act.items.rondas[0].objetivo).length
+  : act.tipo === 'respuesta-escrita' ? new Set([0].concat((Mi.escrita.tambien || []).map(x => x[0]))).size : PIERDE[act.tipo];
 
 /* Abre una actividad desde la lista de su tanda, tocando. */
 async function abreActividad(page, act) {
@@ -1106,7 +1133,27 @@ const ENSAYOS = [
      mala solo se teclea en la primera, y la pantalla no cambiaría. Ese
      ensayo va en _dev/verifica-afianza.js, que prueba la tolerancia
      sin navegador. */
-  ['en D13 la primera respuesta escrita pierde su «rechaza» y la mala pasa', /al fallar sale ✗ con el porqué/, '/js/afianza-datos.js', t => cambia(t, '"rechaza":["normativa","supervision"]', '"rechaza":[]'), parteUna(['respuesta-escrita']), 'D13']
+  ['en D13 la primera respuesta escrita pierde su «rechaza» y la mala pasa', /al fallar sale ✗ con el porqué/, '/js/afianza-datos.js', t => cambia(t, '"rechaza":["normativa","supervision"]', '"rechaza":[]'), parteUna(['respuesta-escrita']), 'D13'],
+  /* ── y en el PEC, con sus dibujos, su guion y sus citas por paso de la guía ── */
+  ['un dibujo de la memoria del PEC no llega', /los dibujos cargan donde los datos los piden/, '/img/pec-m-convivencial.svg', NO_ES_DIBUJO, parteUna(['memoria'], false), 'PEC'],
+  ['un dibujo de la asociación del PEC no llega', /los dibujos cargan donde los datos los piden/, '/img/pec-a-mision.svg', NO_ES_DIBUJO, parteUna(['asociacion-simple'], false), 'PEC'],
+  ['el archivo del documento del PEC no llega', /los dibujos cargan donde los datos los piden/, '/img/pec-archivo.svg', NO_ES_DIBUJO, parteUna(['identificacion'], false), 'PEC'],
+  ['el dibujo de un puzzle del PEC no llega', /el dibujo de los puzzles y el de la exploración llegaron/, '/img/pec-puzzle-estrategias.svg', NO_ES_DIBUJO, parteUna(['puzzle-intercambio'], false), 'PEC'],
+  ['el dibujo del puzzle de agujero del PEC no llega', /el dibujo de los puzzles y el de la exploración llegaron/, '/img/pec-puzzle-proyectos.svg', NO_ES_DIBUJO, parteUna(['puzzle-agujero'], false), 'PEC'],
+  ['la cartelera de la plenaria del PEC no llega', /el dibujo de los puzzles y el de la exploración llegaron/, '/img/pec-plenaria.svg', NO_ES_DIBUJO, parteUna(['exploracion'], false), 'PEC'],
+  ['la sección se cae de la página del PEC', /lleva a «Afianza lo aprendido»/, mision('PEC').ruta, SIN_SECCION, conPagina(parteAbre), 'PEC'],
+  ['la tarjeta del personaje del PEC calla que es inventado', /dice que es inventada/, '/js/afianza-datos.js', mision('PEC').sinAviso, conPagina(parteAbre), 'PEC'],
+  ['el panel del PEC deja de sumar lo de Afianza', /suma por tema/, mision('PEC').propio, t => cambia(t, '((enPrueba-fallosPrueba)+a.ok)', '(enPrueba-fallosPrueba)'), conPagina(partePanel), 'PEC'],
+  ['el panel del PEC calla qué tema repasar', /qué tema repasar primero/, mision('PEC').propio, t => cambia(t, "'Tema para repasar primero: '", "'Repase: '"), conPagina(partePanel), 'PEC'],
+  ['el avance del PEC se guarda en la llave de D13', /al recargar, el avance sigue/, mision('PEC').propio, t => cambia(t, "'afianza_pec_v1'", "'afianza_d13_v1'"), conPagina(parteGuardado), 'PEC'],
+  ['en el PEC la tolerancia deja de perdonar una falta en un hueco', /hace lo propio de su tipo|se resuelven solo tocando/, '/js/afianza/tolerancia.js', t => cambia(t, /function maxD\(w\) \{ return [^}]*\}/, 'function maxD(w) { return 0; }'), parteUna(['rellenar-huecos'], false), 'PEC'],
+  /* Estos dos solo se ven por las malas de más del PEC (`tambien`): la
+     mala de siempre, «5 a 10 años», se teclea en la primera pregunta y
+     sale mal con «rechaza» o sin él, porque le falta el «3». En la
+     tercera se teclea «5», y en la primera, además, «de 3 a 5 o de 5 a
+     10 años», que trae las dos claves y solo la frena el «rechaza». */
+  ['en el PEC la tercera respuesta escrita acepta «5» por «3»', /al fallar sale ✗ con el porqué/, '/js/afianza-datos.js', t => cambia(cambia(t, '"rechaza":["5","cinco","6","seis","7","siete"]', '"rechaza":["6","seis","7","siete"]'), '"claves":[["3"],["tres"]]', '"claves":[["3"],["tres"],["5"]]'), parteUna(['respuesta-escrita']), 'PEC'],
+  ['en el PEC la primera respuesta escrita pierde su «rechaza» y pasa una que nombra «10»', /al fallar sale ✗ con el porqué/, '/js/afianza-datos.js', t => cambia(t, '"rechaza":["10","diez"]', '"rechaza":[]'), parteUna(['respuesta-escrita']), 'PEC']
 ];
 
 /* ══════════════════════════════════════════════════════════════
@@ -1130,7 +1177,8 @@ const ENSAYOS = [
    Con una misión nueva se le da su recorrido y sus ensayos a la
    parte que tenga menos (así entró D04: su recorrido con D01 y D03,
    sus ensayos con D01 y D14), o se abre otra con su archivo (así
-   entró D13, en «mixta-1», que recorre y ensaya una sola misión);
+   entraron D13, en «mixta-1», y el PEC, en «mixta-2»: cada una recorre
+   y ensaya una sola misión);
    ninguna debe pasar de la mitad de los 15 minutos. Cada parte dice
    al final cuánto tardó.
 
@@ -1150,7 +1198,9 @@ const PARTES = {
   /* D13 no cabía en ninguna de las cuatro sin dejarla al borde de la
      mitad de los 15 minutos: lleva su recorrido y sus ensayos en una
      parte suya. */
-  'mixta-1':     { recorre: ['D13'], ensaya: ['D13'] }
+  'mixta-1':     { recorre: ['D13'], ensaya: ['D13'] },
+  /* Y el PEC, igual: la sexta parte, con su recorrido y sus ensayos. */
+  'mixta-2':     { recorre: ['PEC'], ensaya: ['PEC'] }
 };
 /* La misión de un ensayo: la que dice en su sexto lugar o, si no
    dice ninguna, la primera de la tabla. */
