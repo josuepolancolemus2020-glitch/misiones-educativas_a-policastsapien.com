@@ -19,12 +19,31 @@
                                             tienen que ver con lo que
                                             cambió contra esa base (es
                                             lo que corre un pull request)
-     … --cambios origin/main --sin-correr → dice cuáles elegiría y para
+     node _dev/corre-sondas.js navegador --fragmento 3/10
+                                          → solo el fragmento 3 de 10
+     … --cambios origin/main --fragmento 3/10
+                                          → primero elige por el cambio
+                                            y DESPUÉS reparte esa lista
+     … --fragmento 3/10 --sin-correr      → dice cuáles le tocan y para
 
    Las rápidas solo leen archivos: tardan segundos y caben en
    cada empujón. Las del navegador abren Chromium, miden hojas
-   impresas y cuentan páginas de PDF: tardan mucho y por eso van
-   de noche.
+   impresas y cuentan páginas de PDF. Juntas ya no caben en una
+   sola fila: el 9 de diciembre de 2026 la tanda completa tardó
+   88 minutos y la de la noche se canceló a los 90. Por eso se
+   reparten en fragmentos (--fragmento i/N, i desde 1).
+
+   El reparto usa los segundos de _dev/tiempos-sondas.json (medidos
+   en la corrida 48220960031). La que no esté en la tabla vale 60 s.
+   Se ordenan de la más lenta a la más corta y cada una va al
+   fragmento con menos segundos acumulados; si empatan, al de
+   número menor. Misma lista, mismos fragmentos: es determinista,
+   y entre todos salen todas, una sola vez. Un fragmento al que
+   no le toca ninguna sale en verde y lo dice.
+
+   En GitHub son 10 fragmentos a la vez, cada uno con tope de 20
+   minutos. Un commit nuevo cancela la corrida vieja de esa rama;
+   la de main y la de la noche no se cancelan.
 
    El servidor estático lo levanta y lo baja esta misma
    herramienta: era el paso que más se olvidaba, y una sonda sin
@@ -40,11 +59,10 @@ const { spawn, spawnSync } = require('child_process');
 
 const DIR = __dirname;
 const RAIZ = path.resolve(DIR, '..');
-const ARGS = process.argv.slice(2);
-const MODO = (ARGS[0] && !ARGS[0].startsWith('--') ? ARGS[0] : 'rapidas').toLowerCase();
-const I_CAMBIOS = ARGS.indexOf('--cambios');
-const BASE_CAMBIOS = I_CAMBIOS >= 0 ? (ARGS[I_CAMBIOS + 1] || '') : null;
-const SIN_CORRER = ARGS.includes('--sin-correr');
+/* Lo que no está medido en tiempos-sondas.json. 60 s es bastante para
+   no juntar todas las nuevas en un solo fragmento, y poco para no
+   inflar uno que ya va justo. */
+const TIEMPO_POR_DEFECTO = 60;
 
 /* Lo que vive en _dev/ y NO es una sonda. Se nombra una por una y con su
    motivo: descubrirlas solas por el nombre acabaría dejando fuera una sonda
@@ -104,12 +122,6 @@ const NO_SON_SONDAS = {
    o el correo de la cuenta. */
 
 /* ── qué sondas hay ──────────────────────────────────────────── */
-const todas = fs.readdirSync(DIR)
-  .filter(f => f.endsWith('.js'))
-  .map(f => f.slice(0, -3))
-  .filter(n => !(n in NO_SON_SONDAS))
-  .sort();
-
 /* Una sonda es «de navegador» si pide el ayudante que lo abre —o Playwright
    directo, por si alguna vuelve a hacerlo—. Se miró antes solo por
    `require('playwright')`, y el día que las sondas pasaron a pedir el ayudante
@@ -118,7 +130,77 @@ const todas = fs.readdirSync(DIR)
 const conNavegador = n => /require\((['"])(playwright|\.\/lib-navegador)\1\)/.test(
   fs.readFileSync(path.join(DIR, n + '.js'), 'utf8'));
 
-let sondas = todas.filter(n => (MODO === 'navegador') === conNavegador(n));
+function listarSondas(modo) {
+  return fs.readdirSync(DIR)
+    .filter(f => f.endsWith('.js'))
+    .map(f => f.slice(0, -3))
+    .filter(n => !(n in NO_SON_SONDAS))
+    .sort()
+    .filter(n => (modo === 'navegador') === conNavegador(n));
+}
+
+/* ── fragmentos: la tanda de navegador partida por tiempo ───── */
+function cargarTiempos() {
+  const tabla = JSON.parse(fs.readFileSync(path.join(DIR, 'tiempos-sondas.json'), 'utf8'));
+  if (!tabla || typeof tabla !== 'object' || Array.isArray(tabla)) {
+    throw new Error('tiene que ser un objeto de sonda → segundos');
+  }
+  return tabla;
+}
+
+function segundosDe(nombre, tabla) {
+  const n = tabla ? tabla[nombre] : undefined;
+  return typeof n === 'number' && Number.isFinite(n) && n > 0 ? n : TIEMPO_POR_DEFECTO;
+}
+
+/* i/N con i y N desde 1. «3/10» es el tercero de diez. Cualquier otra
+   forma se rechaza: un fragmento mal leído correría de más o de menos. */
+function parseFragmento(raw) {
+  const m = /^([1-9]\d*)\/([1-9]\d*)$/.exec(raw || '');
+  if (!m) return { error: '--fragmento pide i/N, con i y N desde 1 (por ejemplo 3/10). Llegó: ' + JSON.stringify(raw) };
+  const i = Number(m[1]);
+  const n = Number(m[2]);
+  if (i > n) return { error: '--fragmento ' + raw + ': el fragmento ' + i + ' no cabe en ' + n + '.' };
+  return { i, n };
+}
+
+/* De la más lenta a la más corta; a igual tiempo, por nombre. Cada una
+   cae en el fragmento con menos segundos ya asignados y, si empatan, en
+   el de número menor. Así el resultado no depende del orden de lectura
+   del disco ni de cuál fragmento pregunte primero. */
+function repartirFragmentos(nombres, n, tabla) {
+  if (!Number.isInteger(n) || n < 1) throw new Error('N de fragmentos tiene que ser un entero desde 1');
+  const ordenadas = nombres.slice().sort((a, b) => {
+    const d = segundosDe(b, tabla) - segundosDe(a, tabla);
+    if (d) return d;
+    if (a < b) return -1;
+    if (a > b) return 1;
+    return 0;
+  });
+  const fragmentos = Array.from({ length: n }, () => []);
+  const carga = Array.from({ length: n }, () => 0);
+  for (const nombre of ordenadas) {
+    let mejor = 0;
+    for (let k = 1; k < n; k++) if (carga[k] < carga[mejor]) mejor = k;
+    fragmentos[mejor].push(nombre);
+    carga[mejor] += segundosDe(nombre, tabla);
+  }
+  return fragmentos;
+}
+
+/* Lo que se imprime antes de correr, y también con --sin-correr: el
+   número de fragmento y, una por línea, las sondas que le tocaron. */
+function textoFragmento(i, n, lista, tabla) {
+  const lineas = ['', '════════ FRAGMENTO ' + i + ' de ' + n + ' ════════', '', '· fragmento ' + i + '/' + n];
+  if (!lista.length) {
+    lineas.push('· sin sondas', '', '✅ El fragmento ' + i + ' de ' + n + ' no tiene sondas.', '');
+    return lineas.join('\n');
+  }
+  lista.forEach(nombre => lineas.push('· sonda ' + nombre));
+  const seg = lista.reduce((s, nombre) => s + segundosDe(nombre, tabla), 0);
+  lineas.push('', '· ' + lista.length + ' sonda(s), unos ' + seg + ' s según la tabla (de la más lenta a las que cupieron aquí).', '');
+  return lineas.join('\n');
+}
 
 /* ============================================================
    ── En un pull request, solo lo que cambió ──────────────────────
@@ -148,6 +230,9 @@ let sondas = todas.filter(n => (MODO === 'navegador') === conNavegador(n));
 
    Ante la duda, más sondas y no menos: si git no puede comparar, si la
    base no existe o si no salió ningún archivo, se corre todo.
+
+   --fragmento se aplica DESPUÉS de esta elección. Primero queda la
+   lista (la completa o la del cambio) y esa lista es la que se reparte.
    ============================================================ */
 
 /* Lo que se sirve a todas las páginas: si cambió, cualquier sonda puede
@@ -341,8 +426,8 @@ function elegirPorCambios(candidatas, base) {
 /* Lo primero que se lee en el registro: qué se eligió y por qué. Una
    elección callada es igual de peligrosa que una lista de exclusiones
    callada. */
-function contarEleccion(e, total) {
-  console.log(`\n════════ QUÉ SE CORRE · --cambios ${BASE_CAMBIOS || '(sin base)'} ════════\n`);
+function contarEleccion(e, total, base) {
+  console.log(`\n════════ QUÉ SE CORRE · --cambios ${base || '(sin base)'} ════════\n`);
   if (e.comun) console.log('· base común: ' + e.comun.slice(0, 10));
   if (e.archivos.length) {
     console.log(`· ${e.archivos.length} archivo(s) cambiado(s):`);
@@ -417,27 +502,67 @@ function correr(nombre) {
   return { nombre, ok: r.status === 0, seg, salida, corte };
 }
 
-(async () => {
-  if (BASE_CAMBIOS !== null) {
-    if (MODO !== 'navegador') { console.error('✘ --cambios solo va con la tanda de navegador: las rápidas tardan segundos y se corren todas.'); process.exit(2); }
-    const e = elegirPorCambios(sondas, BASE_CAMBIOS);
-    contarEleccion(e, sondas.length);
+/* `opciones.sondas` la usa la sonda de los fragmentos para probar un
+   reparto con una lista ya elegida, sin abrir el navegador. La línea de
+   comandos no la pasa: ahí la lista sale de _dev/. */
+async function main(argv, opciones) {
+  argv = argv || process.argv.slice(2);
+  opciones = opciones || {};
+  const modo = (argv[0] && !argv[0].startsWith('--') ? argv[0] : 'rapidas').toLowerCase();
+  const iCam = argv.indexOf('--cambios');
+  const baseCambios = iCam >= 0 ? (argv[iCam + 1] || '') : null;
+  const sinCorrer = argv.includes('--sin-correr');
+  const iFrag = argv.indexOf('--fragmento');
+  const rawFrag = iFrag >= 0 ? (argv[iFrag + 1] || '') : null;
+
+  if ((baseCambios !== null || rawFrag !== null) && modo !== 'navegador') {
+    console.error('✘ ' + (rawFrag !== null ? '--fragmento' : '--cambios') + ' solo va con la tanda de navegador: las rápidas tardan segundos y se corren todas.');
+    return 2;
+  }
+
+  let frag = null;
+  if (rawFrag !== null) {
+    frag = parseFragmento(rawFrag);
+    if (frag.error) { console.error('✘ ' + frag.error); return 2; }
+  }
+
+  let tabla = null;
+  if (frag) {
+    try { tabla = cargarTiempos(); }
+    catch (e) { console.error('✘ No se pudo leer _dev/tiempos-sondas.json: ' + e.message); return 1; }
+  }
+
+  let sondas = opciones.sondas ? opciones.sondas.slice() : listarSondas(modo);
+
+  /* Primero la lista (completa o la del cambio) y después el fragmento.
+     Al revés, un cambio chico repartiría la tanda entera y luego tiraría
+     casi todo. */
+  if (baseCambios !== null && !opciones.sondas) {
+    const e = elegirPorCambios(sondas, baseCambios);
+    contarEleccion(e, sondas.length, baseCambios);
     sondas = e.sondas;
     if (!sondas.length) {
       console.log('\n✅ Ninguna sonda de navegador tiene que ver con estos cambios: no se corre ninguna.\n');
-      return;
+      return 0;
     }
   }
-  if (SIN_CORRER) { console.log('\n· --sin-correr: aquí se para.\n'); return; }
 
-  console.log(`\n════════ SONDAS · ${MODO} · ${sondas.length} ════════\n`);
+  if (frag) {
+    sondas = repartirFragmentos(sondas, frag.n, tabla)[frag.i - 1];
+    console.log(textoFragmento(frag.i, frag.n, sondas, tabla));
+    if (!sondas.length) return 0;
+  }
+
+  if (sinCorrer) { console.log('\n· --sin-correr: aquí se para.\n'); return 0; }
+
+  console.log(`\n════════ SONDAS · ${modo} · ${sondas.length} ════════\n`);
 
   let servidor = null;
-  if (MODO === 'navegador') {
+  if (modo === 'navegador') {
     servidor = spawn(process.execPath, [path.join(DIR, 'servidor-estatico.js')],
       { cwd: RAIZ, stdio: 'ignore' });
     try { await esperarPuerto(30); console.log('· servidor estático en pie\n'); }
-    catch (e) { console.error('✘ ' + e.message); servidor.kill(); process.exit(1); }
+    catch (e) { console.error('✘ ' + e.message); servidor.kill(); return 1; }
   }
 
   const rojas = [];
@@ -462,7 +587,24 @@ function correr(nombre) {
       console.log(r.salida.split('\n').slice(-40).join('\n'));
     });
     console.log(`\n❌ ${rojas.length} de ${sondas.length} en rojo.\n`);
-    process.exit(1);
+    return 1;
   }
-  console.log(`\n✅ Las ${sondas.length} sondas ${MODO === 'navegador' ? 'de navegador ' : ''}en verde.\n`);
-})();
+  console.log(`\n✅ Las ${sondas.length} sondas ${modo === 'navegador' ? 'de navegador ' : ''}en verde.\n`);
+  return 0;
+}
+
+if (require.main === module) {
+  main().then(codigo => { if (codigo) process.exit(codigo); })
+    .catch(e => { console.error('✘ ' + (e && e.stack || e)); process.exit(1); });
+}
+
+module.exports = {
+  listarSondas,
+  repartirFragmentos,
+  cargarTiempos,
+  segundosDe,
+  parseFragmento,
+  textoFragmento,
+  main,
+  TIEMPO_POR_DEFECTO
+};
