@@ -129,13 +129,13 @@ const FICHA = {
       { p: 'Una forma posible de organizarse es hacer <strong>equipos integrados</strong> con padres, madres, alumnos(as), directivos y docentes. El ejemplo reparte el trabajo en seis: uno investiga la <strong>historia del centro</strong> y los otros cinco, <strong>una dimensión cada uno</strong> <span class="norma">(paso 2)</span>.' },
       { p: 'La comisión de <strong>indicadores educativos</strong> (repitencia, reprobación, deserción, rendimiento académico, matrícula, sobre edad, ausentismo) revisa los libros de registro, tabula los datos de los <strong>últimos tres años</strong> y hace un <strong>gráfico de barras</strong> por cada indicador <span class="norma">(paso 2)</span>.' },
       { h2: '🌳 6. Paso 2: del árbol a los nudos críticos' },
-      { tabla: { cab: ['', 'Lo que se hace en plenaria y en equipos', 'Pág.'], filas: [
-        ['1', 'EL ÁRBOL: «el árbol que es el centro educativo», con sus principales fortalezas y debilidades.', '17'],
-        ['2', 'EL FODA: para un análisis más completo, fortalezas, oportunidades, debilidades y amenazas.', '18'],
-        ['3', 'LOS INDICADORES: se analizan los de los últimos 3 años, con su histograma.', '18'],
-        ['4', 'LO LOGRADO Y LO QUE FALTA frente a las metas educativas.', '19'],
-        ['5', 'LOS NUDOS CRÍTICOS: se identifican y priorizan los principales problemas, por cada dimensión.', '19'],
-        ['6', 'CAUSA Y EFECTO: se ahonda en causas, efectos y posibles soluciones con el diagrama causa-efecto.', '20 y 21']
+      { tabla: { cab: ['', 'Lo que se hace en plenaria y en equipos', 'Paso'], filas: [
+        ['1', 'EL ÁRBOL: «el árbol que es el centro educativo», con sus principales fortalezas y debilidades.', 'Paso 2'],
+        ['2', 'EL FODA: para un análisis más completo, fortalezas, oportunidades, debilidades y amenazas.', 'Paso 2'],
+        ['3', 'LOS INDICADORES: se analizan los de los últimos 3 años, con su histograma.', 'Paso 2'],
+        ['4', 'LO LOGRADO Y LO QUE FALTA frente a las metas educativas.', 'Paso 2'],
+        ['5', 'LOS NUDOS CRÍTICOS: se identifican y priorizan los principales problemas, por cada dimensión.', 'Paso 2'],
+        ['6', 'CAUSA Y EFECTO: se ahonda en causas, efectos y posibles soluciones con el diagrama causa-efecto.', 'Paso 2']
       ] } },
       { p: 'Priorizar los problemas es «un paso importante… pero <strong>no suficiente</strong>». Al final, una comisión presenta el <strong>informe de diagnóstico</strong>, con tres partes: Datos Generales, Breve Historia del Centro y Diagnóstico Situacional del Centro Educativo <span class="norma">(paso 2)</span>.' },
       { p: 'El <strong>anexo</strong> trae instrumentos para investigar: ficha de observación de procesos didácticos, análisis de los atributos de la organización, guía para la evaluación del clima, ficha de supervisión y encuestas de la dimensión Comunitaria. La guía dice: «Si es necesario <strong>adaptemos</strong> estos instrumentos y elaboremos otros si nos hacen falta» <span class="norma">(paso 2 y Anexo)</span>.' },
@@ -173,10 +173,10 @@ const FICHA = {
         <div><b>🤝 Por qué compromisos</b>Los objetivos estratégicos «por sí mismos no logran nada». El compromiso es un AUTO COMPROMISO de cada actor y no una delegación de los Directivos: por eso sus posibilidades de ejecución son altas (paso 4).</div>
       </div>` },
       { h2: '📏 10. Paso 5: los instrumentos de regulación' },
-      { tabla: { cab: ['Instrumento', 'Para qué sirve, según la guía', 'Pág.'], k: 'normal', filas: [
-        ['Manual de Organización y Funciones', 'Permite que cada miembro tenga claro lo que se espera de él y el tipo de comunicación y relaciones con los demás.', '31 y 32'],
-        ['Manual de Procedimientos Administrativos', 'Regula las acciones administrativas: establece los requisitos e indica los responsables de su ejecución y aprobación (matrícula, certificaciones, rectificación de nombres).', '33'],
-        ['Reglamento de Convivencia', 'Norma la convivencia para reducir a un mínimo razonable los conflictos de las interacciones diarias. Parte de las leyes vigentes en el país y de los acuerdos consensuados por el centro.', '34']
+      { tabla: { cab: ['Instrumento', 'Para qué sirve, según la guía', 'Paso'], k: 'normal', filas: [
+        ['Manual de Organización y Funciones', 'Permite que cada miembro tenga claro lo que se espera de él y el tipo de comunicación y relaciones con los demás.', 'Paso 5'],
+        ['Manual de Procedimientos Administrativos', 'Regula las acciones administrativas: establece los requisitos e indica los responsables de su ejecución y aprobación (matrícula, certificaciones, rectificación de nombres).', 'Paso 5'],
+        ['Reglamento de Convivencia', 'Norma la convivencia para reducir a un mínimo razonable los conflictos de las interacciones diarias. Parte de las leyes vigentes en el país y de los acuerdos consensuados por el centro.', 'Paso 5']
       ] } },
       { p: 'Para elaborarlos, la plenaria se organiza en <strong>3 equipos</strong> <span class="norma">(paso 5)</span>. El ejemplo de reglamento clasifica las faltas en leves, graves y muy graves: es un ejemplo, cada centro escribe el suyo <span class="norma">(paso 5)</span>.' }
     ],
@@ -185,10 +185,10 @@ const FICHA = {
     [
       { h2: '📚 11. Paso 6: los proyectos específicos', pegado: true },
       { html: '<div class="cita">«El PEC es el <b>proyecto macro</b> de la institución, es <b>a largo plazo</b>, y se operativiza a través de los proyectos específicos. Entre estos se encuentran el Proyecto Curricular del Centro (PCC), el Proyecto Educativo de Supervisión (PES), el Proyecto de Aprendizaje en Servicio (PAS), los proyectos de mejoramiento, entre otros.» <span class="norma">(paso 6)</span></div>' },
-      { tabla: { cab: ['Proyecto', 'Lo que dice la guía', 'Pág.'], k: 'normal', filas: [
-        ['PCC', 'Concreta las señas de identidad del centro. Responde: ¿qué enseñar?, ¿por qué, cuándo y cómo enseñar? y ¿qué evaluar y cómo? Se elabora para un período de 3 A 5 AÑOS, aunque SE REVISA ANUALMENTE.', '38'],
-        ['Proyectos de mejoramiento', 'Buscan soluciones a problemáticas identificadas en las dimensiones de la gestión. Ejemplo: «Caminemos Juntos hacia una Mejor Convivencia», con duración de 5 años.', '45'],
-        ['Cronograma', 'Cuadro de todos los proyectos: denominación, dimensión, responsable y año de ejecución. Cada proyecto tiene un equipo responsable.', '48 y 49']
+      { tabla: { cab: ['Proyecto', 'Lo que dice la guía', 'Paso'], k: 'normal', filas: [
+        ['PCC', 'Concreta las señas de identidad del centro. Responde: ¿qué enseñar?, ¿por qué, cuándo y cómo enseñar? y ¿qué evaluar y cómo? Se elabora para un período de 3 A 5 AÑOS, aunque SE REVISA ANUALMENTE.', 'Paso 6'],
+        ['Proyectos de mejoramiento', 'Buscan soluciones a problemáticas identificadas en las dimensiones de la gestión. Ejemplo: «Caminemos Juntos hacia una Mejor Convivencia», con duración de 5 años.', 'Paso 6'],
+        ['Cronograma', 'Cuadro de todos los proyectos: denominación, dimensión, responsable y año de ejecución. Cada proyecto tiene un equipo responsable.', 'Paso 6']
       ] } },
       { h2: '📊 12. Paso 7: cómo se evalúa el PEC' },
       { p: 'En plenaria se definen las <strong>formas</strong> de evaluación y los <strong>tiempos</strong>. En el ejemplo hay evaluaciones <strong>de proceso y de resultados</strong>; el <strong>POA de cada año</strong> toma del PEC los compromisos de acción que aún no se han cumplido; su cumplimiento se revisa con <strong>reuniones mensuales</strong>, y al finalizar el año se hace una evaluación de resultados <span class="norma">(paso 7)</span>.' },

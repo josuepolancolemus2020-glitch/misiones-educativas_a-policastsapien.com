@@ -105,34 +105,34 @@ const FICHA = {
       { p: 'Lo emite el Secretario de Estado en el Despacho de Educación. Lleva dos fechas: el acuerdo es del <strong>06 de febrero de 2025</strong> y La Gaceta que lo publica es del <strong>jueves 27 de febrero de 2025</strong> <span class="norma">(encabezado)</span>.' },
       { caja: 'regla', html: '📅 <b>Ojo con el año.</b> El acuerdo dice «para el año escolar 2025». Estúdielo así. Esta ficha no dice si sigue vigente después: confírmelo con la convocatoria del concurso.' },
       { h2: '🧭 El acuerdo de un vistazo' },
-      { tabla: { cab: ['Punto', 'De qué trata', 'Pág.'], k: 'normal', filas: [
-        ['PRIMERO', 'Qué se aprueba, para qué niveles y centros, y para qué año escolar.', '2'],
-        ['SEGUNDO', 'Las tres funciones de la evaluación: Diagnóstica, Formativa y Sumativa.', '2 y 3'],
-        ['TERCERO', 'Disposiciones específicas por nivel educativo: A. Prebásica, B. Básica y C. Media.', '3 a 7'],
-        ['CUARTO', 'Niveles de desempeño en Educación Básica y Media.', '7'],
-        ['QUINTO', 'Disposiciones finales: el instructivo y las jornadas de inducción.', '7 y 8'],
-        ['SEXTO', 'Lo que el acuerdo deroga.', '8'],
-        ['SÉPTIMO', 'Desde cuándo entra en vigencia.', '8']
+      { tabla: { cab: ['Punto', 'De qué trata'], k: 'normal', filas: [
+        ['PRIMERO', 'Qué se aprueba, para qué niveles y centros, y para qué año escolar.'],
+        ['SEGUNDO', 'Las tres funciones de la evaluación: Diagnóstica, Formativa y Sumativa.'],
+        ['TERCERO', 'Disposiciones específicas por nivel educativo: A. Prebásica, B. Básica y C. Media.'],
+        ['CUARTO', 'Niveles de desempeño en Educación Básica y Media.'],
+        ['QUINTO', 'Disposiciones finales: el instructivo y las jornadas de inducción.'],
+        ['SEXTO', 'Lo que el acuerdo deroga.'],
+        ['SÉPTIMO', 'Desde cuándo entra en vigencia.']
       ] } }
     ],
 
     /* ───────── Hoja 2 ───────── */
     [
       { h2: '⚖️ 2. Los cinco considerandos y el POR TANTO', pegado: true },
-      { tabla: { cab: ['N.º', 'Qué cita', 'Qué dice el acuerdo de esa norma', 'Pág.'], k: 'normal', filas: [
-        ['(1)', 'Artículo 157 de la Constitución de la República', 'La Secretaría tiene la responsabilidad de «organizar, dirigir, supervisar y evaluar la educación».', '1'],
-        ['(2)', 'Artículo 137 del Reglamento General de la Ley Fundamental de Educación', 'La evaluación de los aprendizajes «es permanente, sistemática, integral, participativa, flexible, diversificada y formativa».', '1'],
-        ['(3)', 'Artículo 159 del mismo Reglamento General', 'La Secretaría «deberá emitir las medidas académico-administrativas que regulen el proceso de evaluación».', '1 y 2'],
-        ['(4)', 'Artículo 39, inciso c), del Reglamento de la Secretaría', 'La Dirección General de Currículo y Evaluación diseña los lineamientos generales y los somete a la aprobación del nivel de Dirección Superior.', '2'],
-        ['(5)', 'El proceso de actualización curricular', 'Iniciado en el año 2022 en Prebásica, Básica y Media; «conlleva cambios en la evaluación de los aprendizajes».', '2']
+      { tabla: { cab: ['', 'Qué cita', 'Qué dice el acuerdo de esa norma'], k: 'normal', filas: [
+        ['CONSIDERANDO (1)', 'Artículo 157 de la Constitución de la República', 'La Secretaría tiene la responsabilidad de «organizar, dirigir, supervisar y evaluar la educación».'],
+        ['CONSIDERANDO (2)', 'Artículo 137 del Reglamento General de la Ley Fundamental de Educación', 'La evaluación de los aprendizajes «es permanente, sistemática, integral, participativa, flexible, diversificada y formativa».'],
+        ['CONSIDERANDO (3)', 'Artículo 159 del mismo Reglamento General', 'La Secretaría «deberá emitir las medidas académico-administrativas que regulen el proceso de evaluación».'],
+        ['CONSIDERANDO (4)', 'Artículo 39, inciso c), del Reglamento de la Secretaría', 'La Dirección General de Currículo y Evaluación diseña los lineamientos generales y los somete a la aprobación del nivel de Dirección Superior.'],
+        ['CONSIDERANDO (5)', 'El proceso de actualización curricular', 'Iniciado en el año 2022 en Prebásica, Básica y Media; «conlleva cambios en la evaluación de los aprendizajes».']
       ] } },
       { p: 'El considerando (2) añade que la evaluación «debe funcionar directamente vinculada a mecanismos correctivos y de recuperación de <strong>reacción inmediata</strong>» y que, para los educandos con necesidades educativas especiales, se realiza «de acuerdo a las <strong>adaptaciones curriculares</strong> correspondientes» <span class="norma">(CONSIDERANDO (2))</span>. El acuerdo se emite «en aplicación del <strong>Decreto 266-2013</strong>, que reforma el artículo 28 de la Ley General de la Administración Pública» <span class="norma">(POR TANTO)</span>.' },
       { h2: '🔁 3. Las tres funciones de la evaluación' },
       { p: 'La evaluación de los aprendizajes en Prebásica, Básica y Media «se realizará con fundamento en las funciones <strong>Diagnóstica, Formativa y Sumativa</strong>» <span class="norma">(SEGUNDO)</span>.' },
-      { tabla: { cab: ['Función', 'Cuándo', 'Para qué', 'Pág.'], k: 'normal', filas: [
-        ['Diagnóstica', 'Al inicio y durante el proceso de desarrollo de actividades educativas.', 'Indaga acerca de los conocimientos previos y factores asociados al aprendizaje, para articularlos con los nuevos y asegurar aprendizajes significativos.', '2'],
-        ['Formativa', 'Continuamente, a lo largo del proceso enseñanza-aprendizaje.', 'Contribuye a la adaptación de los procesos didácticos según los progresos y necesidades que se observan. Se espera que el educando se autoevalúe.', '2 y 3'],
-        ['Sumativa', 'Al término de un proceso, grado, ciclo o nivel.', 'Su propósito principal es certificar el alcance de los aprendizajes enunciados en las expectativas de logro o competencias.', '3']
+      { tabla: { cab: ['Función', 'Cuándo', 'Para qué', 'Punto'], k: 'normal', filas: [
+        ['Diagnóstica', 'Al inicio y durante el proceso de desarrollo de actividades educativas.', 'Indaga acerca de los conocimientos previos y factores asociados al aprendizaje, para articularlos con los nuevos y asegurar aprendizajes significativos.', 'SEGUNDO'],
+        ['Formativa', 'Continuamente, a lo largo del proceso enseñanza-aprendizaje.', 'Contribuye a la adaptación de los procesos didácticos según los progresos y necesidades que se observan. Se espera que el educando se autoevalúe.', 'SEGUNDO'],
+        ['Sumativa', 'Al término de un proceso, grado, ciclo o nivel.', 'Su propósito principal es certificar el alcance de los aprendizajes enunciados en las expectativas de logro o competencias.', 'SEGUNDO']
       ] } }
     ],
 
@@ -227,11 +227,11 @@ const FICHA = {
       ] } },
       { caja: 'regla', html: '⚠️ <b>No mezcle las dos escalas.</b> «En inicio», «En proceso» y «Logro previsto» son de Prebásica. «Excelente», «Avanzado», «Básico» e «Inicial» son de Básica y Media. Los rangos están impresos en números enteros: el acuerdo no dice a qué nivel va una nota con decimales.' },
       { h2: '📌 16. Disposiciones finales, derogación y vigencia' },
-      { tabla: { cab: ['Punto', 'Lo que dispone', 'Pág.'], k: 'normal', filas: [
-        ['QUINTO, numeral 1', 'La Dirección General de Currículo y Evaluación, a través de las Subdirecciones de Educación Prebásica, Básica y Media, emite en el mes de marzo el instructivo de evaluación de los aprendizajes.', '7'],
-        ['QUINTO, numeral 2', 'Publicado el acuerdo y emitido el instructivo, se llevan a cabo jornadas de inducción departamental.', '8'],
-        ['SEXTO', 'Deroga el Acuerdo No. 0668-SE-2022 y todo lo relacionado con evaluación de aprendizajes establecido en el Acuerdo No. 2943-SE-2024.', '8'],
-        ['SÉPTIMO', 'Entra en vigencia a partir de su publicación en el Diario Oficial «La Gaceta».', '8']
+      { tabla: { cab: ['Punto', 'Lo que dispone'], k: 'normal', filas: [
+        ['QUINTO, numeral 1', 'La Dirección General de Currículo y Evaluación, a través de las Subdirecciones de Educación Prebásica, Básica y Media, emite en el mes de marzo el instructivo de evaluación de los aprendizajes.'],
+        ['QUINTO, numeral 2', 'Publicado el acuerdo y emitido el instructivo, se llevan a cabo jornadas de inducción departamental.'],
+        ['SEXTO', 'Deroga el Acuerdo No. 0668-SE-2022 y todo lo relacionado con evaluación de aprendizajes establecido en el Acuerdo No. 2943-SE-2024.'],
+        ['SÉPTIMO', 'Entra en vigencia a partir de su publicación en el Diario Oficial «La Gaceta».']
       ] } }
     ],
 
