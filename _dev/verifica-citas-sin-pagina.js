@@ -28,6 +28,14 @@
    Y comprueba que cada pestaña Recursos siga trayendo sus páginas, para
    que nadie las borre sin querer al limpiar lo demás.
 
+   Las tablas de las fichas tampoco llevan una columna «Pág.»: el número
+   no va pegado a «pág.» sino en la celda de abajo, y por eso las reglas
+   de arriba no lo veían. En D14 y en el PEC (diciembre de 2026) esa
+   columna se quitó o pasó a decir el punto o el paso: cada tabla se
+   compara con lo decidido, en el bloque `js/ficha.js` y en la ficha
+   armada. Y en D09 la sección Aprende no nombra el pie de La Gaceta
+   («A. 1xx»): ese pie solo se nombra en Recursos.
+
    D01 y D08 van en la tabla como control: nunca citaron páginas.
 
    Al final se ensaya: se cuela una página en cada clase de archivo y
@@ -57,11 +65,23 @@ const MISIONES = [
   { carpeta: 'directiva-d04-ley-fundamental', pagina: 'd04-ley-fundamental.html', recursos: 30,
     excepciones: ['Sin mirar las hojas 2 y 3'] },
   { carpeta: 'directiva-d09-funciones-archivo', pagina: 'd09-funciones-archivo.html', recursos: 21,
-    excepciones: ['Sin mirar la hoja 2'] },
+    excepciones: ['Sin mirar la hoja 2'], aprendeSinPie: true },
   { carpeta: 'directiva-d13-cnb', pagina: 'd13-cnb.html', recursos: 36,
     excepciones: ['Sin mirar las hojas 2 a 5'] },
-  { carpeta: 'directiva-d14-evaluacion-0158', pagina: 'd14-evaluacion-0158.html', recursos: 16 },
-  { carpeta: 'directiva-pec-guia-2008', pagina: 'pec-guia-2008.html', recursos: 20 },
+  { carpeta: 'directiva-d14-evaluacion-0158', pagina: 'd14-evaluacion-0158.html', recursos: 16, tablas: [
+    { ancla: 'Qué se aprueba, para qué niveles y centros', cab: ['Punto', 'De qué trata'], col: 0, valores: ['PRIMERO', 'SEGUNDO', 'TERCERO', 'CUARTO', 'QUINTO', 'SEXTO', 'SÉPTIMO'] },
+    /* Los considerandos: una sola columna «CONSIDERANDO (n)», sin «N.º» al
+       lado y sin el «(n)» suelto. */
+    { ancla: 'Artículo 157 de la Constitución de la República', cab: ['', 'Qué cita', 'Qué dice el acuerdo de esa norma'], col: 0,
+      valores: ['CONSIDERANDO (1)', 'CONSIDERANDO (2)', 'CONSIDERANDO (3)', 'CONSIDERANDO (4)', 'CONSIDERANDO (5)'], considerandos: true },
+    { ancla: 'Indaga acerca de los conocimientos previos', cab: ['Función', 'Cuándo', 'Para qué', 'Punto'], col: 3, valores: ['SEGUNDO', 'SEGUNDO', 'SEGUNDO'] },
+    { ancla: 'emite en el mes de marzo el instructivo', cab: ['Punto', 'Lo que dispone'], col: 0, valores: ['QUINTO, numeral 1', 'QUINTO, numeral 2', 'SEXTO', 'SÉPTIMO'] }
+  ] },
+  { carpeta: 'directiva-pec-guia-2008', pagina: 'pec-guia-2008.html', recursos: 20, tablas: [
+    { ancla: '«el árbol que es el centro educativo»', cab: ['', 'Lo que se hace en plenaria y en equipos', 'Paso'], col: 2, valores: ['Paso 2', 'Paso 2', 'Paso 2', 'Paso 2', 'Paso 2', 'Paso 2'] },
+    { ancla: 'Permite que cada miembro tenga claro lo que se espera de él', cab: ['Instrumento', 'Para qué sirve, según la guía', 'Paso'], col: 2, valores: ['Paso 5', 'Paso 5', 'Paso 5'] },
+    { ancla: 'Concreta las señas de identidad del centro', cab: ['Proyecto', 'Lo que dice la guía', 'Paso'], col: 2, valores: ['Paso 6', 'Paso 6', 'Paso 6'] }
+  ] },
   { carpeta: 'media-publicidad-propaganda', pagina: 'publicidad-propaganda.html', recursos: 20, ficha: 'fichas/ficha-publicidad-propaganda.html',
     excepciones: ['idea, boceto, prueba y mejora (hoja 6)', 'La hoja 6 es de trabajo', '(con su página impresa y su hoja del PDF)'] },
   { carpeta: 'directiva-d01-concurso', pagina: 'd01-concurso.html', recursos: 0 },
@@ -141,6 +161,72 @@ function leeMision(m) {
   return a;
 }
 
+/* ── las tablas de las fichas ───────────────────────────────── */
+
+/* Las cadenas entre comillas simples de un trozo de guion. */
+const cadenasJs = t => [...t.matchAll(/'((?:[^'\\]|\\.)*)'/g)].map(x => x[1].replace(/\\(.)/g, '$1'));
+const llanoHtml = t => t.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+/* Un encabezado de columna que dice la página: «Pág.», «Págs.», «Página». */
+const CAB_PAGINA = /^\s*p[áa]g(?:s?\.?|inas?)\s*$/i;
+
+/* Las tablas del bloque ficha.js: { cab, filas } por cada `tabla: { cab: [...] ... filas: [...] }`. */
+function tablasBloque(src) {
+  const out = [];
+  const re = /cab:\s*\[([^\]]*)\]/g;
+  let m;
+  while ((m = re.exec(src))) {
+    const fin = src.indexOf('] } }', m.index);
+    const cuerpo = src.slice(m.index + m[0].length, fin < 0 ? undefined : fin);
+    const filas = [...cuerpo.matchAll(/^\s*\[(.*)\],?\s*$/gm)].map(x => cadenasJs(x[1]));
+    out.push({ cab: cadenasJs(m[1]), filas, texto: cuerpo });
+  }
+  return out;
+}
+/* Las tablas de la ficha armada: la fila de <th> es el encabezado. */
+function tablasArmada(html) {
+  return [...html.matchAll(/<table\b[\s\S]*?<\/table>/g)].map(t => {
+    const filas = [...t[0].matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/g)].map(x => ({
+      th: /<th\b/.test(x[1]), celdas: [...x[1].matchAll(/<t([hd])\b[^>]*>([\s\S]*?)<\/t\1>/g)].map(c => llanoHtml(c[2]))
+    }));
+    const cab = filas.find(f => f.th);
+    return { cab: cab ? cab.celdas : [], filas: filas.filter(f => !f.th).map(f => f.celdas), texto: llanoHtml(t[0]) };
+  });
+}
+/* Las tablas de una ficha, en el bloque y en la armada, contra lo decidido. */
+function revisaTablas(m, a, fallos) {
+  const bloqueF = 'misiones/' + m.carpeta + '/js/ficha.js';
+  const fuentes = [];
+  if (a.datos[bloqueF]) fuentes.push([bloqueF, tablasBloque(sinComentariosJs(a.datos[bloqueF]))]);
+  if (a.ficha) fuentes.push([a.ficha[0], tablasArmada(sinComentariosHtml(a.ficha[1]))]);
+  for (const [donde, tablas] of fuentes) {
+    tablas.forEach(t => {
+      const pag = t.cab.filter(c => CAB_PAGINA.test(c));
+      if (pag.length) fallos.push(donde + ': una tabla tiene la columna «' + pag[0] + '» (' + t.cab.join(' | ') + ')');
+    });
+    for (const e of m.tablas || []) {
+      const t = tablas.find(x => x.filas.some(f => f.some(c => c.includes(e.ancla))));
+      const que = donde + ': la tabla de «' + e.ancla.slice(0, 40) + '»';
+      if (!t) { fallos.push(que + ' no está'); continue; }
+      if (t.cab.join(' | ') !== e.cab.join(' | ')) fallos.push(que + ' tiene el encabezado ' + JSON.stringify(t.cab) + ' y debe tener ' + JSON.stringify(e.cab));
+      if (t.filas.length !== e.valores.length || t.filas.some(f => f.length !== e.cab.length)) fallos.push(que + ' no tiene ' + e.valores.length + ' filas de ' + e.cab.length + ' celdas');
+      const malas = t.filas.map((f, i) => f[e.col] === e.valores[i] ? '' : '«' + f[e.col] + '» en vez de «' + e.valores[i] + '»').filter(Boolean);
+      if (malas.length) fallos.push(que + ': ' + malas.join(', '));
+      if (e.considerandos) {
+        const sueltos = [].concat(...t.filas).filter(c => /^\(\d\)$/.test(c));
+        if (sueltos.length || t.cab.some(c => /^N\.\s*º$/.test(c))) fallos.push(que + ': vuelve la columna «N.º» o el «(n)» suelto al lado de «CONSIDERANDO (n)»');
+      }
+    }
+  }
+}
+/* D09: la sección Aprende no nombra el pie impreso de La Gaceta. */
+function revisaPieAprende(m, a, fallos) {
+  const p = sinComentariosHtml(a.pagina), i = p.indexOf('id="s-aprende"'), j = p.indexOf('id="s-estructura"');
+  if (i < 0 || j < i) { fallos.push(m.carpeta + ': no se encontró la sección Aprende'); return; }
+  const aprende = llanoHtml(p.slice(i, j));
+  if (!/La fuente: el Reglamento de Centros Educativos/.test(aprende)) fallos.push(m.carpeta + ': no se encontró la tarjeta «La fuente»');
+  (aprende.match(/A\. 1\d\d/g) || []).forEach(x => fallos.push(m.carpeta + ': la sección Aprende nombra el pie impreso «' + x + '»'));
+}
+
 /* ── la revisión ────────────────────────────────────────────── */
 
 function busca(texto, donde, fallos, excepciones) {
@@ -171,6 +257,8 @@ function revisa(m, a) {
   for (const f of Object.keys(a.dibujos)) busca(sinComentariosHtml(a.dibujos[f]), f, fallos, ex);
   if (a.ficha) busca(sinPieDeHoja(sinComentariosHtml(a.ficha[1])), a.ficha[0], fallos, ex);
   const todo = [a.pagina].concat(Object.values(a.datos), Object.values(a.dibujos), a.ficha ? [a.ficha[1]] : []).join('\n');
+  revisaTablas(m, a, fallos);
+  if (m.aprendeSinPie) revisaPieAprende(m, a, fallos);
   ex.filter(e => !todo.includes(e)).forEach(e => fallos.push(dir + ': la excepción «' + e + '» ya no está en la misión: quítela de la lista'));
   const enRecursos = cuentaPaginas(recursos);
   const recursosMal = m.recursos && (!recursos || enRecursos < m.recursos)
@@ -209,7 +297,56 @@ const cambia = (texto, de, a, que) => {
   if (r === texto) throw new Error('el ensayo «' + que + '» no encontró dónde cambiar');
   return r;
 };
-const D03 = MISIONES[0], D04 = MISIONES[1], D09 = MISIONES[2], D13 = MISIONES[3], PUB = MISIONES[6];
+const D03 = MISIONES[0], D04 = MISIONES[1], D09 = MISIONES[2], D13 = MISIONES[3], D14 = MISIONES[4], PEC = MISIONES[5], PUB = MISIONES[6];
+/* Le devuelve a una tabla de la ficha la columna «Pág.» con los números que
+   tenía antes de diciembre de 2026, en el bloque ficha.js o en la armada.
+   `quita` es la columna que la reemplazó («Punto», «Paso»), si la hay. */
+const conPag = (m, ancla, numeros, donde, quita) => a => {
+  if (donde === 'bloque') {
+    const f = 'misiones/' + m.carpeta + '/js/ficha.js';
+    const src = a.datos[f], k = src.indexOf(ancla), c = src.lastIndexOf('cab: [', k), fin = src.indexOf('] } }', k);
+    if (k < 0 || c < 0 || fin < 0) throw new Error('el ensayo no encontró la tabla de «' + ancla + '»');
+    let i = 0;
+    let trozo = src.slice(c, fin).replace(/cab: \[([^\]]*)\]/, (x, cab) => 'cab: [' + (quita ? cab.replace(/, '[^']*'$/, '') : cab) + ", 'Pág.']")
+      .replace(/^(\s*\[.*?)\](,?)$/gm, (x, fila, coma) => (quita ? fila.replace(/, '[^']*'$/, '') : fila) + ", '" + numeros[i++] + "']" + coma);
+    if (i !== numeros.length) throw new Error('el ensayo no encontró las ' + numeros.length + ' filas de «' + ancla + '»');
+    a.datos[f] = src.slice(0, c) + trozo + src.slice(fin);
+  } else {
+    const html = a.ficha[1], k = html.indexOf(ancla), c = html.lastIndexOf('<table', k), fin = html.indexOf('</table>', k);
+    if (k < 0 || c < 0 || fin < 0) throw new Error('el ensayo no encontró la tabla de «' + ancla + '»');
+    let i = 0;
+    const trozo = html.slice(c, fin)
+      .replace(/(<tr><th>[\s\S]*?)(?:<th>[^<]*<\/th>)?(<\/tr>)/, (x, ini, cierra) => (quita ? x.replace(/<th>[^<]*<\/th><\/tr>$/, '') : ini) + '<th>Pág.</th>' + cierra)
+      .replace(/(<tr><td[\s\S]*?)(<\/tr>)/g, (x, ini, cierra) => (quita ? ini.replace(/<td[^>]*>[^<]*<\/td>$/, '') : ini) + '<td>' + numeros[i++] + '</td>' + cierra);
+    if (i !== numeros.length) throw new Error('el ensayo no encontró las ' + numeros.length + ' filas de «' + ancla + '»');
+    a.ficha[1] = html.slice(0, c) + trozo + html.slice(fin);
+  }
+};
+const TABLAS_PAG = [
+  [D14, 'la tabla «El acuerdo de un vistazo» de D14', 'Qué se aprueba, para qué niveles y centros', ['2', '2 y 3', '3 a 7', '7', '7 y 8', '8', '8']],
+  [D14, 'la tabla de los considerandos de D14', 'Artículo 157 de la Constitución de la República', ['1', '1', '1 y 2', '2', '2']],
+  [D14, 'la tabla de las tres funciones de D14', 'Indaga acerca de los conocimientos previos', ['2', '2 y 3', '3'], true],
+  [D14, 'la tabla de las disposiciones finales de D14', 'emite en el mes de marzo el instructivo', ['7', '8', '8', '8']],
+  [PEC, 'la tabla del paso 2 del PEC', '«el árbol que es el centro educativo»', ['17', '18', '18', '19', '19', '20 y 21'], true],
+  [PEC, 'la tabla del paso 5 del PEC', 'Permite que cada miembro tenga claro lo que se espera de él', ['31 y 32', '33', '34'], true],
+  [PEC, 'la tabla del paso 6 del PEC', 'Concreta las señas de identidad del centro', ['38', '45', '48 y 49'], true]
+];
+/* Le devuelve a la tabla de los considerandos la columna «N.º» con «(1)» a
+   «(5)», al lado de la de «CONSIDERANDO (n)». */
+const conNumero = donde => a => {
+  const ancla = 'Artículo 157 de la Constitución de la República';
+  if (donde === 'bloque') {
+    const f = 'misiones/' + D14.carpeta + '/js/ficha.js';
+    let s = cambia(a.datos[f], "cab: ['', 'Qué cita', 'Qué dice el acuerdo de esa norma']", "cab: ['N.º', '', 'Qué cita', 'Qué dice el acuerdo de esa norma']", 'N.º');
+    for (let n = 1; n <= 5; n++) s = cambia(s, "['CONSIDERANDO (" + n + ")',", "['(" + n + ")', 'CONSIDERANDO (" + n + ")',", 'fila ' + n);
+    a.datos[f] = s;
+  } else {
+    let s = cambia(a.ficha[1], '<tr><th></th><th>Qué cita</th>', '<tr><th>N.º</th><th></th><th>Qué cita</th>', 'N.º');
+    for (let n = 1; n <= 5; n++) s = cambia(s, /(<tr>)(<td[^>]*>CONSIDERANDO \((\d)\)<\/td>)/, (x, tr, td, k) => tr + '<td>(' + k + ')</td>' + td.replace('CONSIDERANDO', 'CONSIDERANDO\u200b'), 'fila ' + n);
+    a.ficha[1] = s.replace(/CONSIDERANDO\u200b/g, 'CONSIDERANDO');
+    if (!a.ficha[1].includes(ancla)) throw new Error('el ensayo perdió la tabla');
+  }
+};
 /* Cambia una pregunta de contenido.js (o un renglón de ficha.js) por el
    texto que tenía antes de diciembre de 2026, cuando su dato era la página. */
 const vuelve = (m, archivo, nuevo, viejo) => a => {
@@ -266,6 +403,18 @@ const ENSAYOS = [
     vuelve(D13, 'contenido.js', "q:'Los doce principios del CNB están en el apartado 2.___.'", "q:'Los doce principios, definidos uno por uno, están en la página impresa ___.'")],
   ['D13 vuelve a decir «En la página impresa 34, la Educación Técnica…»', D13, true,
     vuelve(D13, 'contenido.js', "{q:'En el esquema de las áreas de Educación Básica (CNB, 5.1), la Educación Técnica", "{q:'En la página impresa 34, la Educación Técnica")],
+  // Las tablas de las fichas de D14 y del PEC vuelven a su columna «Pág.»: rojo.
+  ...[].concat(...TABLAS_PAG.map(([m, nombre, ancla, numeros, quita]) => ['bloque', 'armada'].map(donde =>
+    [nombre + ' vuelve a tener la columna «Pág.» con sus números (' + (donde === 'bloque' ? 'ficha.js' : 'ficha armada') + ')', m, true, conPag(m, ancla, numeros, donde, quita)]))),
+  ['la tabla de los considerandos de D14 vuelve a tener la columna «N.º» con «(1)» a «(5)» al lado de «CONSIDERANDO (n)» (ficha.js)', D14, true, conNumero('bloque')],
+  ['la tabla de los considerandos de D14 vuelve a tener la columna «N.º» con «(1)» a «(5)» al lado de «CONSIDERANDO (n)» (ficha armada)', D14, true, conNumero('armada')],
+  ['la tabla de los considerandos de D14 vuelve a tener la columna «Pág.» al final, con «CONSIDERANDO (n)» (ficha.js)', D14, true,
+    conPag(D14, 'Artículo 157 de la Constitución de la República', ['1', '1', '1 y 2', '2', '2'], 'bloque')],
+  // D09: la tarjeta «La fuente» de Aprende vuelve a nombrar el pie impreso: rojo.
+  ['«Cuánto mide» de D09 vuelve a decir «el pie impreso va de A. 174 a A. 182»', D09, true,
+    a => { a.pagina = cambia(a.pagina, 'El PDF que guarda la plataforma tiene 9 páginas.</div>', 'El PDF que guarda la plataforma tiene 9 páginas; el pie impreso va de A. 174 a A. 182.</div>', 'cuánto mide'); }],
+  ['el artículo 76 de D09 vuelve a decir «la del pie A. 182»', D09, true,
+    a => { a.pagina = cambia(a.pagina, 'Las firmas están en la última hoja.', 'Las firmas están en la última hoja, la del pie A. 182.', 'artículo 76'); }],
   ['la pestaña Recursos de D03 pierde sus páginas', D03, true,
     a => { const { recursos } = partePorRecursos(a.pagina); a.pagina = a.pagina.replace(recursos, recursos.replace(/, págs?\. \d+(?:(?:, | y | a )\d+)*/g, '')); }],
   // Los que tienen que quedar en verde: la excepción funciona.
@@ -274,7 +423,9 @@ const ENSAYOS = [
   ['un comentario de código con «pág. 5» NO salta', D03, false,
     a => { const f = 'misiones/' + D03.carpeta + '/js/contenido.js'; a.datos[f] = '/* «Ley, art. 7, pág. 5» */\n// Reglamento, art. 65, pág. 17\n' + a.datos[f]; }],
   ['la «Hoja 2 de 4» de la ficha impresa NO salta', D03, false,
-    a => { a.ficha[1] = a.ficha[1].replace('</body>', '<p>Hoja 2 de 4</p></body>'); }]
+    a => { a.ficha[1] = a.ficha[1].replace('</body>', '<p>Hoja 2 de 4</p></body>'); }],
+  ['el pie A. 181 de la pestaña Recursos de D09 NO salta', D09, false,
+    a => { if (!/A\. 181/.test(partePorRecursos(a.pagina).recursos)) throw new Error('Recursos de D09 ya no nombra el A. 181'); }]
 ];
 for (const [que, m, debeSalir, rompe] of ENSAYOS) {
   const a = copia(leidas[m.carpeta]);
