@@ -159,7 +159,7 @@ const qzData=[
   {q:'¿Cuál es la primera de las seis políticas? (CNB, 2.6.1)',o:['a) Equidad de Género','b) Reducción de la pobreza','c) Correlación intersectorial','d) Altos niveles de desempeño'],c:2},
   {q:'¿En cuántos ámbitos se concreta el CNB? (CNB, 2.9)',o:['a) En tres','b) En dos','c) En cinco','d) En nueve'],c:0},
   {q:'¿Qué representan los ejes transversales? (CNB, 3.3)',o:['a) Las asignaturas optativas','b) Los bloques de contenido','c) Los programas de estudio','d) Los elementos actitudinales que orientan los aprendizajes'],c:3},
-  {q:'¿De qué tiene responsabilidad directa la Dirección del centro educativo? (CNB, cap. 9)',o:['a) De establecer la normativa nacional','b) De adecuar la normativa en el departamento','c) De la gestión educativa, del liderazgo académico y del cumplimiento escolar','d) De la formación inicial de docentes'],c:2}
+  {q:'¿De qué tiene responsabilidad directa la Dirección del centro educativo? (CNB, Sistemas de Apoyo a la Ejecución Curricular)',o:['a) De establecer la normativa nacional','b) De adecuar la normativa en el departamento','c) De la gestión educativa, del liderazgo académico y del cumplimiento escolar','d) De la formación inicial de docentes'],c:2}
 ];
 
 // ===================== CLASIFICA =====================
@@ -210,9 +210,9 @@ const describeData=[
   {desc:'La comunidad quiere que el centro integre elementos de la cultura local en el desarrollo curricular.',ans:'CNB, 2.5, inciso d)',opts:['CNB, 2.3','CNB, 2.5, inciso d)','CNB, 3.4','CNB, 2.8']},
   {desc:'El centro de salud ofrece controles periódicos de la salud a los escolares.',ans:'CNB, 2.6.1',opts:['CNB, 2.6.4','CNB, 2.9','CNB, 2.6.1','CNB, 6.6']},
   {desc:'Hay que hacer la adecuación curricular del centro y nadie sabe por dónde empezar.',ans:'CNB, 2.11.2',opts:['CNB, 2.2','CNB, 3.1.3','CNB, 2.4','CNB, 2.11.2']},
-  {desc:'Alguien propone abrir una clase aparte que se llame «Identidad».',ans:'CNB, 3.3',opts:['CNB, 3.3','CNB, 2.10','CNB, cap. 9','CNB, 2.6.5']},
+  {desc:'Alguien propone abrir una clase aparte que se llame «Identidad».',ans:'CNB, 3.3',opts:['CNB, 3.3','CNB, 2.10','CNB, Sistemas de Apoyo a la Ejecución Curricular','CNB, 2.6.5']},
   {desc:'El centro va a fijar sus metas de trabajo del año.',ans:'CNB, 3.4.2',opts:['CNB, 2.1','CNB, 3.4.2','CNB, 2.11.3','CNB, 5.6.1']},
-  {desc:'Preguntan quién responde en el centro por el liderazgo académico.',ans:'CNB, cap. 9',opts:['CNB, 2.8','CNB, 2.9','CNB, cap. 9','CNB, cap. 3']},
+  {desc:'Preguntan quién responde en el centro por el liderazgo académico.',ans:'CNB, Sistemas de Apoyo a la Ejecución Curricular',opts:['CNB, 2.8','CNB, 2.9','CNB, Sistemas de Apoyo a la Ejecución Curricular','CNB, cap. 3']},
   {desc:'Una familia pregunta cuántos años dura el Bachillerato Técnico Profesional.',ans:'CNB, 3.1.3',opts:['CNB, 3.1.1','CNB, 2.6.2','CNB, 3.4.1','CNB, 3.1.3']}
 ];
 // «¿Qué principio es?» (CNB, 2.5, pág. 17 impresa, hoja 18 del PDF)
@@ -257,7 +257,7 @@ const identifyTaskDB=[
   {s:'Un docente cree que adecuar el currículo es tarea solo del nivel central.',type:'«El CNB se concreta en tres ámbitos que son:» Nacional; Departamental o regional; Local e institucional (CNB, 2.9)'},
   {s:'Se propone dar los ejes transversales como una asignatura con su hora.',type:'Los ejes transversales «no son áreas curriculares propiamente dichas» y su abordaje se concretiza «en el aula, en el momento del aprendizaje» (CNB, 3.3)'},
   {s:'En la reunión de inicio de año nadie sabe con qué fijar las metas del centro.',type:'«Las instituciones pueden usar los estándares para guiar su visión, para determinar metas de trabajo anuales y para evaluar el impacto de su labor» (CNB, 3.4.2)'},
-  {s:'Un padre pregunta quién responde en el centro por la gestión educativa.',type:'«La Dirección del centro educativo tiene la responsabilidad directa de la gestión educativa, del liderazgo académico y del cumplimiento escolar» (CNB, cap. 9)'}
+  {s:'Un padre pregunta quién responde en el centro por la gestión educativa.',type:'«La Dirección del centro educativo tiene la responsabilidad directa de la gestión educativa, del liderazgo académico y del cumplimiento escolar» (CNB, Sistemas de Apoyo a la Ejecución Curricular)'}
 ];
 const classifyTaskDB=[
   {w:'Un docente trata el CNB como un folleto de consulta',gen:'El CNB es el instrumento normativo que establece lo que debe lograr todo sujeto del Sistema Educativo Nacional',n:'CNB, 2.1',g:'A todo sujeto del Sistema Educativo Nacional y a la Secretaría de Educación, que rectora',t:'Que es normativo y con qué dos instrumentos se operativiza'},
@@ -267,7 +267,7 @@ const classifyTaskDB=[
   {w:'Se va a adecuar el currículo sin mirar a la comunidad',gen:'El segundo paso es el análisis del contexto sociocultural a través del diagnóstico socioeconómico y cultural de la comunidad',n:'CNB, 2.11.2',g:'A la institución educativa, al alumnado y a la comunidad',t:'El diagnóstico y las necesidades, intereses y expectativas que salieron de él'},
   {w:'Un docente quiere «dar» la democracia participativa los viernes',gen:'Los ejes transversales no son áreas curriculares propiamente dichas; se concretan en el aula, en el momento del aprendizaje',n:'CNB, 3.3',g:'A cada una de las áreas curriculares',t:'Cómo se aborda el eje dentro de cada área'},
   {w:'El centro debe rendir cuentas de sus resultados',gen:'La rendición de cuentas implica establecer objetivos y hacer responsable de los resultados a quienes corresponde',n:'CNB, 3.4.2',g:'A alumnos/as, padres y madres de familia, docentes, directores/as de los centros educativos y funcionarios/as del nivel central',t:'Los objetivos, los resultados y quién responde por cada uno'},
-  {w:'Preguntan quién pone en práctica los lineamientos en el centro',gen:'El Centro Educativo pone en práctica los lineamientos nacionales, departamentales y distritales',n:'CNB, cap. 9',g:'Al Centro Educativo, a su Dirección y al equipo directivo y docente',t:'Que la Dirección tiene la responsabilidad directa de la gestión educativa'}
+  {w:'Preguntan quién pone en práctica los lineamientos en el centro',gen:'El Centro Educativo pone en práctica los lineamientos nacionales, departamentales y distritales',n:'CNB, Sistemas de Apoyo a la Ejecución Curricular',g:'Al Centro Educativo, a su Dirección y al equipo directivo y docente',t:'Que la Dirección tiene la responsabilidad directa de la gestión educativa'}
 ];
 const completeTaskDB=[
   {s:'La portada interior del CNB completo dice «Año ___».',opts:['2003','2011','1998'],ans:'2003'},
@@ -380,7 +380,7 @@ const evalMCBank=[
   {q:'¿Qué principio dice que las comunidades educativas participan en la selección de elementos de la cultura local, regional y nacional?',o:['a) Participación','b) Calidad','c) Autonomía','d) Interdisciplinariedad'],a:2,k:'mc-autonomia',tema:'rumbo',norma:'CNB, 2.5, inciso d)',estudia:'Guía (Aprende): Los doce principios'},
   {q:'¿Qué política «Involucra otros servicios del Estado para el fortalecimiento y desarrollo de la educación»?',o:['a) Reducción de la pobreza','b) Correlación intersectorial','c) Equidad de Género','d) Atención a la diversidad'],a:1,k:'mc-correlacion',tema:'rumbo',norma:'CNB, 2.6.1',estudia:'Guía (Aprende): Las seis políticas'},
   {q:'¿Con qué empieza la adecuación curricular que hace cada centro, según el apartado 2.11.2?',o:['a) Con el análisis de la propia institución','b) Con la compra de textos','c) Con la elaboración del horario','d) Con la entrega de calificaciones'],a:0,k:'mc-primer-paso-local',tema:'concr',norma:'CNB, 2.11.2',estudia:'Guía (Aprende): La adecuación curricular'},
-  {q:'Según el capítulo 9, ¿quién es el responsable de establecer la normativa y orientación nacional?',o:['a) La Dirección Distrital','b) El Centro Educativo','c) La Dirección Departamental de Educación','d) El nivel central de la Secretaría de Educación'],a:3,k:'mc-nivel-central',tema:'concr',norma:'CNB, cap. 9',estudia:'Guía (Aprende): Quién hace qué en la ejecución curricular'},
+  {q:'Según «Sistemas de Apoyo a la Ejecución Curricular», ¿quién es el responsable de establecer la normativa y orientación nacional?',o:['a) La Dirección Distrital','b) El Centro Educativo','c) La Dirección Departamental de Educación','d) El nivel central de la Secretaría de Educación'],a:3,k:'mc-nivel-central',tema:'concr',norma:'CNB, Sistemas de Apoyo a la Ejecución Curricular',estudia:'Guía (Aprende): Quién hace qué en la ejecución curricular'},
   {q:'¿Qué representan los ejes transversales, según el CNB?',o:['a) Las asignaturas optativas','b) Los bloques de contenido','c) Los elementos actitudinales que orientan los aprendizajes','d) Los programas de estudio'],a:2,k:'mc-ejes-actitudinales',tema:'estr',norma:'CNB, 3.3',estudia:'Guía (Aprende): Los ejes transversales'},
   {q:'¿Cuántos años dura el Bachillerato Científico Humanista, según el CNB?',o:['a) Un año','b) Cuatro años','c) Cinco años','d) Dos años'],a:3,k:'mc-bch-dos',tema:'estr',norma:'CNB, 3.1.3',estudia:'Guía (Aprende): Niveles y modalidades: la mirada del CNB completo'},
   {q:'¿Para determinar qué pueden usar los estándares las instituciones, según el CNB?',o:['a) Sus metas de trabajo anuales','b) El salario docente','c) El precio de la matrícula','d) El color del uniforme'],a:0,k:'mc-metas-anuales',tema:'estr',norma:'CNB, 3.4.2',estudia:'Guía (Aprende): Los estándares educativos, para dirigir'}
@@ -393,7 +393,7 @@ const evalCPBank=[
   {q:'La política de Equidad de Género propone el fortalecimiento de un modelo ___.',a:'coeducativo',acc:['coeducativo'],k:'cp-coeducativo',tema:'rumbo',norma:'CNB, 2.6.3',estudia:'Guía (Aprende): Las seis políticas'},
   {q:'El CNB asume ___ principios básicos.',a:'doce',acc:['doce','12'],k:'cp-doce-principios',tema:'rumbo',norma:'CNB, 2.5',estudia:'Guía (Aprende): Los doce principios'},
   {q:'El CNB se concreta en ___ ámbitos.',a:'tres',acc:['tres','3'],k:'cp-tres-ambitos',tema:'concr',norma:'CNB, 2.9',estudia:'Guía (Aprende): Los tres ámbitos de concreción'},
-  {q:'La Dirección del centro educativo tiene la responsabilidad directa de la gestión educativa, del liderazgo ___ y del cumplimiento escolar.',a:'académico',acc:['academico','académico'],k:'cp-liderazgo-academico',tema:'concr',norma:'CNB, cap. 9',estudia:'Guía (Aprende): Quién hace qué en la ejecución curricular'},
+  {q:'La Dirección del centro educativo tiene la responsabilidad directa de la gestión educativa, del liderazgo ___ y del cumplimiento escolar.',a:'académico',acc:['academico','académico'],k:'cp-liderazgo-academico',tema:'concr',norma:'CNB, Sistemas de Apoyo a la Ejecución Curricular',estudia:'Guía (Aprende): Quién hace qué en la ejecución curricular'},
   {q:'El abordaje de los ejes transversales se concretiza en el nivel más desconcentrado, es decir, en el ___.',a:'aula',acc:['aula','el aula'],k:'cp-ejes-en-el-aula',tema:'estr',norma:'CNB, 3.3',estudia:'Guía (Aprende): Los ejes transversales'},
   {q:'En la estructuración del CNB se han considerado ___ elementos importantes.',a:'cuatro',acc:['cuatro','4'],k:'cp-cuatro-elementos',tema:'estr',norma:'CNB, cap. 3',estudia:'Guía (Aprende): Los cuatro elementos y la obligatoriedad'}
 ];
@@ -442,7 +442,7 @@ const evalMCBankNuevo=[
   {q:'¿Cuántas políticas para la transformación de la educación nacional numera el CNB completo?',o:['a) Dos','b) Seis','c) Ocho','d) Diez'],a:1,k:'mc-seis-politicas',fuente:'Guía (Aprende): Las seis políticas',tema:'rumbo',norma:'CNB, 2.6'},
   {q:'¿Qué sigla da el CNB a las asociaciones con que se comparte la responsabilidad de la educación en el ámbito de cada comunidad?',o:['a) ADEL','b) PEC','c) FONAC','d) DCNB'],a:0,k:'mc-adel',fuente:'Guía (Aprende): Los tres ámbitos de concreción',tema:'concr',norma:'CNB, 2.9'},
   {q:'¿Cuál es la primera etapa del proceso participativo de adecuación curricular?',o:['a) La elaboración de la estrategia educativa','b) La firma del acta','c) La exploración inicial de la comunidad','d) La entrega de calificaciones'],a:2,k:'mc-exploracion-inicial',fuente:'Guía (Aprende): La adecuación curricular',tema:'concr',norma:'CNB, 2.11.3'},
-  {q:'Según el capítulo 9, ¿qué hace el centro con los lineamientos nacionales, departamentales y distritales?',o:['a) Los redacta','b) Los aprueba','c) Los archiva','d) Los pone en práctica'],a:3,k:'mc-pone-en-practica',fuente:'Guía (Aprende): Quién hace qué en la ejecución curricular',tema:'concr',norma:'CNB, cap. 9'},
+  {q:'Según «Sistemas de Apoyo a la Ejecución Curricular», ¿qué hace el centro con los lineamientos nacionales, departamentales y distritales?',o:['a) Los redacta','b) Los aprueba','c) Los archiva','d) Los pone en práctica'],a:3,k:'mc-pone-en-practica',fuente:'Guía (Aprende): Quién hace qué en la ejecución curricular',tema:'concr',norma:'CNB, Sistemas de Apoyo a la Ejecución Curricular'},
   {q:'¿Cuántas utilidades de los estándares educativos enumera el CNB?',o:['a) Catorce','b) Ocho','c) Diez','d) Veinte'],a:0,k:'mc-catorce-utilidades',fuente:'Guía (Aprende): Los estándares educativos, para dirigir',tema:'estr',norma:'CNB, 3.4.1'},
   {q:'¿Cómo aparece Tecnología en el III Ciclo, según el esquema de las áreas?',o:['a) No aparece','b) Entre paréntesis, bajo Ciencias Naturales','c) En recuadro aparte','d) Dentro de Matemática'],a:2,k:'mc-tecnologia-aparte',fuente:'Guía (Aprende): Las áreas de Educación Básica',tema:'estr',norma:'CNB, 5.1'}
 ];
@@ -594,7 +594,7 @@ const diagnosticoBanco=[
   {k:'dg-c-01',tema:'concr',tipo:'sel',q:'¿En cuántos ámbitos se concreta el CNB?',o:['Dos','Tres','Cuatro','Cinco'],a:1,norma:'CNB, 2.9'},
   {k:'dg-c-02',tema:'concr',tipo:'sel',q:'En el ámbito local e institucional, ¿por medio de qué se comparte la responsabilidad de la educación?',o:['Del Proyecto Educativo de Centro y el Plan Educativo de Aula','Del calendario escolar','Del libro de texto','Del boletín de calificaciones'],a:0,norma:'CNB, 2.9'},
   {k:'dg-c-03',tema:'concr',tipo:'sel',q:'¿Cuántos rasgos enumera el Perfil del y la Docente?',o:['Cinco','Siete','Doce','Nueve'],a:3,norma:'CNB, 2.8'},
-  {k:'dg-c-04',tema:'concr',tipo:'sel',q:'Según el capítulo 9, ¿quién tiene la responsabilidad directa de la gestión educativa?',o:['La Dirección Distrital','El nivel central','La Dirección del centro educativo','La Dirección Departamental de Educación'],a:2,norma:'CNB, cap. 9'},
+  {k:'dg-c-04',tema:'concr',tipo:'sel',q:'Según «Sistemas de Apoyo a la Ejecución Curricular», ¿quién tiene la responsabilidad directa de la gestión educativa?',o:['La Dirección Distrital','El nivel central','La Dirección del centro educativo','La Dirección Departamental de Educación'],a:2,norma:'CNB, Sistemas de Apoyo a la Ejecución Curricular'},
   {k:'dg-c-05',tema:'concr',tipo:'vf',q:'El CNB enumera cinco objetivos de la adecuación curricular.',a:true,norma:'CNB, 2.10'},
   {k:'dg-c-06',tema:'concr',tipo:'vf',q:'El Perfil del y la Docente pide «un espíritu de innovación e investigación».',a:true,norma:'CNB, 2.8, inciso c)'},
   {k:'dg-c-07',tema:'concr',tipo:'vf',q:'Según el CNB, la adecuación curricular se hace sin participación de la comunidad.',a:false,norma:'CNB, 2.11.2'},
@@ -741,14 +741,14 @@ const laboratorioDirector={
        {t:'Converso con él y le leo el perfil: el profesorado debe evidenciar una gran disponibilidad para la formación continua y para la actualización de conocimientos.',ok:true,porque:'Es el inciso b) del apartado 2.8: «Posee una gran disponibilidad para la formación continua, y para la actualización de conocimientos, desarrollo de habilidades, destrezas y actitudes». El perfil enumera nueve rasgos, de la a) a la i).'},
        {t:'Le digo que el CNB no habla de los docentes.',ok:false,porque:'Sí habla: el apartado 2.8 se llama «Perfil del y la Docente».'}
      ],norma:'CNB, 2.8, inciso b)'},
-    {k:'lab-direccion',tema:'concr',titulo:'CNB, cap. 9 · La responsabilidad de la Dirección',
+    {k:'lab-direccion',tema:'concr',titulo:'CNB, Sistemas de Apoyo a la Ejecución Curricular · La responsabilidad de la Dirección',
      situacion:'Un colega le asegura que el liderazgo académico del centro «le toca a la Dirección Distrital», y que la Dirección del centro solo firma papeles.',
      pregunta:'¿Qué hace usted?',
      opciones:[
-       {t:'Le doy la razón y dejo lo académico a la Dirección Distrital.',ok:false,porque:'El capítulo 9 da a la Dirección Distrital otra tarea: capacitar, operar la información y orientar la supervisión de la gestión curricular.'},
-       {t:'Le digo que el liderazgo académico es de cada docente por separado.',ok:false,porque:'El capítulo 9 nombra a la Dirección del centro; al equipo directivo y docente le da la responsabilidad sobre los componentes del Proyecto Educativo de Centro.'},
-       {t:'Le leo el capítulo 9: la Dirección del centro educativo tiene la responsabilidad directa de la gestión educativa, del liderazgo académico y del cumplimiento escolar.',ok:true,porque:'Es el capítulo 9: «La Dirección del centro educativo tiene la responsabilidad directa de la gestión educativa, del liderazgo académico y del cumplimiento escolar. El equipo directivo y docente del Centro tiene la responsabilidad de estructurar, desarrollar, gestionar, monitorear y controlar los diversos componentes del PEC, de acuerdo a su propio contexto».'}
-     ],norma:'CNB, cap. 9'},
+       {t:'Le doy la razón y dejo lo académico a la Dirección Distrital.',ok:false,porque:'«Sistemas de Apoyo a la Ejecución Curricular» da a la Dirección Distrital otra tarea: capacitar, operar la información y orientar la supervisión de la gestión curricular.'},
+       {t:'Le digo que el liderazgo académico es de cada docente por separado.',ok:false,porque:'«Sistemas de Apoyo a la Ejecución Curricular» nombra a la Dirección del centro; al equipo directivo y docente le da la responsabilidad sobre los componentes del Proyecto Educativo de Centro.'},
+       {t:'Le leo lo que dice «Sistemas de Apoyo a la Ejecución Curricular»: la Dirección del centro educativo tiene la responsabilidad directa de la gestión educativa, del liderazgo académico y del cumplimiento escolar.',ok:true,porque:'Lo dice «Sistemas de Apoyo a la Ejecución Curricular»: «La Dirección del centro educativo tiene la responsabilidad directa de la gestión educativa, del liderazgo académico y del cumplimiento escolar. El equipo directivo y docente del Centro tiene la responsabilidad de estructurar, desarrollar, gestionar, monitorear y controlar los diversos componentes del PEC, de acuerdo a su propio contexto».'}
+     ],norma:'CNB, Sistemas de Apoyo a la Ejecución Curricular'},
     // ── Tema 4 · Estructura: niveles, áreas, ejes y estándares ──
     {k:'lab-obligatoriedad',tema:'estr',titulo:'CNB, cap. 3 · Hasta dónde llega la obligatoriedad',
      situacion:'En el círculo de estudio le preguntan qué tramo del sistema abarca «la obligatoriedad del CNB», con las palabras del propio CNB.',

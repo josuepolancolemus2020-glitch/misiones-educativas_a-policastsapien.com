@@ -702,8 +702,8 @@ function revisa(a) {
   ok(a.hayPdf, 'el Reglamento de Centros Educativos está en _dev/leyes/, que es donde se guardan las fuentes');
   ok(a.leeme.includes(path.basename(PDF)) && /misión D09/.test(a.leeme) && /columna derecha/.test(a.leeme), 'y el README de las fuentes nombra el PDF, la misión y cómo se lee');
   const laFuente = textoDe(pagina, 'la-fuente');
-  ok(/Reglamento de Centros Educativos\./.test(laFuente) && /Acuerdo Ejecutivo No\. 1361-SE-2014/.test(laFuente) && /La Gaceta No\. 33,533, del 17 de septiembre de 2014/.test(laFuente) && /Tiene 76 artículos/.test(laFuente) && /9 páginas/.test(laFuente) && /de A\. 174 a A\. 182/.test(laFuente) && /Choluteca/.test(laFuente),
-    'la sección Aprende presenta la fuente entera: el Acuerdo Ejecutivo No. 1361-SE-2014, su Gaceta, sus 76 artículos y las 9 páginas del PDF');
+  ok(/Reglamento de Centros Educativos\./.test(laFuente) && /Acuerdo Ejecutivo No\. 1361-SE-2014/.test(laFuente) && /La Gaceta No\. 33,533, del 17 de septiembre de 2014/.test(laFuente) && /Tiene 76 artículos/.test(laFuente) && /El PDF que guarda la plataforma tiene 9 páginas\./.test(laFuente) && !/A\. 1\d\d/.test(laFuente) && /Choluteca/.test(laFuente),
+    'la sección Aprende presenta la fuente entera: el Acuerdo Ejecutivo No. 1361-SE-2014, su Gaceta, sus 76 artículos y las 9 páginas del PDF, sin el pie impreso');
   const ref = textoDe(pagina, 'docente-referencia');
   ok(/una sola fuente/.test(ref) && /Acuerdo Ejecutivo No\. 1361-SE-2014/.test(ref) && /La Gaceta No\. 33,533 del 17 de septiembre de 2014/.test(ref) && /PDF de 9 páginas/.test(ref) && /La página que se cita es la hoja del PDF/.test(ref) && /mezcla las dos columnas/.test(ref),
     'Recursos la repite, dice que es la única, avisa que la página citada es la hoja del PDF y que el texto extraído mezcla las columnas');
@@ -736,6 +736,13 @@ function revisa(a) {
   const pies = [].concat(...todo.map(([k, t]) => (t.match(/A\. \d{3}/g) || []).filter(p => +p.slice(3) < 174 || +p.slice(3) > 182).map(p => k + ': ' + p)));
   const pie181 = todo.filter(([, t]) => /A\. 181/.test(t) && !/(?:página|pág\.|hoja) 8[^.]{0,80}A\. 181|A\. 181[^.]{0,80}(?:página|pág\.|hoja) 8/.test(t)).map(x => x[0]);
   ok(!pies.length && /A\. 181/.test(textoPagina) && !pie181.includes('página'), 'el pie impreso que se nombra va de A. 174 a A. 182, y el A. 181 es el de la página 8', pies.concat(pie181));
+  /* El pie de La Gaceta («A. 1xx») no se estudia: la cita es la hoja del
+     PDF. Se nombra una sola vez, en Recursos, para decir que no es la
+     página que se cita. En Aprende, y en su tarjeta «La fuente», no va
+     (decisión de Josué, diciembre de 2026). */
+  const aprendeD09 = pagina.slice(pagina.indexOf('id="s-aprende"'), pagina.indexOf('id="s-estructura"'));
+  const piesAprende = sinEtiquetas(aprendeD09).match(/A\. 1\d\d/g) || [];
+  ok(aprendeD09.length > 2000 && /La fuente: el Reglamento de Centros Educativos/.test(aprendeD09) && !piesAprende.length, 'la sección Aprende, con su tarjeta «La fuente», no nombra ningún pie impreso «A. 1xx»: el pie solo sale en Recursos', piesAprende);
 
   /* Cada tarjeta de Aprende que enseña un artículo termina diciendo de dónde
      sale. Las tres que no enseñan un dato del texto no la llevan. */
@@ -1167,6 +1174,8 @@ const ENSAYOS = [
   ['la pantalla cita un inciso n) que el artículo 65 no tiene', /^ni la pantalla$/, dice('Las funciones están en el Reglamento, art. 65, inciso n).')],
   ['la pantalla nombra un artículo que no se leyó en la imagen', /^ni la pantalla$/, dice('Véase también el artículo 68.')],
   ['la pantalla cita un inciso que ningún artículo tiene', /^ni la pantalla$/, dice('Es el inciso n) del artículo 65.')],
+  ['«Cuánto mide» vuelve a decir de qué pie a qué pie va el impreso', /Aprende, con su tarjeta «La fuente», no nombra ningún pie/, a => { a.pagina = cambia(a.pagina, 'El PDF que guarda la plataforma tiene 9 páginas.</div>', 'El PDF que guarda la plataforma tiene 9 páginas; el pie impreso va de A. 174 a A. 182.</div>'); }],
+  ['el párrafo del artículo 76 vuelve a nombrar el pie de la última hoja', /Aprende, con su tarjeta «La fuente», no nombra ningún pie/, a => { a.pagina = cambia(a.pagina, 'Las firmas están en la última hoja.', 'Las firmas están en la última hoja, la del pie A. 182.'); }],
   ['la pantalla le pone al artículo 65 un pie que no es', /el pie impreso que se nombra/, dice('El artículo 65 lleva el pie A. 191.')],
   ['una tarjeta de Aprende pierde su fuente', /termina con «Reglamento», su artículo y su inciso/, a => { a.pagina = cambia(a.pagina, '<p class="fuente-guia">📜 Reglamento, art. 65, inciso j).</p>', ''); }],
   ['una tarjeta de Aprende calla que cita el Reglamento', /termina con «Reglamento», su artículo y su inciso/, a => { a.pagina = cambia(a.pagina, '<p class="fuente-guia">📜 Reglamento, art. 65, inciso j).</p>', '<p class="fuente-guia">📜 art. 65, inciso j).</p>'); }],

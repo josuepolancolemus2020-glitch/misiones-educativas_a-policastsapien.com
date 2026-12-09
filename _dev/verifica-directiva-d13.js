@@ -130,7 +130,14 @@ const PDFS = {
    solo entonces se usa. La hoja del PDF no va en la tabla porque no
    hace falta: es siempre el número impreso más uno, y eso se comprueba
    en cada cita. «cap. 3» es el capítulo entero (de la entrada, en la
-   23, al final del 3.4.3, en la 28). */
+   23, al final del 3.4.3, en la 28).
+   El capítulo 9 también se nombra por su título, «Sistemas de Apoyo a la
+   Ejecución Curricular» (índice y hoja del capítulo, en la 63): las
+   preguntas lo citan así porque «cap. 9» le dice a quien responde que el
+   CNB tiene al menos nueve capítulos, y eso es la respuesta de
+   `cp-nueve-capitulos` (decisión de Josué, diciembre de 2026). Solo ese
+   título, con sus mayúsculas: no cualquier texto después de «CNB, ». */
+const TITULO_CAP_9 = 'Sistemas de Apoyo a la Ejecución Curricular';
 const R = (a, b) => [a, b === undefined ? a : b];
 const TABLA = {
   '2.1': R(13), '2.2': R(13, 15), '2.3': R(16), '2.4': R(16), '2.5': R(16, 17),
@@ -140,8 +147,11 @@ const TABLA = {
   'cap. 3': R(23, 28), '3.1': R(23, 25), '3.1.1': R(23, 24), '3.1.2': R(24, 25), '3.1.3': R(25), '3.1.4': R(25),
   '3.2': R(26), '3.3': R(26, 27), '3.3.1': R(26), '3.3.2': R(26, 27), '3.3.3': R(27),
   '3.4': R(27, 28), '3.4.1': R(27, 28), '3.4.2': R(28), '3.4.3': R(28),
-  '5.1': R(34), '5.6.1': R(37), '6.6': R(48), 'cap. 9': R(63), '9.1': R(63)
+  '5.1': R(34), '5.6.1': R(37), '6.6': R(48), 'cap. 9': R(63), [TITULO_CAP_9]: R(63), '9.1': R(63)
 };
+/* Parte «2.8 a 2.11» o «2.1 y 2.2» en sus apartados. El título del
+   capítulo 9 lleva « a » dentro y no se parte. */
+const partirAps = s => (String(s) === TITULO_CAP_9 ? [TITULO_CAP_9] : String(s).split(/ (?:a|y) /));
 /* Los incisos con letra de los apartados que los usan, cada uno con su
    página: el a) del 2.2 empieza en la 13 y termina en la 14; el d), en la
    14 y la 15. Las utilidades del 3.4.1 se parten: de la a. a la i. en la 27
@@ -161,7 +171,7 @@ const HOJA_PORTADA = 2, HOJA_REFERENCIAS = 68, HOJA_ART_90 = 15;
 const PAGINAS_USADAS = [...new Set([].concat(...Object.values(TABLA).map(([a, b]) => { const o = []; for (let p = a; p <= b; p++) o.push(p); return o; })))];
 /* De qué tema es cada apartado: la pregunta cita uno del suyo. */
 const TEMA_DE = {
-  nat: /^(?:2\.1|2\.2)$/, rumbo: /^2\.[3-6](?:\.\d)?$/, concr: /^(?:2\.(?:8|9|10|11)(?:\.\d)?|cap\. 9|9\.1)$/,
+  nat: /^(?:2\.1|2\.2)$/, rumbo: /^2\.[3-6](?:\.\d)?$/, concr: new RegExp('^(?:2\\.(?:8|9|10|11)(?:\\.\\d)?|cap\\. 9|' + TITULO_CAP_9 + '|9\\.1)$'),
   estr: /^(?:cap\. 3|3\.\d(?:\.\d)?|5\.1|5\.6\.1|6\.6)$/
 };
 
@@ -496,7 +506,7 @@ function unidades(C, falsas) {
      inciso es de ese apartado, y la página es la de ese apartado o la
      de ese inciso;
    · sin apartado delante, la página es una de las que la misión usa. */
-const AP = '(?:cap\\. \\d|\\d\\.\\d{1,2}(?:\\.\\d)?)';
+const AP = '(?:cap\\. \\d|\\d\\.\\d{1,2}(?:\\.\\d)?|' + TITULO_CAP_9 + ')';
 const LOC = AP + '(?: (?:a|y) ' + AP + ')?';
 const INC = '(?:, incisos? [a-n][).](?: y [a-n][).])?)?';
 const PAGS = '(págs?)\\. (\\d{1,2})(?: (y|a) (\\d{1,2}))? (impresas?), (hojas?) (\\d{1,2})(?: (y|a) (\\d{1,2}))?';
@@ -521,7 +531,7 @@ function citaMal(m) {
     const ajenas = pags.filter(p => !PAGINAS_USADAS.includes(p));
     return ajenas.length ? 'la página ' + ajenas.join(', ') + ' no es de ningún apartado que la misión use' : '';
   }
-  const aps = m[1].split(/ (?:a|y) /);
+  const aps = partirAps(m[1]);
   const fuera = aps.filter(x => !TABLA[x]);
   if (fuera.length) return 'el apartado ' + fuera.join(', ') + ' no está entre los que se leyeron en la imagen';
   let rangos = aps.map(x => TABLA[x]);
@@ -551,7 +561,7 @@ function piezasMal(piezas) {
   while ((m = RE_PIEZA_CNB.exec(piezas))) {
     hay++;
     if (m[1]) continue;
-    const aps = m[2].split(/ (?:a|y) /);
+    const aps = partirAps(m[2]);
     const fuera = aps.filter(x => !TABLA[x]);
     if (fuera.length) return 'el apartado ' + fuera.join(', ') + ' no está entre los que se leyeron en la imagen';
     if (m[3]) {
@@ -617,7 +627,7 @@ function deNorma(s) {
     let x;
     RE_PIEZA_CNB.lastIndex = 0;
     while ((x = RE_PIEZA_CNB.exec(m[1]))) {
-      if (x[1]) out.fija = true; else out.aps.push(...x[2].split(/ (?:a|y) /));
+      if (x[1]) out.fija = true; else out.aps.push(...partirAps(x[2]));
     }
   });
   return out;
@@ -1043,13 +1053,13 @@ function revisa(a) {
      sale: nombra el apartado, el capítulo o el inciso, o copia entre comillas
      las palabras del impreso. */
   const buenas = lab.map(c => ({ c, b: (c.opciones || []).find(o => o.ok) || {}, n: deNorma(c.norma) }));
-  const nombra = (dice, ap) => (/^cap\. /.test(ap) ? new RegExp('capítulo ' + ap.slice(5) + '(?!\\d)').test(dice) : new RegExp('(?<![\\d.])' + ap.replace(/\./g, '\\.') + '(?![\\d])').test(dice));
+  const nombra = (dice, ap) => (ap === TITULO_CAP_9 ? dice.includes('«' + TITULO_CAP_9 + '»') : /^cap\. /.test(ap) ? new RegExp('capítulo ' + ap.slice(5) + '(?!\\d)').test(dice) : new RegExp('(?<![\\d.])' + ap.replace(/\./g, '\\.') + '(?![\\d])').test(dice));
   const RE_TITULO_CASO = new RegExp('^CNB, (' + LOC + ')(?: ([a-n])\\))? · \\S');
   const sinApartado = buenas.filter(x => {
     const dice = String(x.b.t) + ' ' + String(x.b.porque);
     const t = RE_TITULO_CASO.exec(String(x.c.titulo));
     if (!t) return true;
-    const suyos = t[1].split(/ (?:a|y) /);
+    const suyos = partirAps(t[1]);
     if (!suyos.every(ap => x.n.aps.includes(ap))) return true;
     if (t[2] && !new RegExp('incisos? (?:[a-n]\\) y )?' + t[2] + '\\)').test(String(x.c.norma))) return true;
     return !(suyos.some(ap => nombra(dice, ap)) || (t[2] && new RegExp('inciso ' + t[2] + '\\)').test(dice)) || /«[^«»]{25,}»/.test(String(x.b.porque)));
@@ -1077,6 +1087,22 @@ function revisa(a) {
     return !(n.aps.some(ap => TEMA_DE[it.tema] && TEMA_DE[it.tema].test(ap)) || (it.tema === 'nat' && n.fija));
   }).map(it => (it.k || it.q) + ' (' + it.tema + '): ' + it.norma);
   ok(!temaCruzado.length, 'y cada pregunta cita un apartado de su tema', temaCruzado.slice(0, 4));
+  /* `cp-nueve-capitulos` pregunta cuántos capítulos tiene el CNB. Toda
+     pregunta que nombra el capítulo 9, o cuya cita «CNB, cap. 9» se ve al
+     responder (debajo de la pregunta, en el panel del 100 %, en el acierto
+     del laboratorio), le sopla que hay al menos nueve. Esas citan el
+     título del capítulo. Las tarjetas de estudio, la ficha y Recursos
+     siguen diciendo «cap. 9»: no se responden. */
+  const RE_PISTA_CAP_9 = /\bcap(?:\.|ítulo) ?9(?!\d)/i;
+  const pistasBanco = preguntas.filter(it => RE_PISTA_CAP_9.test(JSON.stringify(it))).map(it => it.banco + ' ' + (it.k || it.q));
+  ok(examen.some(it => it.k === 'cp-nueve-capitulos') && preguntas.filter(it => it.norma === 'CNB, ' + TITULO_CAP_9).length >= 5 && !pistasBanco.length,
+    'ninguna pregunta, opción, razón, título de caso ni cita del examen, del diagnóstico o del laboratorio nombra el capítulo 9: cita su título, porque `cp-nueve-capitulos` pregunta cuántos capítulos tiene el CNB', pistasBanco);
+  const tareaCentro = textoDe(pagina, 'tarea-mi-centro');
+  const practicasCap = [['quiz', C.qzData], ['«¿Qué apartado lo resuelve?»', C.describeData], ['Generador de Tareas', C.identifyTaskDB], ['Generador de Tareas', C.classifyTaskDB]];
+  const pistasPractica = practicasCap.filter(([, b]) => !Array.isArray(b) || !b.length).map(([d]) => d + ': no está')
+    .concat(...practicasCap.map(([d, b]) => (b || []).filter(it => RE_PISTA_CAP_9.test(JSON.stringify(it))).map(it => d + ': ' + String(it.q || it.desc || it.s || it.w).slice(0, 70))))
+    .concat(RE_PISTA_CAP_9.test(tareaCentro) || !tareaCentro.includes('(CNB, ' + TITULO_CAP_9 + ')') ? ['la tarea «mire su centro»'] : []);
+  ok(!pistasPractica.length, 'ni las prácticas que se responden (quiz, «¿Qué apartado lo resuelve?», Generador de Tareas y la tarea «mire su centro») nombran el capítulo 9', pistasPractica);
   const flojos = criticos.filter(c => c.banco.length < 3).map(c => c.k);
   ok(!flojos.length && (C.critCaseQuestions || []).length >= 4, 'la prueba de Pensamiento Crítico va aparte y tiene sus seis bancos: caso, error, decisión, comparación, causa y efecto', flojos);
   ok(/despues\('gradeEval',ddPintaFalta\)/.test(propio) && /despues\('calcCritTotal',ddPintaFaltaCritica\)/.test(propio) && /id="faltaPanel"/.test(pagina) && /id="faltaCritPanel"/.test(pagina),
@@ -1422,6 +1448,25 @@ const ENSAYOS = [
   ['un caso pregunta qué «debe» hacerse', /una sola decisión correcta y la razón/, enCaso('lab-instrumento', "pregunta:'¿Qué hace usted\\?'", "pregunta:'¿Qué debe hacer?'")],
   ['un tema se queda sin casos', /cuatro casos o más de cada tema/, a => { a.contenido = cambia(a.contenido, /tema:'concr',titulo:/g, "tema:'estr',titulo:"); }],
   ['un caso cita un apartado que no es el de su título', /cada caso cita el apartado que lo resuelve/, enCaso('lab-autonomia', "norma:'CNB, 2\\.5, inciso d\\)'", "norma:'CNB, 2.4'")],
+  ["la pregunta mc-pone-en-practica vuelve a nombrar el capítulo 9", /nombra el capítulo 9: cita su título/, a => { a.contenido = cambia(a.contenido, "q:'Según «Sistemas de Apoyo a la Ejecución Curricular», ¿qué hace el centro", "q:'Según el capítulo 9, ¿qué hace el centro"); }],
+  ["la cita de mc-pone-en-practica vuelve a ser «CNB, cap. 9»", /nombra el capítulo 9: cita su título/, a => { a.contenido = cambia(a.contenido, "ejecución curricular',tema:'concr',norma:'CNB, Sistemas de Apoyo a la Ejecución Curricular'},", "ejecución curricular',tema:'concr',norma:'CNB, cap. 9'},"); }],
+  ["la pregunta mc-nivel-central vuelve a nombrar el capítulo 9", /nombra el capítulo 9: cita su título/, a => { a.contenido = cambia(a.contenido, "q:'Según «Sistemas de Apoyo a la Ejecución Curricular», ¿quién es el responsable", "q:'Según el capítulo 9, ¿quién es el responsable"); }],
+  ["la cita de mc-nivel-central vuelve a ser «CNB, cap. 9»", /nombra el capítulo 9: cita su título/, a => { a.contenido = cambia(a.contenido, "k:'mc-nivel-central',tema:'concr',norma:'CNB, Sistemas de Apoyo a la Ejecución Curricular'", "k:'mc-nivel-central',tema:'concr',norma:'CNB, cap. 9'"); }],
+  ["la cita de cp-liderazgo-academico vuelve a ser «CNB, cap. 9»", /nombra el capítulo 9: cita su título/, a => { a.contenido = cambia(a.contenido, "k:'cp-liderazgo-academico',tema:'concr',norma:'CNB, Sistemas de Apoyo a la Ejecución Curricular'", "k:'cp-liderazgo-academico',tema:'concr',norma:'CNB, cap. 9'"); }],
+  ["la pregunta dg-c-04 vuelve a nombrar el capítulo 9", /nombra el capítulo 9: cita su título/, a => { a.contenido = cambia(a.contenido, "q:'Según «Sistemas de Apoyo a la Ejecución Curricular», ¿quién tiene la responsabilidad", "q:'Según el capítulo 9, ¿quién tiene la responsabilidad"); }],
+  ["la cita de dg-c-04 vuelve a ser «CNB, cap. 9»", /nombra el capítulo 9: cita su título/, a => { a.contenido = cambia(a.contenido, "a:2,norma:'CNB, Sistemas de Apoyo a la Ejecución Curricular'}", "a:2,norma:'CNB, cap. 9'}"); }],
+  ["el título del caso lab-direccion vuelve a ser «CNB, cap. 9»", /nombra el capítulo 9: cita su título/, a => { a.contenido = cambia(a.contenido, "titulo:'CNB, Sistemas de Apoyo a la Ejecución Curricular · La responsabilidad", "titulo:'CNB, cap. 9 · La responsabilidad"); }],
+  ["una razón equivocada de lab-direccion vuelve a decir «El capítulo 9 da…»", /nombra el capítulo 9: cita su título/, a => { a.contenido = cambia(a.contenido, "porque:'«Sistemas de Apoyo a la Ejecución Curricular» da a la Dirección Distrital", "porque:'El capítulo 9 da a la Dirección Distrital"); }],
+  ["una razón equivocada de lab-direccion vuelve a decir «El capítulo 9 nombra…»", /nombra el capítulo 9: cita su título/, a => { a.contenido = cambia(a.contenido, "porque:'«Sistemas de Apoyo a la Ejecución Curricular» nombra a la Dirección del centro", "porque:'El capítulo 9 nombra a la Dirección del centro"); }],
+  ["la opción correcta de lab-direccion vuelve a decir «Le leo el capítulo 9»", /nombra el capítulo 9: cita su título/, a => { a.contenido = cambia(a.contenido, "{t:'Le leo lo que dice «Sistemas de Apoyo a la Ejecución Curricular»: la Dirección", "{t:'Le leo el capítulo 9: la Dirección"); }],
+  ["la razón correcta de lab-direccion vuelve a decir «Es el capítulo 9»", /nombra el capítulo 9: cita su título/, a => { a.contenido = cambia(a.contenido, "porque:'Lo dice «Sistemas de Apoyo a la Ejecución Curricular»: «La Dirección", "porque:'Es el capítulo 9: «La Dirección"); }],
+  ["la cita de lab-direccion vuelve a ser «CNB, cap. 9»", /nombra el capítulo 9: cita su título/, a => { a.contenido = cambia(a.contenido, "],norma:'CNB, Sistemas de Apoyo a la Ejecución Curricular'},", "],norma:'CNB, cap. 9'},"); }],
+  ["el quiz vuelve a citar «(CNB, cap. 9)»", /nombran el capítulo 9/, a => { a.contenido = cambia(a.contenido, "centro educativo? (CNB, Sistemas de Apoyo a la Ejecución Curricular)'", "centro educativo? (CNB, cap. 9)'"); }],
+  ["una opción equivocada de «¿Qué apartado lo resuelve?» vuelve a ser «CNB, cap. 9»", /nombran el capítulo 9/, a => { a.contenido = cambia(a.contenido, "opts:['CNB, 3.3','CNB, 2.10','CNB, Sistemas de Apoyo a la Ejecución Curricular','CNB, 2.6.5']", "opts:['CNB, 3.3','CNB, 2.10','CNB, cap. 9','CNB, 2.6.5']"); }],
+  ["la respuesta de «¿Qué apartado lo resuelve?» vuelve a ser «CNB, cap. 9»", /nombran el capítulo 9/, a => { a.contenido = cambia(a.contenido, "ans:'CNB, Sistemas de Apoyo a la Ejecución Curricular',opts:['CNB, 2.8','CNB, 2.9','CNB, Sistemas de Apoyo a la Ejecución Curricular','CNB, cap. 3']", "ans:'CNB, cap. 9',opts:['CNB, 2.8','CNB, 2.9','CNB, cap. 9','CNB, cap. 3']"); }],
+  ["una respuesta del Generador de Tareas vuelve a citar «(CNB, cap. 9)»", /nombran el capítulo 9/, a => { a.contenido = cambia(a.contenido, "cumplimiento escolar» (CNB, Sistemas de Apoyo a la Ejecución Curricular)'}", "cumplimiento escolar» (CNB, cap. 9)'}"); }],
+  ["una cita del Generador de Tareas vuelve a ser «CNB, cap. 9»", /nombran el capítulo 9/, a => { a.contenido = cambia(a.contenido, "n:'CNB, Sistemas de Apoyo a la Ejecución Curricular',g:'Al Centro Educativo", "n:'CNB, cap. 9',g:'Al Centro Educativo"); }],
+  ["la tarea «mire su centro» vuelve a citar «(CNB, cap. 9)»", /nombran el capítulo 9/, a => { a.pagina = cambia(a.pagina, "gestión educativa (CNB, Sistemas de Apoyo a la Ejecución Curricular)</div>", "gestión educativa (CNB, cap. 9)</div>"); }],
   ['el título de un caso nombra otro apartado', /cada caso cita el apartado que lo resuelve/, a => { a.contenido = cambia(a.contenido, "titulo:'CNB, 2.9 · Los tres ámbitos'", "titulo:'CNB, 2.8 · Los tres ámbitos'"); }],
   ['el título de un caso nombra otro inciso', /cada caso cita el apartado que lo resuelve/, a => { a.contenido = cambia(a.contenido, "titulo:'CNB, 2.5 d) · Autonomía'", "titulo:'CNB, 2.5 f) · Autonomía'"); }],
   ['la razón de un caso cambia las palabras del impreso', /lo que la razón cita entre comillas/, enCaso('lab-correlacion', 'en particular los siguientes sectores', 'en especial los siguientes sectores')],
