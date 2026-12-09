@@ -88,6 +88,8 @@
     '📚 Grado y sección': '📚 Grade and section',
     '🔑 Código de aula (te lo da tu maestro)': '🔑 Classroom code (your teacher gives it to you)',
     '✅ Guardar': '✅ Save', 'Ahora no': 'Not right now', 'Cancelar': 'Cancel',
+    'Ahora no ✕': 'Not now ✕', 'OPCIONAL': 'OPTIONAL',
+    'Llénalo solo si tu maestro te lo pide para darte seguimiento.': 'Only fill this in if your teacher asks, for follow-up.',
     /* ejemplos de los campos (viven en el atributo placeholder) */
     'Ej.: Ana López o A07': 'e.g., Ana López or A07', 'Ej.: 7': 'e.g., 7',
     'Ej.: Esc. Francisco Morazán': 'e.g., Francisco Morazán School', 'Ej.: 6to A': 'e.g., 6th A',

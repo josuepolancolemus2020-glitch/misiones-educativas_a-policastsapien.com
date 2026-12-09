@@ -446,7 +446,21 @@
     '.metas-id-luego{background:#eef2f7;color:#636e72;}' +
     '.metas-id-aulamsg{font-size:0.8rem;font-weight:700;color:#636e72;margin:0.3rem 0 0;min-height:1rem;}' +
     '.metas-id-aulaok{color:#1e7d34;}' +
-    '.metas-id-aulaerr{color:#c0392b;}';
+    '.metas-id-aulaerr{color:#c0392b;}' +
+    /* «Ahora no ✕» va arriba y con contorno rojo para que el alumno vea de
+       entrada que puede saltarse la ventana; el ::after agranda el blanco de
+       toque a 44 px sin cambiar el dibujo aprobado de 36 px. */
+    '.metas-id-saltar-fila{display:flex;justify-content:flex-end;margin:-.45rem -.55rem .15rem 0}' +
+    '.metas-id-saltar{position:relative;flex:0 0 auto;border:2px solid #e53935;background:#fff;color:#d32f2f;border-radius:999px;padding:.32rem .85rem;font-size:.82rem;font-weight:800;font-family:inherit;cursor:pointer;white-space:nowrap;min-height:36px;box-shadow:0 2px 8px rgba(229,57,53,.18);transition:background .15s,color .15s,transform .1s}' +
+    '.metas-id-saltar::after{content:"";position:absolute;inset:-6px -2px}' +
+    '.metas-id-saltar:hover{background:#fdecea}' +
+    '.metas-id-saltar:active{background:#e53935;color:#fff;transform:scale(.97)}' +
+    '.metas-id-opc{display:inline-block;background:#e8f1fb;color:#1565c0;border-radius:999px;padding:.14rem .6rem;font-size:.72rem;font-weight:800;letter-spacing:.02em;margin:0 0 .35rem}' +
+    '.metas-id-card p.metas-id-explica{font-size:.86rem;color:#2d3436;margin:0 0 .5rem}' +
+    /* Las misiones arrancan en letra grande y esa regla agranda todo span con
+       !important: el chip se volvía un letrero. Queda del tamaño de las
+       etiquetas de los campos, que tampoco crecen; el subtítulo sí crece. */
+    'body.letra-grande .metas-id-card .metas-id-opc{font-size:.72rem!important;line-height:1.5}';
 
   function escHtml(t) {
     return String(t == null ? '' : t)
@@ -499,8 +513,10 @@
     var ov = document.createElement('div');
     ov.className = 'metas-id-overlay'; ov.id = 'metasIdModal';
     ov.innerHTML = '<div class="metas-id-card" role="dialog" aria-modal="true" aria-label="Identifícate">' +
+      '<div class="metas-id-saltar-fila"><button type="button" class="metas-id-saltar" id="metasIdLuego">Ahora no ✕</button></div>' +
       '<h3>👋 ¡Hola, explorador!</h3>' +
-      '<p>Escribe tus datos <strong>una sola vez</strong> para que tu maestro sepa que estos logros son tuyos.</p>' +
+      '<span class="metas-id-opc">OPCIONAL</span>' +
+      '<p class="metas-id-explica">Llénalo solo si tu maestro te lo pide para darte seguimiento.</p>' +
       '<label for="metasIdNombre">👤 Tu nombre o código de alumno</label>' +
       '<input id="metasIdNombre" type="text" maxlength="60" autocomplete="off" placeholder="Ej.: Ana López o A07">' +
       '<label for="metasIdNum">🔢 Tu número de lista <span id="metasIdNumOpc">(opcional)</span></label>' +
@@ -519,7 +535,6 @@
         '<input type="checkbox" id="metasIdReiniciarChk" checked style="margin-top:3px;width:18px;height:18px;flex:0 0 auto">' +
         '<span id="metasIdReinicioTxt"></span></label></div>' +
       '<div class="metas-id-acciones">' +
-      '<button type="button" class="metas-id-btn metas-id-luego" id="metasIdLuego">Ahora no</button>' +
       '<button type="button" class="metas-id-btn metas-id-guardar" id="metasIdGuardar">✅ Guardar</button>' +
       '</div></div>';
     document.body.appendChild(ov);

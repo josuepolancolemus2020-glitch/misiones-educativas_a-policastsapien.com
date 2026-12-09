@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Boceto · Ventana «¡Hola, explorador!» opcional</title>
+<!-- Boceto de referencia: no se publica (_dev/). No es la aplicación y no
+     cambia nada de ella. Guarda el diseño que Josué aprobó para la ventana
+     «👋 ¡Hola, explorador!» (js/metas-registro.js, abrirIdentificacion), para
+     que quien la toque después sepa qué se pidió y por qué. -->
+<link rel="stylesheet" href="../css/vendor/fuentes/fuentes.css">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #e8eef6; color: #0f172a; font-family: Outfit, system-ui, sans-serif; font-size: 15px; line-height: 1.45; }
+.pagina { max-width: 900px; margin: 0 auto; padding: 16px 16px 64px; }
+h1 { margin: 0 0 8px; font-size: 22px; color: #1e3a7c; }
+h2 { margin: 28px 0 8px; font-size: 18px; color: #1e3a7c; }
+img { display: block; max-width: 100%; height: auto; border-radius: 14px; box-shadow: 0 6px 20px rgba(15,23,42,.15); background: #fff; }
+.solo { max-width: 360px; }
+ul { padding-left: 1.2rem; }
+</style>
+</head>
+<body>
+<main class="pagina">
+  <h1>Ventana «👋 ¡Hola, explorador!»: antes y después</h1>
+  <p>Diseño aprobado por Josué. Llenar la ventana es opcional: el alumno lo hace solo si su maestro se lo pide, y «Ahora no» se ve de entrada.</p>
+
+  <h2>Antes (v622) y después, lado a lado</h2>
+  <img src="boceto-modal-explorador/boceto-lado-a-lado.png" width="820" height="888"
+       alt="A la izquierda la ventana de antes, con «Ahora no» gris abajo junto a «Guardar». A la derecha la propuesta, con «Ahora no ✕» rojo arriba a la derecha, el chip OPCIONAL y solo «Guardar» abajo.">
+
+  <h2>Después, a 360 px</h2>
+  <img class="solo" src="boceto-modal-explorador/despues.png" width="360" height="800"
+       alt="La ventana aprobada en un teléfono de 360 px: el título en una sola línea y «Ahora no ✕» arriba a la derecha.">
+
+  <h2>Cómo quedó en la app (v624), a 360 px</h2>
+  <p>Capturas de «Misión Los Adjetivos» antes y después, y la ventana en inglés en «¿Qué es un robot?».</p>
+  <div style="display:flex;gap:16px;flex-wrap:wrap">
+    <img class="solo" style="width:300px" src="boceto-modal-explorador/captura-antes-360.png" alt="Antes: «Ahora no» gris abajo, junto a «Guardar».">
+    <img class="solo" style="width:300px" src="boceto-modal-explorador/captura-despues-360.png" alt="Después: «Ahora no ✕» arriba a la derecha, chip OPCIONAL y solo «Guardar» abajo.">
+    <img class="solo" style="width:300px" src="boceto-modal-explorador/captura-despues-360-en.png" alt="Después, en inglés: «Not now ✕», OPTIONAL y el subtítulo traducido.">
+  </div>
+
+  <h2>Qué cambia</h2>
+  <ul>
+    <li>«Ahora no ✕» arriba a la derecha, con contorno rojo, en su propia fila encima del título. Mismo id <code>metasIdLuego</code> y mismo comportamiento.</li>
+    <li>Chip azul claro «OPCIONAL» debajo del título.</li>
+    <li>Subtítulo: «Llénalo solo si tu maestro te lo pide para darte seguimiento.»</li>
+    <li>Abajo solo «✅ Guardar», a todo el ancho. Sin amarillo.</li>
+    <li>No cambian los campos, el guardado, la validación ni los datos.</li>
+  </ul>
+</main>
+</body>
+</html>
